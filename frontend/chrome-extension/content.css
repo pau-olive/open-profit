@@ -1,0 +1,389 @@
+/* Open Profit — overlay inyectado. Estética de marca (tarjeta clara, cabecera
+   verde) coherente con open-profit.com/extension.html.
+   Los colores son variables: el servidor puede re-tematizar en caliente vía
+   /ext/config.json (content.js las aplica sobre #op-overlay con setProperty). */
+
+#op-overlay {
+  --op-header-from: #1a7043;
+  --op-header-to:   #16a34a;
+  --op-accent:      #16a34a;
+  --op-accent-dark: #15803d;
+  --op-accent-soft: #f0fdf4;
+  --op-border:      #bbf7d0;
+  --op-bg:          #ffffff;
+  --op-text:        #0f172a;
+  --op-text-muted:  #475569;
+  --op-text-soft:   #94a3b8;
+  --op-surface:     #f8fafc;
+  --op-surface-bd:  #e5e7eb;
+  --op-radius:      14px;
+
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 340px;
+  max-height: 560px;
+  overflow-y: auto;
+  background: var(--op-bg);
+  border: 1px solid var(--op-border);
+  border-radius: var(--op-radius);
+  box-shadow: 0 16px 56px rgba(10, 31, 18, 0.20);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--op-text);
+  z-index: 2147483647;
+  animation: op-pop .22s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes op-pop {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#op-overlay::-webkit-scrollbar { width: 8px; }
+#op-overlay::-webkit-scrollbar-thumb { background: #d1fae5; border-radius: 8px; }
+
+#op-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: linear-gradient(135deg, var(--op-header-from) 0%, var(--op-header-to) 100%);
+  border-radius: var(--op-radius) var(--op-radius) 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+#op-logo {
+  font-weight: 800;
+  font-size: 14px;
+  color: #ffffff;
+  letter-spacing: -.02em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#op-logo::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 6px rgba(110,231,183,.9);
+}
+
+#op-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.7);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0;
+  transition: color .15s;
+}
+#op-close:hover { color: #ffffff; }
+
+#op-body { padding: 13px 14px; }
+
+/* Banner (avisos / actualización) servidos desde el servidor */
+.op-banner {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 11px;
+  line-height: 1.45;
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 11px;
+}
+.op-banner a { font-weight: 700; text-decoration: underline; }
+.op-banner-info   { background: var(--op-accent-soft); border: 1px solid var(--op-border); color: var(--op-accent-dark); }
+.op-banner-info a { color: var(--op-accent-dark); }
+.op-banner-warn   { background: #fffbeb; border: 1px solid #fde68a; color: #b45309; }
+.op-banner-warn a { color: #b45309; }
+
+#op-loading {
+  text-align: center;
+  color: var(--op-text-soft);
+  padding: 16px 0;
+  font-size: 12px;
+}
+
+#op-error {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  padding: 9px 10px;
+}
+
+.op-not-found {
+  color: #64748b;
+  background: var(--op-surface);
+  border: 1px solid var(--op-surface-bd);
+  border-radius: 8px;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 12px;
+}
+
+/* Producto header */
+.op-product {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.op-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--op-accent-soft);
+  border: 1px solid var(--op-border);
+  flex-shrink: 0;
+}
+
+.op-name {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--op-text);
+}
+
+.op-meta {
+  font-size: 11px;
+  color: var(--op-text-soft);
+  margin-top: 3px;
+}
+.op-meta b { color: var(--op-text-muted); font-weight: 700; }
+
+/* Barra Amazon */
+.op-amazon-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--op-surface);
+  border: 1px solid var(--op-surface-bd);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 11px;
+}
+
+.op-amazon-price {
+  font-size: 12px;
+  color: var(--op-text-muted);
+}
+
+.op-amazon-price b {
+  color: var(--op-text);
+  font-weight: 800;
+}
+
+.op-amazon-meta {
+  font-size: 10px;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid var(--op-surface-bd);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-weight: 600;
+}
+
+/* Cabecera lista proveedores */
+.op-providers-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.op-providers-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.op-providers-count {
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--op-accent-soft);
+  border: 1px solid var(--op-border);
+  border-radius: 999px;
+  color: var(--op-accent-dark);
+  padding: 1px 8px;
+}
+
+/* Lista proveedores */
+.op-providers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 11px;
+}
+
+.op-provider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--op-surface);
+  border: 1px solid var(--op-surface-bd);
+  border-radius: 9px;
+  padding: 8px 10px;
+  gap: 8px;
+}
+
+.op-provider-row.op-cheapest {
+  border-color: var(--op-accent);
+  background: var(--op-accent-soft);
+}
+
+.op-provider-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.op-provider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.op-provider-info { min-width: 0; }
+
+.op-provider-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--op-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.op-cheapest-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--op-accent);
+  background: #dcfce7;
+  border-radius: 4px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.op-sameprice-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: #b45309;
+  background: #fef3c7;
+  border-radius: 4px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.op-provider-price {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--op-text);
+  margin-top: 1px;
+}
+
+.op-provider-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.op-provider-profit {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.op-provider-margin {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.op-provider-link {
+  font-size: 13px;
+  color: var(--op-accent) !important;
+  text-decoration: none !important;
+  padding: 0 2px;
+  line-height: 1;
+  font-weight: 700;
+}
+.op-provider-link:hover { color: var(--op-accent-dark) !important; }
+
+/* Colores semánticos */
+.op-green  { color: var(--op-accent); }
+.op-red    { color: #dc2626; }
+.op-yellow { color: #d97706; }
+.op-gray   { color: var(--op-text-soft); }
+
+/* Footer */
+.op-updated {
+  font-size: 10px;
+  color: var(--op-text-soft);
+  margin-bottom: 8px;
+}
+
+.op-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.op-link {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, var(--op-header-from), var(--op-accent));
+  color: #fff !important;
+  text-decoration: none !important;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  flex: 1;
+  box-shadow: 0 4px 14px rgba(26,112,67,.22);
+  transition: opacity .15s, transform .15s;
+}
+.op-link:hover { opacity: 0.92; transform: translateY(-1px); }
+
+.op-btn-download {
+  background: #ffffff;
+  border: 1px solid var(--op-surface-bd);
+  border-radius: 8px;
+  color: var(--op-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+  font-family: inherit;
+}
+.op-btn-download:hover {
+  background: var(--op-accent-soft);
+  border-color: var(--op-accent);
+  color: var(--op-accent-dark);
+}

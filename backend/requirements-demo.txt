@@ -1,0 +1,24 @@
+# Dependencias mínimas para el modo demo (sin torch ni navegadores).
+# Producción usa requirements.txt.
+fastapi==0.116.1
+uvicorn==0.35.0
+sqlalchemy==2.0.41
+asyncpg==0.30.0
+pydantic-settings==2.1.0
+python-dotenv==1.0.1
+alembic==1.16.4
+psycopg2-binary==2.9.9
+fastapi-users==14.0.1
+fastapi-users-db-sqlalchemy==7.0.0
+email-validator==2.2.0
+playwright==1.53.0
+beautifulsoup4==4.13.4
+requests==2.32.4
+httpx==0.28.1
+psutil==6.1.1
+lxml>=5.0.0
+selenium==4.34.2
+undetected-chromedriver==3.5.5
+selenium-stealth==1.0.6
+cloudscraper==1.2.71
+websockets==10.4

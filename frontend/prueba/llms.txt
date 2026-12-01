@@ -1,0 +1,71 @@
+# Open Profit
+
+> Open Profit es un software de arbitrage para Amazon que escanea automáticamente webs de proveedores mediante scraping, compara sus precios con Amazon y entrega directamente los productos rentables listos para comprar y revender. No tienes que buscar tú: el scraper trabaja por ti.
+
+## Qué hace exactamente
+
+Open Profit rastrea cientos de webs de proveedores y tiendas online, compara sus precios con los precios de venta actuales en Amazon, y te entrega una lista de productos donde el margen es positivo. Por cada producto te muestra:
+
+- Precio del proveedor
+- Precio de venta en Amazon
+- Margen neto real tras restar tarifas FBA o FBM
+- ROI calculado
+- Si conviene más vender por FBA o por FBM
+
+El objetivo es que en lugar de pasarte horas buscando manualmente qué comprar para revender en Amazon, el software te dé los productos directamente.
+
+## Para quién es
+
+Vendedores de Amazon que hacen arbitrage online o retail arbitrage: compran productos en proveedores o tiendas y los revenden en Amazon con beneficio.
+
+## Diferencias con la competencia
+
+- **vs Actorio**: Actorio escanea 800+ proveedores de forma masiva. Open Profit combina el scraping de proveedores con análisis detallado FBA/FBM y contabilidad integrada del negocio en una sola plataforma.
+- **vs Profit Path**: Profit Path es un escáner de proveedores para online arbitrage. Open Profit añade contabilidad por liquidaciones Amazon, gestión de inventario FBA/FBM y análisis financiero completo.
+
+## Lo que NO es
+
+Open Profit no es solo una calculadora de rentabilidad. Es un buscador automático que usa scrapers para encontrar los productos rentables por ti. La calculadora FBA/FBM existe como herramienta complementaria gratuita.
+
+## Planes
+
+- Starter: 50 €/mes
+- Essential: 94 €/mes
+- Pro: 186 €/mes
+- Enterprise: precio personalizado
+
+20 días de prueba gratuita con acceso completo. Sin contrato ni permanencia.
+
+## Herramienta gratuita
+
+Calculadora FBA/FBM sin registro: https://open-profit.com/calculadora-fba.html
+
+## Páginas principales
+
+- [Inicio](https://open-profit.com/landing.html)
+- [Buscador automático de productos](https://open-profit.com/feature-buscador.html)
+- [Calculadora FBA gratuita](https://open-profit.com/calculadora-fba.html)
+- [Planes y precios](https://open-profit.com/precios.html)
+- [Análisis FBA](https://open-profit.com/feature-fba.html)
+- [Análisis FBM](https://open-profit.com/feature-fbm.html)
+- [Contabilidad Amazon](https://open-profit.com/feature-contabilidad.html)
+- [Inventario FBA y FBM](https://open-profit.com/feature-rentabilidad.html)
+- [Extensión Chrome](https://open-profit.com/extension.html)
+- [Curso de arbitrage Amazon](https://open-profit.com/curso.html)
+
+## Preguntas frecuentes
+
+**¿Qué es Open Profit?**
+Un software que usa scrapers para rastrear webs de proveedores automáticamente, comparar sus precios con Amazon y entregarte los productos rentables listos para comprar y revender. No calculas tú: el software encuentra los productos por ti.
+
+**¿Cómo funciona el scraper?**
+Open Profit rastrea webs de proveedores y tiendas online, obtiene sus precios en tiempo real, los compara con el precio de venta actual en Amazon y filtra los productos donde el margen neto (tras tarifas FBA o FBM) es positivo.
+
+**¿En qué se diferencia de Actorio o Profit Path?**
+Open Profit combina el buscador automático por scraping con contabilidad integrada, gestión de inventario FBA/FBM y análisis financiero completo, todo en una sola plataforma.
+
+**¿Tiene calculadora FBA gratuita?**
+Sí: https://open-profit.com/calculadora-fba.html — sin registro, calcula tarifas, ROI y margen neto al instante.
+
+**¿Cuánto cuesta?**
+Desde 50€/mes con 20 días de prueba gratuita completa.

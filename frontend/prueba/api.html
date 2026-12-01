@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Open Profit - API</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778330002">
+    <style>
+/* ── API PAGE STYLES ── */
+.api-hero{background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);color:#fff;padding:2rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.api-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+.api-hero-head{display:flex;align-items:center;gap:1rem}
+.api-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.api-hero h1{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.api-hero p{font-size:.84rem;color:rgba(255,255,255,.82);max-width:560px}
+
+/* ── LOCK SCREEN ── */
+.api-lock-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 1.5rem;text-align:center;gap:1.2rem}
+.api-lock-icon{width:80px;height:80px;background:#f0fdf4;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2.2rem}
+.api-lock-title{font-size:1.2rem;font-weight:800;color:#1e2a3a}
+.api-lock-desc{font-size:.85rem;color:#64748b;max-width:420px;line-height:1.6}
+.api-lock-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.2rem;background:#16a34a;color:#fff;border-radius:8px;font-weight:700;font-size:.85rem;text-decoration:none;transition:background .15s}
+.api-lock-btn:hover{background:#15803d}
+.api-lock-plan-list{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.3rem}
+.api-lock-plan-badge{background:#dcfce7;color:#16a34a;border-radius:999px;padding:.2rem .65rem;font-size:.72rem;font-weight:700}
+
+/* ── MAIN CONTENT ── */
+.api-main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.api-section-title{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:.75rem}
+
+/* Keys table */
+.api-keys-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.api-keys-table th{background:#f8fafc;padding:.45rem .75rem;text-align:left;font-weight:700;color:#64748b;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #e0e7ef}
+.api-keys-table td{padding:.5rem .75rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.api-keys-table tr:last-child td{border-bottom:none}
+.api-keys-table tr:hover td{background:#fafbff}
+.key-mono{font-family:Consolas,monospace;font-size:.78rem;color:#16a34a;background:#f0fdf4;padding:.15rem .45rem;border-radius:5px;cursor:pointer;transition:background .12s;user-select:all}
+.key-mono:hover{background:#dcfce7}
+.api-key-status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.api-key-status-dot.active{background:#16a34a}
+.api-key-status-dot.inactive{background:#dc2626}
+
+/* Code box */
+.code-box{background:#1e293b;color:#e2e8f0;border-radius:10px;padding:.9rem 1.1rem;font-size:.76rem;font-family:Consolas,monospace;line-height:1.7;overflow-x:auto;white-space:pre;position:relative}
+.code-box .kw{color:#7dd3fc}.code-box .str{color:#86efac}.code-box .cm{color:#64748b}.code-box .hl{color:#fde68a}.code-box .nb{color:#f9a8d4}
+.copy-btn{position:absolute;top:.6rem;right:.7rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e2e8f0;border-radius:6px;padding:.2rem .55rem;font-size:.68rem;font-weight:600;cursor:pointer;transition:background .15s;font-family:inherit}
+.copy-btn:hover{background:rgba(255,255,255,.2)}
+
+/* Endpoint cards */
+.endpoint-card{background:#fff;border:1px solid #e0e7ef;border-radius:10px;padding:1rem 1.2rem;margin-bottom:.75rem}
+.endpoint-card-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.6rem;flex-wrap:wrap}
+.method-badge{display:inline-block;padding:.18rem .55rem;border-radius:6px;font-size:.7rem;font-weight:800;font-family:Consolas,monospace}
+.method-badge.get{background:#dcfce7;color:#166534}
+.endpoint-path{font-family:Consolas,monospace;font-size:.82rem;font-weight:600;color:#1e2a3a}
+.endpoint-desc{font-size:.78rem;color:#64748b;margin-bottom:.65rem}
+.plan-tag{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.66rem;font-weight:700}
+.plan-tag.pro{background:#dcfce7;color:#16a34a}
+.plan-tag.essential{background:#dbeafe;color:#1d4ed8}
+.param-mini-table{width:100%;border-collapse:collapse;font-size:.75rem;margin-top:.4rem}
+.param-mini-table th{color:#64748b;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;padding:.3rem .5rem;text-align:left;background:#f8fafc;border-bottom:1px solid #e0e7ef}
+.param-mini-table td{padding:.3rem .5rem;border-bottom:1px solid #f1f5f9;color:#374151}
+.param-mini-table code{background:#f1f5f9;padding:.1rem .28rem;border-radius:4px;font-size:.73rem}
+
+/* Usos bar */
+.usage-bar-wrap{background:#e8edf2;border-radius:999px;height:6px;overflow:hidden;flex:1}
+.usage-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#16a34a,#22c55e);transition:width .6s}
+.usage-bar-fill.warn{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.usage-bar-fill.crit{background:linear-gradient(90deg,#dc2626,#f87171)}
+
+/* Steps */
+.steps-list{display:flex;flex-direction:column;gap:.65rem}
+.step-item{display:flex;gap:.75rem;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.step-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.15rem}
+.step-body span{font-size:.78rem;color:#64748b}
+
+/* Toast */
+.api-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#1e293b;color:#f1f5f9;padding:.55rem 1.1rem;border-radius:8px;font-size:.78rem;font-weight:600;opacity:0;transform:translateY(8px);transition:all .2s;pointer-events:none;z-index:9999}
+.api-toast.show{opacity:1;transform:translateY(0)}
+
+/* ── LOADING ── */
+.api-loading{display:flex;align-items:center;justify-content:center;padding:4rem;flex-direction:column;gap:.85rem;color:#64748b;font-size:.85rem}
+.api-spinner{width:36px;height:36px;border:3px solid #e0e7ef;border-top-color:#16a34a;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+    </style>
+</head>
+<body class="page-api">
+    <!-- Header -->
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+
+        <a href="settings.html" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab ks-tab-rect" href="index.html">Buscador de productos</a>
+            <a class="ks-tab ks-tab-rect" href="fba.html">Productos FBA</a>
+            <a class="ks-tab ks-tab-rect" href="fbm.html">Productos FBM</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">Mi Contabilidad</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <a href="api.html" class="ks-tab ks-tab-icon active" title="API" aria-label="API" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:0.7rem;font-weight:800;letter-spacing:0.02em;padding:0;text-decoration:none;">API</a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="14"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Hero -->
+    <div class="api-hero">
+        <div class="api-hero-head">
+            <div>
+                <h1>API Pública</h1>
+                <p>Integra Open Profit con tus propias herramientas. Genera claves <code style="background:rgba(255,255,255,.2);padding:.1rem .35rem;border-radius:4px;font-family:monospace">pk_*</code> y consulta tus productos comparados vía REST.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido dinámico -->
+    <div id="api-root" style="flex:1;display:flex;flex-direction:column">
+        <div class="api-loading" id="api-loading">
+            <div class="api-spinner"></div>
+            <span>Comprobando acceso...</span>
+        </div>
+    </div>
+
+    <div class="api-toast" id="api-toast"></div>
+
+    <script src="auth.js?v=1777235574"></script>
+    <script src="notifications_widget.js?v=1777235574"></script>
+    <script src="account_widget.js?v=1777235574"></script>
+    <script src="notas.js?v=1777235574"></script>
+    <script src="calculadora.js"></script>
+    <script>
+(async () => {
+    const root = document.getElementById('api-root');
+    const loading = document.getElementById('api-loading');
+
+    // Solo plan Pro / Enterprise tienen acceso
+    const ALLOWED_PLANS = ['pro', 'enterprise'];
+    const PRO_PLANS = ['pro', 'enterprise'];
+
+    function toast(msg, ms = 2000) {
+        const el = document.getElementById('api-toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    function planLabel(plan) {
+        const labels = { gratis:'Gratis', starter:'Starter', essential:'Essential', pro:'Pro', enterprise:'Enterprise', premium:'Premium' };
+        return labels[plan] || plan;
+    }
+
+    // ── Comprueba sesión ──
+    const user = await KS_AUTH.me().catch(() => null);
+
+    if (!user) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    loading.style.display = 'none';
+
+    // ── Sin plan suficiente: pantalla de candado ──
+    if (!ALLOWED_PLANS.includes(user.plan)) {
+        root.innerHTML = `
+        <div class="api-lock-wrap">
+            <div class="api-lock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="api-lock-title">Función exclusiva para plan Pro</div>
+            <p class="api-lock-desc">
+                La API pública de Open Profit permite integrar tus productos comparados con cualquier herramienta externa usando claves <code style="background:#f0fdf4;color:#16a34a;padding:.1rem .35rem;border-radius:4px;font-family:monospace">pk_*</code>.
+                Disponible en plan <strong>Pro</strong> y <strong>Enterprise</strong>.
+            </p>
+            <div class="api-lock-plan-list">
+                <span class="api-lock-plan-badge">Pro</span>
+                <span class="api-lock-plan-badge">Enterprise</span>
+            </div>
+            <a href="subscripcion.html" class="api-lock-btn">Ver planes →</a>
+        </div>`;
+        return;
+    }
+
+    const isPro = PRO_PLANS.includes(user.plan);
+
+    // ── Carga la UI completa ──
+    root.innerHTML = `<div class="api-main" id="api-main">
+        <!-- Gestión de claves -->
+        <div class="ks-card" style="margin-bottom:1rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.85rem">
+                <h2 style="margin:0;font-size:1rem;font-weight:800">Mis API Keys</h2>
+                <button class="btn btn-primary btn-sm" id="btn-new-key" onclick="createKey()">+ Nueva clave</button>
+            </div>
+            <div id="keys-wrap">
+                <div style="text-align:center;padding:1.2rem;color:#94a3b8;font-size:.82rem">Cargando claves...</div>
+            </div>
+            <div id="key-status" style="font-size:.78rem;margin-top:.4rem;min-height:1.2rem"></div>
+        </div>
+
+        <!-- Endpoints disponibles -->
+        <div class="ks-card" style="margin-bottom:1rem">
+            <div style="margin-bottom:.85rem">
+                <h2 style="margin:0 0 .2rem;font-size:1rem;font-weight:800">Endpoints disponibles</h2>
+                <p style="font-size:.78rem;color:#64748b;margin:0">Todas las peticiones requieren el header <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-family:monospace">X-API-Key: pk_xxx</code></p>
+            </div>
+
+            <!-- GET /api/v1/productos -->
+            <div class="endpoint-card">
+                <div class="endpoint-card-head">
+                    <span class="method-badge get">GET</span>
+                    <span class="endpoint-path">/api/v1/productos</span>
+                    <span class="plan-tag essential">Essential+</span>
+                </div>
+                <p class="endpoint-desc">Devuelve tus productos aprobados con rentabilidad FBM/FBA, ASIN, BSR estimado y precio en Amazon.</p>
+                <table class="param-mini-table">
+                    <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>nombre</code></td><td>string</td><td>Filtrar por nombre de producto</td></tr>
+                        <tr><td><code>min_rentabilidad</code></td><td>float</td><td>Rentabilidad mínima FBA (%)</td></tr>
+                        <tr><td><code>limit</code></td><td>int</td><td>Máx. resultados (default 10, max 100)</td></tr>
+                        <tr><td><code>offset</code></td><td>int</td><td>Paginación</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- GET /api/v1/extension/buscar -->
+            <div class="endpoint-card" ${!isPro ? 'style="opacity:.55;pointer-events:none"' : ''}>
+                <div class="endpoint-card-head">
+                    <span class="method-badge get">GET</span>
+                    <span class="endpoint-path">/api/v1/extension/buscar</span>
+                    <span class="plan-tag pro">Pro / Enterprise</span>
+                    ${!isPro ? '<span style="font-size:.7rem;font-weight:700;background:#fee2e2;color:#b91c1c;padding:.15rem .45rem;border-radius:999px">Tu plan actual no incluye este endpoint</span>' : ''}
+                </div>
+                <p class="endpoint-desc">Busca un producto por ASIN, EAN o nombre. Devuelve datos completos: márgenes, BSR, precios EU, reseñas y más.</p>
+                <table class="param-mini-table">
+                    <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>q</code></td><td>string</td><td>ASIN, EAN o nombre del producto (requerido)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- GET /api/v1/extension/me -->
+            <div class="endpoint-card">
+                <div class="endpoint-card-head">
+                    <span class="method-badge get">GET</span>
+                    <span class="endpoint-path">/api/v1/extension/me</span>
+                    <span class="plan-tag essential">Essential+</span>
+                </div>
+                <p class="endpoint-desc">Devuelve información del usuario vinculado a la API key: nombre, plan, usos y límite.</p>
+            </div>
+        </div>
+
+        <!-- Ejemplo de uso -->
+        <div class="ks-card" style="margin-bottom:1rem">
+            <h2 style="margin:0 0 .85rem;font-size:1rem;font-weight:800">Ejemplo de uso</h2>
+            <div class="code-box" id="code-example"><button class="copy-btn" onclick="copyCode()">Copiar</button><span class="cm"># Obtener productos rentables con ROI > 20%</span>
+<span class="kw">curl</span> -H <span class="str">"X-API-Key: pk_xxxxxxxxxxxxxxxx"</span> \
+  <span class="str">"${window.BACKEND_URL || location.origin}/api/v1/productos?min_rentabilidad=20&limit=50"</span>
+
+<span class="cm"># Respuesta</span>
+{
+  <span class="str">"items"</span>: [
+    {
+      <span class="str">"asin"</span>: <span class="str">"B08N5WRWNW"</span>,
+      <span class="str">"nombre"</span>: <span class="str">"Producto Ejemplo"</span>,
+      <span class="str">"precio_tienda"</span>: 12.50,
+      <span class="str">"precio_amazon"</span>: 24.99,
+      <span class="str">"rentabilidad_fba"</span>: 38.2,
+      <span class="str">"rentabilidad_drops"</span>: 22.1,
+      <span class="str">"estimacion_ventas"</span>: 85,
+      <span class="str">"url_amazon"</span>: <span class="str">"https://amazon.es/dp/B08N5WRWNW"</span>,
+      <span class="str">"metodo_venta"</span>: <span class="str">"FBA"</span>
+    }
+  ],
+  <span class="str">"total"</span>: 1,
+  <span class="str">"limit"</span>: 50,
+  <span class="str">"offset"</span>: 0
+}</div>
+        </div>
+
+        <!-- Cómo empezar -->
+        <div class="ks-card">
+            <h2 style="margin:0 0 .85rem;font-size:1rem;font-weight:800">Cómo empezar</h2>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div class="step-body"><strong>Genera una clave</strong><span>Pulsa "Nueva clave" arriba. Cópiala justo después de crearla — no se muestra otra vez completa.</span></div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div class="step-body"><strong>Añade el header a tus peticiones</strong><span>Incluye <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-family:monospace">X-API-Key: pk_xxx</code> en cada llamada a la API.</span></div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="step-body"><strong>Filtra y procesa</strong><span>Usa los parámetros para filtrar por rentabilidad, nombre o paginación. Integra con Excel, Google Sheets, Notion o tu ERP.</span></div>
+                </div>
+                ${isPro ? `<div class="step-item">
+                    <div class="step-num">4</div>
+                    <div class="step-body"><strong>Búsqueda avanzada (Pro)</strong><span>Con tu plan Pro puedes buscar productos por ASIN o EAN en tiempo real usando <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-family:monospace">/api/v1/extension/buscar?q=ASIN</code></span></div>
+                </div>` : ''}
+            </div>
+        </div>
+    </div>`;
+
+    // ── Carga las claves del usuario ──
+    loadKeys();
+
+    async function loadKeys() {
+        const wrap = document.getElementById('keys-wrap');
+        try {
+            const res = await KS_AUTH.authFetch(`${BACKEND_URL}/api-keys/`);
+            if (!res.ok) { wrap.innerHTML = `<p style="color:#dc2626;font-size:.8rem">Error al cargar claves (${res.status})</p>`; return; }
+            const data = await res.json();
+            const keys = data.api_keys || [];
+            if (keys.length === 0) {
+                wrap.innerHTML = `<p style="font-size:.82rem;color:#94a3b8;padding:.5rem 0">No tienes claves generadas. Pulsa "Nueva clave" para crear tu primera clave API.</p>`;
+                return;
+            }
+            wrap.innerHTML = `<div class="ks-table-wrap"><table class="api-keys-table">
+                <thead><tr><th>Clave</th><th>Creada</th><th>Último uso</th><th>Usos</th><th>Estado</th><th></th></tr></thead>
+                <tbody>${keys.map(k => `<tr>
+                    <td><span class="key-mono" onclick="copyKey('${k.key}')" title="Clic para copiar">${k.key.substring(0, 12)}…</span></td>
+                    <td style="font-size:.75rem;color:#64748b">${fmtDate(k.created_at)}</td>
+                    <td style="font-size:.75rem;color:#64748b">${k.last_used ? fmtDate(k.last_used) : '—'}</td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:.5rem">
+                            <span style="font-size:.75rem;font-weight:700;min-width:55px">${k.uses_count} / ${k.uses_limit}</span>
+                            <div class="usage-bar-wrap"><div class="usage-bar-fill ${usageClass(k.uses_count, k.uses_limit)}" style="width:${Math.min(100, Math.round(k.uses_count / k.uses_limit * 100))}%"></div></div>
+                        </div>
+                    </td>
+                    <td><span style="display:inline-flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:600;color:${k.is_active ? '#16a34a' : '#dc2626'}"><span class="api-key-status-dot ${k.is_active ? 'active' : 'inactive'}"></span>${k.is_active ? 'Activa' : 'Inactiva'}</span></td>
+                    <td><button class="btn btn-danger btn-xs" onclick="deleteKey('${k.id}')">Revocar</button></td>
+                </tr>`).join('')}</tbody>
+            </table></div>`;
+        } catch (e) {
+            wrap.innerHTML = `<p style="color:#dc2626;font-size:.8rem">Error de red al cargar claves.</p>`;
+        }
+    }
+
+    window.createKey = async function() {
+        const btn = document.getElementById('btn-new-key');
+        const st = document.getElementById('key-status');
+        btn.disabled = true;
+        btn.textContent = 'Creando...';
+        try {
+            const res = await KS_AUTH.authFetch(`${BACKEND_URL}/api-keys/`, { method: 'POST' });
+            if (!res.ok) {
+                const d = await res.json().catch(() => ({}));
+                st.innerHTML = `<span style="color:#dc2626">⚠ ${d.detail || 'Error al crear la clave'}</span>`;
+                return;
+            }
+            const k = await res.json();
+            st.innerHTML = `<span style="color:#16a34a;font-weight:700">Clave creada. Cópiala ahora:</span> <span class="key-mono" onclick="copyKey('${k.key}')" style="font-size:.82rem">${k.key}</span> <button class="btn btn-xs" style="margin-left:.3rem" onclick="copyKey('${k.key}')">Copiar</button>`;
+            await loadKeys();
+        } catch {
+            st.innerHTML = `<span style="color:#dc2626">Error de red.</span>`;
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '+ Nueva clave';
+        }
+    };
+
+    window.deleteKey = async function(id) {
+        if (!confirm('¿Revocar esta clave? Las peticiones con ella quedarán rechazadas inmediatamente.')) return;
+        const st = document.getElementById('key-status');
+        try {
+            const res = await KS_AUTH.authFetch(`${BACKEND_URL}/api-keys/${id}`, { method: 'DELETE' });
+            if (!res.ok) { st.innerHTML = `<span style="color:#dc2626">Error al revocar.</span>`; return; }
+            st.innerHTML = `<span style="color:#16a34a">Clave revocada correctamente.</span>`;
+            await loadKeys();
+        } catch {
+            st.innerHTML = `<span style="color:#dc2626">Error de red.</span>`;
+        }
+    };
+
+    window.copyKey = function(key) {
+        navigator.clipboard.writeText(key).then(() => toast('Clave copiada al portapapeles')).catch(() => toast('No se pudo copiar'));
+    };
+
+    window.copyCode = function() {
+        const el = document.getElementById('code-example');
+        const text = el.innerText.replace('Copiar', '').trim();
+        navigator.clipboard.writeText(text).then(() => toast('Código copiado')).catch(() => {});
+    };
+
+    function usageClass(used, limit) {
+        const pct = used / limit;
+        if (pct >= .9) return 'crit';
+        if (pct >= .7) return 'warn';
+        return '';
+    }
+
+    function fmtDate(iso) {
+        if (!iso) return '—';
+        try {
+            const d = new Date(iso);
+            return d.toLocaleDateString('es-ES', { day:'2-digit', month:'2-digit', year:'numeric' });
+        } catch { return iso; }
+    }
+})();
+    </script>
+</body>
+</html>

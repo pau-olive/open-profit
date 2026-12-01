@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Backups</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10);--accent:#4338ca;--accent-bg:#e0e7ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+.page-hero{background:linear-gradient(135deg,var(--accent) 0%,#312e81 100%);color:#fff;padding:1.8rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;margin-bottom:.8rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:center;gap:1rem}
+.page-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.page-hero p{font-size:.85rem;color:rgba(255,255,255,.82);max-width:560px}
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.45rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.feat-row{display:flex;gap:.85rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid #f1f5f9}
+.feat-row:last-child{border-bottom:none}
+.feat-row-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:var(--accent-bg)}
+.feat-row-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.18rem}
+.feat-row-body span{font-size:.78rem;color:var(--tm)}
+.schedule-card{border:1px solid var(--bd);border-radius:8px;padding:.85rem 1rem;margin-bottom:.55rem;display:flex;align-items:center;gap:.8rem}
+.schedule-card.active{border-color:#818cf8;background:#f5f3ff}
+.schedule-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.schedule-card.active .schedule-radio{border-color:var(--accent);background:var(--accent)}
+.schedule-card.active .schedule-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff}
+.schedule-body strong{display:block;font-size:.84rem;font-weight:700}
+.schedule-body span{font-size:.76rem;color:var(--tm)}
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.78rem;font-family:Consolas,monospace;line-height:1.7;overflow-x:auto}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}
+.badge{display:inline-block;padding:.12rem .45rem;border-radius:999px;font-size:.66rem;font-weight:700}
+.badge-indigo{background:var(--accent-bg);color:var(--accent)}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-orange{background:#ffedd5;color:#c2410c}
+.warn-strip{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:.7rem 1rem;display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;margin-bottom:.85rem}
+.warn-strip-icon{font-size:1.1rem;flex-shrink:0}
+.steps{display:flex;flex-direction:column;gap:.7rem}
+.step{display:flex;gap:.8rem;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.step-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.15rem}
+.step-body span{font-size:.78rem;color:var(--tm)}
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.38rem .9rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none}
+.btn-indigo{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-indigo:hover{background:#3730a3}
+.actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a>
+  </div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div><h1>Backups automáticos</h1>
+      <p>Backup completo de la BD con programación diaria o semanal. Descarga o restaura desde el panel.</p>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="warn-strip">
+    <span>Los backups incluyen <strong>toda la base de datos</strong> (productos, usuarios, facturas, configuración). Guarda las copias en un lugar seguro externo al servidor.</span>
+  </div>
+
+  <div class="two-col"><div> <div class="card"><h2>Frecuencia de backup</h2>
+        <div class="schedule-card active"><div class="schedule-radio"></div>
+          <div class="schedule-body"><strong>Daily — Diario</strong><span>Genera un backup cada día a la hora configurada. Recomendado para producción activa.</span></div>
+        </div>
+        <div class="schedule-card"><div class="schedule-radio"></div>
+          <div class="schedule-body"><strong>Weekly — Semanal</strong><span>Un backup por semana. Adecuado si la BD no cambia con mucha frecuencia.</span></div>
+        </div>
+        <div class="schedule-card"><div class="schedule-radio"></div>
+          <div class="schedule-body"><strong>Manual</strong><span>Sin programación automática. Genera el backup cuando lo necesites desde el panel.</span></div>
+        </div>
+      </div>
+
+      <div class="card"><h2>Cómo usar los backups</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Configura la frecuencia</strong><span>En la pestaña Backup del panel, selecciona daily o weekly y guarda.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Genera un backup manual</strong><span>Pulsa «Generar ahora» para crear una copia inmediata antes de cualquier cambio importante.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Descarga la copia</strong><span>Pulsa «Descargar» para guardar el .sql en tu máquina local.</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Restaurar si es necesario</strong><span>En caso de problema, sube el fichero .sql y pulsa «Restaurar». El sistema reemplaza la BD por la copia.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-indigo">Ir a Backup</a>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Endpoints API</h2>
+        <div class="api-box"><span class="cm"># Estado del backup</span>
+<span class="kw">GET</span>  <span class="str">/admin/backup/status</span>
+
+<span class="cm"># Configuración (frecuencia, hora)</span>
+<span class="kw">GET</span>  <span class="str">/admin/backup/settings</span>
+<span class="kw">POST</span> <span class="str">/admin/backup/settings</span>
+{
+  <span class="str">"frecuencia"</span>: <span class="str">"daily"</span>,
+  <span class="str">"hora"</span>: <span class="str">"02:00"</span>
+}
+
+<span class="cm"># Generar backup manual</span>
+<span class="kw">POST</span> <span class="str">/admin/backup/run</span>
+
+<span class="cm"># Descargar backup</span>
+<span class="kw">GET</span>  <span class="str">/admin/backup/download</span>
+
+<span class="cm"># Solo accesible con rol admin</span></div>
+      </div>
+
+      <div class="card"><h2>Almacenamiento</h2>
+        <div class="feat-row"><div class="feat-row-body"><strong>Ruta principal</strong><span><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">./data/backups/open-profit/</code> — Disco WD externo montado en el servidor.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Repo backup</strong><span><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">./backups/</code> — Copia del código fuente en el RAID0.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Base de datos</strong><span>PostgreSQL en contenedor <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">open_profit_postgres</code>, puerto 5432. El backup incluye un dump completo.</span></div>
+        </div>
+        <div style="margin-top:.7rem;display:flex;gap:.3rem;flex-wrap:wrap"><span class="badge badge-indigo">Router: admin_backup.py</span>
+          <span class="badge badge-green">Solo admin</span>
+          <span class="badge badge-gray">PostgreSQL dump</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>Copias de seguridad de base de datos</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

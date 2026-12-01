@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Extensión Chrome para Amazon — Comprueba la Rentabilidad al Instante | Open Profit</title>
+  <meta name="description" content="Instala la extensión gratuita de Open Profit para Chrome: comprueba si cualquier producto es rentable para arbitrage en Amazon FBA o FBM sin salir de la web del proveedor.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/extension.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/extension.html">
+  <meta property="og:title" content="Extensión Chrome para Amazon — Comprueba la Rentabilidad al Instante | Open Profit">
+  <meta property="og:description" content="Instala la extensión gratuita de Open Profit para Chrome: comprueba si cualquier producto es rentable para arbitrage en Amazon FBA o FBM sin salir de la web del proveedor.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Extensión Chrome para Amazon — Comprueba la Rentabilidad al Instante | Open Profit">
+  <meta name="twitter:description" content="Instala la extensión gratuita de Open Profit para Chrome: comprueba si cualquier producto es rentable para arbitrage en Amazon FBA o FBM sin salir de la web del proveedor.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="feature-wide.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#f0f7f3;overflow-x:hidden;color:#1e293b}
+
+    /* am-* */
+    .app-mock{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;background:#f5f5f5;color:#1e293b;line-height:1.4;overflow:hidden}
+    .am-toast{position:absolute;bottom:10px;right:10px;z-index:99;background:#1a7043;color:white;border-radius:8px;padding:7px 13px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+    .am-toast.show{opacity:1;transform:translateY(0)}
+    .app-window{background:#fff;border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden;animation:win-float 5s ease-in-out infinite}
+    @keyframes win-float{0%,100%{transform:translateY(0) rotateX(2deg) rotateY(3deg)}50%{transform:translateY(-10px) rotateX(2deg) rotateY(3deg)}}
+    .app-window:hover{animation:none;transform:rotateX(0) rotateY(0)!important;transition:transform .4s ease}
+    .app-window-bar{background:#1a7043;padding:9px 12px;display:flex;align-items:center;gap:8px}
+    .app-window-dots{display:flex;gap:5px}
+    .aw-dot{width:10px;height:10px;border-radius:50%}
+    .aw-dot.r{background:#ff5f57}
+    .aw-dot.y{background:#febc2e}
+    .aw-dot.g{background:#28c840}
+    .app-window-url{background:rgba(255,255,255,.15);border-radius:4px;padding:2px 10px;font-size:9.5px;color:rgba(255,255,255,.8);font-family:monospace;margin-left:auto}
+
+    /* POPUP STYLES */
+    .ext-popup{background:#fff;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.15);overflow:hidden;width:280px;border:1px solid #bbf7d0}
+    .ext-popup-hdr{background:linear-gradient(135deg,#1a7043 0%,#16a34a 100%);padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem}
+    .ext-popup-logo{font-size:.85rem;font-weight:800;color:#fff;letter-spacing:-.02em}
+    .ext-popup-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.58rem;font-weight:700;padding:.1rem .45rem;color:rgba(255,255,255,.9);text-transform:uppercase;letter-spacing:.05em;margin-left:auto}
+    .ext-popup-body{padding:1rem}
+    .ext-field-lbl{font-size:.72rem;font-weight:600;color:#64748b;margin-bottom:.3rem}
+    .ext-field-input{width:100%;border:1px solid #bbf7d0;border-radius:7px;padding:.45rem .65rem;font-size:.78rem;color:#475569;background:#f0fdf4;outline:none;font-family:inherit;margin-bottom:.7rem;transition:border-color .2s}
+    .ext-field-input:focus{border-color:#1a7043;background:#fff}
+    .ext-login-btn{width:100%;padding:.55rem;background:linear-gradient(135deg,#1a7043,#16a34a);border:none;border-radius:8px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+    .ext-login-btn:hover{opacity:.9;transform:translateY(-1px)}
+    .ext-hint{margin-top:.5rem;font-size:.65rem;color:#94a3b8;line-height:1.5;text-align:center}
+
+    /* OVERLAY STYLES */
+    .ext-overlay{background:#fff;border-radius:12px;box-shadow:0 16px 56px rgba(0,0,0,.15);overflow:hidden;width:320px;border:1px solid #bbf7d0}
+    .ext-ov-hdr{background:linear-gradient(135deg,#1a7043 0%,#16a34a 100%);padding:.6rem .9rem;display:flex;align-items:center;justify-content:space-between}
+    .ext-ov-logo{font-size:.82rem;font-weight:800;color:#fff}
+    .ext-ov-close{font-size:.75rem;color:rgba(255,255,255,.7);cursor:pointer;transition:color .15s}
+    .ext-ov-close:hover{color:#fff}
+    .ext-ov-body{padding:.9rem}
+    .ext-product{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.7rem}
+    .ext-product-img{width:48px;height:48px;background:#f0fdf4;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;border:1px solid #bbf7d0}
+    .ext-product-name{font-size:.75rem;font-weight:700;color:#0f172a;line-height:1.35;margin-bottom:.2rem}
+    .ext-product-meta{font-size:.63rem;color:#94a3b8}
+    .ext-badge-row{margin-bottom:.75rem}
+    .ext-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .7rem;border-radius:999px;font-size:.7rem;font-weight:700}
+    .ext-badge.green{background:#dcfce7;color:#16a34a}
+    .ext-badge.red{background:#fee2e2;color:#dc2626}
+    .ext-badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+    .ext-stats{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.6rem}
+    .ext-stat{background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:.45rem .55rem}
+    .ext-stat-lbl{font-size:.6rem;color:#94a3b8;font-weight:600;margin-bottom:.1rem}
+    .ext-stat-val{font-size:.82rem;font-weight:800;color:#0f172a}
+    .ext-stat-val.green{color:#16a34a}
+    .ext-eu{display:flex;flex-wrap:wrap;gap:.28rem;margin-bottom:.65rem}
+    .ext-eu-tag{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:4px;padding:.15rem .42rem;font-size:.62rem;color:#475569}
+    .ext-ov-link{display:block;text-align:center;background:linear-gradient(135deg,#1a7043,#16a34a);color:#fff;padding:.45rem;border-radius:8px;font-size:.75rem;font-weight:700;text-decoration:none;cursor:pointer;transition:opacity .15s}
+    .ext-ov-link:hover{opacity:.9}
+
+    /* HERO */
+    .feat-hero{background:linear-gradient(135deg,#062211 0%,#0d3d22 50%,#1a7043 100%);padding:120px 5% 80px;min-height:70vh;position:relative;overflow:hidden}
+    .feat-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(110,231,183,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,183,.1) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+    .feat-hero-inner{max-width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+    /* extension: mockup LEFT, text RIGHT */
+    .feat-hero-inner.ext-layout{grid-template-columns:1fr 1fr}
+    .ext-mockups-col{display:flex;gap:1.2rem;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+    .feat-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.35);border-radius:999px;padding:.25rem .9rem;font-size:.7rem;font-weight:700;color:#a7f3d0;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+    .feat-badge-dot{width:6px;height:6px;border-radius:50%;background:#6ee7b7;animation:bdot 2s infinite;display:inline-block}
+    @keyframes bdot{0%,100%{opacity:1}50%{opacity:.4}}
+    .feat-h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.1;margin-bottom:.9rem}
+    .feat-h1 em{font-style:normal;color:#6ee7b7}
+    .feat-desc{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.7;margin-bottom:1.6rem;max-width:480px}
+    .feat-cta{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,#1a7043,#10b981);color:white;padding:.75rem 1.5rem;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(26,112,67,.4);margin-right:.7rem}
+    .feat-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,112,67,.55)}
+    .feat-cta-ghost{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:rgba(255,255,255,.8);padding:.75rem 1.5rem;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s;border:1px solid rgba(255,255,255,.3)}
+    .feat-cta-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+    .hero-note{margin-top:.8rem;font-size:.78rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:.35rem}
+
+    /* CONTENT */
+    .feat-content{max-width:100%;margin:0 auto;padding:5rem 5%}
+    .feat-section{margin-bottom:5rem}
+    .section-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#1a7043;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;padding:.2rem .6rem;background:rgba(26,112,67,.08);border-radius:4px;border-left:2px solid #1a7043}
+    .section-title{font-family:'Outfit',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;letter-spacing:-.04em;color:#0a1f12;line-height:1.1;margin-bottom:.7rem}
+    .section-lead{font-size:1rem;color:#374151;line-height:1.75;margin-bottom:2rem}
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:1.5rem;position:relative}
+    .step-card{background:white;border:1px solid rgba(26,112,67,.12);border-radius:14px;padding:1.5rem;transition:all .25s}
+    .step-card:hover{border-color:#1a7043;transform:translateY(-3px);box-shadow:0 8px 30px rgba(26,112,67,.12)}
+    .step-num{width:38px;height:38px;background:linear-gradient(135deg,#1a7043,#10b981);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:900;font-size:1rem;color:white;margin-bottom:1rem}
+    .step-title{font-weight:800;color:#0a1f12;font-size:.95rem;margin-bottom:.4rem}
+    .step-desc{font-size:.82rem;color:#475569;line-height:1.65}
+    .step-link{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;color:#1a7043;text-decoration:none;margin-top:.7rem;transition:gap .15s}
+    .step-link:hover{gap:.5rem}
+    .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+    .feat-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:14px;padding:1.3rem 1.4rem;transition:all .25s;position:relative;overflow:hidden}
+    .feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#1a7043,#10b981);opacity:0;transition:opacity .25s}
+    .feat-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,112,67,.1)}
+    .feat-card:hover::before{opacity:1}
+    .feat-icon{width:40px;height:40px;border-radius:10px;background:rgba(26,112,67,.08);border:1px solid rgba(26,112,67,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.85rem}
+    .feat-name{font-size:.88rem;font-weight:800;color:#0a1f12;margin-bottom:.3rem}
+    .feat-desc-text{font-size:.78rem;color:#475569;line-height:1.6}
+    .feat-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.7rem}
+    .feat-tag{font-size:.62rem;font-weight:700;padding:.12rem .45rem;border-radius:999px;border:1px solid #e5e7eb;color:#64748b;background:#f8fafc}
+    .compat-section{background:white;border:1px solid rgba(26,112,67,.1);border-radius:18px;padding:2rem}
+    .compat-inner{display:flex;align-items:flex-start;gap:3rem;flex-wrap:wrap}
+    .compat-col{flex:1;min-width:180px}
+    .compat-col-title{font-size:.68rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem}
+    .compat-col-title::after{content:'';flex:1;height:1px;background:#e5e7eb}
+    .compat-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+    .cpill{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .75rem;background:#f8fafb;border:1px solid #e5e7eb;border-radius:999px;font-size:.75rem;font-weight:600;color:#374151;transition:all .2s}
+    .cpill:hover{border-color:#1a7043;color:#0a1f12}
+    .cpill-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+    .cpill-dot.amz{background:#ff9900}
+    .cpill-dot.car{background:#003d8f}
+    .cpill-dot.pcc{background:#e85d04}
+    .cpill-dot.mm{background:#cc0000}
+    .cpill-dot.eci{background:#00a651}
+    .cpill-dot.fnc{background:#e30613}
+    .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+    .install-steps{display:flex;flex-direction:column;gap:.7rem}
+    .install-step{background:white;border:1px solid rgba(26,112,67,.1);border-radius:11px;padding:.9rem 1.1rem;display:flex;gap:.85rem;align-items:flex-start;transition:border-color .2s}
+    .install-step:hover{border-color:rgba(26,112,67,.3)}
+    .install-step-num{width:26px;height:26px;flex-shrink:0;border-radius:7px;background:rgba(26,112,67,.1);border:1px solid rgba(26,112,67,.2);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#1a7043;margin-top:1px}
+    .install-step-title{font-size:.84rem;font-weight:700;color:#0a1f12;margin-bottom:.15rem}
+    .install-step-desc{font-size:.76rem;color:#374151;line-height:1.55}
+    .code-pill{display:inline-block;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:5px;padding:.1rem .45rem;font-family:'Courier New',monospace;font-size:.72rem;color:#15803d;user-select:all}
+    .install-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:14px;padding:1.5rem}
+    .install-card-title{font-size:.9rem;font-weight:800;color:#0a1f12;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+    .install-card-sub{font-size:.78rem;color:#374151;margin-bottom:1.2rem}
+    .folder-tree{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:.9rem 1rem;font-family:'Courier New',monospace;font-size:.72rem;line-height:1.9;color:#475569}
+    .tree-dir{color:#1a7043}
+    .tree-active{color:#15803d;font-weight:600}
+    .req-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .req-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:14px;padding:1.4rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all .2s}
+    .req-card:hover{border-color:rgba(26,112,67,.25);transform:translateY(-2px)}
+    .req-icon{width:44px;height:44px;flex-shrink:0;border-radius:11px;background:rgba(26,112,67,.08);border:1px solid rgba(26,112,67,.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+    .req-title{font-size:.88rem;font-weight:800;color:#0a1f12;margin-bottom:.25rem}
+    .req-desc{font-size:.77rem;color:#374151;line-height:1.55}
+    .plan-chips{display:flex;gap:.35rem;margin-top:.5rem;flex-wrap:wrap}
+    .plan-chip{padding:.18rem .55rem;border-radius:5px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:rgba(26,112,67,.1);color:#15803d;border:1px solid rgba(26,112,67,.2)}
+
+    .install-dl-btn{display:inline-flex;align-items:center;gap:.4rem;margin-top:.75rem;padding:.5rem .9rem;background:linear-gradient(135deg,#1a7043,#16a34a);border:none;border-radius:7px;color:#fff;font-size:.78rem;font-weight:700;text-decoration:none;cursor:pointer;transition:opacity .15s,transform .15s}
+    .install-dl-btn:hover{opacity:.9;transform:translateY(-1px)}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .feat-hero-inner{grid-template-columns:1fr}
+      .ext-mockups-col{order:-1}
+      .feat-grid{grid-template-columns:1fr 1fr}
+      .install-grid{grid-template-columns:1fr}
+      .req-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .feat-grid{grid-template-columns:1fr}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Extensión Chrome Amazon","item":"https://open-profit.com/extension.html"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>
+    Open Profit
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link">Inicio</a>
+    <a href="precios.html" class="nav-link">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link">Curso</a>
+    <a href="extension.html" class="nav-link nav-link-active">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">Inventario FBA y FBM</a>
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel →</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO: mockup izq, texto der -->
+<section class="feat-hero">
+  <div class="feat-hero-inner ext-layout">
+    <!-- MOCKUPS — izquierda -->
+    <div class="ext-mockups-col" style="perspective:1200px">
+      <!-- Popup de login interactivo -->
+      <div style="position:relative">
+        <div class="ext-popup" style="animation:floatA 4s ease-in-out infinite">
+          <div class="ext-popup-hdr">
+            <div style="width:24px;height:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0">OP</div>
+            <span class="ext-popup-logo">Open Profit</span>
+            <span class="ext-popup-badge">Beta</span>
+          </div>
+          <div class="ext-popup-body">
+            <div class="ext-field-lbl">Correo electrónico</div>
+            <input type="email" id="ext-email" class="ext-field-input" placeholder="tu@correo.com">
+            <div class="ext-field-lbl">Contraseña</div>
+            <input type="password" id="ext-pass" class="ext-field-input" placeholder="••••••••">
+            <button class="ext-login-btn" id="ext-login-btn" onclick="extLogin()">Iniciar sesión</button>
+            <div class="ext-hint">Usa tu cuenta de open-profit.com</div>
+          </div>
+        </div>
+        <div class="am-toast" id="ext-popup-toast" style="position:absolute"> ¡Sesión iniciada!</div>
+      </div>
+
+      <!-- Overlay de análisis -->
+      <div class="ext-overlay" style="animation:floatB 4s ease-in-out infinite;animation-delay:.8s">
+        <div class="ext-ov-hdr">
+          <span class="ext-ov-logo">Open Profit</span>
+          <span class="ext-ov-close"></span>
+        </div>
+        <div class="ext-ov-body">
+          <div class="ext-product">
+            
+            <div>
+              <div class="ext-product-name">Sony WH-1000XM5 Auriculares inalámbricos</div>
+              <div class="ext-product-meta">ASIN: B09XS7JWHH · EAN: 4549292196299</div>
+            </div>
+          </div>
+          <div class="ext-badge-row">
+            <span class="ext-badge green"><span class="ext-badge-dot"></span>Rentable</span>
+          </div>
+          <div class="ext-stats">
+            <div class="ext-stat"><div class="ext-stat-lbl">Proveedor</div><div class="ext-stat-val">23,50€</div></div>
+            <div class="ext-stat"><div class="ext-stat-lbl">Amazon ES</div><div class="ext-stat-val">49,99€</div></div>
+            <div class="ext-stat"><div class="ext-stat-lbl">Bfº FBA</div><div class="ext-stat-val green">+8,23€</div></div>
+            <div class="ext-stat"><div class="ext-stat-lbl">Margen FBA</div><div class="ext-stat-val green">35%</div></div>
+            <div class="ext-stat"><div class="ext-stat-lbl">Ventas/mes</div><div class="ext-stat-val">87</div></div>
+            <div class="ext-stat"><div class="ext-stat-lbl">BSR</div><div class="ext-stat-val">#4.521</div></div>
+          </div>
+          <div class="ext-eu">
+            <span class="ext-eu-tag">DE 47,90€</span>
+            <span class="ext-eu-tag">FR 51,20€</span>
+            <span class="ext-eu-tag">IT 48,50€</span>
+            <span class="ext-eu-tag">UK £43,00</span>
+            <span class="ext-eu-tag">NL 50,10€</span>
+            <span class="ext-eu-tag">PL 215zł</span>
+          </div>
+          <div class="ext-ov-link">Ver en Amazon →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXTO — derecha -->
+    <div>
+      <div class="feat-badge"><span class="feat-badge-dot"></span>Extensión Chrome · Beta</div>
+      <h1 class="feat-h1">Rentabilidad <em>al instante</em> mientras navegas</h1>
+      <p class="feat-desc">Open Profit se inyecta en páginas de Amazon y proveedores. Detecta el producto automáticamente y muestra FBA, FBM, BSR y precios en 10 mercados EU — sin salir de la página ni interrumpir tu flujo de trabajo.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem">
+        <a href="open-profit-extension.zip" download="open-profit-extension.zip" class="feat-cta">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Descargar extensión (.zip)
+        </a>
+        <a href="#instalar" class="feat-cta-ghost">Cómo instalarla →</a>
+      </div>
+      <div class="hero-note">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        Disponible para todos los planes · Chrome 100+ · Manifest V3
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+</style>
+
+<main class="feat-content">
+
+  <section class="feat-section reveal">
+    <span class="section-tag">Cómo funciona</span>
+    <h2 class="section-title">Tres pasos. Sin complicaciones.</h2>
+    <p class="section-lead">Desde que instalas la extensión hasta que ves el primer análisis de rentabilidad en pantalla — menos de 2 minutos. No requiere configuración adicional ni introducir claves de API manualmente.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Instala la extensión en Chrome</div>
+        <p class="step-desc">Descarga la carpeta de la extensión, abre <code class="code-pill">chrome://extensions/</code> en modo desarrollador y carga la carpeta descomprimida. Todo el proceso tarda menos de 2 minutos la primera vez.</p>
+        <a href="#instalar" class="step-link">Ver guía completa <span>→</span></a>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Inicia sesión con tu cuenta</div>
+        <p class="step-desc">Haz clic en el icono de Open Profit en la barra de herramientas de Chrome. El popup de login aparece — introduce tu correo y contraseña de open-profit.com y pulsa "Iniciar sesión". La sesión se mantiene activa.</p>
+        <a href="login.html" class="step-link">Ir a mi cuenta <span>→</span></a>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Navega y analiza en segundos</div>
+        <p class="step-desc">Visita cualquier página de proveedor compatible (Carrefour, PCComponentes, MediaMarkt, etc.) o Amazon. El overlay de rentabilidad aparece automáticamente sobre la ficha de producto — sin hacer ningún clic adicional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <span class="section-tag">Funcionalidades</span>
+    <h2 class="section-title">Todo lo que necesitas, en un vistazo</h2>
+    <p class="section-lead">El overlay de la extensión agrupa en menos de 3 segundos toda la información que normalmente tardarías minutos en recopilar manualmente visitando Amazon, calculando tarifas y buscando precios europeos.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        
+        <div class="feat-name">Detección automática de producto</div>
+        <p class="feat-desc-text">Extrae el ASIN directamente de la URL de Amazon o el EAN desde los metadatos del producto en la web del proveedor. Cero clics necesarios — la detección ocurre en el momento en que la página carga completamente.</p>
+        <div class="feat-tags"><span class="feat-tag">ASIN</span><span class="feat-tag">EAN / GTIN</span><span class="feat-tag">Auto</span></div>
+      </div>
+      <div class="feat-card">
+        
+        <div class="feat-name">Rentabilidad FBA y FBM</div>
+        <p class="feat-desc-text">Beneficio neto y margen para ambos métodos de venta, calculados con las tarifas reales actualizadas de Amazon y el precio actual del proveedor en la página que estás visitando en ese momento.</p>
+        <div class="feat-tags"><span class="feat-tag">FBA</span><span class="feat-tag">FBM</span><span class="feat-tag">Profit €</span></div>
+      </div>
+      <div class="feat-card">
+        
+        <div class="feat-name">Precios en 10 mercados EU</div>
+        <p class="feat-desc-text">Consulta en un solo vistazo el precio actual en ES, DE, FR, IT, UK, NL, PL, SE, BE y TR. Identifica de inmediato qué mercado europeo ofrece el mayor margen de venta para ese producto.</p>
+        <div class="feat-tags"><span class="feat-tag">ES·DE·FR</span><span class="feat-tag">IT·UK·NL</span><span class="feat-tag">+4 más</span></div>
+      </div>
+      <div class="feat-card">
+        
+        <div class="feat-name">BSR y ventas estimadas</div>
+        <p class="feat-desc-text">Ranking de ventas en Amazon (Best Seller Rank) y estimación de unidades vendidas al mes basada en tablas de calibración por categoría. Te dice no solo si el margen es bueno, sino también si el producto se vende bien.</p>
+        <div class="feat-tags"><span class="feat-tag">BSR</span><span class="feat-tag">Ventas/mes</span><span class="feat-tag">Reseñas</span></div>
+      </div>
+      <div class="feat-card">
+        
+        <div class="feat-name">Amazon y 5 proveedores ES</div>
+        <p class="feat-desc-text">Compatible con Amazon.es y todos sus dominios EU. En proveedores españoles: Carrefour, PCComponentes, MediaMarkt, El Corte Inglés y Fnac. Se activa automáticamente cuando detectas una página de producto.</p>
+        <div class="feat-tags"><span class="feat-tag">Amazon EU</span><span class="feat-tag">Carrefour</span><span class="feat-tag">+4 más</span></div>
+      </div>
+      <div class="feat-card">
+        
+        <div class="feat-name">Badge visual instantáneo</div>
+        <p class="feat-desc-text">Verde Rentable, rojo No rentable, amarillo Solo FBM/FBA. Un color te dice en menos de un segundo si vale la pena analizar el producto en detalle o si puedes pasar directamente al siguiente.</p>
+        <div class="feat-tags"><span class="feat-tag">Visual</span><span class="feat-tag">Instantáneo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <span class="section-tag">Compatibilidad</span>
+    <h2 class="section-title">Dónde funciona la extensión</h2>
+    <p class="section-lead">La extensión se activa automáticamente cuando detecta que estás en una ficha de producto en alguna de estas plataformas. Si navegas por páginas de categoría o de búsqueda, el overlay no aparece — solo en las páginas de producto individuales.</p>
+    <div class="compat-section reveal">
+      <div class="compat-inner">
+        <div class="compat-col">
+          <div class="compat-col-title">Amazon EU</div>
+          <div class="compat-pills">
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.es</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.de</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.fr</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.it</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.co.uk</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.nl</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.pl</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.se</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.com.be</span>
+            <span class="cpill"><span class="cpill-dot amz"></span>Amazon.com.tr</span>
+          </div>
+        </div>
+        <div class="compat-col">
+          <div class="compat-col-title">Proveedores España</div>
+          <div class="compat-pills">
+            <span class="cpill"><span class="cpill-dot car"></span>Carrefour.es</span>
+            <span class="cpill"><span class="cpill-dot pcc"></span>PCComponentes.com</span>
+            <span class="cpill"><span class="cpill-dot mm"></span>MediaMarkt.es</span>
+            <span class="cpill"><span class="cpill-dot eci"></span>ElCorteIngles.es</span>
+            <span class="cpill"><span class="cpill-dot fnc"></span>Fnac.es</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section" id="instalar">
+    <div class="reveal">
+      <span class="section-tag">Instalación</span>
+      <h2 class="section-title">Carga la extensión en Chrome</h2>
+      <p class="section-lead">La extensión está en Beta y aún no está disponible en la Chrome Web Store. Se instala en modo desarrollador en menos de 2 minutos siguiendo estos pasos. No requiere conocimientos técnicos.</p>
+    </div>
+    <div class="install-grid">
+      <div class="install-steps">
+        <div class="install-step reveal reveal-delay-1">
+          <div class="install-step-num">1</div>
+          <div>
+            <div class="install-step-title">Descarga la extensión</div>
+            <div class="install-step-desc">Pulsa el botón para descargar el <code class="code-pill">.zip</code> con todos los archivos de la extensión. Descomprímelo en una carpeta fija de tu ordenador — no la muevas después de instalar o Chrome perderá la referencia.</div>
+            <a href="open-profit-extension.zip" download="open-profit-extension.zip" class="install-dl-btn">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Descargar open-profit-extension.zip
+            </a>
+          </div>
+        </div>
+        <div class="install-step reveal reveal-delay-2">
+          <div class="install-step-num">2</div>
+          <div>
+            <div class="install-step-title">Abre el gestor de extensiones de Chrome</div>
+            <div class="install-step-desc">En Chrome, escribe en la barra de direcciones: <code class="code-pill">chrome://extensions/</code> y pulsa Enter. Se abrirá el panel de gestión de extensiones instaladas.</div>
+          </div>
+        </div>
+        <div class="install-step reveal reveal-delay-3">
+          <div class="install-step-num">3</div>
+          <div>
+            <div class="install-step-title">Activa el Modo desarrollador</div>
+            <div class="install-step-desc">En la esquina superior derecha del panel de extensiones, verás un interruptor llamado <strong>"Modo desarrollador"</strong>. Actívalo. Aparecerán nuevos botones en la parte superior.</div>
+          </div>
+        </div>
+        <div class="install-step reveal reveal-delay-4">
+          <div class="install-step-num">4</div>
+          <div>
+            <div class="install-step-title">Carga la carpeta descomprimida</div>
+            <div class="install-step-desc">Haz clic en el botón <strong>"Cargar descomprimida"</strong> que acaba de aparecer. Selecciona la carpeta <code class="code-pill">chrome-extension/</code> que descargaste en el paso 1. La extensión aparecerá en la lista.</div>
+          </div>
+        </div>
+        <div class="install-step reveal reveal-delay-5">
+          <div class="install-step-num">5</div>
+          <div>
+            <div class="install-step-title">Inicia sesión con tu cuenta Open Profit</div>
+            <div class="install-step-desc">Haz clic en el icono de Open Profit en la barra de herramientas de Chrome (puede estar en el menú de extensiones). Introduce tu correo y contraseña y pulsa "Iniciar sesión". La extensión quedará autenticada y lista.</div>
+          </div>
+        </div>
+      </div>
+      <div class="install-card reveal">
+        <div class="install-card-title">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#1a7043" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          Estructura de archivos
+        </div>
+        <div class="install-card-sub">Contenido de la carpeta <code class="code-pill">chrome-extension/</code></div>
+        <div class="folder-tree">
+<span class="tree-dir">chrome-extension/</span>
+├── <span class="tree-active">manifest.json</span>       ← configuración
+├── <span class="tree-active">background.js</span>       ← service worker
+├── <span class="tree-active">content.js</span>          ← overlay en páginas
+├── <span class="tree-active">content.css</span>         ← estilos del overlay
+├── <span class="tree-active">popup.html</span>          ← popup de login
+├── <span class="tree-active">popup.js</span>            ← lógica del popup
+└── <span class="tree-dir">icons/</span>
+    ├── <span style="color:#64748b">icon16.png</span>
+    ├── <span style="color:#64748b">icon48.png</span>
+    └── <span style="color:#64748b">icon128.png</span>
+        </div>
+        <div style="margin-top:1.2rem;background:#fef9c3;border:1px solid #fde68a;border-radius:9px;padding:.9rem 1rem">
+          <div style="font-size:.72rem;color:#92400e;font-weight:700;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.05em">Importante</div>
+          <p style="font-size:.76rem;color:#78350f;line-height:1.6">No muevas ni renombres la carpeta <code style="background:#fde68a;border-radius:3px;padding:.05rem .3rem;font-size:.68rem">chrome-extension/</code> después de instalar. Chrome perderá la referencia y tendrás que cargarla de nuevo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <span class="section-tag">Casos de uso avanzados</span>
+    <h2 class="section-title">Más allá del análisis básico de producto</h2>
+    <p class="section-lead">La extensión no solo muestra rentabilidad en el momento. Integrada con el panel de Open Profit, permite flujos de trabajo avanzados que multiplican tu productividad como vendedor de Amazon.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem">
+      <div class="step-card">
+        
+        <div class="step-title">Guardar desde la extensión</div>
+        <p class="step-desc">Cuando encuentras un producto rentable mientras navegas, el botón "Guardar en lista" del overlay lo añade directamente a tu lista de Guardados en el panel de Open Profit — sin necesidad de abrir el panel manualmente.</p>
+      </div>
+      <div class="step-card">
+        
+        <div class="step-title">Actualizar precio del proveedor</div>
+        <p class="step-desc">Desde el overlay puedes actualizar el precio de coste del proveedor directamente. Esto sincroniza el dato con el panel de Open Profit y recalcula inmediatamente la rentabilidad con el precio real del día.</p>
+      </div>
+      <div class="step-card">
+        
+        <div class="step-title">Recibir alertas de Vigilancia</div>
+        <p class="step-desc">Si tienes el Vigilancia activo para un producto y el plan Pro o superior, recibes las alertas de cambio de precio directamente como notificación push en Chrome — incluso si el panel de Open Profit está cerrado.</p>
+      </div>
+      <div class="step-card">
+        
+        <div class="step-title">Historial de precios en contexto</div>
+        <p class="step-desc">Para productos que ya tienes en tu lista de Guardados o FBA/FBM, el overlay muestra el historial de precios de los últimos 30 días — tanto del proveedor como de Amazon — directamente en la página, sin necesidad de abrir el panel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <span class="section-tag">Requisitos</span>
+    <h2 class="section-title">¿Quién puede usarla?</h2>
+    <p class="section-lead">La extensión está disponible para todos los usuarios de Open Profit. Solo necesitas una cuenta activa y el servidor de Open Profit operativo para que el overlay funcione correctamente.</p>
+    <div class="req-grid">
+      <div class="req-card">
+        
+        <div>
+          <div class="req-title">Cuenta en Open Profit</div>
+          <p class="req-desc">Solo necesitas tu correo y contraseña de open-profit.com. Inicia sesión directamente desde el popup de la extensión — sin pasos adicionales ni claves de API que gestionar manualmente.</p>
+        </div>
+      </div>
+      <div class="req-card">
+        
+        <div>
+          <div class="req-title">Cualquier plan activo</div>
+          <p class="req-desc">La extensión está disponible para todos los planes activos de Open Profit, desde el plan Gratis hasta Enterprise. Las funciones avanzadas (push, guardado desde extensión, historial) requieren Premium o superior.</p>
+          <div class="plan-chips">
+            <span class="plan-chip">Gratis </span>
+            <span class="plan-chip">Premium </span>
+            <span class="plan-chip">Pro </span>
+            <span class="plan-chip">Enterprise </span>
+          </div>
+        </div>
+      </div>
+      <div class="req-card">
+        
+        <div>
+          <div class="req-title">Google Chrome 100+</div>
+          <p class="req-desc">Manifest V3. Compatible con Chrome 100 o superior, Chromium y Microsoft Edge en modo Chromium. No disponible para Firefox ni Safari por limitaciones de la API de extensiones.</p>
+        </div>
+      </div>
+      <div class="req-card">
+        
+        <div>
+          <div class="req-title">Servidor Open Profit activo</div>
+          <p class="req-desc">La extensión consulta tu servidor Open Profit para obtener los datos de rentabilidad. El servidor debe estar activo y accesible. Si el servidor está caído, el overlay no mostrará datos pero no bloqueará tu navegación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-text">
+      <span class="section-tag">Contacto</span>
+      <h2>¿Tienes alguna pregunta?</h2>
+      <p>Escríbenos y te respondemos lo antes posible.</p>
+      <div class="contact-info">
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div>
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+      <div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="cName" placeholder="Tu nombre" required></div></div>
+      <div class="form-row two-col">
+        <div class="form-group"><label>Correo electrónico</label><input type="email" id="cEmail" placeholder="correo@ejemplo.com" required></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="cPhone" placeholder="Tu teléfono"></div>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea id="cMsg" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div>
+      <button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      <div id="cStatus" class="contact-status hidden"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>
+      Open Profit
+    </div>
+    <nav class="footer-legal">
+      <a href="landing.html">Inicio</a>
+      <a href="precios.html">Precios</a>
+      <a href="extension.html">Extensión</a>
+      <a href="aviso-legal.html">Aviso Legal</a>
+      <a href="privacidad.html">Privacidad</a>
+    </nav>
+    <a href="login.html" class="footer-cta">Acceder al Panel →</a>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('nav-scrolled',window.scrollY>50);});
+document.getElementById('nav-burger').addEventListener('click',function(){const nl=document.getElementById('nav-links');const open=nl.classList.toggle('open');this.setAttribute('aria-expanded',open);});
+function toggleNavDD(){document.getElementById('dd-tools').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#dd-tools')) document.getElementById('dd-tools').classList.remove('open');});
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+async function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'),st=document.getElementById('cStatus');
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,phone:document.getElementById('cPhone').value,message:document.getElementById('cMsg').value})});
+    if(r.ok){st.className='contact-status success';st.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  }catch{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+
+// POPUP LOGIN INTERACTIVO
+let extLoginState='idle';
+function extLogin(){
+  const btn=document.getElementById('ext-login-btn');
+  const email=document.getElementById('ext-email').value;
+  const pass=document.getElementById('ext-pass').value;
+  if(!email||!pass){
+    btn.textContent='Rellena los campos';
+    setTimeout(()=>btn.textContent='Iniciar sesión',1500);
+    return;
+  }
+  btn.textContent='Conectando...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='¡Sesión iniciada!';
+    btn.style.background='linear-gradient(135deg,#15803d,#16a34a)';
+    const t=document.getElementById('ext-popup-toast');
+    t.classList.add('show');
+    setTimeout(()=>{t.classList.remove('show');btn.textContent='Iniciar sesión';btn.disabled=false;btn.style.background='';},2200);
+  },1400);
+}
+// Enter key on password field
+document.getElementById('ext-pass').addEventListener('keydown',e=>{if(e.key==='Enter')extLogin();});
+</script>
+</body>
+</html>

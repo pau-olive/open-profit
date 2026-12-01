@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Vigilancia — Open Profit</title><link rel="icon" type="image/png" href="assets/logo-op.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="feature-wide.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script><style>*{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#f0f7f3;overflow-x:hidden;color:#1e293b}
+
+    .app-mock{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;background:#f5f5f5;color:#1e293b;line-height:1.4;overflow:hidden}
+    .am-hdr{background:linear-gradient(135deg,#1a7043 0%,#115030 100%);color:white;padding:9px 14px;display:flex;align-items:center;gap:10px}
+    .am-brand{font-weight:800;font-size:13px;letter-spacing:-.3px;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+    .am-brand .am-logo-pill{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;border-radius:4px;flex-shrink:0;padding:1px}
+    .am-brand .am-logo-pill img{width:18px;height:18px;object-fit:contain;display:block}
+    .am-tabs{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+    .am-tab{padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;white-space:nowrap;transition:all .15s;border:none;background:transparent;font-family:inherit}
+    .am-tab:hover{color:white;background:rgba(255,255,255,.15)}
+    .am-tab.am-active{background:white;color:#1a7043}
+    .am-tab-sq{border-radius:5px!important;font-size:9.5px}
+    .am-body{padding:10px 12px}
+    .am-page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .am-page-title{font-weight:700;font-size:14px}
+    .am-pill{background:#e2e8f0;border-radius:999px;padding:2px 9px;font-size:10.5px;color:#64748b;font-weight:600}
+    .am-pill-green{background:#dcfce7;color:#15803d}
+    .am-table-wrap{border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+    .am-table{width:100%;border-collapse:collapse;font-size:11px;background:white}
+    .am-table th{background:#f8fafc;color:#94a3b8;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;padding:6px 10px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+    .am-table td{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+    .am-table tr:last-child td{border-bottom:none}
+    .am-table tr:hover td{background:#f0fdf4!important;transition:.1s}
+    .am-prod-name{font-weight:600;color:#1e293b;margin-bottom:1px}
+    .am-asin{font-family:monospace;font-size:10px;color:#94a3b8}
+    .am-pos{color:#16a34a;font-weight:700}
+    .am-neg{color:#dc2626;font-weight:700}
+    .am-warn{color:#ca8a04;font-weight:700}
+    .am-tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:700}
+    .am-tag-green{background:#dcfce7;color:#15803d}
+    .am-tag-yellow{background:#fef9c3;color:#854d0e}
+    .am-tag-red{background:#fee2e2;color:#dc2626}
+    .am-toggle{position:relative;display:inline-block;width:30px;height:17px}
+    .am-toggle input{opacity:0;width:0;height:0}
+    .am-toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#d1d5db;border-radius:17px;transition:.3s}
+    .am-toggle-slider:before{position:absolute;content:"";height:11px;width:11px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s}
+    .am-toggle input:checked+.am-toggle-slider{background:#1a7043}
+    .am-toggle input:checked+.am-toggle-slider:before{transform:translateX(13px)}
+    .am-toast{position:absolute;bottom:10px;right:10px;z-index:99;background:#1a7043;color:white;border-radius:8px;padding:7px 13px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+    .am-toast.show{opacity:1;transform:translateY(0)}
+    .app-window{background:#fff;border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden;animation:win-float 5s ease-in-out infinite}
+    @keyframes win-float{0%,100%{transform:translateY(0) rotateX(2deg) rotateY(-3deg)}50%{transform:translateY(-10px) rotateX(2deg) rotateY(-3deg)}}
+    .app-window:hover{animation:none;transform:rotateX(0) rotateY(0)!important;transition:transform .4s ease}
+    .app-window-bar{background:#1a7043;padding:9px 12px;display:flex;align-items:center;gap:8px}
+    .app-window-dots{display:flex;gap:5px}
+    .aw-dot{width:10px;height:10px;border-radius:50%}
+    .aw-dot.r{background:#ff5f57}
+    .aw-dot.y{background:#febc2e}
+    .aw-dot.g{background:#28c840}
+    .app-window-url{background:rgba(255,255,255,.15);border-radius:4px;padding:2px 10px;font-size:9.5px;color:rgba(255,255,255,.8);font-family:monospace;margin-left:auto}
+
+    .feat-hero{background:linear-gradient(135deg,#052e16 0%,#14532d 55%,#16a34a 100%);padding:120px 3% 80px;min-height:70vh;position:relative;overflow:hidden}
+    .feat-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(110,231,183,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,183,.1) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+    .feat-hero-inner{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+    .feat-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.35);border-radius:999px;padding:.25rem .9rem;font-size:.7rem;font-weight:700;color:#a7f3d0;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+    .feat-badge-dot{width:6px;height:6px;border-radius:50%;background:#6ee7b7;animation:bdot 2s infinite;display:inline-block}
+    @keyframes bdot{0%,100%{opacity:1}50%{opacity:.4}}
+    .feat-h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.1;margin-bottom:.9rem}
+    .feat-h1 em{font-style:normal;color:#6ee7b7}
+    .feat-desc{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.7;margin-bottom:1.6rem;}
+    .feat-cta{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,#1a7043,#10b981);color:white;padding:.75rem 1.5rem;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(26,112,67,.4)}
+    .feat-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,112,67,.55)}
+    .mockup-wrap{perspective:1200px}
+
+    .feat-content{max-width:1600px;margin:0 auto;padding:5rem 7%}
+    .feat-section{margin-bottom:5rem}
+    .section-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#1a7043;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;padding:.2rem .6rem;background:rgba(26,112,67,.08);border-radius:4px;border-left:2px solid #1a7043}
+    .section-title{font-family:'Outfit',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;letter-spacing:-.04em;color:#0a1f12;line-height:1.1;margin-bottom:.7rem}
+    .section-lead{font-size:1rem;color:#374151;line-height:1.75;margin-bottom:2rem}
+    .cycle-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:1.5rem}
+    .cycle-step{background:white;border:1px solid rgba(26,112,67,.12);border-radius:14px;padding:1.5rem;text-align:center;transition:all .25s;position:relative}
+    .cycle-step:hover{border-color:#1a7043;transform:translateY(-3px);box-shadow:0 8px 30px rgba(26,112,67,.12)}
+    .cycle-step-icon{font-size:2rem;margin-bottom:.8rem}
+    .cycle-step-title{font-weight:800;color:#0a1f12;font-size:.95rem;margin-bottom:.4rem}
+    .cycle-step-desc{font-size:.82rem;color:#475569;line-height:1.65}
+    .watches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+    .watch-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:12px;padding:1.3rem;display:flex;align-items:flex-start;gap:.9rem;transition:all .2s}
+    .watch-card:hover{border-color:#1a7043;box-shadow:0 4px 16px rgba(26,112,67,.1)}
+    .watch-icon{width:40px;height:40px;background:rgba(26,112,67,.08);border:1px solid rgba(26,112,67,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .watch-name{font-weight:700;color:#0a1f12;font-size:.9rem;margin-bottom:.25rem}
+    .watch-desc{font-size:.8rem;color:#64748b;line-height:1.55}
+    .alert-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
+    .alert-card{background:white;border-radius:12px;padding:1.4rem;border:1px solid rgba(26,112,67,.1);transition:all .2s;position:relative;overflow:hidden}
+    .alert-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+    .alert-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+    .alert-card.success::before{background:linear-gradient(90deg,#16a34a,#22c55e)}
+    .alert-card.warning::before{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+    .alert-card.danger::before{background:linear-gradient(90deg,#dc2626,#f87171)}
+    .alert-card.info::before{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+    .alert-card-icon{font-size:1.4rem;margin-bottom:.6rem}
+    .alert-card-title{font-weight:800;color:#0a1f12;font-size:.9rem;margin-bottom:.35rem}
+    .alert-card-desc{font-size:.8rem;color:#475569;line-height:1.65}
+    .alert-card-trigger{margin-top:.7rem;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:4px;display:inline-block}
+    .alert-card.success .alert-card-trigger{background:#dcfce7;color:#15803d}
+    .alert-card.warning .alert-card-trigger{background:#fef9c3;color:#854d0e}
+    .alert-card.danger .alert-card-trigger{background:#fee2e2;color:#dc2626}
+    .alert-card.info .alert-card-trigger{background:#dbeafe;color:#1d4ed8}
+    .history-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1.5rem}
+    .history-feature{background:white;border:1px solid rgba(26,112,67,.1);border-radius:12px;padding:1.3rem;transition:all .2s}
+    .history-feature:hover{border-color:#1a7043}
+    .history-feature-icon{font-size:1.2rem;margin-bottom:.5rem}
+    .history-feature-title{font-weight:800;color:#0a1f12;font-size:.88rem;margin-bottom:.3rem}
+    .history-feature-desc{font-size:.8rem;color:#475569;line-height:1.6}
+    .plans-table{background:white;border-radius:16px;border:1px solid rgba(26,112,67,.1);overflow:hidden;margin-top:1.5rem}
+    .plans-table-hdr{background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:1.2rem 1.5rem;border-bottom:1px solid #bbf7d0}
+    .plans-table-hdr-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:1rem;color:#0a1f12}
+    .plans-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+    .plans-tbl th{background:#f8fafc;padding:.7rem 1.2rem;text-align:left;font-size:.75rem;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #e5e7eb}
+    .plans-tbl td{padding:.7rem 1.2rem;border-bottom:1px solid #f1f5f9;color:#374151}
+    .plans-tbl tr:last-child td{border-bottom:none}
+    .plans-tbl tr:hover td{background:#f0fdf4}
+    .plan-badge{font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:5px}
+    .plan-free{background:#f1f5f9;color:#64748b}
+    .plan-premium{background:#dbeafe;color:#1d4ed8}
+    .plan-pro{background:#dcfce7;color:#15803d}
+    .plan-ent{background:#f3e8ff;color:#7c3aed}
+    .highlight-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:14px;padding:1.8rem 2rem;margin-top:1.5rem}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .feat-hero-inner{grid-template-columns:1fr}
+      .mockup-wrap{display:none}
+    }
+  </style>
+</head>
+<body><nav class="nav" id="nav"><a href="/" class="nav-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>Open Profit
+  </a><div class="nav-links" id="nav-links"><a href="landing.html" class="nav-link">Inicio</a><a href="precios.html" class="nav-link">Precios</a><a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a><a href="curso.html" class="nav-link">Curso</a><a href="extension.html" class="nav-link">Extensión</a><div class="nav-dropdown" id="dd-tools"><button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button><div class="nav-dropdown-menu"><a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a><a href="feature-rentabilidad.html" class="nav-dd-item">Inventario FBA y FBM</a><a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a><a href="auto-repaso.html" class="nav-dd-item nav-dd-item-active">Vigilancia</a><a href="feature-guardados.html" class="nav-dd-item">Guardados</a></div></div></div><a href="login.html" class="nav-cta">Acceder al Panel →</a><button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav><section class="feat-hero"><div class="feat-hero-inner"><div><div class="feat-badge"><span class="feat-badge-dot"></span> Automatización</div><h1 class="feat-h1">Vigilancia <em>automática</em> de tus productos</h1><p class="feat-desc">Activa la vigilancia automática de cualquier producto de tu lista y Open Profit revisará en segundo plano si los precios y la rentabilidad siguen siendo favorables. Nunca más dejarás de ganar por no haber revisado a tiempo.</p><a href="register.html" class="feat-cta">Activar Vigilancia →</a></div><div class="mockup-wrap"><div class="app-window"><div class="app-window-bar"><div class="app-window-dots"><span class="aw-dot r"></span><span class="aw-dot y"></span><span class="aw-dot g"></span></div><span class="app-window-url">open-profit.com/vigilancia</span></div><div class="app-mock" style="position:relative;min-height:380px"><div class="am-hdr"><span class="am-brand"><span class="am-logo-pill"><img src="assets/logo-op.png" alt=""></span>Open Profit</span><nav class="am-tabs"><button class="am-tab">Buscador</button><button class="am-tab">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq">CONT.</button><button class="am-tab"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></nav></div><div class="am-body"><div class="am-page-hdr"><div class="am-page-title">Vigilancia</div><span class="am-pill am-pill-green" id="ar-active-count">3 vigilando</span></div><div class="am-table-wrap"><table class="am-table"><thead><tr><th>Producto</th><th>Estado</th><th>Última revisión</th><th>ROI</th><th>Vigilar</th></tr></thead><tbody id="ar-tbody"></tbody></table></div></div><div class="am-toast" id="ar-toast">Vigilancia activada</div></div></div></div></div>
+</section><main class="feat-content"><section class="feat-section reveal"><span class="section-tag">Cómo funciona</span><h2 class="section-title">El ciclo de vigilancia de 24 horas</h2><p class="section-lead">La Vigilancia automática de Open Profit monitoriza tus productos en segundo plano. Una vez activado para un producto, el sistema revisa periódicamente si las condiciones de rentabilidad siguen siendo favorables y te avisa si algo cambia. Funciona en background, completamente sin intervención manual.</p><div class="cycle-steps"><div class="cycle-step"><div class="cycle-step-title">Activación del toggle</div><p class="cycle-step-desc">Activas el switch de Vigilancia en cualquier producto de tu lista FBA, FBM o Guardados. A partir de ese momento, Open Profit añade el producto al ciclo de revisión automática con la frecuencia de tu plan.</p></div><div class="cycle-step"><div class="cycle-step-title">Revisión automática</div><p class="cycle-step-desc">El sistema comprueba el precio actual en Amazon y en el proveedor, recalcula el profit FBA y FBM, verifica el BSR actualizado y el estado de la Buy Box, y compara los resultados con los datos del ciclo anterior.</p></div><div class="cycle-step"><div class="cycle-step-title">Análisis de variaciones</div><p class="cycle-step-desc">Si algún dato cambia más del umbral configurado (precio, ROI, BSR, etc.), el sistema genera un evento de alerta. Si todo sigue igual que en la revisión anterior, simplemente actualiza el timestamp de "última revisión" sin crear ninguna notificación.</p></div><div class="cycle-step"><div class="cycle-step-title">Notificación si hay cambios</div><p class="cycle-step-desc">Solo recibes notificación cuando algo relevante cambia. El resumen de cambios está disponible en el panel de Vigilancia y, según tu plan, también llega por email, push en la extensión Chrome o webhook a tu sistema externo.</p></div></div><div class="highlight-box"><div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;color:#0a1f12;margin-bottom:.8rem">¿Dónde ver los resultados del Vigilancia?</div><p style="font-size:.9rem;color:#374151;line-height:1.75">Los resultados de cada ciclo de revisión están disponibles en el panel de Vigilancia, donde puedes ver el historial de revisiones de cada producto, los cambios detectados y el estado actual. También recibes un resumen diario por email con todos los cambios de las últimas 24 horas, si activas esa opción en Configuración → Notificaciones.</p></div></section><section class="feat-section reveal"><span class="section-tag">Qué vigila</span><h2 class="section-title">Todos los datos que importan, vigilados 24/7</h2><p class="section-lead">Vigilancia no solo comprueba si el precio de Amazon ha cambiado. Vigila un conjunto completo de métricas que afectan a la rentabilidad y a la velocidad de ventas de cada producto, para darte una imagen completa del estado de cada oportunidad.</p><div class="watches-grid"><div class="watch-card"><div><div class="watch-name">Precio de venta Amazon</div><div class="watch-desc">El precio actual en Amazon y cómo ha evolucionado desde la última revisión. Detecta tanto subidas (mejor margen) como bajadas (riesgo de pérdida de rentabilidad) e incluye comparativa con el precio histórico de los últimos 30 días.</div></div></div><div class="watch-card"><div><div class="watch-name">Rentabilidad FBA y FBM</div><div class="watch-desc">Recalcula el profit neto y el ROI para FBA y FBM con el precio actual. Te alerta si el profit cae por debajo del umbral que has configurado, que puede ser diferente para cada producto o usar el umbral global por defecto.</div></div></div><div class="watch-card"><div><div class="watch-name">BSR y estimación de ventas</div><div class="watch-desc">Monitoriza el Best Seller Rank del producto y la estimación de ventas mensuales derivada de él. Te alerta si el BSR sube mucho (producto vendiendo peor) o baja (oportunidad de mayor volumen de ventas para ti).</div></div></div><div class="watch-card"><div><div class="watch-name">Disponibilidad del proveedor</div><div class="watch-desc">Comprueba periódicamente si el proveedor sigue teniendo el producto en stock. Si el proveedor marca el producto como agotado, Open Profit te alerta inmediatamente para que puedas buscar stock alternativo antes de quedarte sin inventario.</div></div></div><div class="watch-card"><div><div class="watch-name">Estado y ganador de Buy Box</div><div class="watch-desc">Vigila si la Buy Box está activa, quién la tiene actualmente y si ha cambiado de manos desde la última revisión. También detecta si Amazon ha entrado como vendedor en el listing, lo que suele hundir los precios y márgenes.</div></div></div><div class="watch-card"><div><div class="watch-name">Número de vendedores activos</div><div class="watch-desc">Monitoriza cuántos vendedores están activos en el listing y si el número ha aumentado (más competencia) o disminuido (menos presión de precio). Un aumento súbito de vendedores suele provocar guerra de precios y bajada de márgenes.</div></div></div></div></section><section class="feat-section reveal"><span class="section-tag">Tipos de alerta</span><h2 class="section-title">Notificaciones precisas para cada tipo de cambio</h2><p class="section-lead">Open Profit distingue entre diferentes tipos de alertas con distintos niveles de urgencia. Así puedes configurar cómo quieres ser notificado según la gravedad del cambio detectado y evitar la fatiga de notificaciones innecesarias.</p><div class="alert-cards"><div class="alert-card success"><div class="alert-card-title">Alerta de oportunidad mejorada</div><p class="alert-card-desc">El precio de Amazon ha subido o el precio del proveedor ha bajado, mejorando la rentabilidad del producto. La oportunidad es ahora mejor de lo que era cuando la guardaste. Puede ser un buen momento para aumentar el pedido.</p><span class="alert-card-trigger">ROI ha subido +10 puntos o más</span></div><div class="alert-card warning"><div class="alert-card-title">Alerta de rentabilidad reducida</div><p class="alert-card-desc">El producto sigue siendo rentable pero el margen ha bajado. El profit FBA o FBM está por encima de cero pero por debajo del umbral de alerta que has configurado. Conviene revisar si vale la pena seguir comprando.</p><span class="alert-card-trigger">ROI cayó por debajo del umbral</span></div><div class="alert-card danger"><div class="alert-card-title">Alerta de producto no rentable</div><p class="alert-card-desc">El producto ya no es rentable — el profit neto es negativo o demasiado bajo para cubrir imprevistos. Si tienes stock comprado, considera ajustar tu precio de venta. Si ibas a comprar, detén el pedido hasta que la situación mejore.</p><span class="alert-card-trigger">Profit neto &lt; 0€ o ROI &lt; 10%</span></div><div class="alert-card danger"><div class="alert-card-title">Alerta de rotura de stock proveedor</div><p class="alert-card-desc">El proveedor ha marcado el producto como agotado o sin disponibilidad inmediata. Si tienes pedido pendiente o necesitas reabastecerte pronto, esta alerta te da tiempo para buscar stock en otro mayorista antes de quedarte sin mercancía en Amazon.</p><span class="alert-card-trigger">Stock proveedor = 0 o "Agotado"</span></div><div class="alert-card info"><div class="alert-card-title">Alerta de cambio en Buy Box</div><p class="alert-card-desc">El ganador de la Buy Box ha cambiado o Amazon ha entrado como vendedor en el listing. Los cambios en la Buy Box afectan directamente a la velocidad de ventas y al precio que puedes poner sin perder visibilidad en el algoritmo de Amazon.</p><span class="alert-card-trigger">Nuevo ganador de Buy Box detectado</span></div><div class="alert-card warning"><div class="alert-card-title">Alerta de BSR deteriorado</div><p class="alert-card-desc">El BSR del producto ha subido significativamente (producto vendiendo peor), lo que indica menor velocidad de rotación. Si tienes stock en Amazon FBA, un BSR que sube mucho puede indicar que el precio está demasiado alto o que hay más competencia.</p><span class="alert-card-trigger">BSR ha subido más de un 50% vs media</span></div></div></section><section class="feat-section reveal"><span class="section-tag">Historial de revisiones</span><h2 class="section-title">Cada revisión queda registrada</h2><p class="section-lead">Vigilancia no solo te notifica cuando algo cambia. Guarda un historial completo de cada revisión para que puedas analizar la evolución de cualquier producto en el tiempo y detectar patrones de comportamiento de precio y demanda.</p><div class="history-features"><div class="history-feature"><div class="history-feature-title">Log detallado de cada revisión</div><p class="history-feature-desc">Cada revisión automática genera un registro con: fecha y hora, precio Amazon encontrado, precio proveedor registrado, profit calculado, ROI, BSR y estado de Buy Box. Accede al historial completo desde la ficha de cualquier producto.</p></div><div class="history-feature"><div class="history-feature-title">Filtrar por categoría de revisión</div><p class="history-feature-desc">Filtra el historial por tipo de revisión: solo revisiones donde hubo alerta, solo revisiones con cambio de precio, solo revisiones donde el producto estaba sin stock, etc. Útil para analizar patrones específicos.</p></div><div class="history-feature"><div class="history-feature-title">Gráfica de evolución de precio</div><p class="history-feature-desc">Visualiza en un gráfico de líneas la evolución del precio de Amazon y del precio del proveedor en el tiempo, con el profit FBA y FBM superpuestos. Permite identificar patrones estacionales y tendencias a largo plazo.</p></div><div class="history-feature"><div class="history-feature-title">Exportar historial en CSV</div><p class="history-feature-desc">Descarga el historial completo de revisiones de cualquier producto en CSV para análisis externo, integración con tus propios sistemas o para compartir con tu equipo. Incluye todos los campos y timestamps de cada revisión.</p></div></div></section><section class="feat-section reveal"><span class="section-tag">Planes y límites</span><h2 class="section-title">Capacidad de Vigilancia según tu plan</h2><p class="section-lead">El número de productos que puedes vigilar simultáneamente con Vigilancia, la frecuencia de revisión y los canales de notificación dependen del plan de Open Profit que tengas activo. Aquí tienes el detalle completo de cada nivel.</p><div class="plans-table"><div class="plans-table-hdr"><div class="plans-table-hdr-title">Comparativa de planes — Vigilancia</div></div><table class="plans-tbl"><thead><tr><th>Plan</th><th>Productos vigilados</th><th>Frecuencia</th><th>Canales de alerta</th><th>Historial</th></tr></thead><tbody><tr><td><span class="plan-badge plan-free">Gratis</span></td><td>5 productos</td><td>Cada 24h</td><td>Solo panel</td><td>7 días</td></tr><tr><td><span class="plan-badge plan-premium">Premium</span></td><td>50 productos</td><td>Cada 4h</td><td>Panel + Email</td><td>90 días</td></tr><tr><td><span class="plan-badge plan-pro">Pro</span></td><td>Sin límite</td><td>Cada hora</td><td>Panel + Email + Push Chrome</td><td>365 días</td></tr><tr><td><span class="plan-badge plan-ent">Enterprise</span></td><td>Sin límite</td><td>Cada 15 min</td><td>Panel + Email + Push + Webhook</td><td>Sin límite</td></tr></tbody></table></div><div class="highlight-box" style="margin-top:1.5rem"><div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;color:#0a1f12;margin-bottom:.8rem">Webhooks en Enterprise</div><p style="font-size:.9rem;color:#374151;line-height:1.75">El plan Enterprise incluye soporte para webhooks HTTP. Cuando Vigilancia detecta una alerta, puede hacer una llamada POST a la URL que configures con los datos del producto en formato JSON. Esto permite integraciones avanzadas con tus propios sistemas, como Slack, Telegram bots, ERP de empresa o cualquier herramienta que acepte webhooks. Contacta con soporte para configurar tus webhooks y el formato de payload que necesitas.</p></div></section></main><section class="contact" id="contact"><div class="contact-inner reveal"><div class="contact-text"><span class="section-tag">Contacto</span><h2>¿Tienes alguna pregunta?</h2><p>Escríbenos y te respondemos lo antes posible.</p><div class="contact-info"><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div></div></div><form class="contact-form" id="contactForm" onsubmit="handleContact(event)"><div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="cName" placeholder="Tu nombre" required></div></div><div class="form-row two-col"><div class="form-group"><label>Correo electrónico</label><input type="email" id="cEmail" placeholder="correo@ejemplo.com" required></div><div class="form-group"><label>Teléfono</label><input type="tel" id="cPhone" placeholder="Tu teléfono"></div></div><div class="form-group"><label>Mensaje</label><textarea id="cMsg" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div><button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button><div id="cStatus" class="contact-status hidden"></div></form></div>
+</section><footer class="footer"><div class="footer-inner"><div class="footer-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit
+    </div><nav class="footer-legal"><a href="landing.html">Inicio</a><a href="precios.html">Precios</a><a href="extension.html">Extensión</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a></nav><a href="login.html" class="footer-cta">Acceder al Panel →</a></div>
+</footer><script>
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('nav-scrolled',window.scrollY>50);});
+document.getElementById('nav-burger').addEventListener('click',function(){const nl=document.getElementById('nav-links');const open=nl.classList.toggle('open');this.setAttribute('aria-expanded',open);});
+function toggleNavDD(){document.getElementById('dd-tools').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#dd-tools')) document.getElementById('dd-tools').classList.remove('open');});
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+async function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'),st=document.getElementById('cStatus');
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,phone:document.getElementById('cPhone').value,message:document.getElementById('cMsg').value})});
+    if(r.ok){st.className='contact-status success';st.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  }catch{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+
+// AUTO-REPASO MOCKUP
+const arData=[
+  {name:'Auriculares BT Pro X2',asin:'B08XCVF2MN',status:'Rentable',statusClass:'am-tag-green',lastReview:'hace 2h',roi:74,active:true},
+  {name:'Funda Silicona iPhone 15',asin:'B0CKLM5YPR',status:'Rentable',statusClass:'am-tag-green',lastReview:'hace 2h',roi:235,active:true},
+  {name:'Botella Térmica 500ml',asin:'B07YR3XTQM',status:'Alerta',statusClass:'am-tag-yellow',lastReview:'hace 6h',roi:22,active:true},
+  {name:'Cargador USB-C 65W',asin:'B09M4JW4TK',status:'No rentable',statusClass:'am-tag-red',lastReview:'hace 18h',roi:-5,active:false},
+  {name:'Soporte Portátil Ajustable',asin:'B08QXKRFLV',status:'Rentable',statusClass:'am-tag-green',lastReview:'hace 4h',roi:111,active:false}
+];
+
+function arRender(){
+  const tbody=document.getElementById('ar-tbody');
+  tbody.innerHTML=arData.map((p,i)=>`<tr><td><div class="am-prod-name">${p.name}</div><div class="am-asin">${p.asin}</div></td><td><span class="am-tag ${p.statusClass}">${p.status}</span></td><td style="font-size:10px;color:#94a3b8">${p.lastReview}</td><td><span class="${p.roi>=30?'am-pos':p.roi>=0?'am-warn':'am-neg'}">${p.roi>=0?p.roi+'%':p.roi+'%'}</span></td><td><label class="am-toggle"><input type="checkbox" ${p.active?'checked':''} onchange="arToggle(${i},this.checked)"><span class="am-toggle-slider"></span></label></td></tr>`).join('');
+  const activeCount=arData.filter(p=>p.active).length;
+  document.getElementById('ar-active-count').textContent=activeCount+' vigilando';
+}
+
+function arToggle(idx,val){
+  arData[idx].active=val;
+  const t=document.getElementById('ar-toast');
+  t.textContent=val?'Vigilancia activada: '+arData[idx].name:'Vigilancia desactivada';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);
+  arRender();
+}
+
+arRender();
+</script>
+</body>
+</html>

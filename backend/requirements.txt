@@ -1,0 +1,54 @@
+# --- Core del Backend ---
+fastapi==0.116.1
+uvicorn==0.35.0
+sqlalchemy==2.0.41
+asyncpg==0.30.0
+pydantic-settings==2.1.0
+python-dotenv==1.0.1
+
+# --- Migraciones ---
+alembic==1.16.4
+psycopg2-binary==2.9.9
+
+# --- Sistema de usuarios ---
+fastapi-users==14.0.1
+fastapi-users-db-sqlalchemy==7.0.0
+email-validator==2.2.0
+
+# --- Scraping y navegación automatizada ---
+playwright==1.53.0
+selenium==4.34.2
+undetected-chromedriver==3.5.5
+selenium-stealth==1.0.6
+beautifulsoup4==4.13.4
+cloudscraper==1.2.71
+requests==2.32.4
+websockets==10.4
+scrapling[fetchers]>=0.4.8
+
+# --- Comunicación con APIs externas ---
+httpx==0.28.1
+
+# --- Machine Learning / IA - PRUEBAMODELO ---
+# CPU-only: evita que torch CUDA reserve ~8GB de RAM al inicializarse (no hay GPU en este servidor)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+sentence-transformers>=5.2.0
+sentencepiece==0.2.0
+numpy<2
+scipy==1.11.4
+fuzzywuzzy==0.18.0
+python-Levenshtein==0.21.1
+protobuf==4.25.3
+
+# --- Monitorización del sistema ---
+psutil==6.1.1
+
+# --- Generación de PDF ---
+pydyf<0.12.0
+weasyprint==62.3
+
+
+# --- Anti-bot scraping fallbacks ---
+curl_cffi>=0.7.0
+lxml>=5.0.0

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Login - Open Profit</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <link rel="stylesheet" href="styles.css?v=1778202360" />
+</head>
+<body class="page-login">
+    <main class="main-content">
+        <div class="content-wrapper">
+            <div class="ks-login-wrap">
+                <section class="ks-login-hero" aria-hidden="true">
+                    <span class="ks-login-badge">Panel seguro</span>
+                    <h1 class="ks-login-title">Open Profit</h1>
+                    <p class="ks-login-subtitle">Accede a tu espacio de trabajo</p>
+                </section>
+
+                <div class="ks-card ks-login-card">
+                    <h2>Iniciar sesion</h2>
+
+                    <div class="ks-form-row">
+                        <label for="ks-login-email">Usuario o correo</label>
+                        <input id="ks-login-email" class="ks-input" type="text" autocomplete="username" placeholder="usuario@dominio.com" />
+                    </div>
+
+                    <div class="ks-form-row">
+                        <label for="ks-login-pass">Contrasena</label>
+                        <input id="ks-login-pass" class="ks-input" type="password" autocomplete="current-password" placeholder="Introduce tu contrasena" />
+                    </div>
+
+                    <div class="ks-form-row ks-login-row-bottom">
+                        <label class="toggle ks-login-remember" for="ks-remember">
+                            <span>Recordar sesion</span>
+                            <span class="ks-login-remember-right">
+                                <input id="ks-remember" type="checkbox" />
+                                <span class="toggle-ui"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="ks-actions">
+                        <button id="ks-btn-login" class="btn btn-success ks-login-btn" type="button">Entrar</button>
+                    </div>
+
+                    <div id="ks-login-status" class="ks-status" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js?v=1777235574"></script>
+    <script src="login.js?v=1777235574"></script>
+</body>
+</html>

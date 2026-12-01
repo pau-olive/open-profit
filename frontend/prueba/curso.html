@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Curso de Arbitrage Amazon — Cómo Encontrar Productos Rentables para Vender | Open Profit</title>
+  <meta name="description" content="Aprende a hacer arbitrage en Amazon paso a paso: cómo usar scrapers para encontrar productos rentables, calcular márgenes FBA y construir un negocio sostenible.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/curso.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/curso.html">
+  <meta property="og:title" content="Curso de Arbitrage Amazon — Cómo Encontrar Productos Rentables para Vender | Open Profit">
+  <meta property="og:description" content="Aprende a hacer arbitrage en Amazon paso a paso: cómo usar scrapers para encontrar productos rentables, calcular márgenes FBA y construir un negocio sostenible.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Curso de Arbitrage Amazon — Cómo Encontrar Productos Rentables para Vender | Open Profit">
+  <meta name="twitter:description" content="Aprende a hacer arbitrage en Amazon paso a paso: cómo usar scrapers para encontrar productos rentables, calcular márgenes FBA y construir un negocio sostenible.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+    body { background: #f8fafc; }
+    .curso-hero {
+      background: linear-gradient(135deg, #0f3d22 0%, #1a7043 40%, #115030 100%);
+      padding: 120px 3% 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .curso-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(46,204,113,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .curso-hero-badge {
+      display: inline-block;
+      background: rgba(46,204,113,0.2);
+      border: 1px solid rgba(46,204,113,0.5);
+      color: #5ef29a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 100px;
+      margin-bottom: 1.8rem;
+    }
+    .curso-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 900;
+      color: #fff;
+      max-width: 900px;
+      margin: 0 auto 1.4rem;
+      line-height: 1.08;
+    }
+    .curso-hero h1 span { color: #4ade80; }
+    .curso-hero-desc {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 720px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.7;
+    }
+    .hero-cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #2ecc71; color: #0f3d22;
+      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem;
+      padding: 0.9rem 2.2rem; border-radius: 12px; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s; text-decoration: none;
+    }
+    .btn-primary:hover { background: #27ae60; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,204,113,0.4); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: #fff;
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1rem;
+      padding: 0.9rem 2.2rem; border-radius: 12px; border: 2px solid rgba(255,255,255,0.3);
+      cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.2s; text-decoration: none;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+    .stats-bar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 1.4rem 3%; }
+    .stats-bar-inner {
+      max-width: 1800px; margin: 0 auto;
+      display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Outfit', sans-serif; font-size: 1.9rem; font-weight: 800; color: #1a7043; display: block; }
+    .stat-label { font-size: 0.82rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; }
+    .curso-wrap {
+      max-width: 1800px; margin: 0 auto; padding: 3rem 3% 6rem;
+      display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: start;
+    }
+    .curso-sidebar {
+      position: sticky; top: 90px; background: #fff;
+      border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .sidebar-header { background: linear-gradient(135deg, #1a7043, #0f3d22); padding: 1.4rem 1.6rem; color: #fff; }
+    .sidebar-header h3 { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .sidebar-header p { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+    .sidebar-progress { height: 4px; background: rgba(255,255,255,0.2); border-radius: 100px; margin-top: 0.8rem; overflow: hidden; }
+    .sidebar-progress-bar { height: 100%; background: #4ade80; border-radius: 100px; width: 8.33%; transition: width 0.6s ease; }
+    .sidebar-nav { padding: 0.8rem 0; }
+    .sidebar-item {
+      display: flex; align-items: center; gap: 0.9rem; padding: 0.65rem 1.6rem;
+      cursor: pointer; transition: background 0.15s; border-left: 3px solid transparent;
+      color: #475569; font-size: 0.85rem; font-weight: 500; line-height: 1.3;
+    }
+    .sidebar-item:hover { background: #f0fdf4; color: #1a7043; border-left-color: #2ecc71; }
+    .sidebar-item.active { background: #f0fdf4; color: #1a7043; border-left-color: #1a7043; font-weight: 600; }
+    .sidebar-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #f1f5f9; color: #64748b;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .sidebar-item.active .sidebar-num { background: #1a7043; color: #fff; }
+    .sidebar-cta {
+      margin: 1rem 1.2rem 1.2rem;
+      background: linear-gradient(135deg, #1a7043, #2ecc71);
+      color: #fff; text-align: center; padding: 1rem; border-radius: 12px;
+      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; display: block; transition: opacity 0.2s, transform 0.2s;
+    }
+    .sidebar-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+    .sidebar-cta small { display: block; font-size: 0.76rem; font-weight: 400; opacity: 0.85; margin-top: 0.15rem; }
+    .curso-content { min-width: 0; }
+    .module { display: none; animation: fadeInUp 0.45s ease; }
+    .module.active { display: block; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .module-header {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 20px;
+      padding: 2.4rem 2.8rem; margin-bottom: 2rem; position: relative; overflow: hidden;
+    }
+    .module-header::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%;
+      background: linear-gradient(180deg, #2ecc71, #1a7043); border-radius: 5px 0 0 5px;
+    }
+    .module-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: #f0fdf4; color: #1a7043;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.3rem 0.9rem; border-radius: 100px; border: 1px solid #bbf7d0; margin-bottom: 0.9rem;
+    }
+    .module-header h2 { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.7rem; line-height: 1.2; }
+    .module-intro { font-size: 1.08rem; color: #475569; line-height: 1.75; }
+    .content-block { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 2.2rem 2.8rem; margin-bottom: 1.8rem; }
+    .content-block h3 { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 2px solid #f1f5f9; }
+    .content-block h4 { font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 600; color: #1a7043; margin: 1.4rem 0 0.5rem; }
+    .content-block p { color: #475569; line-height: 1.8; margin-bottom: 1rem; font-size: 0.97rem; }
+    .content-block p:last-child { margin-bottom: 0; }
+    .def-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1.2rem 1.6rem; margin: 1.2rem 0; }
+    .def-box-title { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1a7043; margin-bottom: 0.4rem; }
+    .def-box p { color: #166534; font-size: 0.95rem; margin: 0; }
+    .warn-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 12px; padding: 1.2rem 1.6rem; margin: 1.2rem 0; }
+    .warn-box p { color: #92400e; font-size: 0.95rem; margin: 0; }
+    .info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6; border-radius: 12px; padding: 1.2rem 1.6rem; margin: 1.2rem 0; }
+    .info-box p { color: #1e40af; font-size: 0.95rem; margin: 0; }
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin: 1.2rem 0; }
+    .comp-table th { background: #1a7043; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 600; padding: 0.8rem 1rem; text-align: left; }
+    .comp-table th:first-child { border-radius: 10px 0 0 0; }
+    .comp-table th:last-child  { border-radius: 0 10px 0 0; }
+    .comp-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; color: #475569; vertical-align: top; }
+    .comp-table tr:last-child td { border-bottom: none; }
+    .comp-table tr:nth-child(even) td { background: #f8fafc; }
+    .comp-table .yes { color: #1a7043; font-weight: 600; }
+    .comp-table .no  { color: #dc2626; }
+    .step-list { list-style: none; padding: 0; margin: 1rem 0; }
+    .step-list li { display: flex; gap: 1rem; align-items: flex-start; padding: 0.9rem 0; border-bottom: 1px solid #f1f5f9; }
+    .step-list li:last-child { border-bottom: none; }
+    .step-num { width: 30px; height: 30px; border-radius: 50%; background: #1a7043; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-body strong { display: block; color: #0f172a; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.97rem; }
+    .step-body span { color: #64748b; font-size: 0.9rem; line-height: 1.6; }
+    .formula-box { background: #0f172a; border-radius: 14px; padding: 1.6rem 2rem; margin: 1.4rem 0; font-family: 'JetBrains Mono', monospace; }
+    .formula-box .formula-label { font-size: 0.72rem; color: #4ade80; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .formula-box .formula-main { font-size: 1.1rem; color: #e2e8f0; line-height: 1.7; }
+    .formula-box .formula-main .val { color: #4ade80; font-weight: 600; }
+    .formula-box .formula-example { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.88rem; color: #94a3b8; line-height: 1.6; }
+    .screenshot-wrap { margin: 1.6rem 0; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+    .screenshot-wrap img { width: 100%; display: block; }
+    .screenshot-caption { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 0.7rem 1.2rem; font-size: 0.82rem; color: #64748b; font-style: italic; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.2rem 0; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.4rem; }
+    .card h4 { color: #0f172a; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+    .card p { color: #64748b; font-size: 0.88rem; line-height: 1.65; margin: 0; }
+    .highlight-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .highlight-item { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; border-radius: 14px; padding: 1.2rem; text-align: center; }
+    .highlight-item .hi-val { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 800; color: #1a7043; display: block; }
+    .highlight-item .hi-label { font-size: 0.8rem; color: #166534; margin-top: 0.2rem; }
+    .module-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; }
+    .module-nav-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid #e2e8f0; color: #475569; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.9rem; padding: 0.75rem 1.4rem; border-radius: 10px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .module-nav-btn:hover { background: #f0fdf4; border-color: #1a7043; color: #1a7043; }
+    .module-nav-btn.primary { background: #1a7043; border-color: #1a7043; color: #fff; }
+    .module-nav-btn.primary:hover { background: #155e36; }
+    .cta-banner { background: linear-gradient(135deg, #0f3d22 0%, #1a7043 100%); border-radius: 20px; padding: 2.8rem; text-align: center; margin-top: 2.4rem; position: relative; overflow: hidden; }
+    .cta-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(46,204,113,0.25) 0%, transparent 70%); }
+    .cta-banner h3 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 0.6rem; position: relative; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-bottom: 1.6rem; font-size: 0.97rem; line-height: 1.7; position: relative; }
+    .cta-banner a { display: inline-flex; align-items: center; gap: 0.5rem; background: #2ecc71; color: #0f3d22; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1rem; padding: 0.9rem 2.2rem; border-radius: 12px; text-decoration: none; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; position: relative; }
+    .cta-banner a:hover { background: #27ae60; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    @media (max-width: 1300px) { .curso-wrap { grid-template-columns: 1fr; } .curso-sidebar { position: relative; top: 0; } }
+    @media (max-width: 640px) { .content-block { padding: 1.6rem 1.4rem; } .module-header { padding: 1.6rem 1.4rem; } .module-header h2 { font-size: 1.5rem; } .stats-bar-inner { gap: 2rem; } }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Curso Arbitrage Amazon","item":"https://open-profit.com/curso.html"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="landing.html" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>
+    <span>Open Profit</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link">Inicio</a>
+    <a href="precios.html" class="nav-link">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link nav-link-active">Curso</a>
+    <a href="extension.html" class="nav-link">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">FBA &amp; FBM — Rentabilidad</a>
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel &rarr;</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="curso-hero">
+  <div class="curso-hero-badge">Academia Open Profit &mdash; Guia completa de la plataforma</div>
+  <h1>Domina Open Profit y el <span>arbitrage en Amazon</span> desde cero</h1>
+  <p class="curso-hero-desc">Aprende cada funcion de la herramienta con capturas reales de la aplicacion. Desde el buscador hasta la contabilidad, todo explicado paso a paso para que puedas empezar a ganar dinero desde el primer dia.</p>
+  <div class="hero-cta-row">
+    <a href="precios.html" class="btn-primary">Empezar ahora</a>
+    <a href="#modulos" class="btn-outline">Leer el curso gratis</a>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Modulos del curso</span></div>
+    <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Funciones cubiertas</span></div>
+    <div class="stat-item"><span class="stat-num">+40.000</span><span class="stat-label">Vendedores en Amazon ES</span></div>
+    <div class="stat-item"><span class="stat-num">30&ndash;80%</span><span class="stat-label">ROI tipico en arbitrage</span></div>
+  </div>
+</div>
+
+<div class="curso-wrap" id="modulos">
+  <aside class="curso-sidebar">
+    <div class="sidebar-header">
+      <h3>Indice del curso</h3>
+      <p>12 modulos &bull; Capturas reales</p>
+      <div class="sidebar-progress"><div class="sidebar-progress-bar" id="progressBar"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-item active" onclick="showModule(0)"><span class="sidebar-num">1</span>Que es el Arbitrage</div>
+      <div class="sidebar-item" onclick="showModule(1)"><span class="sidebar-num">2</span>El Buscador de Productos</div>
+      <div class="sidebar-item" onclick="showModule(2)"><span class="sidebar-num">3</span>Lista FBA: Venta con Amazon</div>
+      <div class="sidebar-item" onclick="showModule(3)"><span class="sidebar-num">4</span>Lista FBM: Venta propia</div>
+      <div class="sidebar-item" onclick="showModule(4)"><span class="sidebar-num">5</span>Calculadora FBA y FBM</div>
+      <div class="sidebar-item" onclick="showModule(5)"><span class="sidebar-num">6</span>Ver Comparacion</div>
+      <div class="sidebar-item" onclick="showModule(6)"><span class="sidebar-num">7</span>Productos Guardados</div>
+      <div class="sidebar-item" onclick="showModule(7)"><span class="sidebar-num">8</span>Mi Contabilidad</div>
+      <div class="sidebar-item" onclick="showModule(8)"><span class="sidebar-num">9</span>Calcular si un producto es rentable</div>
+      <div class="sidebar-item" onclick="showModule(9)"><span class="sidebar-num">10</span>Conceptos clave: ROI, BSR, Buy Box</div>
+      <div class="sidebar-item" onclick="showModule(10)"><span class="sidebar-num">11</span>Tu primera operacion paso a paso</div>
+      <div class="sidebar-item" onclick="showModule(11)"><span class="sidebar-num">12</span>Escalar de 0 a 5.000 EUR/mes</div>
+    </nav>
+    <a href="precios.html" class="sidebar-cta">Acceder a Open Profit<small>Encuentra productos rentables hoy</small></a>
+  </aside>
+
+  <main class="curso-content">
+
+    <!-- MODULE 1 -->
+    <article class="module active" id="module-0">
+      <div class="module-header">
+        <div class="module-tag">Modulo 01</div>
+        <h2>Que es el Arbitrage en Amazon y por que es la forma mas accesible de ganar dinero online</h2>
+        <p class="module-intro">Si has llegado aqui es probable que hayas oido hablar del arbitrage pero no tengas muy claro de que se trata. En este primer modulo lo explicamos todo desde el principio, sin dar nada por sentado.</p>
+      </div>
+      <div class="content-block">
+        <h3>La idea detras del arbitrage: comprar barato, vender mas caro</h3>
+        <p>El arbitrage consiste en comprar un producto en un sitio donde esta barato y venderlo en otro sitio donde la gente paga mas por el. La diferencia entre el precio de compra y el precio de venta, una vez descontados todos los costes, es tu beneficio.</p>
+        <p>En Amazon, el arbitrage online funciona asi: encuentras un producto en una tienda online (El Corte Ingles, PCComponentes, Carrefour, AliExpress u otras) a un precio inferior al que ese mismo producto se esta vendiendo en Amazon. Lo compras, lo envias a Amazon o lo gestionas tu mismo, y lo vendes al precio de mercado.</p>
+        <div class="def-box">
+          <div class="def-box-title">Definicion</div>
+          <p><strong>Arbitrage online en Amazon:</strong> practica de comprar productos en tiendas online a precio bajo y revenderlos en Amazon aprovechando la diferencia de precio existente entre ambas plataformas.</p>
+        </div>
+        <h4>Por que existen esas diferencias de precio</h4>
+        <p>Muchas tiendas no sincronizan sus precios con Amazon en tiempo real. Hay ofertas flash, descuentos de temporada, liquidaciones de stock y promociones que duran horas o dias. Sin una herramienta como Open Profit que escanee miles de productos automaticamente, encontrar esas oportunidades a mano es casi imposible.</p>
+        <h4>Ventajas del arbitrage frente a otras formas de vender</h4>
+        <div class="card-grid">
+          <div class="card"><h4>Capital inicial bajo</h4><p>Puedes empezar con 200&ndash;500 euros. No necesitas fabricar inventario ni pagar minimos de produccion.</p></div>
+          <div class="card"><h4>Riesgo controlado</h4><p>Antes de comprar ya sabes a que precio se vende en Amazon y cual es tu margen aproximado. No hay incertidumbre sobre si el producto tiene demanda.</p></div>
+          <div class="card"><h4>Sin creacion de producto</h4><p>No tienes que diseñar embalajes ni negociar con fabricantes. El producto ya existe con reseñas y demanda probada.</p></div>
+          <div class="card"><h4>Resultados rapidos</h4><p>Con marca propia puedes tardar 6&ndash;12 meses en ver tu primer ingreso. Con arbitrage puedes vender en la primera o segunda semana.</p></div>
+        </div>
+        <h4>Cuanto se puede ganar</h4>
+        <div class="highlight-row">
+          <div class="highlight-item"><span class="hi-val">300&ndash;800 EUR</span><span class="hi-label">Primeros 3 meses</span></div>
+          <div class="highlight-item"><span class="hi-val">1.500&ndash;3.000 EUR</span><span class="hi-label">Con 6 meses de experiencia</span></div>
+          <div class="highlight-item"><span class="hi-val">+5.000 EUR</span><span class="hi-label">A partir del primer año</span></div>
+          <div class="highlight-item"><span class="hi-val">30&ndash;80%</span><span class="hi-label">ROI tipico por operacion</span></div>
+        </div>
+        <div class="warn-box"><p><strong>Importante:</strong> el arbitrage no es un esquema para hacerse rico rapidamente. Es un negocio real que requiere analisis, aprendizaje y reinversion constante.</p></div>
+      </div>
+      <div class="module-nav"><span></span><button class="module-nav-btn primary" onclick="showModule(1)">Siguiente: El Buscador &rarr;</button></div>
+    </article>
+
+    <!-- MODULE 2 -->
+    <article class="module" id="module-1">
+      <div class="module-header">
+        <div class="module-tag">Modulo 02</div>
+        <h2>El Buscador de Productos: encuentra oportunidades rentables en segundos</h2>
+        <p class="module-intro">El buscador es el corazon de Open Profit. Monitoriza en tiempo real miles de tiendas online y compara sus precios con Amazon, mostrando directamente los productos donde hay margen positivo. Aqui aprenderas a usarlo para sacarle el maximo partido.</p>
+      </div>
+      <div class="content-block">
+        <h3>Como funciona el Buscador</h3>
+        <p>Cuando abres el Buscador de productos en Open Profit, ves un panel con filtros y una zona de resultados. La plataforma ya ha hecho el trabajo dificil: ha comparado precios de miles de productos en decenas de tiendas online con sus precios actuales en Amazon. Tu solo tienes que ajustar los filtros y pulsar Buscar.</p>
+
+        <div class="screenshot-wrap">
+          <img src="screenshots/scr_buscador_real.png" alt="Buscador de productos Open Profit con resultado real mostrando producto, precio proveedor, precio Amazon y rentabilidad">
+          <div class="screenshot-caption">Buscador real de Open Profit: vista de un producto con precio de proveedor (21,70 EUR), precio Amazon (215 EUR), rentabilidad FBA calculada automaticamente e historial de precios.</div>
+        </div>
+
+        <h4>Que muestra cada producto encontrado</h4>
+        <ul class="step-list">
+          <li><span class="step-num">P</span><div class="step-body"><strong>Precio del proveedor</strong><span>Lo que pagas en la tienda de origen incluyendo IVA. Si hay descuento activo se muestra el precio con descuento.</span></div></li>
+          <li><span class="step-num">A</span><div class="step-body"><strong>Precio en Amazon</strong><span>El precio actual al que se vende ese producto en Amazon.es, actualizado en tiempo real con cada busqueda.</span></div></li>
+          <li><span class="step-num">B</span><div class="step-body"><strong>Beneficio y ROI estimados</strong><span>Diferencia entre el precio de Amazon y el precio del proveedor, ya descontadas las tarifas de Amazon (referencia + FBA).</span></div></li>
+          <li><span class="step-num">H</span><div class="step-body"><strong>Historial de precios</strong><span>Grafico del historial de precio del producto en varios mercados europeos para verificar que el precio es estable y no puntual.</span></div></li>
+          <li><span class="step-num">V</span><div class="step-body"><strong>Ventas estimadas por mercado</strong><span>Estimacion de cuantas unidades se venden al mes en cada marketplace europeo: ES, FR, DE, IT, UK, NL, PL, SE, BE, TR.</span></div></li>
+        </ul>
+
+        <h4>Como configurar los filtros</h4>
+        <div class="card-grid">
+          <div class="card"><h4>ROI minimo: 30%</h4><p>Filtra solo los productos donde el retorno sobre tu inversion supera el 30%. Margen de seguridad ante fluctuaciones de precio.</p></div>
+          <div class="card"><h4>Precio compra: 5&ndash;40 EUR</h4><p>Empieza con productos de precio medio-bajo. Son mas faciles de financiar y rotan mas rapido.</p></div>
+          <div class="card"><h4>Proveedor especifico</h4><p>Puedes filtrar por tienda concreta: carrefour.es, pccomponentes.com, amazon.es, etc. para explorar una tienda en profundidad.</p></div>
+          <div class="card"><h4>Excluir mercado</h4><p>Si no quieres competir en ciertos marketplaces europeos, puedes excluirlos del analisis para afinar la busqueda a tu mercado objetivo.</p></div>
+        </div>
+
+        <h4>Acciones disponibles por producto</h4>
+        <p>Desde el propio resultado del buscador puedes, sin salir de la pantalla: ver la comparacion detallada, añadir a lista FBA, añadir a lista FBM, guardar el producto en tu lista de guardados, o eliminarlo. Todo en un clic.</p>
+
+        <div class="cta-banner">
+          <h3>Prueba el buscador ahora</h3>
+          <p>Accede a Open Profit y encuentra tu primer producto rentable en menos de 10 minutos.</p>
+          <a href="precios.html">Ver planes y precios</a>
+        </div>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(0)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(2)">Siguiente: Lista FBA &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 3 -->
+    <article class="module" id="module-2">
+      <div class="module-header">
+        <div class="module-tag">Modulo 03</div>
+        <h2>Lista FBA: vende con la logistica de Amazon y gana la Buy Box</h2>
+        <p class="module-intro">La Lista FBA de Open Profit muestra los productos de tu cartera que has decidido vender usando la logistica de Amazon. Aqui tienes una vision consolidada de todo tu inventario FBA con sus metricas de rentabilidad en tiempo real.</p>
+      </div>
+      <div class="content-block">
+        <h3>Que es FBA y por que es tan importante</h3>
+        <div class="def-box">
+          <div class="def-box-title">Definicion: FBA</div>
+          <p><strong>FBA (Fulfilled By Amazon)</strong> significa que Amazon gestiona todo: tu envias tus productos a sus almacenes, y cuando alguien compra, Amazon embala y envia al cliente. Tu no tocas el producto una vez que esta en el almacen de Amazon.</p>
+        </div>
+        <p>Los productos FBA llevan el badge Prime, lo que significa entrega en 1&ndash;2 dias. Esto multiplica la tasa de conversion y da ventaja en el algoritmo de la Buy Box. El 85% de las ventas en Amazon pasan por el boton "Comprar ahora" (Buy Box), y Amazon favorece a los vendedores FBA para asignarlo.</p>
+
+        <div class="screenshot-wrap">
+          <img src="screenshots/scr_fba_real.png" alt="Lista FBA real de Open Profit mostrando productos con ASIN, proveedor, profit, ROI, ventas y acciones">
+          <div class="screenshot-caption">Lista FBA real de Open Profit: cada fila muestra el producto, ASIN, proveedor, marketplace, precio Amazon, profit estimado, ROI y numero de ventas. Botones para Analizar o pasar a lista FBM.</div>
+        </div>
+
+        <h4>Columnas de la Lista FBA</h4>
+        <table class="comp-table">
+          <thead><tr><th>Columna</th><th>Que muestra</th></tr></thead>
+          <tbody>
+            <tr><td>Producto</td><td>Nombre, imagen y enlace directo al producto en Amazon y en el proveedor</td></tr>
+            <tr><td>ASIN</td><td>Identificador unico del producto en Amazon. Clic para copiar.</td></tr>
+            <tr><td>Proveedor</td><td>Tienda donde compraste el producto y precio de compra</td></tr>
+            <tr><td>Marketplace</td><td>Banderas de los paises donde esta disponible el producto</td></tr>
+            <tr><td>Precio Amazon</td><td>Precio actual de venta en Amazon, actualizado en tiempo real</td></tr>
+            <tr><td>Profit</td><td>Beneficio neto estimado por unidad tras descontar todas las tarifas</td></tr>
+            <tr><td>ROI</td><td>Retorno sobre la inversion en porcentaje</td></tr>
+            <tr><td>Ventas</td><td>Estimacion de ventas mensuales en el marketplace principal</td></tr>
+            <tr><td>Auto-restock</td><td>Activar para que Open Profit te avise cuando el precio baje o suba</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Filtros de la Lista FBA</h4>
+        <p>La lista tiene filtros propios independientes del buscador: puedes filtrar por proveedor, rango de profit, rango de ROI, ventas minimas y precio Amazon. Tambien puedes recargar la lista para actualizar todos los precios en tiempo real con un clic.</p>
+
+        <h4>Beneficio total acumulado</h4>
+        <p>En la parte superior de la lista aparece el <strong>beneficio total si vendes todo el inventario FBA</strong> y el <strong>numero de productos activos</strong>. Es un indicador rapido del valor potencial de tu cartera actual.</p>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(1)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(3)">Siguiente: Lista FBM &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 4 -->
+    <article class="module" id="module-3">
+      <div class="module-header">
+        <div class="module-tag">Modulo 04</div>
+        <h2>Lista FBM: vende gestionando tu propio envio y maximiza el margen</h2>
+        <p class="module-intro">La Lista FBM de Open Profit agrupa los productos que has decidido vender gestionando el envio tu mismo. Es ideal para productos grandes, de baja rotacion o cuando quieres probar un producto antes de comprometer stock en los almacenes de Amazon.</p>
+      </div>
+      <div class="content-block">
+        <h3>Que es FBM y cuando usarlo</h3>
+        <div class="def-box">
+          <div class="def-box-title">Definicion: FBM</div>
+          <p><strong>FBM (Fulfilled By Merchant)</strong> significa que eres tu quien guarda el stock y envia los pedidos al cliente cuando estos se realizan en Amazon. Amazon actua solo como plataforma de venta.</p>
+        </div>
+
+        <div class="screenshot-wrap">
+          <img src="screenshots/scr_fbm_real.png" alt="Lista FBM real de Open Profit con productos, proveedores, precios Amazon y metricas de rentabilidad">
+          <div class="screenshot-caption">Lista FBM real de Open Profit: productos con su proveedor (carrefour.es, amazon.es), precio Amazon, profit y ROI. Botones para Analizar o mover a lista FBA.</div>
+        </div>
+
+        <h4>Cuando tiene sentido usar FBM en lugar de FBA</h4>
+        <div class="card-grid">
+          <div class="card"><h4>Productos grandes o pesados</h4><p>Las tarifas FBA se disparan con el tamaño. Un producto que mide mas de 45cm o pesa mas de 12kg puede ser mas rentable gestionarlo con transporte propio.</p></div>
+          <div class="card"><h4>Stock pequeño de prueba</h4><p>Si quieres probar si un producto se vende antes de comprar muchas unidades, FBM te permite empezar con 2&ndash;3 unidades sin incurrir en costes de envio al almacen de Amazon.</p></div>
+          <div class="card"><h4>Productos con baja rotacion</h4><p>Si un producto tarda mas de 60&ndash;90 dias en venderse, el almacenamiento en FBA se vuelve costoso. FBM elimina ese coste variable.</p></div>
+          <div class="card"><h4>Margen ajustado</h4><p>Cuando la tarifa FBA se come demasiado del margen, gestionar el envio propio con una mensajeria economica puede hacer rentable un producto que con FBA no lo seria.</p></div>
+        </div>
+
+        <h4>Mover productos entre FBA y FBM</h4>
+        <p>Desde la Lista FBM puedes pasar cualquier producto a la Lista FBA con un solo clic. Esto es util cuando, por ejemplo, empiezas vendiendo un producto por FBM para probarlo y luego decides escalarlo enviando stock a Amazon.</p>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(2)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(4)">Siguiente: Calculadora &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 5 -->
+    <article class="module" id="module-4">
+      <div class="module-header">
+        <div class="module-tag">Modulo 05</div>
+        <h2>La Calculadora FBA y FBM: calcula tu beneficio real antes de comprar</h2>
+        <p class="module-intro">La Calculadora de Open Profit es una herramienta gratuita y publica (no necesitas cuenta) que te permite calcular exactamente cuanto ganaras con un producto antes de invertir un solo euro. Introduce el precio de compra, el precio de venta y el sistema calcula todas las tarifas automaticamente.</p>
+      </div>
+      <div class="content-block">
+        <h3>Como usar la Calculadora</h3>
+
+        <div class="screenshot-wrap">
+          <img src="screenshots/scr_calculadora.png" alt="Calculadora FBA y FBM de Open Profit mostrando resultados reales con profit, ROI y desglose de tarifas">
+          <div class="screenshot-caption">Calculadora FBA y FBM de Open Profit: introduce precio de compra y precio de venta y obtienes el beneficio neto, ROI y desglose completo de tarifas para FBA y FBM lado a lado.</div>
+        </div>
+
+        <h4>Que calcula la herramienta</h4>
+        <ul class="step-list">
+          <li><span class="step-num">1</span><div class="step-body"><strong>Tarifa de referencia Amazon</strong><span>Comision que cobra Amazon por cada venta. Varia segun la categoria: entre el 8% y el 15% del precio de venta.</span></div></li>
+          <li><span class="step-num">2</span><div class="step-body"><strong>Tarifa de gestion FBA</strong><span>Lo que cobra Amazon por recoger, embalar y enviar el producto desde su almacen. Depende del tamaño y peso del producto.</span></div></li>
+          <li><span class="step-num">3</span><div class="step-body"><strong>Coste de envio FBM</strong><span>Si vendes por FBM, puedes introducir el coste de envio que pagas a tu mensajeria para calcular el margen real.</span></div></li>
+          <li><span class="step-num">4</span><div class="step-body"><strong>Beneficio neto y ROI</strong><span>Con todos los costes calculados, la herramienta muestra el beneficio neto por unidad y el ROI en porcentaje para FBA y FBM en paralelo.</span></div></li>
+        </ul>
+
+        <div class="formula-box">
+          <div class="formula-label">Formula del ROI</div>
+          <div class="formula-main">ROI (%) = (<span class="val">Beneficio neto</span> / <span class="val">Coste total invertido</span>) &times; 100</div>
+          <div class="formula-example">
+            Ejemplo: compro a 22 EUR, vendo a 45 EUR en Amazon.<br>
+            Tarifas totales (referencia + FBA + envio): 7,60 EUR<br>
+            Beneficio neto = 45 &minus; 22 &minus; 7,60 = 15,40 EUR<br>
+            ROI = (15,40 / 29,60) &times; 100 = <strong style="color:#4ade80">52% de ROI</strong>
+          </div>
+        </div>
+
+        <h4>Calcula para varios marketplaces europeos</h4>
+        <p>La calculadora permite seleccionar el marketplace: Amazon.es, Amazon.fr, Amazon.de, Amazon.it, Amazon.co.uk y otros. Las tarifas de referencia y FBA varian ligeramente entre paises, y la calculadora aplica las correctas para cada uno.</p>
+
+        <div class="cta-banner">
+          <h3>Usa la Calculadora gratis ahora</h3>
+          <p>No necesitas cuenta. Abre la calculadora y comprueba en segundos si tu proximo producto merece la pena.</p>
+          <a href="precios.html">Ver todas las funciones</a>
+        </div>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(3)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(5)">Siguiente: Ver Comparacion &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 6 -->
+    <article class="module" id="module-5">
+      <div class="module-header">
+        <div class="module-tag">Modulo 06</div>
+        <h2>Ver Comparacion: analiza cualquier producto de Amazon frente a su proveedor</h2>
+        <p class="module-intro">La seccion "Ver Comparacion" te permite analizar en detalle cualquier par producto&ndash;proveedor: ver sus imagenes lado a lado, actualizar precios manualmente, lanzar un analisis completo de rentabilidad y consultar las ventas estimadas en cada mercado europeo.</p>
+      </div>
+      <div class="content-block">
+        <h3>Como funciona Ver Comparacion</h3>
+        <p>Accedes a esta pantalla directamente desde el Buscador o desde las listas FBA/FBM al hacer clic en "Analizar" en cualquier producto. La pantalla se divide en dos columnas: Proveedor a la izquierda y Amazon a la derecha.</p>
+
+        <div class="screenshot-wrap">
+          <img src="screenshots/scr_comparacion.png" alt="Pantalla Ver Comparacion de Open Profit con columnas proveedor y Amazon, botones de accion y ventas por mercado">
+          <div class="screenshot-caption">Ver Comparacion: vista lado a lado de proveedor y Amazon con actualizacion manual de precios, botones de analisis FBA/FBM/Guardar y seccion de ventas estimadas por mercado europeo.</div>
+        </div>
+
+        <h4>Que puedes hacer desde esta pantalla</h4>
+        <ul class="step-list">
+          <li><span class="step-num">V</span><div class="step-body"><strong>Analizar</strong><span>Lanza un analisis completo del producto: busca el ASIN en Amazon, calcula tarifas, estima ventas por mercado y actualiza todos los datos de rentabilidad.</span></div></li>
+          <li><span class="step-num">$</span><div class="step-body"><strong>Disponibilidad</strong><span>Comprueba si el producto esta disponible en el proveedor y si tiene stock suficiente para hacer un pedido.</span></div></li>
+          <li><span class="step-num">F</span><div class="step-body"><strong>FBM / FBA</strong><span>Añade el producto directamente a tu lista FBM o FBA desde esta misma pantalla sin volver al buscador.</span></div></li>
+          <li><span class="step-num">G</span><div class="step-body"><strong>Guardar</strong><span>Añade el producto a tu lista de Guardados para revisarlo mas tarde o compartirlo con tu equipo.</span></div></li>
+          <li><span class="step-num">P</span><div class="step-body"><strong>Actualizar precio manualmente</strong><span>Si el precio ha cambiado en el proveedor o en Amazon puedes introducirlo manualmente y recalcular la rentabilidad al instante.</span></div></li>
+        </ul>
+
+        <h4>Ventas estimadas por mercado</h4>
+        <p>En la parte inferior de la pantalla, tras pulsar Analizar, aparece una tabla con las ventas estimadas del producto en cada marketplace europeo. Esto te permite decidir en que pais tiene mas sentido vender ese producto. Un producto puede venderse poco en España pero ser un exito en Alemania o Francia.</p>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(4)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(6)">Siguiente: Guardados &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 7 -->
+    <article class="module" id="module-6">
+      <div class="module-header">
+        <div class="module-tag">Modulo 07</div>
+        <h2>Productos Guardados: tu lista personal de oportunidades para revisar</h2>
+        <p class="module-intro">La seccion Guardados te permite almacenar productos interesantes que has encontrado en el buscador pero que no quieres añadir aun a FBA o FBM. Es tu cuaderno de notas digital dentro de Open Profit, con filtros y busqueda para organizarlos.</p>
+      </div>
+      <div class="content-block">
+        <h3>Como usar la lista de Guardados</h3>
+
+        <div class="screenshot-wrap">
+          <img src="screenshots/scr_guardados.png" alt="Seccion Guardados de Open Profit con filtros por ASIN, proveedor, profit y ROI">
+          <div class="screenshot-caption">Seccion Guardados: lista de productos guardados con filtros por nombre, ASIN, proveedor, rango de profit, ROI, precio Amazon y precio proveedor.</div>
+        </div>
+
+        <h4>Filtros disponibles en Guardados</h4>
+        <div class="card-grid">
+          <div class="card"><h4>Buscar por nombre o ASIN</h4><p>Escribe parte del nombre del producto o su ASIN para encontrarlo rapidamente entre todos tus guardados.</p></div>
+          <div class="card"><h4>Filtrar por proveedor</h4><p>Si tienes productos guardados de varios proveedores, filtra por tienda para ver solo los de una fuente concreta.</p></div>
+          <div class="card"><h4>Rango de Profit y ROI</h4><p>Filtra por beneficio minimo o maximo y por rango de ROI para ordenar tus guardados por rentabilidad.</p></div>
+          <div class="card"><h4>Rango de precios</h4><p>Filtra por precio de Amazon o precio de proveedor para encontrar productos dentro de tu presupuesto de compra.</p></div>
+        </div>
+
+        <h4>Cuanto usar Guardados vs añadir a FBA/FBM</h4>
+        <p>Usa Guardados cuando encuentras un producto interesante pero aun no has verificado el historial de precios, si hay restricciones de marca o si tienes presupuesto disponible. Una vez que has verificado todo y decides comprar, pasas el producto de Guardados a FBA o FBM con un clic.</p>
+        <p>Es una buena practica revisar tus guardados periodicamente: los precios cambian y un producto que no era rentable hace dos semanas puede serlo ahora si el proveedor ha hecho una rebaja.</p>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(5)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(7)">Siguiente: Contabilidad &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 8 -->
+    <article class="module" id="module-7">
+      <div class="module-header">
+        <div class="module-tag">Modulo 08</div>
+        <h2>Mi Contabilidad: controla tus ingresos, gastos y liquidaciones de Amazon</h2>
+        <p class="module-intro">La seccion Mi Contabilidad de Open Profit conecta con tus datos reales de Amazon y te da una vision clara de cuanto dinero tienes disponible, cuanto esta pendiente de cobro y cual es el balance real de tu negocio en cada momento.</p>
+      </div>
+      <div class="content-block">
+        <h3>Panel principal de Contabilidad</h3>
+
+        <div class="screenshot-wrap">
+          <img src="screenshots/scr_contabilidad.png" alt="Panel de contabilidad real de Open Profit mostrando saldo disponible, pendiente Amazon, balance de liquidacion y movimientos">
+          <div class="screenshot-caption">Mi Contabilidad real: saldo disponible cobrado por Amazon menos gastos, importe pendiente de cobro (con fecha estimada), saldo total, balance de la ultima liquidacion y movimientos detallados.</div>
+        </div>
+
+        <h4>Los tres numeros mas importantes</h4>
+        <div class="card-grid">
+          <div class="card"><h4>Saldo Disponible</h4><p>Lo que Amazon ya ha transferido a tu cuenta bancaria, menos los gastos registrados. Es tu dinero real ya cobrado.</p></div>
+          <div class="card"><h4>Pendiente Amazon</h4><p>Importe que Amazon tiene en proceso de pago. Amazon paga cada 14 dias, y este numero te dice cuanto llegara en el proximo ciclo y cuando aproximadamente.</p></div>
+          <div class="card"><h4>Saldo Total</h4><p>Suma del disponible y el pendiente. Es el capital total de tu negocio en este momento, incluyendo lo que aun no ha llegado al banco.</p></div>
+        </div>
+
+        <h4>Historial de liquidaciones</h4>
+        <p>Amazon te paga mediante "liquidaciones": periodos de 14 dias donde acumula todas tus ventas, descuenta sus tarifas y te transfiere el neto. En la seccion Historial de la contabilidad puedes ver todas tus liquidaciones pasadas, los ingresos, gastos y el neto de cada una.</p>
+
+        <h4>Metricas y Graficos</h4>
+        <p>La contabilidad incluye una seccion de Metricas con datos clave del negocio (ventas totales, unidades vendidas, devolucion media, margen medio) y una seccion de Graficos con la evolucion temporal de tus ingresos. Esto te permite ver si el negocio esta creciendo y en que meses vendes mas.</p>
+
+        <h4>Añadir ingresos y gastos manuales</h4>
+        <p>Ademas de los datos de Amazon, puedes registrar ingresos y gastos propios (compra de stock, coste de prep center, suscripcion a herramientas, etc.) para tener una contabilidad completa de tu negocio de arbitrage, no solo la parte de Amazon.</p>
+
+        <h4>Multiples marketplaces</h4>
+        <p>Si vendes en varios paises de Amazon (ES, FR, DE, IT, UK, NL, PL, SE, BE, TR), puedes ver los datos de cada mercado por separado o consolidados en una sola vista con el filtro de banderas de la parte superior.</p>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(6)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(8)">Siguiente: Calcular rentabilidad &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 9 -->
+    <article class="module" id="module-8">
+      <div class="module-header">
+        <div class="module-tag">Modulo 09</div>
+        <h2>Como calcular si un producto es rentable: la matematica del arbitrage</h2>
+        <p class="module-intro">Antes de comprar un solo articulo necesitas saber exactamente cuanto vas a ganar. En este modulo aprenderas la formula del ROI, que gastos hay que incluir y como Open Profit automatiza todo este proceso.</p>
+      </div>
+      <div class="content-block">
+        <h3>Los costes que debes incluir siempre</h3>
+        <p>El error mas comun de los principiantes es restar solo el precio de compra al precio de Amazon. Para saber cuanto ganas de verdad hay que restar todos los costes: precio de compra, envio del proveedor, preparacion del producto, tarifa de referencia Amazon (8&ndash;15%), tarifa de gestion FBA y envio al almacen.</p>
+        <div class="formula-box">
+          <div class="formula-label">Beneficio neto</div>
+          <div class="formula-main">Beneficio = <span class="val">Precio Amazon</span> &minus; <span class="val">Precio compra</span> &minus; <span class="val">Tarifa referencia</span> &minus; <span class="val">Tarifa FBA</span> &minus; <span class="val">Envio y prep</span></div>
+          <div class="formula-example">Ejemplo: vendo a 45 EUR. Compro a 22 EUR. Ref (8%): 3,60. FBA: 3,20. Envio: 0,80.<br>Beneficio = 45 &minus; 22 &minus; 3,60 &minus; 3,20 &minus; 0,80 = <strong style="color:#4ade80">15,40 EUR/unidad &bull; 59% ROI</strong></div>
+        </div>
+        <h4>ROI minimo recomendado</h4>
+        <div class="highlight-row">
+          <div class="highlight-item"><span class="hi-val">&lt;20%</span><span class="hi-label">Evitar</span></div>
+          <div class="highlight-item"><span class="hi-val">20&ndash;35%</span><span class="hi-label">Aceptable</span></div>
+          <div class="highlight-item"><span class="hi-val">35&ndash;60%</span><span class="hi-label">Bueno</span></div>
+          <div class="highlight-item"><span class="hi-val">&gt;60%</span><span class="hi-label">Excelente</span></div>
+        </div>
+        <div class="info-box"><p><strong>Open Profit calcula esto automaticamente.</strong> Conoce las tarifas FBA por categoria y tamaño de producto, aplica la tarifa de referencia correcta y muestra el ROI estimado de cada producto. No tienes que hacer ninguna cuenta a mano.</p></div>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(7)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(9)">Siguiente: Conceptos clave &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 10 -->
+    <article class="module" id="module-9">
+      <div class="module-header">
+        <div class="module-tag">Modulo 10</div>
+        <h2>Conceptos clave: ROI, BSR, Buy Box, ASIN y todo lo que necesitas saber</h2>
+        <p class="module-intro">Para entender las metricas de Open Profit y navegar por Amazon Seller Central necesitas conocer el vocabulario especifico del ecosistema Amazon. Aqui lo explicamos todo desde cero.</p>
+      </div>
+      <div class="content-block">
+        <h3>ASIN</h3>
+        <div class="def-box"><div class="def-box-title">Definicion</div><p><strong>ASIN (Amazon Standard Identification Number):</strong> codigo de 10 caracteres que Amazon asigna a cada producto. Es el DNI del producto. Lo ves en la URL: amazon.es/dp/B08N5WRWNW</p></div>
+        <h3>BSR</h3>
+        <div class="def-box"><div class="def-box-title">Definicion</div><p><strong>BSR (Best Seller Rank):</strong> posicion del producto en el ranking de ventas de su categoria. BSR 1 = el mas vendido. Un BSR bajo indica alta demanda. Open Profit te muestra el BSR de cada producto para que sepas cuanto se vende.</p></div>
+        <div class="highlight-row">
+          <div class="highlight-item"><span class="hi-val">1&ndash;1.000</span><span class="hi-label">Muy demandado</span></div>
+          <div class="highlight-item"><span class="hi-val">1k&ndash;20k</span><span class="hi-label">Buena demanda</span></div>
+          <div class="highlight-item"><span class="hi-val">20k&ndash;100k</span><span class="hi-label">Demanda moderada</span></div>
+          <div class="highlight-item"><span class="hi-val">&gt;100k</span><span class="hi-label">Venta lenta</span></div>
+        </div>
+        <h3>Buy Box</h3>
+        <div class="def-box"><div class="def-box-title">Definicion</div><p><strong>Buy Box:</strong> el boton "Añadir al carrito" de Amazon. El 85% de las ventas pasan por el. Amazon lo asigna al vendedor con mejor precio, mejor metodo de envio (FBA gana ventaja) y mejores metricas de vendedor.</p></div>
+        <h3>Keepa</h3>
+        <p>Keepa es una herramienta externa gratuita (extension de navegador) que muestra el historial de precios de cualquier producto en Amazon. Antes de comprar stock, verifica en Keepa que el precio lleva al menos 30 dias estable y no es una punta puntual causada por falta de stock de Amazon.</p>
+        <div class="warn-box"><p><strong>Regla de oro:</strong> nunca compres un lote sin verificar el historial de precios en Keepa. Un precio alto que lleva 3 dias puede desaparecer en cuanto Amazon reponga su stock propio.</p></div>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(8)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(10)">Siguiente: Primera operacion &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 11 -->
+    <article class="module" id="module-10">
+      <div class="module-header">
+        <div class="module-tag">Modulo 11</div>
+        <h2>Tu primera operacion de principio a fin: guia paso a paso</h2>
+        <p class="module-intro">Este modulo te lleva de la mano por cada paso de tu primera operacion real: desde encontrar el producto hasta cobrar el dinero en tu cuenta bancaria.</p>
+      </div>
+      <div class="content-block">
+        <h3>Los 6 pasos de tu primera operacion</h3>
+        <ul class="step-list">
+          <li><span class="step-num">1</span><div class="step-body"><strong>Crea tu cuenta en Amazon Seller Central</strong><span>Registrate en sellercentral.amazon.es. Necesitas DNI, cuenta bancaria y telefono verificable. La cuenta profesional (39 EUR/mes) es recomendable si vas a vender mas de 40 articulos al mes.</span></div></li>
+          <li><span class="step-num">2</span><div class="step-body"><strong>Accede a Open Profit y busca un producto</strong><span>Usa el Buscador con filtros: ROI minimo 30%, precio de compra maximo 40 EUR, BSR maximo 50.000. Elige un producto pequeño, ligero, sin restricciones de marca y con mas de 10 reseñas.</span></div></li>
+          <li><span class="step-num">3</span><div class="step-body"><strong>Verifica con Keepa y la calculadora de Amazon</strong><span>Comprueba que el precio lleva 30 dias estable en Keepa. Usa la Amazon Revenue Calculator para confirmar las tarifas exactas de ese ASIN.</span></div></li>
+          <li><span class="step-num">4</span><div class="step-body"><strong>Compra el stock (3&ndash;10 unidades)</strong><span>Para la primera operacion no compres mas de 10 unidades. Es una prueba. Verifica primero que no hay restricciones en Seller Central buscando el ASIN en "Añadir un producto".</span></div></li>
+          <li><span class="step-num">5</span><div class="step-body"><strong>Prepara y envia a Amazon FBA</strong><span>Etiqueta cada unidad con el FNSKU (lo generas en Seller Central), crea el envio en "Gestionar inventario FBA" y envia el lote al almacen de Amazon.</span></div></li>
+          <li><span class="step-num">6</span><div class="step-body"><strong>Espera las ventas y cobra</strong><span>En 1&ndash;5 dias laborables el stock esta disponible. Amazon te paga cada 14 dias directamente a tu cuenta bancaria. Monitoriza en Seller Central.</span></div></li>
+        </ul>
+        <div class="cta-banner">
+          <h3>Listo para empezar</h3>
+          <p>Accede a Open Profit y encuentra hoy mismo tu primer producto rentable.</p>
+          <a href="precios.html">Ver planes disponibles</a>
+        </div>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(9)">&larr; Anterior</button>
+        <button class="module-nav-btn primary" onclick="showModule(11)">Siguiente: Escalar &rarr;</button>
+      </div>
+    </article>
+
+    <!-- MODULE 12 -->
+    <article class="module" id="module-11">
+      <div class="module-header">
+        <div class="module-tag">Modulo 12</div>
+        <h2>Como escalar de 0 a 5.000 EUR al mes: el camino de crecimiento</h2>
+        <p class="module-intro">Una vez que has completado tus primeras operaciones con exito, la siguiente pregunta es como ganar mas. Este modulo explica las estrategias de escalado que usan los vendedores que convierten el arbitrage en su negocio principal.</p>
+      </div>
+      <div class="content-block">
+        <h3>Fase 1: Primeros pasos (0&ndash;3 meses)</h3>
+        <div class="highlight-row">
+          <div class="highlight-item"><span class="hi-val">300&ndash;500 EUR</span><span class="hi-label">Capital inicial</span></div>
+          <div class="highlight-item"><span class="hi-val">3&ndash;5</span><span class="hi-label">Productos distintos</span></div>
+          <div class="highlight-item"><span class="hi-val">5&ndash;10</span><span class="hi-label">Unidades por producto</span></div>
+          <div class="highlight-item"><span class="hi-val">+30%</span><span class="hi-label">ROI minimo</span></div>
+        </div>
+        <h3>Fase 2: Crecimiento con reinversion (3&ndash;9 meses)</h3>
+        <p>La clave del escalado es reinvertir los beneficios en mas stock. Con 400 EUR/mes de beneficio reinvertidos, en 6 meses puedes operar con 1.200 EUR de capital y generar 1.500 EUR mensuales.</p>
+        <div class="card-grid">
+          <div class="card"><h4>Ampliar a 10&ndash;20 productos</h4><p>Mas productos significa mas diversificacion y mas ventas simultaneas. Usa Open Profit constantemente para identificar nuevas oportunidades.</p></div>
+          <div class="card"><h4>Usar un prep center</h4><p>Externalizar la preparacion del stock libera tiempo para buscar mas productos y gestionar mas operaciones.</p></div>
+          <div class="card"><h4>Negociar con proveedores</h4><p>Si compras frecuentemente al mismo proveedor, negocia envio gratuito o descuentos por volumen.</p></div>
+          <div class="card"><h4>Monitorizar con la Contabilidad</h4><p>Usa Mi Contabilidad de Open Profit para saber exactamente cuanto ganas, que productos tienen mejor margen real y donde concentrar el capital.</p></div>
+        </div>
+        <h3>Fase 3: Profesionalizacion (+9 meses)</h3>
+        <div class="card-grid">
+          <div class="card"><h4>Amazon Pan-European FBA</h4><p>Con una cuenta de vendedor europeo puedes vender en UK, Francia, Alemania, Italia y mas sin inventario separado por pais.</p></div>
+          <div class="card"><h4>Repricers automaticos</h4><p>Ajustan tus precios en tiempo real para maximizar la probabilidad de ganar la Buy Box sin sacrificar margen.</p></div>
+          <div class="card"><h4>Lineas de credito</h4><p>Bancos y fintech especializadas en ecommerce ofrecen credito basado en el historial de ventas de Amazon para escalar el stock.</p></div>
+          <div class="card"><h4>Equipo</h4><p>Con ingresos estables, muchos vendedores contratan ayuda para la logistica y liberan tiempo para la estrategia y busqueda de productos.</p></div>
+        </div>
+        <div class="cta-banner">
+          <h3>El conocimiento ya es tuyo. Ahora viene la accion.</h3>
+          <p>Has completado el curso. El siguiente paso es acceder a Open Profit y encontrar tu primer producto rentable. El mercado tiene oportunidades todos los dias.</p>
+          <a href="precios.html">Comenzar con Open Profit ahora</a>
+        </div>
+      </div>
+      <div class="module-nav">
+        <button class="module-nav-btn" onclick="showModule(10)">&larr; Anterior</button>
+        <a href="precios.html" class="module-nav-btn primary">Ver planes de acceso &rarr;</a>
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('nav-scrolled', window.scrollY > 20); });
+  const burger = document.getElementById('nav-burger');
+  const links  = document.getElementById('nav-links');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  const modules   = document.querySelectorAll('.module');
+  const sideItems = document.querySelectorAll('.sidebar-item');
+  const totalMod  = modules.length;
+  function showModule(idx) {
+    modules.forEach((m, i)  => m.classList.toggle('active', i === idx));
+    sideItems.forEach((s, i) => s.classList.toggle('active', i === idx));
+    document.getElementById('progressBar').style.width = ((idx + 1) / totalMod * 100) + '%';
+    document.querySelector('.curso-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+<script>
+function toggleNavDD(){var w=document.getElementById('dd-tools');if(w)w.classList.toggle('open');}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.nav-dropdown')){var w=document.getElementById('dd-tools');if(w)w.classList.remove('open');}});
+</script>
+</body>
+</html>

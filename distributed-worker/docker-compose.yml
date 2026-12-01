@@ -1,0 +1,98 @@
+services:
+  open_profit_worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    env_file:
+      - .env
+    environment:
+      SERVER_URL: ${SERVER_URL:-http://host.docker.internal:8000}
+      KS_DISCOVER_MANUAL_CAPTURE: ${KS_DISCOVER_MANUAL_CAPTURE:-1}
+      KS_DISCOVER_MANUAL_WAIT_SECONDS: ${KS_DISCOVER_MANUAL_WAIT_SECONDS:-3600}
+      KS_DISCOVER_CDP_HOST: ${KS_DISCOVER_CDP_HOST:-host.docker.internal}
+      KS_WORKER_XVFB: ${KS_WORKER_XVFB:-0}
+      KS_WORKER_HEARTBEAT_SEC: ${KS_WORKER_HEARTBEAT_SEC:-5}
+      KS_PYTHON_DEPS_TARGET: /app/worker_pypackages
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/static_scraping_plans.json:/app/app/static_scraping_plans.json
+      - ./logs:/app/logs
+      - ./spool:/app/spool
+      - worker_pypackages:/app/worker_pypackages
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+  worker_cleanup:
+    image: alpine:3.20
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/logs
+      - ./spool:/spool
+    command: >
+      sh -c "
+        set -eu;
+        echo '[worker_cleanup] started';
+        while true; do
+          RET_MIN=$$(( $${KS_WORKER_LOG_RETENTION_DAYS:-7} * 24 * 60 ));
+          SPOOL_RET_MIN=$$(( $${KS_WORKER_SPOOL_RETENTION_DAYS:-14} * 24 * 60 ));
+          MAX_B=$$(( $${KS_WORKER_MAX_LOG_MB:-200} * 1024 * 1024 ));
+          KEEP_B=$$(( $${KS_WORKER_KEEP_LOG_MB:-50} * 1024 * 1024 ));
+
+          echo '[worker_cleanup] pruning old logs ...';
+          find /logs -type f -name '*.log' -mmin +$$RET_MIN -delete || true;
+          find /logs -type f -name '*.txt' -mmin +$$RET_MIN -delete || true;
+
+          echo '[worker_cleanup] pruning spool temp files ...';
+          find /spool -type f -name '*.tmp' -mmin +$$SPOOL_RET_MIN -delete || true;
+          find /spool -type f -name '*.old' -mmin +$$SPOOL_RET_MIN -delete || true;
+          find /spool -type f -name '*.bak' -mmin +$$SPOOL_RET_MIN -delete || true;
+          find /spool -type f -name '*.partial' -mmin +$$SPOOL_RET_MIN -delete || true;
+          find /spool -type f -name '*.log' -mmin +$$SPOOL_RET_MIN -delete || true;
+
+          for f in /logs/*.log /logs/discover/*.log; do
+            [ -f "$$f" ] || continue;
+            CUR_B=$$(wc -c "$$f" 2>/dev/null | awk '{print $$1}');
+            if [ "$${CUR_B:-0}" -gt "$$MAX_B" ]; then
+              tail -c $$KEEP_B "$$f" > "$$f.tmp" || true;
+              mv "$$f.tmp" "$$f" || true;
+            fi;
+          done;
+
+          echo '[worker_cleanup] sleeping...';
+          sleep $${KS_WORKER_CLEANUP_INTERVAL_SEC:-21600};
+        done
+      "
+    restart: unless-stopped
+
+  worker_docker_cleanup:
+    image: docker:27-cli
+    env_file:
+      - .env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: >
+      sh -c "
+        set -eu;
+        echo '[worker_docker_cleanup] started';
+        while true; do
+          UNTIL_H=$${KS_WORKER_DOCKER_CLEANUP_UNTIL_HOURS:-168};
+          echo '[worker_docker_cleanup] pruning build cache ...';
+          docker builder prune -af --filter \"until=$$UNTIL_Hh\" || true;
+          docker container prune -f --filter \"until=$$UNTIL_Hh\" || true;
+          docker network prune -f --filter \"until=$$UNTIL_Hh\" || true;
+          docker image prune -f --filter \"until=$$UNTIL_Hh\" || true;
+          echo '[worker_docker_cleanup] sleeping...';
+          sleep $${KS_WORKER_DOCKER_CLEANUP_INTERVAL_SEC:-86400};
+        done
+      "
+    restart: unless-stopped
+
+volumes:
+  worker_pypackages:
+

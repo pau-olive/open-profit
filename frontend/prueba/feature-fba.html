@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Análisis FBA Amazon — Rentabilidad y Margen por Producto | Open Profit</title>
+  <meta name="description" content="Cada producto rentable que encuentra el scraper incluye su análisis FBA completo: tarifa de fulfillment, margen neto, ROI y precio de proveedor. Decide qué comprar con datos reales.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/feature-fba.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/feature-fba.html">
+  <meta property="og:title" content="Análisis FBA Amazon — Rentabilidad y Margen por Producto | Open Profit">
+  <meta property="og:description" content="Cada producto rentable que encuentra el scraper incluye su análisis FBA completo: tarifa de fulfillment, margen neto, ROI y precio de proveedor. Decide qué comprar con datos reales.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Análisis FBA Amazon — Rentabilidad y Margen por Producto | Open Profit">
+  <meta name="twitter:description" content="Cada producto rentable que encuentra el scraper incluye su análisis FBA completo: tarifa de fulfillment, margen neto, ROI y precio de proveedor. Decide qué comprar con datos reales.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+  :root { --g: #1a7043; --gd: #0d3d22; --gl: #6ee7b7; }
+  * { box-sizing: border-box; }
+  body { background: #f0f7f3; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  .feat-hero { background: linear-gradient(135deg, #0a2070 0%, #1a3dab 50%, #2563eb 100%); padding: 130px 6% 80px; position: relative; overflow: hidden; }
+  .feat-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(147,197,253,.1) 0%, transparent 70%); pointer-events: none; }
+  .feat-hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .feat-hero-text h1 { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -.05em; color: #fff; line-height: 1.1; margin-bottom: .8rem; }
+  .feat-hero-text h1 em { color: #93c5fd; font-style: normal; }
+  .feat-hero-text p { color: rgba(255,255,255,.75); font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .feat-pill { display: inline-flex; align-items: center; gap: .35rem; background: rgba(147,197,253,.18); border: 1px solid rgba(147,197,253,.4); border-radius: 999px; padding: .22rem .8rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: #bfdbfe; margin-bottom: .9rem; }
+  .feat-cta { display: inline-flex; align-items: center; gap: .5rem; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-weight: 700; font-size: .95rem; padding: .75rem 1.6rem; border-radius: 50px; text-decoration: none; box-shadow: 0 4px 18px rgba(37,99,235,.4); transition: transform .2s, box-shadow .2s; font-family: 'Outfit', sans-serif; }
+  .feat-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,.55); }
+
+  .fba-mockup { background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.5); overflow: hidden; animation: float-up 5s ease-in-out infinite; }
+  @keyframes float-up { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .fba-m-hdr { background: linear-gradient(135deg, #1d4ed8, #1e40af); padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+  .fba-m-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .fba-m-dot:nth-child(1){background:#ff5f57} .fba-m-dot:nth-child(2){background:#febc2e} .fba-m-dot:nth-child(3){background:#28c840}
+  .fba-m-title { color: rgba(255,255,255,.8); font-size: 10px; font-weight: 700; font-family: 'DM Sans', sans-serif; margin-left: 6px; }
+  .fba-m-body { padding: 10px 12px; background: #f8fafb; }
+  .fba-m-summary { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 7px 10px; display: flex; gap: 14px; margin-bottom: 8px; font-size: 10px; font-family: 'DM Sans', sans-serif; }
+  .fba-m-sum { }
+  .fba-m-sum-lbl { color: #64748b; }
+  .fba-m-sum-val { font-weight: 800; color: #1e40af; font-family: 'Outfit', sans-serif; font-size: 13px; }
+  .fba-row { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 7px 9px; display: flex; align-items: center; gap: 7px; margin-bottom: 4px; font-family: 'DM Sans', sans-serif; animation: ri .35s ease both; }
+  .fba-row:nth-child(2){animation-delay:.1s} .fba-row:nth-child(3){animation-delay:.2s}
+  @keyframes ri{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .fba-r-img { width: 30px; height: 30px; background: #eff6ff; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .fba-r-info { flex: 1; min-width: 0; }
+  .fba-r-name { font-size: 9.5px; font-weight: 600; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fba-r-sub { font-size: 8.5px; color: #94a3b8; }
+  .fba-badge { background: #1e40af; color: #fff; font-size: 8px; font-weight: 700; padding: 2px 5px; border-radius: 4px; }
+  .fba-r-m { display: flex; gap: 5px; }
+  .fba-r-mv { font-size: 10px; font-weight: 800; color: #15803d; font-family: 'Outfit', sans-serif; }
+  .fba-r-ml { font-size: 8px; color: #94a3b8; text-transform: uppercase; }
+  .fba-status { font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 99px; }
+  .fba-s-ok { background: #dcfce7; color: #15803d; }
+  .fba-s-warn { background: #fef9c3; color: #b45309; }
+
+  .feat-content { max-width: 1200px; margin: 0 auto; padding: 5rem 6%; }
+  .feat-section { margin-bottom: 5rem; }
+  .feat-section-tag { display: inline-flex; align-items: center; gap: .35rem; background: #dbeafe; border-radius: 8px; padding: .28rem .75rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1e40af; margin-bottom: .7rem; }
+  .feat-section-title { font-family: 'Outfit', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -.04em; color: #0a1f12; margin-bottom: .8rem; line-height: 1.1; }
+  .feat-section-lead { font-size: 1rem; color: #374151; line-height: 1.75; max-width: 680px; margin-bottom: 2rem; }
+
+  .fba-flow { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+  .fba-step { background: #fff; border: 1px solid rgba(37,99,235,.1); border-radius: 16px; padding: 1.3rem 1.5rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: border-color .2s, transform .2s; opacity: 1; transform: none; }
+  .fba-step.visible { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease, border-color .2s; }
+  .fba-step:hover { border-color: rgba(37,99,235,.35); transform: translateX(4px); }
+  .fba-step-num { min-width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(37,99,235,.35); }
+  .fba-step h4 { font-weight: 700; font-size: .95rem; color: #111; margin: 0 0 .3rem; }
+  .fba-step p { font-size: .85rem; color: #6b7280; line-height: 1.6; margin: 0; }
+
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+  .feature-card { background: #fff; border: 1px solid rgba(37,99,235,.08); border-radius: 16px; padding: 1.3rem; transition: transform .2s, box-shadow .2s; opacity: 1; transform: none; }
+  .feature-card.visible { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease, box-shadow .2s; }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(37,99,235,.12); }
+  .feature-card-icon { font-size: 1.8rem; margin-bottom: .6rem; }
+  .feature-card-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: .95rem; color: #0a1f12; margin-bottom: .35rem; }
+  .feature-card-desc { font-size: .82rem; color: #6b7280; line-height: 1.6; }
+
+  .reveal { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+  .reveal.active { opacity: 1; transform: none; }
+
+  @media(max-width:900px){.feat-hero-inner{grid-template-columns:1fr}.fba-mockup{display:none}}
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Análisis FBA Amazon","item":"https://open-profit.com/feature-fba.html"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="landing.html" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>
+    Open Profit
+  </a>
+    <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link nav-link-active">Inicio</a>
+    <a href="precios.html" class="nav-link">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link">Curso</a>
+    <a href="extension.html" class="nav-link">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">FBA &amp; FBM — Rentabilidad</a>
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel →</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="feat-hero">
+  <div class="feat-hero-inner">
+    <div class="feat-hero-text">
+      <div class="feat-pill">Fulfillment by Amazon</div>
+      <h1>Tu lista<br><em>FBA inteligente</em></h1>
+      <p>Gestiona todos tus productos enviados a Amazon FBA en un solo panel. Monitoriza precios, verifica rentabilidad en tiempo real y actúa antes de que los competidores erosionen tu margen.</p>
+      <a href="fba.html" class="feat-cta">Abrir Lista FBA →</a>
+    </div>
+    <div>
+      <div class="fba-mockup">
+        <div class="fba-m-hdr">
+          <div class="fba-m-dot"></div><div class="fba-m-dot"></div><div class="fba-m-dot"></div>
+          <span class="fba-m-title">Lista FBA — Open Profit</span>
+        </div>
+        <div class="fba-m-body">
+          <div class="fba-m-summary">
+            <div class="fba-m-sum"><div class="fba-m-sum-lbl">Productos</div><div class="fba-m-sum-val">47</div></div>
+            <div class="fba-m-sum"><div class="fba-m-sum-lbl">ROI medio</div><div class="fba-m-sum-val" style="color:#15803d">38%</div></div>
+            <div class="fba-m-sum"><div class="fba-m-sum-lbl">Profit/mes est.</div><div class="fba-m-sum-val" style="color:#15803d">2.840€</div></div>
+            <div class="fba-m-sum"><div class="fba-m-sum-lbl">Alertas</div><div class="fba-m-sum-val" style="color:#dc2626">3</div></div>
+          </div>
+          <div class="fba-row">
+            <div class="fba-r-img">🎮</div>
+            <div class="fba-r-info">
+              <div class="fba-r-name">Catan 5ª Edición</div>
+              <div class="fba-r-sub">B07XKCZQ4Y · 12 uds en stock</div>
+            </div>
+            <span class="fba-badge">Prime</span>
+            <div class="fba-r-m">
+              <div><div class="fba-r-mv">67%</div><div class="fba-r-ml">ROI</div></div>
+            </div>
+            <span class="fba-status fba-s-ok">OK</span>
+          </div>
+          <div class="fba-row">
+            <div class="fba-r-img">🍳</div>
+            <div class="fba-r-info">
+              <div class="fba-r-name">Tefal Ingenio 28cm</div>
+              <div class="fba-r-sub">B08N5X7PWK · 8 uds en stock</div>
+            </div>
+            <span class="fba-badge">Prime</span>
+            <div class="fba-r-m">
+              <div><div class="fba-r-mv" style="color:#f59e0b">24%</div><div class="fba-r-ml">ROI</div></div>
+            </div>
+            <span class="fba-status fba-s-warn">Revisar</span>
+          </div>
+          <div class="fba-row">
+            <div class="fba-r-img">🔋</div>
+            <div class="fba-r-info">
+              <div class="fba-r-name">Pack pilas Duracell x20</div>
+              <div class="fba-r-sub">B01LXYVMUG · 50 uds en stock</div>
+            </div>
+            <span class="fba-badge">Prime</span>
+            <div class="fba-r-m">
+              <div><div class="fba-r-mv">89%</div><div class="fba-r-ml">ROI</div></div>
+            </div>
+            <span class="fba-status fba-s-ok">OK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="feat-content">
+
+  <section class="feat-section reveal">
+    <div class="feat-section-tag">Flujo FBA</div>
+    <h2 class="feat-section-title">Tu proceso FBA optimizado, paso a paso</h2>
+    <p class="feat-section-lead">Open Profit te acompaña en cada fase del ciclo FBA: desde que añades un producto hasta que vendes la última unidad.</p>
+    <div class="fba-flow">
+      <div class="fba-step">
+        <div class="fba-step-num">1</div>
+        <div>
+          <h4>Añadir desde el Buscador</h4>
+          <p>En el Buscador de productos pulsa "FBA" en cualquier oportunidad rentable. Se guarda automáticamente en tu Lista FBA con todos los datos de coste y margen.</p>
+        </div>
+      </div>
+      <div class="fba-step">
+        <div class="fba-step-num">2</div>
+        <div>
+          <h4>Comprar y preparar el stock</h4>
+          <p>Registra las unidades que has comprado, el precio real de compra y genera las etiquetas FNSKU. Calcula automáticamente el coste total de cada envío a Amazon.</p>
+        </div>
+      </div>
+      <div class="fba-step">
+        <div class="fba-step-num">3</div>
+        <div>
+          <h4>Monitorización continua</h4>
+          <p>Open Profit verifica el precio de Amazon cada día. Si un competidor baja el precio significativamente, recibes una alerta para que puedas actuar antes de perder ventas.</p>
+        </div>
+      </div>
+      <div class="fba-step">
+        <div class="fba-step-num">4</div>
+        <div>
+          <h4>Análisis de rentabilidad real</h4>
+          <p>Cuando vendes, registra el ingreso en Mi Contabilidad. Open Profit calcula el beneficio real comparando con el coste de compra original para cada lote.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <div class="feat-section-tag">Funciones FBA</div>
+    <h2 class="feat-section-title">Herramientas específicas para FBA</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🏷️</div>
+        <div class="feature-card-title">Calculadora FBA precisa</div>
+        <div class="feature-card-desc">Calcula tarifas FBA reales (fulfillment + almacenamiento) según el peso y dimensiones exactas de tu producto.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔔</div>
+        <div class="feature-card-title">Alertas de precio</div>
+        <div class="feature-card-desc">Notificaciones cuando el precio de Amazon cae por debajo de tu umbral de rentabilidad mínimo.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <div class="feature-card-title">Panel de métricas</div>
+        <div class="feature-card-desc">Vista global de ROI medio, profit total estimado, alertas activas e inventario en riesgo de almacenamiento largo plazo.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🌍</div>
+        <div class="feature-card-title">Ventas en Europa</div>
+        <div class="feature-card-desc">Ve en qué mercados europeos está vendiendo tu producto y a qué precio, directamente integrado en la tarjeta.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📦</div>
+        <div class="feature-card-title">Control de stock</div>
+        <div class="feature-card-desc">Registra cuántas unidades tienes en almacén Amazon y cuántas en camino. Evita quedarte sin stock o con exceso.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔍</div>
+        <div class="feature-card-title">Verificador bajo demanda</div>
+        <div class="feature-card-desc">Pulsa "Analizar" para obtener el precio actual de Amazon, número de vendedores activos y estado de la Buy Box en ese instante.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <div class="feat-section-tag">La herramienta real</div>
+    <h2 class="feat-section-title">Tu Lista FBA en acción</h2>
+    <p class="feat-section-lead">Captura real de la Lista FBA: todos tus productos con ROI, precio actual de Amazon y alertas activas en una sola vista.</p>
+    <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15);border:1px solid rgba(37,99,235,.12);">
+      <img src="screenshots/scr_fba_real.png" alt="Lista FBA Open Profit — captura real" style="width:100%;display:block;">
+    </div>
+  </section>
+
+  <section class="feat-section reveal" style="text-align:center;background:linear-gradient(135deg,#0a2070,#2563eb);border-radius:20px;padding:3rem 2rem;">
+    <h2 style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;color:#fff;margin-bottom:.8rem;">Gestiona tu FBA como un profesional</h2>
+    <p style="color:rgba(255,255,255,.75);max-width:500px;margin:0 auto 1.5rem;">Panel completo para no perder ninguna oportunidad ni ningún margen en tu inventario FBA.</p>
+    <a href="fba.html" class="feat-cta">Abrir Lista FBA →</a>
+  </section>
+
+</div>
+
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-text">
+      <span class="section-tag">Contacto</span>
+      <h2>¿Tienes alguna pregunta?</h2>
+      <p>Escríbenos y te respondemos lo antes posible.</p>
+      <div class="contact-info">
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div>
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+      <div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="cName" placeholder="Tu nombre" required></div></div>
+      <div class="form-row two-col">
+        <div class="form-group"><label>Correo electrónico</label><input type="email" id="cEmail" placeholder="correo@ejemplo.com" required></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="cPhone" placeholder="Tu teléfono"></div>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea id="cMsg" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div>
+      <button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      <div id="cStatus" class="contact-status hidden"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer" style="margin-top:0">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-logo"><span class="op-logo-pill" style="width:28px;height:28px;border-radius:7px"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Producto</div>
+      <a href="index.html" class="footer-link">Buscador</a>
+      <a href="feature-rentabilidad.html" class="footer-link">FBA &amp; FBM</a>
+      
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-legal"><span>© 2024 Open Profit</span></div></div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40));
+const burger = document.getElementById('nav-burger');
+const links = document.getElementById('nav-links');
+burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); });
+const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('active');io.unobserve(x.target);} }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+const io2 = new IntersectionObserver(e => e.forEach((x,i) => { if(x.isIntersecting){setTimeout(()=>x.target.classList.add('visible'),i*80);io2.unobserve(x.target);} }), {threshold:.1});
+document.querySelectorAll('.fba-step,.feature-card').forEach(c => io2.observe(c));
+</script>
+<script>
+function toggleNavDD(){var w=document.getElementById('dd-tools');if(w)w.classList.toggle('open');}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.nav-dropdown')){var w=document.getElementById('dd-tools');if(w)w.classList.remove('open');}});
+</script>
+<script>
+async function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'),st=document.getElementById('cStatus');
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,phone:document.getElementById('cPhone').value,message:document.getElementById('cMsg').value})});
+    if(r.ok){st.className='contact-status success';st.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  }catch{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+</script>
+</body>
+</html>

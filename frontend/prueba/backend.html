@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend - Open Profit</title>
+<link rel="icon" type="image/png" href="assets/logo-op.png">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:8px;--sh:0 1px 4px rgba(21,101,192,.10),0 2px 12px rgba(21,101,192,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.68rem;font-weight:700;padding:.12rem .5rem;text-transform:uppercase;letter-spacing:.05em}
+.ks-nav-tabs{display:flex;gap:.35rem;margin-left:.5rem;flex-wrap:wrap;flex:1}
+.ks-tab{color:rgba(255,255,255,.85);text-decoration:none;padding:.3rem .6rem;border-radius:999px;font-weight:600;font-size:.82rem;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);transition:background .15s}
+.ks-tab:hover{background:rgba(255,255,255,.16)}
+.settings-btn{color:rgba(255,255,255,.8);margin-left:auto;padding:.3rem;border-radius:6px;display:flex;align-items:center;text-decoration:none}
+.gear-icon{width:20px;height:20px}
+.tabs-sticky{position:sticky;top:46px;z-index:150;background:#fff;border-bottom:1px solid var(--bd);box-shadow:0 2px 6px rgba(21,101,192,.08);overflow-x:auto;scrollbar-width:none}
+.tabs-sticky::-webkit-scrollbar{display:none}
+.tabs-nav{display:flex;padding:.28rem .6rem;min-width:max-content;gap:.2rem}
+.tab-btn{background:none;border:none;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:600;color:var(--tm);padding:.4rem .75rem;border-radius:6px;transition:all .12s;white-space:nowrap}
+.tab-btn:hover{background:var(--pt);color:var(--p)}
+.tab-btn.active{background:var(--p);color:#fff}
+.main-content{flex:1;padding:1rem .75rem 2rem;max-width:1500px;margin:0 auto;width:100%}
+.tab-content{display:none;animation:fadeIn .15s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.ks-card,.metric-card,.advanced-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--sh)}
+.ks-card h2,.ks-card h3{color:var(--p);margin-bottom:.6rem}
+.advanced-card h3{color:var(--p);margin-bottom:.7rem;font-size:.93rem}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.65rem;margin-bottom:.9rem}
+.metric-card{padding:.9rem;margin-bottom:0}
+.metric-header{font-size:.78rem;font-weight:700;color:var(--p);margin-bottom:.55rem}
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:.22rem 0;font-size:.8rem}
+.metric-row.total{border-top:1px solid var(--bd);margin-top:.3rem;padding-top:.4rem;font-weight:700}
+.metric-row.last-hit{color:var(--s);font-size:.76rem}
+.highlight-card{border-color:var(--pl);background:linear-gradient(135deg,#fff 80%,var(--pt))}
+.connection-status{display:flex;align-items:center;gap:.55rem;padding:.45rem .75rem;background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:.7rem;font-size:.8rem}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#9ca3af;flex-shrink:0}
+.status-dot.connected{background:var(--s);box-shadow:0 0 6px var(--s);animation:pulse 2s infinite}
+.status-dot.disconnected{background:var(--d)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.last-update{margin-left:auto;color:var(--tm);font-size:.74rem}
+.progress-bar{position:relative;background:#e2e8f0;border-radius:999px;height:8px;flex:1;overflow:hidden;min-width:70px}
+.progress-fill{height:100%;background:var(--p);border-radius:999px;transition:width .4s ease}
+.progress-fill.warn{background:var(--w)}
+.progress-fill.crit{background:var(--d)}
+.progress-text{position:absolute;right:3px;top:50%;transform:translateY(-50%);font-size:.58rem;font-weight:700;color:#fff;pointer-events:none}
+.scrapers-control{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1.1rem;margin-bottom:.9rem}
+.scrapers-control h3{color:var(--p);margin-bottom:.35rem;font-size:.9rem}
+.control-info{font-size:.8rem;color:var(--tm);margin-bottom:.5rem}
+.control-section{margin-bottom:.8rem}
+.control-section label{font-size:.8rem;font-weight:600;display:block;margin-bottom:.35rem}
+.scraper-controls{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.control-hint{font-size:.72rem;color:var(--tm);display:block;margin-top:.25rem}
+.btn{display:inline-flex;align-items:center;gap:.3rem;padding:.38rem .85rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f1f5f9}
+.btn-primary{background:var(--p);color:#fff;border-color:var(--p)}
+.btn-primary:hover{background:var(--pd)}
+.btn-success{background:#15803d;color:#fff;border-color:#15803d}
+.btn-success:hover{background:#166534}
+.btn-danger{background:var(--d);color:#fff;border-color:var(--d)}
+.btn-danger:hover{background:#b91c1c}
+.btn-warning{background:var(--w);color:#fff;border-color:var(--w)}
+.btn-nav{background:#f1f5f9;color:var(--tx);border-color:var(--bd)}
+.btn-nav:hover{background:#e2e8f0}
+.btn-sm{padding:.22rem .55rem;font-size:.72rem}
+.ks-input,.ks-select{width:100%;padding:.42rem .6rem;border:1px solid var(--bd);border-radius:6px;font-family:inherit;font-size:.8rem;color:var(--tx);background:#fff;transition:border-color .15s}
+.ks-input:focus,.ks-select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(25,118,210,.12)}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=time],input[type=datetime-local],input[type=range],select,textarea{font-family:inherit}
+.ks-form-row{margin-bottom:.7rem}
+.ks-form-row>label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.28rem}
+.ks-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}
+.ks-muted{font-size:.78rem;color:var(--tm);margin-bottom:.45rem;display:block}
+.ks-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.ks-kv{font-size:.8rem;margin-top:.35rem}
+.ks-kv .ks-k{font-weight:600;color:var(--tm)}
+.ks-status{font-size:.8rem;margin-top:.45rem;padding:.3rem .6rem;border-radius:6px}
+.ks-status:empty{display:none}
+.ks-status-ok{background:#dcfce7;color:#166534}
+.ks-status-err{background:#fee2e2;color:#b91c1c}
+.ks-table-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+.ks-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.ks-table th{background:#f8fafc;padding:.5rem .7rem;text-align:left;font-weight:700;color:var(--tm);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--bd);white-space:nowrap}
+.ks-table td{padding:.45rem .7rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.ks-table tr:last-child td{border-bottom:none}
+.ks-table tr:hover td{background:#f8fafc}
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.68rem;font-weight:700}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-red{background:#fee2e2;color:#b91c1c}
+.badge-yellow{background:#fef3c7;color:#92400e}
+.badge-blue{background:var(--pt);color:var(--p)}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.ks-plan-badge{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.68rem;font-weight:700}
+.ks-plan-starter{background:#f1f5f9;color:#475569}
+.ks-plan-essential{background:#dbeafe;color:#1d4ed8}
+.ks-plan-pro{background:#ede9fe;color:#6d28d9}
+.ks-plan-enterprise{background:#fef3c7;color:#92400e}
+.ks-filter-bar{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem}
+.ks-logs-toolbar{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.7rem .9rem;margin-bottom:.7rem;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.ks-logs-group{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.ks-logs-label{font-size:.7rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
+.ks-logs-chips{display:flex;gap:.25rem;flex-wrap:wrap}
+.ks-chip{background:#f1f5f9;border:1px solid var(--bd);border-radius:999px;padding:.2rem .6rem;font-size:.72rem;font-weight:600;color:var(--tm);cursor:pointer;transition:all .12s;font-family:inherit}
+.ks-chip:hover{background:var(--pt);color:var(--p)}
+.ks-chip.active{background:var(--p);color:#fff;border-color:var(--p)}
+.ks-logs-dates{display:flex;gap:.35rem}
+.ks-logs-dates input{width:165px;padding:.38rem .55rem;border:1px solid var(--bd);border-radius:6px;font-size:.78rem}
+.ks-logs-actions{display:flex;align-items:center;gap:.45rem;margin-left:auto}
+.ks-logs-status{font-size:.72rem;color:var(--tm)}
+.ks-logs-list{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.65rem;min-height:200px;max-height:550px;overflow-y:auto}
+.ks-logs-output{background:#1e293b;color:#e2e8f0;border-radius:var(--r);padding:.9rem;font-size:.74rem;line-height:1.6;max-height:550px;overflow-y:auto;white-space:pre-wrap}
+.ks-log-item{padding:.38rem .45rem;border-bottom:1px solid #f1f5f9;font-size:.76rem;display:flex;gap:.55rem;align-items:baseline}
+.ks-log-time{color:var(--tm);font-size:.7rem;flex-shrink:0}
+.ks-log-cat{font-size:.68rem;font-weight:700;flex-shrink:0;padding:.08rem .35rem;border-radius:4px}
+.ks-log-msg{flex:1}
+.toggle{display:flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.8rem}
+.toggle input{display:none}
+.toggle-ui{width:32px;height:17px;background:#cbd5e1;border-radius:999px;position:relative;transition:background .2s;flex-shrink:0}
+.toggle-ui::after{content:'';position:absolute;width:13px;height:13px;background:#fff;border-radius:50%;top:2px;left:2px;transition:transform .2s}
+.toggle input:checked+.toggle-ui{background:var(--p)}
+.toggle input:checked+.toggle-ui::after{transform:translateX(15px)}
+.advanced-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.9rem;flex-wrap:wrap;gap:.45rem}
+.advanced-header h2{color:var(--p)}
+.advanced-subtitle{font-size:.78rem;color:var(--tm)}
+.advanced-actions{display:flex;gap:.35rem}
+.advanced-grid{display:grid;grid-template-columns:170px 1fr;gap:.9rem}
+.advanced-nav{display:flex;flex-direction:column;gap:.2rem}
+.advanced-nav-btn{background:none;border:none;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:600;color:var(--tm);padding:.38rem .65rem;border-radius:6px;text-align:left;transition:all .12s}
+.advanced-nav-btn:hover{background:var(--pt);color:var(--p)}
+.advanced-nav-btn.active{background:var(--p);color:#fff}
+.advanced-card[style*="display:none"]{display:none}
+.advanced-row{margin-bottom:.85rem}
+.advanced-row>label:first-child{display:block;font-size:.8rem;font-weight:600;margin-bottom:.3rem}
+.advanced-control{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.advanced-hint{font-size:.72rem;color:var(--tm);display:block;margin-top:.22rem;width:100%}
+.inline-hint{font-size:.72rem;color:var(--tm)}
+.value-pill{background:#f1f5f9;border-radius:999px;padding:.15rem .5rem;font-size:.72rem;font-weight:600;white-space:nowrap}
+.advanced-split{display:flex;gap:.65rem;flex-wrap:wrap}
+.advanced-mini{min-width:110px}
+.mini-label{font-size:.72rem;font-weight:600;color:var(--tm);margin-bottom:.22rem}
+.mini-value{font-size:.7rem;color:var(--tm);margin-top:.18rem}
+input[type=range]{width:100%;accent-color:var(--p)}
+.prov-tabs{display:flex;gap:.35rem;margin-bottom:.9rem;flex-wrap:wrap}
+.prov-tab{background:#f1f5f9;border:1px solid var(--bd);border-radius:6px;padding:.32rem .7rem;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--tm);font-family:inherit;transition:all .12s}
+.prov-tab--active,.prov-tab:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.prov-section{margin-bottom:1.1rem}
+.prov-section-header{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.75rem}
+.prov-section-icon{font-size:1.15rem;flex-shrink:0;margin-top:.08rem}
+.prov-section-title{font-size:.87rem;font-weight:700;margin-bottom:.12rem}
+.prov-section-desc{font-size:.76rem;color:var(--tm)}
+.prov-field{margin-bottom:.6rem}
+.prov-field label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.26rem}
+.prov-input{width:100%;padding:.4rem .6rem;border:1px solid var(--bd);border-radius:6px;font-family:inherit;font-size:.8rem}
+.prov-input--code{font-family:Consolas,monospace;font-size:.78rem}
+.prov-input:focus{outline:none;border-color:var(--p)}
+.prov-hint{font-size:.72rem;color:var(--tm);display:block;margin-top:.22rem}
+.prov-badge{background:#e0e7ef;color:#475569;border-radius:4px;font-size:.66rem;padding:.08rem .35rem;font-weight:700}
+.prov-fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.prov-fields-grid--3{grid-template-columns:1fr 1fr 1fr}
+.prov-subgroup{margin-bottom:.9rem}
+.prov-subgroup-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tm);margin-bottom:.45rem;padding-bottom:.22rem;border-bottom:1px solid var(--bd)}
+.prov-actions{display:flex;gap:.45rem;margin-top:.9rem}
+.execution-status{background:var(--pt);border:1px solid var(--pl);border-radius:6px;padding:.6rem .85rem}
+.execution-status.hidden{display:none}
+.status-message{font-size:.8rem;color:var(--p)}
+.history-section{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1.1rem}
+.history-section h3{color:var(--p);font-size:.9rem;margin-bottom:.55rem}
+.history-info p{font-size:.8rem;margin-bottom:.28rem}
+.ks-monitor-metrics-box{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.7rem .9rem;margin-bottom:.7rem}
+.ks-monitor-device-box{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem;padding-bottom:.6rem;border-bottom:1px solid var(--bd)}
+.ks-monitor-device-label{font-size:.78rem;font-weight:700;color:var(--tm)}
+.ks-monitor-device-select{width:auto;min-width:110px;padding:.28rem .5rem;font-size:.78rem}
+.ks-monitor-device-actions{display:flex;gap:.28rem}
+.ks-icon-btn{background:none;border:1px solid var(--bd);border-radius:6px;padding:.22rem .38rem;cursor:pointer;display:flex;align-items:center;font-size:.82rem}
+.ks-icon-btn:hover{background:var(--pt)}
+.ks-icon-btn-danger:hover{background:#fee2e2;color:var(--d)}
+.ks-icon{width:13px;height:13px}
+.ks-monitor-inline-field-right{display:flex;align-items:center;gap:.38rem;margin-left:auto}
+.ks-monitor-inline-select{width:auto;min-width:90px;padding:.28rem .5rem;font-size:.78rem}
+/* URL MONITOR */
+.url-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.6rem;margin-bottom:.9rem}
+.url-stat-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem;text-align:center}
+.url-stat-card .stat-val{font-size:1.55rem;font-weight:800;color:var(--p)}
+.url-stat-card .stat-lbl{font-size:.72rem;color:var(--tm);margin-top:.18rem}
+.worker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;margin-top:.7rem}
+.worker-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem;position:relative;overflow:hidden}
+.worker-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.worker-card.active::before{background:var(--s)}
+.worker-card.idle::before{background:var(--w)}
+.worker-card.error::before{background:var(--d)}
+.worker-id{font-size:.7rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.04em}
+.worker-url{font-size:.73rem;color:var(--p);margin:.22rem 0;word-break:break-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.worker-meta{display:flex;gap:.6rem;font-size:.71rem;color:var(--tm);flex-wrap:wrap}
+/* RESOURCES */
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem;margin-bottom:.9rem}
+.resource-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.resource-card-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tm);margin-bottom:.35rem}
+.resource-card-value{font-size:2rem;font-weight:800;color:var(--p);line-height:1}
+.resource-card-sub{font-size:.73rem;color:var(--tm);margin-top:.2rem}
+.ring-container{position:relative;width:64px;height:64px;margin:0 auto .4rem}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#e2e8f0;stroke-width:6}
+.ring-fill{fill:none;stroke:var(--p);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-fill.warn{stroke:var(--w)}
+.ring-fill.crit{stroke:var(--d)}
+.ring-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.78rem;font-weight:800;color:var(--p)}
+/* CEO */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.7rem;margin-bottom:1.1rem}
+.kpi-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem}
+.kpi-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tm)}
+.kpi-value{font-size:1.85rem;font-weight:800;color:var(--p);line-height:1.1;margin:.28rem 0 .18rem}
+.kpi-trend{font-size:.73rem;font-weight:600}
+.kpi-trend.up{color:var(--s)}
+.kpi-trend.down{color:var(--d)}
+.funnel-section,.traffic-section{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1.1rem;margin-bottom:.9rem}
+.funnel-section h3,.traffic-section h3{color:var(--p);margin-bottom:.8rem;font-size:.9rem}
+.funnel-step{margin-bottom:.6rem;display:flex;align-items:center;gap:.7rem}
+.funnel-step-label{font-size:.78rem;font-weight:600;width:125px;flex-shrink:0}
+.funnel-bar-wrap{flex:1;background:#e2e8f0;border-radius:999px;height:22px;position:relative;overflow:hidden}
+.funnel-bar{height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.funnel-bar-text{font-size:.7rem;font-weight:700;color:#fff}
+.funnel-step-pct{width:48px;text-align:right;font-size:.78rem;font-weight:700;color:var(--tm);flex-shrink:0}
+.funnel-step-count{width:58px;text-align:right;font-size:.78rem;color:var(--tm);flex-shrink:0}
+.traffic-item{display:flex;align-items:center;gap:.55rem;margin-bottom:.5rem}
+.traffic-label{font-size:.78rem;width:125px;flex-shrink:0}
+.traffic-bar-wrap{flex:1;background:#e2e8f0;border-radius:999px;height:10px}
+.traffic-bar{height:100%;border-radius:999px;background:var(--p);transition:width .6s ease}
+.traffic-pct{width:38px;text-align:right;font-size:.76rem;font-weight:700;color:var(--tm)}
+.range-btns{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem}
+.range-btn{background:#f1f5f9;border:1px solid var(--bd);border-radius:6px;padding:.3rem .65rem;font-size:.76rem;font-weight:600;cursor:pointer;color:var(--tm);font-family:inherit;transition:all .12s}
+.range-btn.active,.range-btn:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.conv-timeline{display:flex;flex-direction:column;gap:.4rem}
+.conv-item{display:flex;gap:.7rem;align-items:center;padding:.42rem .6rem;background:#f8fafc;border-radius:6px;font-size:.76rem}
+.conv-time{color:var(--tm);font-size:.7rem;flex-shrink:0;width:125px}
+.conv-user{font-weight:600;flex:1}
+.waitlist-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.9rem}
+.wl-stat{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem;text-align:center}
+.wl-stat .val{font-size:1.75rem;font-weight:800;color:var(--p)}
+.wl-stat .lbl{font-size:.72rem;color:var(--tm);margin-top:.18rem}
+.footer{background:var(--pd);color:rgba(255,255,255,.75);padding:.6rem 1.2rem;display:flex;align-items:center;justify-content:space-between;font-size:.76rem;margin-top:auto}
+.footer-brand{font-weight:800;color:#fff}
+.hidden{display:none!important}
+.url-truncated{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:120px;display:inline-block;vertical-align:middle}
+.inline-extend-form{background:#f0f4f8;border-radius:6px;padding:.55rem .75rem;margin-top:.35rem;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.prov-field--highlight{background:var(--pt);padding:.5rem;border-radius:6px;border-left:3px solid var(--p)}
+.section-divider{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);padding:.45rem 0 .25rem;border-bottom:1px solid var(--bd);margin-bottom:.7rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9rem}
+@media(max-width:750px){.advanced-grid,.ks-grid-2,.two-col,.three-col,.prov-fields-grid,.prov-fields-grid--3,.waitlist-stats{grid-template-columns:1fr}.advanced-nav{flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Backend</span>
+  <nav class="ks-nav-tabs">
+    <a class="ks-tab" href="index.html">Buscador</a>
+    <a class="ks-tab" href="fba.html">FBA</a>
+    <a class="ks-tab" href="fbm.html">FBM</a>
+    <a class="ks-tab" href="contabilidad.html">Contabilidad</a>
+    <a class="ks-tab" href="guardados.html">Guardados</a>
+    <a class="ks-tab" href="settings.html">Ajustes</a>
+  </nav>
+  <a href="settings.html" class="settings-btn" title="Ajustes">
+    <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </a>
+</header>
+<div class="tabs-sticky">
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="monitor">Monitor</button>
+    <button class="tab-btn" data-tab="urls">URLs</button>
+    <button class="tab-btn" data-tab="users">Usuarios</button>
+    <button class="tab-btn" data-tab="waitlist">⏳ Lista Espera</button>
+    <button class="tab-btn" data-tab="panel">Panel</button>
+    <button class="tab-btn" data-tab="backup">Backup</button>
+    <button class="tab-btn" data-tab="logs">Logs</button>
+    <button class="tab-btn" data-tab="planes">Planes</button>
+    <button class="tab-btn" data-tab="roles">Roles</button>
+    <button class="tab-btn" data-tab="cupones">Cupones</button>
+    <button class="tab-btn" data-tab="recursos">Recursos</button>
+    <button class="tab-btn" data-tab="ceo">CEO</button>
+  </div>
+</div>
+<main class="main-content">
+<!-- ════════ MONITOR ════════ -->
+<div id="monitor-tab" class="tab-content active">
+  <div class="connection-status">
+    <span id="status-indicator" class="status-dot"></span>
+    <span id="status-text">Conectando...</span>
+    <span id="last-update" class="last-update"></span>
+  </div>
+  <div class="ks-monitor-metrics-box">
+    <div class="ks-monitor-device-box">
+      <div class="ks-monitor-device-label">Dispositivo:</div>
+      <select id="ks-monitor-device" class="ks-input ks-monitor-device-select"></select>
+      <div class="ks-monitor-device-actions">
+        <button id="ks-monitor-device-add" class="ks-icon-btn" type="button" title="Añadir dispositivo">
+          <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button id="ks-monitor-device-rename" class="ks-icon-btn" type="button" title="Renombrar">✎</button>
+        <button id="ks-monitor-device-del" class="ks-icon-btn ks-icon-btn-danger" type="button" title="Eliminar">
+          <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </button>
+      </div>
+      <div class="ks-monitor-inline-field-right">
+        <div class="ks-monitor-device-label">Modo:</div>
+        <select id="ks-monitor-intensity" class="ks-input ks-monitor-inline-select">
+          <option value="apagado">Apagado</option><option value="manual">Manual</option><option value="ligero">Ligero</option><option value="medio">Medio</option><option value="alto">Alto</option><option value="extremo">Extremo</option>
+        </select>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-header">Scrapers Activos</div><div class="metric-row"><span>Generales:</span><strong id="scrapers-general">0</strong></div><div class="metric-row"><span>Amazon:</span><strong id="scrapers-amazon">0</strong></div><div class="metric-row total"><span>Total:</span><strong id="scrapers-total">0</strong></div></div>
+      <div class="metric-card highlight-card"><div class="metric-header">Productos Rentables</div><div class="metric-row"><span>Total:</span><strong id="products-approved">0</strong></div><div class="metric-row"><span>Últimos 15m:</span><strong id="products-approved-15m">0</strong></div><div class="metric-row"><span>Cada:</span><strong id="time-between-hits">N/A</strong> min</div><div class="metric-row last-hit"><span>Último acierto:</span><strong id="last-hit-time">N/A</strong></div></div>
+      <div class="metric-card"><div class="metric-header">Tasa de Éxito</div><div class="metric-row"><span>Comparación:</span><strong id="success-comparison">0</strong>%</div><div class="metric-row"><span>Aprobación:</span><strong id="success-approval">0</strong>%</div><div class="metric-row"><span>Scraping:</span><strong id="success-scraping">0</strong>%</div></div>
+      <div class="metric-card"><div class="metric-header">Progreso URLs</div><div class="metric-row"><span>Progreso:</span><strong id="urls-progress">0/0</strong></div><div class="metric-row"><span>Vueltas:</span><strong id="urls-vueltas">0</strong></div><div class="metric-row"><span>Última URL:</span><span id="urls-last-text" class="url-truncated" title="">-</span></div><div class="metric-row"><span>Estado:</span><strong id="urls-last-status">-</strong></div></div>
+      <div class="metric-card"><div class="metric-header">Velocidad</div><div class="metric-row"><span>Actividad:</span><strong id="speed-scraping">0</strong> /min</div><div class="metric-row"><span>Comparaciones (15m):</span><strong id="comparisons-15m">0</strong></div><div class="metric-row"><span>Rentables:</span><strong id="rentables-15m">0</strong> en 15m</div></div>
+      <div class="metric-card"><div class="metric-header">CPU y RAM</div><div class="metric-row"><span>CPU:</span><div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width:0%"></div><span class="progress-text" id="cpu-percent">0%</span></div></div><div class="metric-row"><span>RAM:</span><div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width:0%"></div><span class="progress-text" id="ram-percent">0%</span></div></div></div>
+      <div class="metric-card"><div class="metric-header">Productos</div><div class="metric-row"><span>Scrapeados:</span><strong id="products-scraped">0</strong></div><div class="metric-row"><span>Comparados:</span><strong id="products-compared">0</strong></div><div class="metric-row"><span>Eliminados:</span><strong id="products-failed" style="color:var(--d)">0</strong></div></div>
+    </div>
+  </div>
+  <div class="scrapers-control">
+    <h3>Control de Scrapers</h3>
+    <p class="control-info">Ejecutar o detener scrapers según la carga actual del sistema</p>
+    <p class="control-info">Eliminados total: <strong id="deleted-count">0</strong></p>
+    <div class="control-section">
+      <label>Scrapers Generales configurados (objetivo):</label>
+      <div class="scraper-controls">
+        <input type="number" id="scraper-count" min="1" max="500" value="1" style="width:75px;padding:.38rem .5rem;border:1px solid var(--bd);border-radius:6px">
+        <button id="start-scrapers-btn" class="btn btn-success" onclick="executeScrapers()">Añadir a TODOS</button>
+        <button id="stop-scrapers-btn" class="btn btn-danger" onclick="stopScrapers()">⏹️ Detener TODOS</button>
+      </div>
+      <small class="control-hint">Este número es la configuración objetivo. Los activos reales se muestran arriba.</small>
+    </div>
+    <div class="control-section">
+      <label>Comparadores Amazon configurados (objetivo):</label>
+      <div class="scraper-controls">
+        <input type="number" id="amazon-scraper-count" min="1" max="500" value="1" style="width:75px;padding:.38rem .5rem;border:1px solid var(--bd);border-radius:6px">
+        <button id="start-amazon-btn" class="btn btn-success" onclick="executeAmazonScrapers()">Añadir a TODOS</button>
+        <button id="stop-amazon-btn" class="btn btn-danger" onclick="stopAmazonScrapers()">⏹️ Detener TODOS</button>
+      </div>
+      <small class="control-hint">Los comparadores pesan más que los generales.</small>
+    </div>
+    <div id="execution-status" class="execution-status hidden"><div class="status-message" id="status-message"></div></div>
+  </div>
+
+  <!-- ════ Worker Local por Proveedor ════ -->
+  <div class="scrapers-control" id="ks-worker-local-config">
+    <h3>Worker Local — Scrapers por Proveedor</h3>
+    <p class="control-info">Cada proveedor activo tiene sus propios scrapers exclusivos. Cambia los valores y pulsa Guardar; el worker aplicará la configuración en el siguiente ciclo.</p>
+
+    <!-- Tabla de estado por proveedor -->
+    <div id="ks-wlc-providers" style="display:grid;gap:.5rem;margin-bottom:.9rem">
+      <div style="color:var(--tm);font-size:.8rem">Cargando proveedores…</div>
+    </div>
+
+    <!-- Controles globales -->
+    <div class="control-section" style="display:flex;align-items:center;gap:.9rem;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:.45rem">
+        <label style="font-size:.83rem;white-space:nowrap">Scrapers por proveedor:</label>
+        <input type="number" id="ks-wlc-per-prov" min="1" max="10" value="3" style="width:55px;padding:.35rem .45rem;border:1px solid var(--bd);border-radius:6px">
+      </div>
+      <div style="display:flex;align-items:center;gap:.45rem">
+        <label style="font-size:.83rem;white-space:nowrap">Comparadores Amazon por proveedor:</label>
+        <input type="number" id="ks-wlc-amazon-per-prov" min="1" max="5" value="1" style="width:55px;padding:.35rem .45rem;border:1px solid var(--bd);border-radius:6px">
+      </div>
+      <button class="btn btn-success" onclick="ksWlcSave()">Guardar</button>
+      <button class="btn btn-nav" onclick="ksWlcLoad()">↻ Recargar</button>
+      <span id="ks-wlc-status-badge" style="font-size:.79rem;padding:.2rem .55rem;border-radius:20px;background:var(--bg2)">—</span>
+      <span id="ks-wlc-msg" style="font-size:.8rem"></span>
+    </div>
+
+    <!-- Orden de scraping y región -->
+    <div class="control-section" style="display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-top:.65rem">
+      <div style="display:flex;align-items:center;gap:.45rem">
+        <label style="font-size:.83rem;white-space:nowrap" title="manual = url_order fijo definido arriba; demand = el algoritmo de demanda decide el orden automáticamente">Orden:</label>
+        <select id="ks-wlc-url-order-mode" style="padding:.32rem .5rem;border:1px solid var(--bd);border-radius:6px;font-size:.83rem" onchange="ksWlcSaveOrderMode(this.value)">
+          <option value="manual">Manual</option>
+          <option value="demand">Automático (demanda)</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:.45rem">
+        <label style="font-size:.83rem;white-space:nowrap" title="Este worker solo scrapeará proveedores de esta región. Deja vacío para sin filtro.">Región:</label>
+        <input type="text" id="ks-wlc-region" placeholder="es / pt / se…" maxlength="10"
+          style="width:80px;padding:.32rem .5rem;border:1px solid var(--bd);border-radius:6px;font-size:.83rem;text-transform:lowercase"
+          onblur="ksWlcSaveRegion(this.value)"
+          onkeydown="if(event.key==='Enter'){this.blur();}">
+        <button type="button" style="padding:.28rem .5rem;font-size:.78rem;border:1px solid var(--bd);border-radius:5px;cursor:pointer;background:var(--bg2)"
+          onclick="ksWlcSaveRegion(document.getElementById('ks-wlc-region').value)">✓</button>
+        <span style="font-size:.75rem;color:var(--tm)" id="ks-wlc-region-hint"></span>
+      </div>
+      <span id="ks-wlc-order-msg" style="font-size:.79rem"></span>
+    </div>
+
+    <!-- Botón activar/desactivar -->
+    <div style="margin-top:.75rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
+      <button class="btn btn-success" id="ks-wlc-btn-on" onclick="ksWlcSetMode('both')">▶ Activar Worker</button>
+      <button class="btn btn-danger"  id="ks-wlc-btn-off" onclick="ksWlcSetMode('off')">⏹ Detener Worker</button>
+      <span style="font-size:.78rem;color:var(--tm)">Modo actual: <strong id="ks-wlc-mode-label">—</strong></span>
+    </div>
+  </div>
+
+  <div class="history-section">
+    <h3>Histórico de Aciertos</h3>
+    <div class="history-info">
+      <p>Últimos 24 horas: <strong id="daily-approved">0</strong> productos aprobados</p>
+      <p>Promedio: <strong id="hourly-average">0</strong> productos/hora</p>
+    </div>
+  </div>
+</div>
+<!-- ════════ URLs ════════ -->
+<div id="urls-tab" class="tab-content">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;flex-wrap:wrap;gap:.45rem">
+    <h2 style="color:var(--p);font-size:1.05rem">Monitorización de URLs</h2>
+    <div style="display:flex;align-items:center;gap:.55rem">
+      <label class="toggle"><input type="checkbox" id="url-autorefresh" checked><span class="toggle-ui"></span><span style="font-size:.78rem">Auto-refresco (5s)</span></label>
+      <button class="btn btn-nav btn-sm" onclick="loadUrlStats()">↻ Actualizar</button>
+    </div>
+  </div>
+  <div class="url-stats-grid" id="url-summary-cards">
+    <div class="url-stat-card"><div class="stat-val" id="url-total">—</div><div class="stat-lbl">Total URLs</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-completed-today">—</div><div class="stat-lbl">Completadas hoy</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-workers-active">—</div><div class="stat-lbl">Workers activos</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-vueltas">—</div><div class="stat-lbl">Vueltas completadas</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-min-global">—</div><div class="stat-lbl">URLs/min global</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-errors-global">—</div><div class="stat-lbl">Errores globales</div></div>
+  </div>
+  <div class="ks-card">
+    <h3 style="color:var(--p);margin-bottom:.7rem">Por proveedor</h3>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Proveedor</th><th>Total URLs</th><th>Procesadas</th><th>Pendientes</th><th>Errores</th><th style="min-width:130px">Progreso</th><th>Workers</th><th>T. medio/URL</th><th>URLs/min</th><th>Última URL</th></tr></thead>
+        <tbody id="url-providers-tbody"><tr><td colspan="10" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="ks-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem"><h3 style="color:var(--p)">Workers en tiempo real</h3><span id="url-workers-count" style="font-size:.75rem;color:var(--tm)"></span></div>
+    <div class="worker-grid" id="url-workers-grid"><div style="color:var(--tm);font-size:.8rem">Sin datos de workers</div></div>
+  </div>
+  <div class="ks-card" id="url-errors-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem;flex-wrap:wrap;gap:.4rem">
+      <h3 style="color:var(--d)">Errores por web</h3>
+      <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
+        <select id="url-errors-domain" class="ks-input" style="padding:4px 8px;font-size:.8rem">
+          <option value="">Todos los dominios</option>
+        </select>
+        <button class="btn btn-sm btn-nav" onclick="loadUrlErrors()">↻ Ver errores</button>
+      </div>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table" style="font-size:.78rem">
+        <thead><tr><th>Dominio</th><th>URL</th><th>Error</th><th>Fecha</th></tr></thead>
+        <tbody id="url-errors-tbody"><tr><td colspan="4" class="ks-muted">Pulsa "Ver errores" para cargar</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- ════════ USUARIOS ════════ -->
+<div id="users-tab" class="tab-content">
+  <div id="ks-users-root"></div>
+  <div class="ks-card" style="margin-top:.9rem">
+    <h3 style="color:var(--p);margin-bottom:.8rem">Gestión avanzada de usuarios</h3>
+    <div class="ks-filter-bar">
+      <input id="adv-users-search" class="ks-input" type="text" placeholder="Buscar usuario..." style="flex:1;min-width:160px" oninput="advUsersFilter()">
+      <select id="adv-users-status" class="ks-select" style="min-width:120px" onchange="advUsersFilter()">
+        <option value="">Todos los estados</option>
+        <option value="active">Activo</option>
+        <option value="blocked">Bloqueado</option>
+        <option value="trial">Trial</option>
+        <option value="expired">Expirado</option>
+      </select>
+      <button class="btn btn-nav btn-sm" onclick="loadAdvUsers()">↻ Recargar</button>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Usuario</th><th>Email</th><th>Plan</th><th>Estado</th><th>Expira</th><th>Último login</th><th>Acciones</th></tr></thead>
+        <tbody id="adv-users-tbody"><tr><td colspan="7" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+    <div id="adv-users-status" class="ks-status"></div>
+  </div>
+</div>
+<!-- ════════ LISTA DE ESPERA ════════ -->
+<div id="waitlist-tab" class="tab-content">
+  <h2 style="color:var(--p);margin-bottom:.8rem">⏳ Lista de Espera</h2>
+  <div class="waitlist-stats">
+    <div class="wl-stat"><div class="val" id="wl-total">—</div><div class="lbl">Total en espera</div></div>
+    <div class="wl-stat"><div class="val" id="wl-week">—</div><div class="lbl">Esta semana</div></div>
+    <div class="wl-stat"><div class="val" id="wl-invited">—</div><div class="lbl">Invitados</div></div>
+  </div>
+  <div class="ks-card">
+    <div class="ks-filter-bar">
+      <input id="wl-search" class="ks-input" type="text" placeholder="Buscar nombre o email..." style="flex:1;min-width:160px" oninput="wlFilter()">
+      <select id="wl-status-filter" class="ks-select" style="min-width:130px" onchange="wlFilter()">
+        <option value="">Todos</option><option value="pendiente">Pendiente</option><option value="invitado">Invitado</option>
+      </select>
+      <button class="btn btn-nav btn-sm" onclick="loadWaitlist()">↻ Recargar</button>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Fecha registro</th><th>Notas</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="wl-tbody"><tr><td colspan="7" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+    <div id="wl-status" class="ks-status"></div>
+  </div>
+</div>
+<!-- ════════ PANEL/AJUSTES ════════ -->
+<div id="panel-tab" class="tab-content">
+  <div id="ks-advanced-settings" class="advanced-settings">
+    <div class="advanced-header">
+      <div><h2>Panel Ajustable</h2><p class="advanced-subtitle">Ajustes del monitor y controles (se guardan en este navegador)</p></div>
+      <div class="advanced-actions">
+        <button class="btn" id="ks-btn-export">Exportar</button>
+        <button class="btn" id="ks-btn-import">Importar</button>
+        <button class="btn btn-danger" id="ks-btn-reset">Reset</button>
+      </div>
+    </div>
+    <div class="advanced-grid">
+      <nav class="advanced-nav">
+        <button class="advanced-nav-btn active" data-section="monitoring">Monitorización</button>
+        <button class="advanced-nav-btn" data-section="review">Revisión</button>
+        <button class="advanced-nav-btn" data-section="controls">Controles</button>
+        <button class="advanced-nav-btn" data-section="ia">IA</button>
+        <button class="advanced-nav-btn" data-section="ui">Interfaz</button>
+        <button class="advanced-nav-btn" data-section="links">Links</button>
+        <button class="advanced-nav-btn" data-section="providers">Proveedores</button>
+        <button class="advanced-nav-btn" data-section="billing">Facturación</button>
+        <button class="advanced-nav-btn" data-section="debug">Debug</button>
+      </nav>
+      <section class="advanced-content">
+        <div class="advanced-card" data-section="monitoring">
+          <h3>Monitorización</h3>
+          <div class="advanced-row"><label for="ks-refresh-sec">Intervalo de refresco</label><div class="advanced-control"><input id="ks-refresh-sec" type="range" min="1" max="30" step="1" value="5"><span class="value-pill"><span id="ks-refresh-sec-val">5</span>s</span></div><small class="advanced-hint">Afecta a la pestaña Monitor.</small></div>
+          <div class="advanced-row"><label class="toggle"><input id="ks-auto-refresh" type="checkbox" checked><span class="toggle-ui"></span><span>Auto refresco al abrir Monitor</span></label></div>
+          <div class="advanced-row">
+            <label>Alertas CPU/RAM (colores)</label>
+            <div class="advanced-split">
+              <div class="advanced-mini"><div class="mini-label">CPU warning</div><input id="ks-cpu-warn" type="range" min="50" max="95" step="1" value="75"><div class="mini-value"><span id="ks-cpu-warn-val">75</span>%</div></div>
+              <div class="advanced-mini"><div class="mini-label">CPU crítico</div><input id="ks-cpu-crit" type="range" min="60" max="99" step="1" value="90"><div class="mini-value"><span id="ks-cpu-crit-val">90</span>%</div></div>
+              <div class="advanced-mini"><div class="mini-label">RAM warning</div><input id="ks-ram-warn" type="range" min="50" max="95" step="1" value="75"><div class="mini-value"><span id="ks-ram-warn-val">75</span>%</div></div>
+              <div class="advanced-mini"><div class="mini-label">RAM crítico</div><input id="ks-ram-crit" type="range" min="60" max="99" step="1" value="90"><div class="mini-value"><span id="ks-ram-crit-val">90</span>%</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="advanced-card" data-section="review" style="display:none">
+          <h3>Revisión</h3>
+          <div class="advanced-row"><label for="ks-review-time">Hora de revisión</label><div class="advanced-control"><input id="ks-review-time" type="time" value="05:30"></div><small class="advanced-hint">A esta hora se lanza una verificación automática diaria.</small></div>
+          <div class="advanced-row"><label>Progreso</label><div class="advanced-control"><span class="inline-hint">0</span><div class="progress-bar"><div id="ks-review-progress-fill" class="progress-fill" style="width:0%"></div><div id="ks-review-progress-text" class="progress-text">0%</div></div><span class="inline-hint">100</span></div></div>
+        </div>
+        <div class="advanced-card" data-section="controls" style="display:none">
+          <h3>Controles</h3>
+          <div class="advanced-row"><label for="ks-default-general">Scrapers generales: valor por defecto</label><div class="advanced-control"><input id="ks-default-general" type="number" min="1" max="10" value="1" style="width:80px"><small class="inline-hint">Se aplica al input del Monitor</small></div></div>
+          <div class="advanced-row"><label for="ks-default-amazon">Scrapers Amazon: valor por defecto</label><div class="advanced-control"><input id="ks-default-amazon" type="number" min="1" max="5" value="1" style="width:80px"><small class="inline-hint">Se aplica al input del Monitor</small></div></div>
+        </div>
+        <div class="advanced-card" data-section="ia" style="display:none">
+          <h3>IA</h3>
+          <div class="advanced-row"><label for="ks-ia-level">Nivel de exigencia</label><div class="advanced-control"><select id="ks-ia-level"><option value="1">1 - Muy Fácil</option><option value="2">2 - Fácil</option><option value="3">3 - Normal</option><option value="4">4 - Estricto</option><option value="5">5 - Muy Estricto</option></select><span class="value-pill">umbral: <span id="ks-ia-umbral">-</span></span></div><small class="advanced-hint">Se guarda en el backend (afecta a todos los scrapers).</small></div>
+          <div class="advanced-row"><label for="ks-prefiltro-level">Prefiltro (antes de IA)</label><div class="advanced-control"><select id="ks-prefiltro-level"><option value="1">1 - Muy permisivo</option><option value="2">2 - Permisivo</option><option value="3">3 - Normal</option><option value="4">4 - Estricto</option><option value="5">5 - Muy estricto</option></select><span class="value-pill">umbral: <span id="ks-prefiltro-umbral">-</span></span></div></div>
+          <div class="advanced-row"><label>Métricas (15m)</label><div class="advanced-control"><span class="value-pill">Intentadas: <span id="ks-ia-attempted-15m">-</span></span><span class="value-pill">Guardadas: <span id="ks-ia-saved-15m">-</span></span><span class="value-pill">Rentables: <span id="ks-ia-rentables-15m">-</span></span></div></div>
+          <div class="advanced-row"><label>Estado</label><div class="advanced-control"><span id="ks-ia-status" class="inline-hint">Cargando...</span></div></div>
+        </div>
+        <div class="advanced-card" data-section="ui" style="display:none">
+          <h3>Interfaz</h3>
+          <div class="advanced-row"><label class="toggle"><input id="ks-compact" type="checkbox"><span class="toggle-ui"></span><span>Modo compacto</span></label></div>
+          <div class="advanced-row"><label class="toggle"><input id="ks-show-toasts" type="checkbox" checked><span class="toggle-ui"></span><span>Mostrar avisos (toasts)</span></label></div>
+        </div>
+        <div class="advanced-card" data-section="links" style="display:none">
+          <h3>Crear Links</h3>
+          <div class="prov-tabs">
+            <button class="prov-tab prov-tab--active" id="ks-tab-usar-proveedor" onclick="ksShowTab('usar-proveedor')">Usar Proveedor Existente</button>
+            <button class="prov-tab" id="ks-tab-crear-proveedor" onclick="ksShowTab('crear-proveedor')">Crear Nuevo Proveedor</button>
+            <button class="prov-tab" id="ks-tab-descubrir-proveedor" onclick="ksShowTab('descubrir-proveedor')">Importar Descubrimiento</button>
+          </div>
+          <div id="ks-tab-usar-proveedor-content">
+            <div class="advanced-row" style="background:#e3f2fd;padding:10px;border-radius:8px;margin-bottom:12px;border-left:4px solid var(--p)">
+              <label style="color:var(--pd);font-weight:bold">Última URL añadida:</label>
+              <div class="advanced-control"><span id="ks-ultima-url" style="font-family:monospace;font-size:.83em;color:var(--pm);word-break:break-all">Cargando...</span><small id="ks-ultima-url-total" style="display:block;margin-top:4px;color:var(--tm)"></small></div>
+            </div>
+            <div class="advanced-row" style="background:#fff3e0;padding:10px;border-radius:8px;margin-bottom:12px;border-left:4px solid #ff9800">
+              <label style="color:#e65100;font-weight:bold">Eliminar últimas URLs</label>
+              <div class="advanced-control"><input id="ks-links-delete-count" type="number" min="1" max="10000" value="1" style="width:110px;padding:8px"><button class="btn btn-danger" onclick="ksDeleteLastLinks()">Eliminar</button></div>
+            </div>
+            <div class="advanced-row">
+              <label for="ks-links-proveedor">Proveedor:</label>
+              <div class="advanced-control"><select id="ks-links-proveedor" class="ks-input" style="width:100%;padding:8px"><option value="">Selecciona un proveedor...</option></select></div>
+            </div>
+            <div class="advanced-row"><label>URL Base:</label><div class="advanced-control"><input id="ks-links-url" type="text" class="ks-input" placeholder="https://www.ejemplo.es/categoria/..."></div></div>
+            <div class="advanced-row"><label>Número de Páginas:</label><div class="advanced-control"><input id="ks-links-paginas" type="number" min="1" max="100" value="5" class="ks-input" style="width:100px"></div></div>
+            <div class="advanced-row"><label>Descripción:</label><div class="advanced-control"><input id="ks-links-descripcion" type="text" value="Extrae todos los productos" class="ks-input"></div></div>
+            <div class="advanced-row"><button class="btn btn-primary" onclick="ksPreviewLinks()">Ver Preview</button></div>
+            <div id="ks-links-preview" style="display:none">
+              <h4 style="margin:.5rem 0">Preview</h4>
+              <div id="ks-links-preview-list" style="max-height:240px;overflow-y:auto;border:1px solid var(--bd);padding:10px;border-radius:6px;background:#f9f9f9"></div>
+              <small id="ks-links-preview-count" style="color:var(--tm);font-size:.75rem;display:block;margin-top:4px"></small>
+              <div style="margin-top:10px"><button class="btn btn-success" onclick="ksCreateLinks()">Crear y Guardar</button><button class="btn" onclick="ksHidePreview()" style="margin-left:6px">Cancelar</button></div>
+            </div>
+            <div id="ks-links-status" class="execution-status hidden"><div class="status-message" id="ks-links-status-message"></div></div>
+          </div>
+          <div id="ks-tab-crear-proveedor-content" style="display:none">
+            <div class="prov-section">
+              <div class="prov-section-header"><span class="prov-section-icon">🌐</span><div><h4 class="prov-section-title">Identificación</h4><p class="prov-section-desc">Dominio del proveedor a registrar</p></div></div>
+              <div class="prov-field"><label>Dominio</label><input id="ks-crear-proveedor-dominio" type="text" placeholder="ejemplo.es" class="prov-input"><small class="prov-hint">Ej: carrefour.es, fnac.es</small></div>
+              <div class="prov-field"><label>Nombre</label><input id="ks-crear-proveedor-nombre" type="text" placeholder="Ej: Carrefour" class="prov-input"></div>
+              <div class="prov-field"><label>Logo</label><input id="ks-crear-proveedor-logo" type="file" accept="image/png,image/jpeg,image/webp" class="prov-input" style="padding:4px"></div>
+            </div>
+            <div class="prov-section">
+              <div class="prov-section-header"><span class="prov-section-icon">📄</span><div><h4 class="prov-section-title">Paginación</h4></div></div>
+              <div class="prov-fields-grid">
+                <div class="prov-field"><label>Tipo</label><select id="ks-crear-proveedor-paginador" class="prov-input"><option value="offset">Offset (?offset=20&limit=20)</option><option value="path_num">Path Numérico (/page/2)</option><option value="query_param">Query Parameter (?page=2)</option></select></div>
+                <div class="prov-field"><label>Incremento</label><input id="ks-crear-proveedor-incremento" type="number" min="1" value="20" class="prov-input"><small class="prov-hint">Items por página</small></div>
+              </div>
+              <div class="prov-field"><label>Formato del paginador</label><input id="ks-crear-proveedor-formato" type="text" placeholder="?offset={OFFSET}&limit=20" class="prov-input"></div>
+            </div>
+            <div class="prov-section prov-section--selectors">
+              <div class="prov-section-header"><span class="prov-section-icon">🏷️</span><div><h4 class="prov-section-title">Selectores CSS</h4><p class="prov-section-desc">Separados por coma si hay varios</p></div></div>
+              <div class="prov-subgroup"><div class="prov-subgroup-label">Precios</div>
+                <div class="prov-fields-grid">
+                  <div class="prov-field"><label>Precio (listado)</label><input id="ks-crear-proveedor-sel-precio" type="text" placeholder=".product-price" class="prov-input prov-input--code"></div>
+                  <div class="prov-field prov-field--highlight"><label>Precio (ficha) <span class="prov-badge">Verificador</span></label><input id="ks-crear-proveedor-sel-precio-ficha" type="text" placeholder=".buybox__price--current" class="prov-input prov-input--code"></div>
+                </div>
+              </div>
+              <div class="prov-subgroup"><div class="prov-subgroup-label">Datos del producto</div>
+                <div class="prov-fields-grid prov-fields-grid--3">
+                  <div class="prov-field"><label>Nombre</label><input id="ks-crear-proveedor-sel-nombre" type="text" placeholder=".product-title" class="prov-input prov-input--code"></div>
+                  <div class="prov-field"><label>Imagen</label><input id="ks-crear-proveedor-sel-imagen" type="text" placeholder="img.product-image" class="prov-input prov-input--code"></div>
+                  <div class="prov-field"><label>Contenedor</label><input id="ks-crear-proveedor-apartados" type="text" placeholder=".product-card" class="prov-input prov-input--code"></div>
+                </div>
+              </div>
+            </div>
+            <div class="prov-section">
+              <div class="prov-section-header"><span class="prov-section-icon">⚙️</span><div><h4 class="prov-section-title">Script <span class="prov-badge">Opcional</span></h4></div></div>
+              <div class="prov-field"><label>scrape_script</label>
+                <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+                  <button class="btn btn-sm" type="button" onclick="ksProvTplInsert('ks-crear-proveedor-scrape-script','carrefour')">Carrefour</button>
+                  <button class="btn btn-sm" type="button" onclick="ksProvTplInsert('ks-crear-proveedor-scrape-script','generico')">Genérico</button>
+                  <button class="btn btn-sm" type="button" onclick="document.getElementById('ks-crear-proveedor-scrape-script').value=''">Limpiar</button>
+                </div>
+                <textarea id="ks-crear-proveedor-scrape-script" rows="8" class="prov-input" style="font-family:Consolas,monospace;font-size:11px" placeholder="Opcional — vacío = scraper por defecto"></textarea>
+              </div>
+              <div class="prov-field"><label>normalize_json</label>
+                <div style="display:flex;gap:6px;margin-bottom:6px"><button class="btn btn-sm" type="button" onclick="ksProvTplInsert('ks-crear-proveedor-normalize-json','normalize')">Plantilla</button><button class="btn btn-sm" type="button" onclick="document.getElementById('ks-crear-proveedor-normalize-json').value='{}'">Limpiar</button></div>
+                <textarea id="ks-crear-proveedor-normalize-json" rows="5" class="prov-input" style="font-family:Consolas,monospace;font-size:11px">{}</textarea>
+              </div>
+            </div>
+            <div class="prov-actions"><button type="button" class="btn btn-success" onclick="ksCrearNuevoProveedor()">Crear Proveedor</button></div>
+            <div id="ks-crear-proveedor-status" class="execution-status hidden"><div class="status-message" id="ks-crear-proveedor-status-message"></div></div>
+          </div>
+          <div id="ks-tab-descubrir-proveedor-content" style="display:none">
+            <div style="background:#e3f2fd;border-left:4px solid var(--p);padding:14px;border-radius:8px;margin-bottom:14px"><h4 style="color:var(--p);margin:0 0 5px">Importar Descubrimiento</h4><p style="color:var(--tm);font-size:.9em;margin:0">Importa proveedores y URLs desde KingStar Discover (.json)</p></div>
+            <div class="prov-field"><label>Archivo JSON</label><input id="ks-discover-import-file" type="file" accept=".json" class="prov-input" style="padding:8px" onchange="ksPreviewImportFile(this)"></div>
+            <div id="ks-discover-metadata" style="display:none;margin-top:1rem">
+              <div class="prov-field"><label>Nombre Público</label><input id="ks-discover-nombre" type="text" placeholder="Ej: PcComponentes" class="prov-input"></div>
+              <div class="prov-field"><label>Logo</label><input id="ks-discover-logo" type="file" accept="image/png,image/jpeg,image/webp" class="prov-input" style="padding:4px"></div>
+            </div>
+            <div id="ks-discover-import-preview" style="display:none;margin-bottom:14px"></div>
+            <div class="prov-field"><label>Script Python <span class="prov-badge">Opcional</span></label>
+              <div style="display:flex;gap:6px;margin-bottom:6px"><button class="btn btn-sm" type="button" onclick="ksProvTplInsert('ks-discover-scrape-script','python')">Plantilla</button><button class="btn btn-sm" type="button" onclick="document.getElementById('ks-discover-scrape-script').value=''">Limpiar</button></div>
+              <textarea id="ks-discover-scrape-script" rows="10" class="prov-input" style="font-family:Consolas,monospace;font-size:11px" placeholder="# Vacío = scraper por defecto Playwright"></textarea>
+            </div>
+            <div class="prov-field"><label>normalize_json</label>
+              <div style="display:flex;gap:6px;margin-bottom:6px"><button class="btn btn-sm" type="button" onclick="ksProvTplInsert('ks-discover-normalize-json','normalize')">Plantilla</button><button class="btn btn-sm" type="button" onclick="document.getElementById('ks-discover-normalize-json').value='{}'">Limpiar</button></div>
+              <textarea id="ks-discover-normalize-json" rows="5" class="prov-input" style="font-family:Consolas,monospace;font-size:11px">{}</textarea>
+            </div>
+            <div class="prov-actions"><button type="button" class="btn btn-primary" id="ks-discover-import-btn" onclick="ksImportDiscovery()" disabled>Importar</button></div>
+            <div id="ks-discover-status" style="display:none;margin-top:14px;padding:12px;background:#fff;border:1px solid var(--bd);border-radius:8px">
+              <div style="font-weight:bold;margin-bottom:6px" id="ks-discover-status-title">Importando...</div>
+              <div id="ks-discover-status-text" style="color:var(--tm);font-size:.9em"></div>
+              <progress id="ks-discover-progress" style="width:100%;margin-top:6px" value="0" max="100"></progress>
+            </div>
+          </div>
+        </div>
+        <div class="advanced-card" data-section="providers" style="display:none">
+          <h3>Gestión de Proveedores</h3>
+          <div class="advanced-row"><label>Seleccionar Proveedor:</label><div class="advanced-control"><select id="ks-manage-prov-select" class="ks-input" style="width:100%;padding:8px" onchange="ksOnManageProveedorSelect(this)"><option value="">Selecciona...</option></select></div></div>
+          <div id="ks-manage-prov-panel" style="display:none;background:#f9fafb;padding:14px;border-radius:8px;margin-top:12px;border:1px solid var(--bd)">
+            <div class="prov-field"><label style="font-size:.85em;font-weight:600">Nombre Público</label><input id="ks-manage-prov-nombre" type="text" class="prov-input"></div>
+            <div class="prov-field"><label style="font-size:.85em;font-weight:600">Logo</label><input id="ks-manage-prov-logo" type="file" accept="image/png,image/jpeg,image/webp" class="prov-input" style="padding:4px"></div>
+            <button type="button" class="btn btn-primary" onclick="ksGuardarEdicionProveedor()">Guardar</button>
+            <span id="ks-manage-prov-msg" style="margin-left:10px;font-size:.88em;font-weight:500"></span>
+          </div>
+        </div>
+        <div class="advanced-card" data-section="billing" style="display:none">
+          <h3>Datos de Facturación</h3>
+          <p class="ks-muted">Datos fiscales de Open Profit para facturas automáticas.</p>
+          <div class="advanced-row"><label>Nombre / Razón Social</label><div class="advanced-control"><input id="ks-billing-company" class="ks-input" type="text" placeholder="Open Profit S.L."></div></div>
+          <div class="advanced-row"><label>NIF / CIF</label><div class="advanced-control"><input id="ks-billing-nif" class="ks-input" type="text" placeholder="B12345678"></div></div>
+          <div class="advanced-row"><label>Dirección</label><div class="advanced-control"><input id="ks-billing-address" class="ks-input" type="text" placeholder="Calle Principal 1"></div></div>
+          <div class="advanced-row"><label>C.P. y Ciudad</label><div class="advanced-control" style="display:flex;gap:.5rem"><input id="ks-billing-zip" class="ks-input" type="text" placeholder="08001" style="width:30%"><input id="ks-billing-city" class="ks-input" type="text" placeholder="Barcelona" style="width:70%"></div></div>
+          <div class="advanced-row"><label>País</label><div class="advanced-control"><input id="ks-billing-country" class="ks-input" type="text" value="España"></div></div>
+          <div class="advanced-row"><label>Email de Contacto</label><div class="advanced-control"><input id="ks-billing-contact" class="ks-input" type="email" placeholder="contacto@open-profit.com"></div></div>
+        </div>
+        <div class="advanced-card" data-section="debug" style="display:none">
+          <h3>Debug</h3>
+          <div class="advanced-row"><label class="toggle"><input id="ks-debug" type="checkbox" checked><span class="toggle-ui"></span><span>Logs de depuración en consola</span></label></div>
+          <div class="advanced-row"><label>Puertos Docker (host)</label>
+            <div class="advanced-split">
+              <div class="advanced-mini"><div class="mini-label">Backend API</div><input id="ks-docker-backend-port" type="number" min="1" max="65535" value="8000"><div class="mini-value">KS_BACKEND_PORT</div></div>
+              <div class="advanced-mini"><div class="mini-label">Postgres</div><input id="ks-docker-postgres-port" type="number" min="1" max="65535" value="5432"><div class="mini-value">KS_POSTGRES_PORT</div></div>
+              <div class="advanced-mini"><div class="mini-label">pgAdmin</div><input id="ks-docker-pgadmin-port" type="number" min="1" max="65535" value="5050"><div class="mini-value">KS_PGADMIN_PORT</div></div>
+              <div class="advanced-mini"><div class="mini-label">Frontend</div><input id="ks-docker-frontend-port" type="number" min="1" max="65535" value="3000"><div class="mini-value">KS_DOCKER_FRONTEND_PORT</div></div>
+            </div>
+          </div>
+          <div class="advanced-row"><label>Backend URL (solo UI)</label><div class="advanced-control"><input id="ks-backend-url" type="text" class="ks-input" placeholder="http://localhost:8000"></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<!-- ════════ BACKUP ════════ -->
+<div id="backup-tab" class="tab-content">
+  <div class="ks-card">
+    <h2>Backup</h2>
+    <p class="ks-muted">Copia de seguridad de <b>toda</b> la base de datos y ficheros clave del backend.</p>
+    <div class="ks-form-row"><label>Carpeta destino (ruta del servidor)</label><input id="ks-backup-dest" class="ks-input" type="text" placeholder="/app/logs/backups"><small class="ks-muted">Si corre en Docker usa ruta dentro del contenedor.</small></div>
+    <div class="ks-form-row"><label>Programación</label><select id="ks-backup-schedule-mode" class="ks-input"><option value="daily">Diario</option><option value="weekly">Semanal</option></select></div>
+    <div class="ks-form-row" id="ks-backup-weekday-row" style="display:none"><label>Día de la semana</label><select id="ks-backup-weekday" class="ks-input"><option value="0">Lunes</option><option value="1">Martes</option><option value="2">Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option><option value="6">Domingo</option></select></div>
+    <div class="ks-form-row"><label>Hora</label><input id="ks-backup-time" class="ks-input" type="time" value="03:00"></div>
+    <div class="ks-form-row"><label class="toggle"><input id="ks-backup-include-logs" type="checkbox" checked><span class="toggle-ui"></span><span>Incluir logs</span></label></div>
+    <div class="ks-form-row"><label>Permitir descargar backups a</label><select id="ks-backup-allow-role" class="ks-input"><option value="admin">Solo administradores</option><option value="usuario">Usuarios (y admin)</option></select></div>
+    <div class="ks-actions">
+      <button id="ks-backup-save" class="btn" type="button">Guardar programación</button>
+      <button id="ks-backup-run" class="btn btn-primary" type="button">Generar y guardar en servidor</button>
+      <button id="ks-backup-download" class="btn btn-success" type="button">Descargar a este dispositivo</button>
+    </div>
+    <div class="advanced-row" style="margin-top:10px">
+      <label>Progreso</label>
+      <div class="advanced-control"><div class="progress-bar"><div id="ks-op-progress-fill" class="progress-fill" style="width:0%"></div><div id="ks-op-progress-text" class="progress-text">0%</div></div></div>
+      <small id="ks-op-progress-msg" class="advanced-hint">—</small>
+    </div>
+    <div class="ks-kv"><span class="ks-k">Último backup:</span> <span id="ks-backup-last">—</span></div>
+    <div class="ks-kv"><span class="ks-k">Siguiente previsto:</span> <span id="ks-backup-next">—</span></div>
+    <div id="ks-backup-status" class="ks-status"></div>
+  </div>
+  <div class="ks-card">
+    <h2>Restaurar sistema</h2>
+    <p class="ks-muted">Esto reemplaza <b>toda</b> la base de datos. Solo hazlo si sabes lo que haces.</p>
+    <div class="ks-form-row"><label>Ruta en el servidor</label><input id="ks-restore-server-path" class="ks-input" type="text" list="ks-restore-server-files" placeholder="/app/logs/backups/backup.zip"><datalist id="ks-restore-server-files"></datalist></div>
+    <div class="ks-form-row"><label>O subir desde tu PC</label><input id="ks-restore-upload" class="ks-input" type="file" accept=".zip"></div>
+    <div class="ks-actions">
+      <button id="ks-restore-refresh-files" class="btn" type="button">Ver backups del servidor</button>
+      <button id="ks-restore-run" class="btn btn-danger" type="button">Restaurar ahora</button>
+    </div>
+    <div id="ks-restore-status" class="ks-status"></div>
+  </div>
+</div>
+<!-- ════════ LOGS ════════ -->
+<div id="logs-tab" class="tab-content">
+  <div class="ks-logs-toolbar">
+    <div class="ks-logs-group"><div class="ks-logs-label">Vista</div><div id="ks-logs-mode" class="ks-logs-chips"><button class="ks-chip active" type="button" data-mode="simple">Simple</button><button class="ks-chip" type="button" data-mode="pro">Profesional</button></div></div>
+    <div class="ks-logs-group"><div class="ks-logs-label">Categoría</div><div id="ks-logs-cats" class="ks-logs-chips">
+      <button class="ks-chip active" type="button" data-category="todo">Todo</button>
+      <button class="ks-chip" type="button" data-category="navegaciones">Navegaciones</button>
+      <button class="ks-chip" type="button" data-category="comparaciones">Comparaciones</button>
+      <button class="ks-chip" type="button" data-category="revision">Revisión</button>
+      <button class="ks-chip" type="button" data-category="scraper_script">Scraper script</button>
+      <button class="ks-chip" type="button" data-category="eliminados_productos">Eliminados</button>
+      <button class="ks-chip" type="button" data-category="productos_guardados">Guardados</button>
+      <button class="ks-chip" type="button" data-category="productos_fbm">FBM</button>
+      <button class="ks-chip" type="button" data-category="productos_fba">FBA</button>
+      <button class="ks-chip" type="button" data-category="fallos_web">Fallos web</button>
+    </div></div>
+    <div class="ks-logs-group"><div class="ks-logs-label">Últimos</div><div id="ks-logs-limit" class="ks-logs-chips"><button class="ks-chip" type="button" data-limit="50">50</button><button class="ks-chip active" type="button" data-limit="100">100</button><button class="ks-chip" type="button" data-limit="300">300</button></div></div>
+    <div class="ks-logs-group"><div class="ks-logs-label">Fecha</div><div class="ks-logs-dates"><input id="ks-logs-from" class="ks-input" type="datetime-local" step="1"><input id="ks-logs-to" class="ks-input" type="datetime-local" step="1"></div></div>
+    <div class="ks-logs-actions"><button class="btn" id="ks-logs-refresh" type="button">Refrescar</button><div id="ks-logs-status" class="ks-logs-status">—</div></div>
+  </div>
+  <div id="ks-logs-simple" class="ks-logs-list">Selecciona una categoría para ver los logs…</div>
+  <pre id="ks-logs-pro" class="ks-logs-output hidden"></pre>
+</div>
+<!-- ════════ PLANES ════════ -->
+<div id="planes-tab" class="tab-content">
+  <div class="ks-card">
+    <h2>Planes de Suscripción</h2>
+    <h3>Crear usuario de pago</h3>
+    <div class="ks-grid-2">
+      <div class="ks-form-row"><label>Username</label><input id="ks-planes-username" class="ks-input" type="text" placeholder="usuario"></div>
+      <div class="ks-form-row"><label>Email</label><input id="ks-planes-email" class="ks-input" type="email" placeholder="usuario@dominio.com"></div>
+      <div class="ks-form-row"><label>Contraseña inicial</label><input id="ks-planes-pass" class="ks-input" type="password" placeholder="mín. 12"></div>
+      <div class="ks-form-row"><label>Plan</label><select id="ks-planes-plan" class="ks-select"><option value="starter">Starter — €40/mes</option><option value="essential">Essential — €75/mes</option><option value="pro" selected>Pro — €149/mes</option><option value="enterprise">Enterprise — €299/mes</option></select></div>
+      <div class="ks-form-row" style="grid-column:1/-1"><label>Notas de pago</label><input id="ks-planes-notas" class="ks-input" type="text" placeholder="Fecha de pago, referencia…"></div>
+    </div>
+    <div class="ks-actions"><button id="ks-btn-planes-create" class="btn btn-success" type="button">Crear usuario</button></div>
+    <div id="ks-planes-status" class="ks-status"></div>
+  </div>
+  <div class="ks-card">
+    <h3>Usuarios con plan</h3>
+    <div class="ks-filter-bar">
+      <input id="ks-planes-filter-q" class="ks-input" type="text" placeholder="Buscar usuario…" style="flex:1;min-width:140px">
+      <select id="ks-planes-filter-plan" class="ks-select" style="min-width:120px"><option value="">Todos los planes</option><option value="starter">Starter</option><option value="essential">Essential</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select>
+      <select id="ks-planes-filter-estado" class="ks-select" style="min-width:110px"><option value="">Todo estado</option><option value="active">Activo</option><option value="trial">Trial</option><option value="expired">Expirado</option></select>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Usuario</th><th>Email</th><th>Plan</th><th>Estado</th><th>Inicio</th><th>Cambiar plan</th></tr></thead>
+        <tbody id="ks-planes-tbody"><tr><td colspan="6" class="ks-muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- ════════ ROLES ════════ -->
+<div id="roles-tab" class="tab-content">
+  <div class="ks-card">
+    <h2>Roles y Capacidades</h2>
+    <div class="ks-table-wrap" style="margin-bottom:1.2rem">
+      <table class="ks-table">
+        <thead><tr><th>Capacidad</th><th><span class="ks-plan-badge ks-plan-starter">Starter</span></th><th><span class="ks-plan-badge ks-plan-essential">Essential</span></th><th><span class="ks-plan-badge ks-plan-pro">Pro</span></th><th><span class="ks-plan-badge ks-plan-enterprise">Enterprise</span></th></tr></thead>
+        <tbody>
+          <tr style="background:#f8fafc"><td colspan="5" style="font-size:.7em;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px">Búsqueda</td></tr>
+          <tr><td>Búsqueda ilimitada de productos</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Todos los Marketplaces Amazon</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Precios en tiempo real</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Ungating automático</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Filtros de búsqueda Amazon</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Búsqueda inversa</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Escáner de escaparate</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr style="background:#f8fafc"><td colspan="5" style="font-size:.7em;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px">Proveedores</td></tr>
+          <tr><td>Catálogos de proveedores</td><td>1 país</td><td>1 país</td><td>Todos</td><td>Todos</td></tr>
+          <tr><td>Solicitar nuevos proveedores</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Catálogos Mayoristas</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Proveedores exclusivos</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr><td>Carga de archivos de catálogos</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr style="background:#f8fafc"><td colspan="5" style="font-size:.7em;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px">Cuenta</td></tr>
+          <tr><td>Usuarios</td><td>1</td><td>1</td><td>1</td><td>5</td></tr>
+          <tr><td>Soporte prioritario</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr style="background:#f8fafc"><td colspan="5" style="font-size:.7em;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px">Extras</td></tr>
+          <tr><td>Amazon Flip</td><td>+módulo</td><td>+módulo</td><td>+módulo</td><td>+módulo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Asignación rápida de rol</h3>
+    <div class="ks-filter-bar">
+      <input id="ks-roles-filter-q" class="ks-input" type="text" placeholder="Buscar por nombre o email…" style="flex:1;min-width:160px">
+      <select id="ks-roles-filter-rol" class="ks-select" style="min-width:120px"><option value="">Todos los roles</option><option value="admin">Admin</option><option value="usuario">Usuario</option></select>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Usuario</th><th>Email</th><th>Plan</th><th>Rol actual</th><th>Cambiar rol</th></tr></thead>
+        <tbody id="ks-roles-tbody"><tr><td colspan="5" class="ks-muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+    <div id="ks-roles-status" class="ks-status"></div>
+  </div>
+</div>
+<!-- ════════ CUPONES ════════ -->
+<div id="cupones-tab" class="tab-content">
+  <h2 style="color:var(--p);margin-bottom:1rem">Códigos de descuento</h2>
+  <div class="advanced-card" style="margin-bottom:1.2rem">
+    <h3 style="margin-bottom:.9rem;font-size:.95rem">Crear nuevo código</h3>
+    <div class="ks-grid-2">
+      <div class="ks-form-row"><label>Código</label><div style="display:flex;gap:6px"><input id="ks-coupon-new-code" class="ks-input" type="text" placeholder="PROMO20" maxlength="50" style="text-transform:uppercase;flex:1"><button id="ks-coupon-gen" class="btn" type="button">🎲</button></div></div>
+      <div class="ks-form-row"><label>Tipo</label><select id="ks-coupon-type" class="ks-select"><option value="percent">Porcentaje (%)</option><option value="fixed">Importe fijo (€)</option></select></div>
+      <div class="ks-form-row"><label>Valor</label><input id="ks-coupon-value" class="ks-input" type="number" min="0.01" step="0.01" placeholder="20"></div>
+      <div class="ks-form-row"><label>Expiración <span class="ks-muted">(opcional)</span></label><input id="ks-coupon-expires" class="ks-input" type="datetime-local"></div>
+      <div class="ks-form-row"><label>Usos máximos <span class="ks-muted">(vacío = ilimitado)</span></label><input id="ks-coupon-maxuses" class="ks-input" type="number" min="1" step="1" placeholder="100"></div>
+      <div class="ks-form-row"><label>Plan requerido <span class="ks-muted">(opcional)</span></label><select id="ks-coupon-plan" class="ks-select"><option value="">Todos</option><option value="starter">Starter</option><option value="essential">Essential</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select></div>
+    </div>
+    <div id="ks-coupon-create-status" class="ks-status" style="margin-top:.6rem"></div>
+    <div class="ks-actions" style="margin-top:.8rem"><button id="ks-coupon-create-btn" class="btn btn-success" type="button">Crear código</button></div>
+  </div>
+  <div class="advanced-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem"><h3 style="font-size:.95rem;margin:0">Códigos existentes</h3><button id="ks-coupon-refresh" class="btn btn-nav btn-sm" type="button">Recargar</button></div>
+    <div class="ks-table-wrap">
+      <table class="ks-table" style="min-width:700px">
+        <thead><tr><th>Código</th><th>Descuento</th><th>Plan</th><th>Expira</th><th>Usos</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="ks-coupon-tbody"><tr><td colspan="7" class="ks-muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+    <div id="ks-coupon-list-status" class="ks-status" style="margin-top:.4rem"></div>
+  </div>
+</div>
+<!-- ════════ RECURSOS DEL SERVIDOR ════════ -->
+<div id="recursos-tab" class="tab-content">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;flex-wrap:wrap;gap:.45rem">
+    <h2 style="color:var(--p);font-size:1.05rem">Recursos del Servidor</h2>
+    <div style="display:flex;align-items:center;gap:.55rem">
+      <span id="res-uptime" style="font-size:.75rem;color:var(--tm)"></span>
+      <span id="res-clock" style="font-size:.8rem;font-weight:700;color:var(--p);min-width:70px;text-align:right"></span>
+      <label class="toggle"><input type="checkbox" id="res-autorefresh" checked><span class="toggle-ui"></span><span style="font-size:.78rem">Auto (3s)</span></label>
+      <button class="btn btn-nav btn-sm" onclick="loadResources()">↻</button>
+    </div>
+  </div>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-card-title">CPU</div>
+      <div class="ring-container">
+        <svg class="ring-svg" width="64" height="64" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fill" id="res-cpu-ring" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"/></svg>
+        <div class="ring-pct" id="res-cpu-pct">0%</div>
+      </div>
+      <div class="resource-card-value" id="res-cpu-val">—</div>
+      <div class="resource-card-sub" id="res-cpu-sub">— cores</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-title">RAM</div>
+      <div class="ring-container">
+        <svg class="ring-svg" width="64" height="64" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fill" id="res-ram-ring" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"/></svg>
+        <div class="ring-pct" id="res-ram-pct">0%</div>
+      </div>
+      <div class="resource-card-value" id="res-ram-val">—</div>
+      <div class="resource-card-sub" id="res-ram-sub">— / — GB</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-title">SWAP</div>
+      <div class="ring-container">
+        <svg class="ring-svg" width="64" height="64" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fill" id="res-swap-ring" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"/></svg>
+        <div class="ring-pct" id="res-swap-pct">0%</div>
+      </div>
+      <div class="resource-card-value" id="res-swap-val">—</div>
+      <div class="resource-card-sub" id="res-swap-sub">— / — GB</div>
+    </div>
+    <div class="resource-card" style="align-items:flex-start;text-align:left">
+      <div class="resource-card-title" style="margin-bottom:.5rem">RED</div>
+      <div style="width:100%">
+        <div style="font-size:.73rem;color:var(--tm)">↓ Entrada: <strong id="res-net-in">—</strong></div>
+        <div style="font-size:.73rem;color:var(--tm);margin-top:.25rem">↑ Salida: <strong id="res-net-out">—</strong></div>
+        <div style="font-size:.73rem;color:var(--tm);margin-top:.25rem">Velocidad: <strong id="res-net-speed">—</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="ks-card">
+    <h3 style="color:var(--p);margin-bottom:.6rem">Discos</h3>
+    <div id="res-disks-list"></div>
+  </div>
+  <div class="ks-card">
+    <h3 style="color:var(--p);margin-bottom:.6rem">Contenedores Docker</h3>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Nombre</th><th>Estado</th><th>CPU %</th><th>RAM</th><th>Uptime</th><th>Puertos</th></tr></thead>
+        <tbody id="res-docker-tbody"><tr><td colspan="6" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="ks-card">
+    <h3 style="color:var(--p);margin-bottom:.6rem">Top Procesos (por CPU)</h3>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>PID</th><th>Proceso</th><th>CPU %</th><th>RAM %</th><th>Usuario</th></tr></thead>
+        <tbody id="res-proc-tbody"><tr><td colspan="5" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- ════════ CEO / ANALYTICS ════════ -->
+<div id="ceo-tab" class="tab-content">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;flex-wrap:wrap;gap:.5rem">
+    <h2 style="color:var(--p);font-size:1.05rem">CEO Dashboard</h2>
+    <div class="range-btns" id="ceo-range-btns">
+      <button class="range-btn" data-range="today">Hoy</button>
+      <button class="range-btn" data-range="yesterday">Ayer</button>
+      <button class="range-btn active" data-range="7d">7 días</button>
+      <button class="range-btn" data-range="30d">30 días</button>
+      <input type="date" id="ceo-date-from" class="ks-input" style="width:135px">
+      <input type="date" id="ceo-date-to" class="ks-input" style="width:135px">
+      <button class="btn btn-nav btn-sm" onclick="loadCeo()">↻</button>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Visitantes únicos</div><div class="kpi-value" id="ceo-visitors">—</div><div class="kpi-trend" id="ceo-visitors-trend"></div></div>
+    <div class="kpi-card"><div class="kpi-label">Páginas vistas</div><div class="kpi-value" id="ceo-pageviews">—</div><div class="kpi-trend" id="ceo-pageviews-trend"></div></div>
+    <div class="kpi-card"><div class="kpi-label">Duración media sesión</div><div class="kpi-value" id="ceo-duration">—</div><div class="kpi-trend" id="ceo-duration-trend"></div></div>
+    <div class="kpi-card"><div class="kpi-label">Conv. registro</div><div class="kpi-value" id="ceo-conv-reg">—</div><div class="kpi-trend" id="ceo-conv-reg-trend"></div></div>
+    <div class="kpi-card"><div class="kpi-label">Conv. pago</div><div class="kpi-value" id="ceo-conv-pay">—</div><div class="kpi-trend" id="ceo-conv-pay-trend"></div></div>
+    <div class="kpi-card"><div class="kpi-label">Activos ahora</div><div class="kpi-value" id="ceo-active-now" style="color:var(--s)">—</div></div>
+  </div>
+  <div class="funnel-section">
+    <h3>Embudo de conversión</h3>
+    <div id="ceo-funnel">
+      <div class="funnel-step"><span class="funnel-step-label">Visitantes</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-1" style="width:100%;background:var(--pm)"><span class="funnel-bar-text" id="fn-1-n">—</span></div></div><span class="funnel-step-pct" id="fn-1-pct">100%</span></div>
+      <div class="funnel-step"><span class="funnel-step-label">Registros</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-2" style="width:60%;background:var(--pl)"><span class="funnel-bar-text" id="fn-2-n">—</span></div></div><span class="funnel-step-pct" id="fn-2-pct">—%</span></div>
+      <div class="funnel-step"><span class="funnel-step-label">Prueba gratuita</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-3" style="width:35%;background:#64b5f6"><span class="funnel-bar-text" id="fn-3-n">—</span></div></div><span class="funnel-step-pct" id="fn-3-pct">—%</span></div>
+      <div class="funnel-step"><span class="funnel-step-label">Plan activo</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-4" style="width:15%;background:#42a5f5"><span class="funnel-bar-text" id="fn-4-n">—</span></div></div><span class="funnel-step-pct" id="fn-4-pct">—%</span></div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="ks-card">
+      <h3 style="color:var(--p);margin-bottom:.7rem">Retención</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem">
+        <div style="text-align:center;padding:.7rem;background:var(--pt);border-radius:var(--r)"><div style="font-size:1.4rem;font-weight:800;color:var(--p)" id="ceo-ret-day">—</div><div style="font-size:.7rem;color:var(--tm);margin-top:.2rem">Día siguiente</div></div>
+        <div style="text-align:center;padding:.7rem;background:var(--pt);border-radius:var(--r)"><div style="font-size:1.4rem;font-weight:800;color:var(--p)" id="ceo-ret-week">—</div><div style="font-size:.7rem;color:var(--tm);margin-top:.2rem">Semana</div></div>
+        <div style="text-align:center;padding:.7rem;background:var(--pt);border-radius:var(--r)"><div style="font-size:1.4rem;font-weight:800;color:var(--p)" id="ceo-ret-month">—</div><div style="font-size:.7rem;color:var(--tm);margin-top:.2rem">Mes</div></div>
+      </div>
+      <div style="margin-top:1rem">
+        <h4 style="font-size:.8rem;color:var(--p);margin-bottom:.6rem">Distribución de planes</h4>
+        <div id="ceo-plan-dist"></div>
+      </div>
+    </div>
+    <div class="traffic-section" style="margin-bottom:0">
+      <h3>Fuentes de tráfico</h3>
+      <div id="ceo-traffic-list"></div>
+    </div>
+  </div>
+  <div class="ks-card" style="margin-top:.9rem">
+    <h3 style="color:var(--p);margin-bottom:.7rem">Rendimiento por página</h3>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Página</th><th>Visitas</th><th>Tiempo medio</th><th>Tasa rebote</th><th>Únicos</th></tr></thead>
+        <tbody id="ceo-pages-tbody"><tr><td colspan="5" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="ks-card" style="margin-top:.9rem">
+    <h3 style="color:var(--p);margin-bottom:.7rem">Últimas conversiones</h3>
+    <div class="conv-timeline" id="ceo-conversions"><div class="ks-muted">Cargando...</div></div>
+  </div>
+</div>
+</main>
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <p>&copy; 2026 Open Profit — Panel Backend</p>
+</footer>
+<script src="auth.js?v=20260501_1"></script>
+<script src="auth_gate.js?v=20260501_1"></script>
+<script src="notifications_widget.js?v=20260501_1"></script>
+<script src="account_widget.js?v=20260501_1"></script>
+<script src="admin_users_tab.js?v=20260501_1"></script>
+<script src="monitor.js?v=20260501_1"></script>
+<script src="worker_devices.js?v=20260501_1"></script>
+<script src="settings_admin_guard.js?v=20260501_1"></script>
+<script src="backup_settings.js?v=20260501_1"></script>
+<script src="admin_billing_tab.js?v=20260501_1"></script>
+<script>
+const API = (typeof BACKEND_URL !== 'undefined') ? BACKEND_URL : '/api';
+
+// ── Tab navigation ──────────────────────────────────────────────
+(function(){
+  const btns = document.querySelectorAll('.tab-btn');
+  const tabs = document.querySelectorAll('.tab-content');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      tabs.forEach(t => { t.classList.remove('active'); });
+      btn.classList.add('active');
+      const id = btn.dataset.tab + '-tab';
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('active'); onTabOpen(btn.dataset.tab); }
+    });
+  });
+})();
+
+function onTabOpen(tab) {
+  if (tab === 'urls') { loadUrlStats(); startUrlAutorefresh(); }
+  else { stopUrlAutorefresh(); }
+  if (tab === 'waitlist') loadWaitlist();
+  if (tab === 'users') loadAdvUsers();
+  if (tab === 'recursos') { loadResources(); startResAutorefresh(); }
+  else { stopResAutorefresh(); }
+  if (tab === 'ceo') loadCeo();
+}
+
+// ── Panel advanced nav ──────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const navBtns = document.querySelectorAll('.advanced-nav-btn');
+  const cards = document.querySelectorAll('.advanced-card[data-section]');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const sec = btn.dataset.section;
+      cards.forEach(c => { c.style.display = c.dataset.section === sec ? '' : 'none'; });
+    });
+  });
+  // Range sliders
+  ['ks-refresh-sec','ks-cpu-warn','ks-cpu-crit','ks-ram-warn','ks-ram-crit'].forEach(id => {
+    const el = document.getElementById(id);
+    const valEl = document.getElementById(id+'-val');
+    if (el && valEl) { el.addEventListener('input', () => valEl.textContent = el.value); }
+  });
+  // Coupon gen
+  document.getElementById('ks-coupon-gen')?.addEventListener('click', () => {
+    const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = ''; for (let i=0;i<8;i++) s += c[Math.floor(Math.random()*c.length)];
+    document.getElementById('ks-coupon-new-code').value = s;
+  });
+  document.getElementById('ks-coupon-new-code')?.addEventListener('input', e => e.target.value = e.target.value.toUpperCase());
+  document.getElementById('ks-coupon-refresh')?.addEventListener('click', loadCoupons);
+  document.getElementById('ks-coupon-create-btn')?.addEventListener('click', createCoupon);
+  // CEO range buttons
+  document.querySelectorAll('#ceo-range-btns .range-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#ceo-range-btns .range-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      loadCeo();
+    });
+  });
+  // Server clock
+  setInterval(() => {
+    const el = document.getElementById('res-clock');
+    if (el) el.textContent = new Date().toLocaleTimeString('es-ES');
+  }, 1000);
+});
+
+// ── Helpers ──────────────────────────────────────────────────────
+function authFetch(url, opts={}) {
+  if (window.KS_AUTH?.authFetch) return window.KS_AUTH.authFetch(url, opts);
+  return fetch(url, { credentials:'include', ...opts });
+}
+function apiUnavailable(tbodyId, cols, msg='Endpoint no disponible aún') {
+  const el = document.getElementById(tbodyId);
+  if (el) el.innerHTML = `<tr><td colspan="${cols}" class="ks-muted" style="color:var(--w)">${msg}</td></tr>`;
+}
+function setStatus(id, msg, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = 'ks-status ' + (ok ? 'ks-status-ok' : 'ks-status-err');
+}
+function fmtDate(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function planBadge(plan) {
+  if (!plan) return '<span class="ks-muted">—</span>';
+  const m = {starter:'ks-plan-starter',essential:'ks-plan-essential',pro:'ks-plan-pro',enterprise:'ks-plan-enterprise'};
+  return `<span class="ks-plan-badge ${m[plan]||''}">${plan.charAt(0).toUpperCase()+plan.slice(1)}</span>`;
+}
+function statusBadge(s) {
+  const m = {active:['badge-green','Activo'],blocked:['badge-red','Bloqueado'],trial:['badge-yellow','Trial'],expired:['badge-gray','Expirado']};
+  const [cls,lbl] = m[s] || ['badge-gray',s||'—'];
+  return `<span class="badge ${cls}">${lbl}</span>`;
+}
+
+// ── URL Stats ────────────────────────────────────────────────────
+let urlRefreshTimer = null;
+async function loadUrlStats() {
+  try {
+    const r = await authFetch(`${API}/admin/url-stats`);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    document.getElementById('url-total').textContent = d.total_urls ?? '—';
+    document.getElementById('url-completed-today').textContent = d.completed_today ?? '—';
+    document.getElementById('url-workers-active').textContent = d.workers_active ?? '—';
+    document.getElementById('url-vueltas').textContent = d.vueltas ?? '—';
+    document.getElementById('url-min-global').textContent = d.urls_per_min ? d.urls_per_min.toFixed(1) : '—';
+    document.getElementById('url-errors-global').textContent = d.errors_total ?? '—';
+    // Providers table
+    const tbody = document.getElementById('url-providers-tbody');
+    if (d.providers && d.providers.length) {
+      tbody.innerHTML = d.providers.map(p => {
+        const pct = p.total ? Math.round(p.processed/p.total*100) : 0;
+        const errClick = p.errors > 0 ? `onclick="document.getElementById('url-errors-domain').value='${p.domain}';loadUrlErrors()" style="cursor:pointer;text-decoration:underline dotted"` : '';
+        return `<tr>
+          <td><strong>${p.domain}</strong></td>
+          <td>${p.total}</td><td>${p.processed}</td><td>${p.pending}</td>
+          <td style="color:${p.errors>0?'var(--d)':'inherit'}" ${errClick} title="${p.errors>0?'Click para ver errores':''}">${p.errors}</td>
+          <td><div class="progress-bar" style="min-width:80px"><div class="progress-fill" style="width:${pct}%"></div><span class="progress-text">${pct}%</span></div></td>
+          <td>${p.workers}</td>
+          <td>${p.avg_time_ms ? (p.avg_time_ms/1000).toFixed(1)+'s' : '—'}</td>
+          <td>${p.urls_per_min ? p.urls_per_min.toFixed(1) : '—'}</td>
+          <td class="url-truncated" title="${p.last_url||''}">${p.last_url||'—'}</td>
+        </tr>`;
+      }).join('');
+      // Rellenar desplegable de dominios para filtrar errores
+      const errDomSel = document.getElementById('url-errors-domain');
+      if (errDomSel) {
+        const currentVal = errDomSel.value;
+        errDomSel.innerHTML = '<option value="">Todos los dominios</option>' +
+          d.providers.map(p => `<option value="${p.domain}">${p.domain} (${p.errors} err)</option>`).join('');
+        errDomSel.value = currentVal;
+      }
+    } else {
+      tbody.innerHTML = '<tr><td colspan="10" class="ks-muted">Sin datos de proveedores</td></tr>';
+    }
+    // Workers
+    const wg = document.getElementById('url-workers-grid');
+    if (d.workers_detail && d.workers_detail.length) {
+      document.getElementById('url-workers-count').textContent = `${d.workers_detail.length} workers`;
+      wg.innerHTML = d.workers_detail.map(w => `
+        <div class="worker-card ${w.status||'idle'}">
+          <div class="worker-id">Worker #${w.id}</div>
+          <div class="worker-url">${w.current_url||'—'}</div>
+          <div class="worker-meta">
+            <span>${w.provider||'—'}</span>
+            <span>${w.speed ? w.speed.toFixed(1)+'/min' : '—'}</span>
+            <span>${w.time_on_url ? w.time_on_url+'s' : '—'}</span>
+            ${statusBadge(w.status==='active'?'active':w.status==='error'?'blocked':'trial')}
+          </div>
+        </div>`).join('');
+    } else {
+      wg.innerHTML = '<div style="color:var(--tm);font-size:.8rem">Sin workers activos</div>';
+    }
+  } catch(e) {
+    apiUnavailable('url-providers-tbody', 10);
+    document.getElementById('url-workers-grid').innerHTML = '<div style="color:var(--w);font-size:.8rem">Endpoint no disponible aún</div>';
+  }
+}
+function startUrlAutorefresh() {
+  stopUrlAutorefresh();
+  urlRefreshTimer = setInterval(() => {
+    if (document.getElementById('url-autorefresh')?.checked) loadUrlStats();
+  }, 5000);
+}
+function stopUrlAutorefresh() { if (urlRefreshTimer) { clearInterval(urlRefreshTimer); urlRefreshTimer=null; } }
+
+// ── URL Errors ────────────────────────────────────────────────────
+async function loadUrlErrors() {
+  const domainSel = document.getElementById('url-errors-domain');
+  const domain = domainSel?.value || '';
+  const tbody = document.getElementById('url-errors-tbody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="ks-muted">Cargando...</td></tr>';
+  try {
+    const qs = domain ? `?domain=${encodeURIComponent(domain)}&limite=200` : '?limite=200';
+    const r = await authFetch(`${API}/admin/url-errors${qs}`);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (!d.errors || d.errors.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="ks-muted" style="color:var(--s)">Sin errores registrados</td></tr>';
+      return;
+    }
+    tbody.innerHTML = d.errors.map(e => `
+      <tr>
+        <td><strong>${e.domain}</strong></td>
+        <td class="url-truncated" title="${e.url||''}" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.url||'—'}</td>
+        <td style="color:var(--d);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${(e.error||'').replace(/"/g,'&quot;')}">${e.error||'—'}</td>
+        <td style="white-space:nowrap;font-size:.72rem">${e.fecha ? new Date(e.fecha).toLocaleString('es-ES') : '—'}</td>
+      </tr>`).join('');
+  } catch(e) {
+    if (tbody) tbody.innerHTML = `<tr><td colspan="4" class="ks-muted" style="color:var(--w)">Error: ${e.message}</td></tr>`;
+  }
+}
+
+// ── Advanced Users ───────────────────────────────────────────────
+let advUsersData = [];
+async function loadAdvUsers() {
+  try {
+    const r = await authFetch(`${API}/admin/users`);
+    if (!r.ok) throw new Error(r.status);
+    advUsersData = await r.json();
+    renderAdvUsers(advUsersData);
+  } catch { apiUnavailable('adv-users-tbody', 7); }
+}
+function renderAdvUsers(list) {
+  const tbody = document.getElementById('adv-users-tbody');
+  if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" class="ks-muted">Sin usuarios</td></tr>'; return; }
+  tbody.innerHTML = list.map(u => `
+    <tr id="adv-user-row-${u.id}">
+      <td><strong>${u.username}</strong></td>
+      <td>${u.email}</td>
+      <td>${planBadge(u.plan)}</td>
+      <td>${statusBadge(u.blocked?'blocked':u.status||'active')}</td>
+      <td style="font-size:.75rem">${fmtDate(u.plan_expires_at)}</td>
+      <td style="font-size:.75rem">${fmtDate(u.last_login)}</td>
+      <td>
+        <div style="display:flex;gap:.25rem;flex-wrap:wrap">
+          <button class="btn btn-sm btn-nav" onclick="openExtendForm(${u.id})">Ampliar gratis</button>
+          <button class="btn btn-sm btn-success" onclick="giftMonth(${u.id})">🎁 +1 mes</button>
+          <button class="btn btn-sm ${u.blocked?'btn-warning':'btn-danger'}" onclick="toggleBlock(${u.id},${!u.blocked})">${u.blocked?'Desbloquear':'Bloquear'}</button>
+        </div>
+        <div id="extend-form-${u.id}" class="inline-extend-form" style="display:none">
+          <input type="number" min="1" max="365" value="7" style="width:70px;padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:.75rem" id="extend-days-${u.id}">
+          <span style="font-size:.75rem">días</span>
+          <button class="btn btn-sm btn-primary" onclick="extendTrial(${u.id})">Confirmar</button>
+          <button class="btn btn-sm" onclick="document.getElementById('extend-form-${u.id}').style.display='none'">✕</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+function advUsersFilter() {
+  const q = document.getElementById('adv-users-search').value.toLowerCase();
+  const st = document.getElementById('adv-users-status').value;
+  renderAdvUsers(advUsersData.filter(u =>
+    (!q || u.username.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) &&
+    (!st || (st==='blocked'?u.blocked:(u.status||'active')===st))
+  ));
+}
+function openExtendForm(id) {
+  const f = document.getElementById(`extend-form-${id}`);
+  if (f) f.style.display = f.style.display==='none'?'flex':'none';
+}
+async function extendTrial(id) {
+  const days = parseInt(document.getElementById(`extend-days-${id}`)?.value||'7');
+  try {
+    const r = await authFetch(`${API}/admin/users/${id}/extend-trial`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({days})});
+    setStatus('adv-users-status', r.ok?`+${days} días añadidos al usuario ${id}`:'Error al extender',r.ok);
+    if (r.ok) { loadAdvUsers(); }
+  } catch { setStatus('adv-users-status','Error de red',false); }
+}
+async function giftMonth(id) {
+  try {
+    const r = await authFetch(`${API}/admin/users/${id}/gift-month`,{method:'POST'});
+    setStatus('adv-users-status', r.ok?'Mes regalado correctamente':'Error al regalar mes',r.ok);
+    if (r.ok) loadAdvUsers();
+  } catch { setStatus('adv-users-status','Error de red',false); }
+}
+async function toggleBlock(id, block) {
+  try {
+    const r = await authFetch(`${API}/admin/users/${id}/block`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({blocked:block})});
+    setStatus('adv-users-status', r.ok?(block?'Usuario bloqueado':'Usuario desbloqueado'):'Error',r.ok);
+    if (r.ok) loadAdvUsers();
+  } catch { setStatus('adv-users-status','Error de red',false); }
+}
+
+// ── Waitlist ──────────────────────────────────────────────────────
+let wlData = [];
+async function loadWaitlist() {
+  try {
+    const r = await authFetch(`${API}/admin/waitlist`);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    wlData = d.list || d || [];
+    document.getElementById('wl-total').textContent = d.total ?? wlData.length;
+    document.getElementById('wl-week').textContent = d.this_week ?? '—';
+    document.getElementById('wl-invited').textContent = d.invited ?? wlData.filter(x=>x.status==='invitado').length;
+    renderWl(wlData);
+  } catch { apiUnavailable('wl-tbody',7); ['wl-total','wl-week','wl-invited'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';}); }
+}
+function renderWl(list) {
+  const tbody = document.getElementById('wl-tbody');
+  if (!list.length) { tbody.innerHTML='<tr><td colspan="7" class="ks-muted">Sin registros</td></tr>'; return; }
+  tbody.innerHTML = list.map(w => `
+    <tr>
+      <td>${w.id}</td>
+      <td>${w.name||'—'}</td>
+      <td>${w.email}</td>
+      <td style="font-size:.75rem">${fmtDate(w.created_at)}</td>
+      <td style="font-size:.75rem;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${w.notes||''}">${w.notes||'—'}</td>
+      <td>${w.status==='invitado'?'<span class="badge badge-green">Invitado</span>':'<span class="badge badge-yellow">Pendiente</span>'}</td>
+      <td>
+        <div style="display:flex;gap:.25rem">
+          ${w.status!=='invitado'?`<button class="btn btn-sm btn-success" onclick="wlInvite(${w.id})">Invitar</button>`:''}
+          <button class="btn btn-sm btn-nav" onclick="navigator.clipboard.writeText('${w.email}')">📋</button>
+          <button class="btn btn-sm btn-danger" onclick="wlDelete(${w.id})">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+function wlFilter() {
+  const q = document.getElementById('wl-search').value.toLowerCase();
+  const st = document.getElementById('wl-status-filter').value;
+  renderWl(wlData.filter(w=>(!q||(w.name||'').toLowerCase().includes(q)||w.email.toLowerCase().includes(q))&&(!st||w.status===st)));
+}
+async function wlInvite(id) {
+  try {
+    const r = await authFetch(`${API}/admin/waitlist/${id}/invite`,{method:'POST'});
+    setStatus('wl-status',r.ok?'Invitado correctamente':'Error al invitar',r.ok);
+    if (r.ok) loadWaitlist();
+  } catch { setStatus('wl-status','Error de red',false); }
+}
+async function wlDelete(id) {
+  if (!confirm('¿Eliminar este registro?')) return;
+  try {
+    const r = await authFetch(`${API}/admin/waitlist/${id}`,{method:'DELETE'});
+    setStatus('wl-status',r.ok?'Eliminado':'Error al eliminar',r.ok);
+    if (r.ok) loadWaitlist();
+  } catch { setStatus('wl-status','Error de red',false); }
+}
+
+// ── Coupons ───────────────────────────────────────────────────────
+async function loadCoupons() {
+  const tbody = document.getElementById('ks-coupon-tbody');
+  if (!tbody) return;
+  try {
+    const r = await authFetch(`${API}/admin/discount-codes`);
+    if (!r.ok) throw new Error(r.status);
+    const list = await r.json();
+    if (!list.length) { tbody.innerHTML='<tr><td colspan="7" class="ks-muted">No hay códigos</td></tr>'; return; }
+    tbody.innerHTML = list.map(dc => {
+      const disc = dc.discount_type==='percent'?`${dc.discount_value}%`:`€${dc.discount_value}`;
+      const uses = dc.max_uses!=null?`${dc.uses_count}/${dc.max_uses}`:`${dc.uses_count}/∞`;
+      return `<tr>
+        <td><code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.85em">${dc.code}</code></td>
+        <td>${disc}</td><td>${planBadge(dc.plan_required)}</td>
+        <td style="font-size:.78em">${fmtDate(dc.expires_at)}</td><td>${uses}</td>
+        <td>${dc.is_active?'<span style="color:var(--s);font-weight:600">Activo</span>':'<span style="color:#9ca3af">Inactivo</span>'}</td>
+        <td>
+          <button class="btn btn-sm btn-nav ks-coupon-toggle" data-id="${dc.id}">${dc.is_active?'Desactivar':'Activar'}</button>
+          <button class="btn btn-sm btn-danger ks-coupon-delete" data-id="${dc.id}" style="margin-left:4px">Eliminar</button>
+        </td>
+      </tr>`;
+    }).join('');
+    tbody.querySelectorAll('.ks-coupon-toggle').forEach(btn=>btn.addEventListener('click',async()=>{
+      await authFetch(`${API}/admin/discount-codes/${btn.dataset.id}`,{method:'PATCH'});loadCoupons();
+    }));
+    tbody.querySelectorAll('.ks-coupon-delete').forEach(btn=>btn.addEventListener('click',async()=>{
+      if(!confirm('¿Eliminar?'))return;
+      await authFetch(`${API}/admin/discount-codes/${btn.dataset.id}`,{method:'DELETE'});loadCoupons();
+    }));
+  } catch { apiUnavailable('ks-coupon-tbody',7); }
+}
+async function createCoupon() {
+  const code=(document.getElementById('ks-coupon-new-code')?.value||'').trim().toUpperCase();
+  const type=document.getElementById('ks-coupon-type')?.value||'percent';
+  const value=parseFloat(document.getElementById('ks-coupon-value')?.value||'0');
+  const exp=document.getElementById('ks-coupon-expires')?.value||'';
+  const maxu=document.getElementById('ks-coupon-maxuses')?.value||'';
+  const plan=document.getElementById('ks-coupon-plan')?.value||'';
+  if(!code||code.length<3)return setStatus('ks-coupon-create-status','El código debe tener al menos 3 caracteres',false);
+  if(!value||value<=0)return setStatus('ks-coupon-create-status','Introduce un valor válido',false);
+  const body={code,discount_type:type,discount_value:value};
+  if(exp)body.expires_at=new Date(exp).toISOString();
+  if(maxu)body.max_uses=parseInt(maxu,10);
+  if(plan)body.plan_required=plan;
+  const btn=document.getElementById('ks-coupon-create-btn');
+  if(btn)btn.disabled=true;
+  try {
+    const r=await authFetch(`${API}/admin/discount-codes`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok){const d=await r.json().catch(()=>({}));return setStatus('ks-coupon-create-status',d.detail||'Error',false);}
+    setStatus('ks-coupon-create-status',`Código ${code} creado`,true);
+    ['ks-coupon-new-code','ks-coupon-value','ks-coupon-expires','ks-coupon-maxuses'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+    loadCoupons();
+  } catch{setStatus('ks-coupon-create-status','Error de red',false);}
+  finally{if(btn)btn.disabled=false;}
+}
+
+// ── Resources ─────────────────────────────────────────────────────
+let resTimer=null;
+function setRing(id,pct){
+  const el=document.getElementById(id);if(!el)return;
+  const circ=169.6;
+  el.style.strokeDashoffset=circ-(circ*pct/100);
+  el.classList.toggle('warn',pct>=60&&pct<80);
+  el.classList.toggle('crit',pct>=80);
+}
+async function loadResources(){
+  try{
+    const r=await authFetch(`${API}/admin/server-resources`);
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    const cpu=d.cpu||{};const ram=d.ram||{};const swap=d.swap||{};const net=d.net||{};
+    const cpuPct=Math.round(cpu.percent||0);
+    document.getElementById('res-cpu-pct').textContent=cpuPct+'%';
+    document.getElementById('res-cpu-val').textContent=cpuPct+'%';
+    document.getElementById('res-cpu-sub').textContent=`${cpu.cores||'—'} cores${cpu.freq_mhz?' · '+Math.round(cpu.freq_mhz)+'MHz':''}`;
+    setRing('res-cpu-ring',cpuPct);
+    const ramPct=Math.round(ram.percent||0);
+    document.getElementById('res-ram-pct').textContent=ramPct+'%';
+    document.getElementById('res-ram-val').textContent=ramPct+'%';
+    document.getElementById('res-ram-sub').textContent=`${ram.used_gb?ram.used_gb.toFixed(1):'—'} / ${ram.total_gb?ram.total_gb.toFixed(1):'—'} GB`;
+    setRing('res-ram-ring',ramPct);
+    const swapPct=Math.round(swap.percent||0);
+    document.getElementById('res-swap-pct').textContent=swapPct+'%';
+    document.getElementById('res-swap-val').textContent=swapPct+'%';
+    document.getElementById('res-swap-sub').textContent=`${swap.used_gb?swap.used_gb.toFixed(1):'—'} / ${swap.total_gb?swap.total_gb.toFixed(1):'—'} GB`;
+    setRing('res-swap-ring',swapPct);
+    document.getElementById('res-net-in').textContent=net.bytes_recv_mb?net.bytes_recv_mb.toFixed(0)+' MB':'—';
+    document.getElementById('res-net-out').textContent=net.bytes_sent_mb?net.bytes_sent_mb.toFixed(0)+' MB':'—';
+    document.getElementById('res-net-speed').textContent=net.speed_kbps?net.speed_kbps.toFixed(0)+' KB/s':'—';
+    const upEl=document.getElementById('res-uptime');
+    if(upEl&&d.uptime)upEl.textContent='Uptime: '+d.uptime;
+    // Disks
+    const dl=document.getElementById('res-disks-list');
+    if(d.disks&&d.disks.length){
+      dl.innerHTML=d.disks.map(disk=>{const p=Math.round(disk.percent||0);return`<div style="margin-bottom:.6rem"><div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:.22rem"><span><strong>${disk.mountpoint}</strong> <span style="color:var(--tm)">(${disk.fstype||''})</span></span><span>${disk.used_gb?disk.used_gb.toFixed(1):'—'} / ${disk.total_gb?disk.total_gb.toFixed(1):'—'} GB · ${p}%</span></div><div class="progress-bar" style="height:10px"><div class="progress-fill ${p>=80?'crit':p>=60?'warn':''}" style="width:${p}%"></div></div></div>`;}).join('');
+    }else{dl.textContent='Sin datos de disco';}
+    // Docker
+    const dt=document.getElementById('res-docker-tbody');
+    if(d.containers&&d.containers.length){
+      dt.innerHTML=d.containers.map(c=>`<tr><td><strong>${c.name}</strong></td><td>${c.running?'<span class="badge badge-green">Running</span>':'<span class="badge badge-red">Stopped</span>'}</td><td>${c.cpu_pct!=null?c.cpu_pct.toFixed(1)+'%':'—'}</td><td>${c.mem_mb?c.mem_mb.toFixed(0)+' MB':'—'}</td><td style="font-size:.75rem">${c.uptime||'—'}</td><td style="font-size:.72rem">${c.ports||'—'}</td></tr>`).join('');
+    }else{dt.innerHTML='<tr><td colspan="6" class="ks-muted">Sin contenedores</td></tr>';}
+    // Procs
+    const pt=document.getElementById('res-proc-tbody');
+    if(d.processes&&d.processes.length){
+      pt.innerHTML=d.processes.slice(0,10).map(p=>`<tr><td>${p.pid}</td><td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</td><td style="color:${p.cpu_pct>50?'var(--d)':p.cpu_pct>20?'var(--w)':'inherit'}">${p.cpu_pct.toFixed(1)}%</td><td>${p.mem_pct.toFixed(1)}%</td><td>${p.user||'—'}</td></tr>`).join('');
+    }else{pt.innerHTML='<tr><td colspan="5" class="ks-muted">Sin datos</td></tr>';}
+  }catch{
+    ['res-docker-tbody','res-proc-tbody'].forEach(id=>apiUnavailable(id,6));
+    const dl=document.getElementById('res-disks-list');
+    if(dl)dl.innerHTML='<span style="color:var(--w);font-size:.8rem">Endpoint no disponible aún</span>';
+  }
+}
+function startResAutorefresh(){stopResAutorefresh();resTimer=setInterval(()=>{if(document.getElementById('res-autorefresh')?.checked)loadResources();},3000);}
+function stopResAutorefresh(){if(resTimer){clearInterval(resTimer);resTimer=null;}}
+
+// ── CEO Analytics ─────────────────────────────────────────────────
+async function loadCeo(){
+  const activeBtn=document.querySelector('#ceo-range-btns .range-btn.active');
+  const range=activeBtn?activeBtn.dataset.range:'7d';
+  try{
+    const r=await authFetch(`${API}/admin/analytics?range=${range}`);
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    const kpi=d.kpi||{};
+    const setKpi=(id,val,trend)=>{
+      const e=document.getElementById(id);if(e)e.textContent=val??'—';
+      const t=document.getElementById(id+'-trend');
+      if(t&&trend!=null){t.textContent=(trend>=0?'↑':'↓')+Math.abs(trend)+'%';t.className='kpi-trend '+(trend>=0?'up':'down');}
+    };
+    setKpi('ceo-visitors',kpi.visitors?.toLocaleString('es-ES'),kpi.visitors_trend);
+    setKpi('ceo-pageviews',kpi.pageviews?.toLocaleString('es-ES'),kpi.pageviews_trend);
+    setKpi('ceo-duration',kpi.avg_duration||'—',kpi.duration_trend);
+    setKpi('ceo-conv-reg',kpi.conv_register!=null?kpi.conv_register.toFixed(1)+'%':null,kpi.conv_register_trend);
+    setKpi('ceo-conv-pay',kpi.conv_pay!=null?kpi.conv_pay.toFixed(1)+'%':null,kpi.conv_pay_trend);
+    const an=document.getElementById('ceo-active-now');if(an)an.textContent=kpi.active_now??'—';
+    // Funnel
+    const f=d.funnel||{};
+    const fv=f.visitors||1;
+    [['fn-1',f.visitors,100],['fn-2',f.registrations,f.registrations/fv*100],['fn-3',f.trials,f.trials/fv*100],['fn-4',f.paying,f.paying/fv*100]].forEach(([id,n,pct])=>{
+      const bar=document.getElementById(id);const nn=document.getElementById(id+'-n');const pp=document.getElementById(id+'-pct');
+      if(bar)bar.style.width=Math.max(2,pct||0)+'%';
+      if(nn)nn.textContent=(n||0).toLocaleString('es-ES');
+      if(pp)pp.textContent=pct!=null?pct.toFixed(1)+'%':'—';
+    });
+    // Retention
+    const ret=d.retention||{};
+    document.getElementById('ceo-ret-day').textContent=ret.day_pct!=null?ret.day_pct.toFixed(0)+'%':'—';
+    document.getElementById('ceo-ret-week').textContent=ret.week_pct!=null?ret.week_pct.toFixed(0)+'%':'—';
+    document.getElementById('ceo-ret-month').textContent=ret.month_pct!=null?ret.month_pct.toFixed(0)+'%':'—';
+    // Traffic
+    const tr=d.traffic||[];
+    const tl=document.getElementById('ceo-traffic-list');
+    if(tl&&tr.length){
+      tl.innerHTML=tr.map(t=>`<div class="traffic-item"><span class="traffic-label">${t.source}</span><div class="traffic-bar-wrap"><div class="traffic-bar" style="width:${t.pct||0}%"></div></div><span class="traffic-pct">${(t.pct||0).toFixed(0)}%</span></div>`).join('');
+    }else if(tl){tl.innerHTML='<span class="ks-muted">Sin datos de tráfico</span>';}
+    // Plan dist
+    const pd=d.plan_dist||[];
+    const planEl=document.getElementById('ceo-plan-dist');
+    const planColors={'starter':'#94a3b8','essential':'#3b82f6','pro':'#8b5cf6','enterprise':'#f59e0b'};
+    if(planEl&&pd.length){
+      planEl.innerHTML=pd.map(p=>`<div class="traffic-item"><span class="traffic-label" style="color:${planColors[p.plan]||'inherit'}">${p.plan.charAt(0).toUpperCase()+p.plan.slice(1)}</span><div class="traffic-bar-wrap"><div class="traffic-bar" style="width:${p.pct||0}%;background:${planColors[p.plan]||'var(--p)'}"></div></div><span class="traffic-pct">${(p.pct||0).toFixed(0)}% (${p.count})</span></div>`).join('');
+    }else if(planEl){planEl.innerHTML='<span class="ks-muted">Sin datos</span>';}
+    // Pages
+    const pages=d.pages||[];
+    const pt=document.getElementById('ceo-pages-tbody');
+    if(pt&&pages.length){
+      pt.innerHTML=pages.map(p=>`<tr><td><code style="font-size:.8em">${p.path}</code></td><td>${(p.visits||0).toLocaleString('es-ES')}</td><td>${p.avg_time||'—'}</td><td>${p.bounce_rate!=null?p.bounce_rate.toFixed(0)+'%':'—'}</td><td>${(p.unique_users||0).toLocaleString('es-ES')}</td></tr>`).join('');
+    }else if(pt){pt.innerHTML='<tr><td colspan="5" class="ks-muted">Sin datos de páginas</td></tr>';}
+    // Conversions timeline
+    const convs=d.recent_conversions||[];
+    const cl=document.getElementById('ceo-conversions');
+    if(cl&&convs.length){
+      cl.innerHTML=convs.slice(0,10).map(c=>`<div class="conv-item"><span class="conv-time">${fmtDate(c.at)}</span><span class="conv-user">${c.user||'—'}</span>${planBadge(c.plan)}<span class="badge ${c.type==='pay'?'badge-green':'badge-blue'}">${c.type==='pay'?'Pago':'Registro'}</span></div>`).join('');
+    }else if(cl){cl.innerHTML='<div class="ks-muted">Sin conversiones recientes</div>';}
+  }catch{
+    ['ceo-visitors','ceo-pageviews','ceo-duration','ceo-conv-reg','ceo-conv-pay','ceo-active-now'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='N/D';});
+    const pt=document.getElementById('ceo-pages-tbody');
+    if(pt)pt.innerHTML='<tr><td colspan="5" class="ks-muted" style="color:var(--w)">Endpoint no disponible aún</td></tr>';
+  }
+}
+
+// ════════════════════════════════════════════════
+// Worker Local — panel por proveedor
+// ════════════════════════════════════════════════
+
+let _ksWlcLocalDevice = null;
+let _ksWlcProviders   = [];
+
+function _ksWlcAuthHeader() {
+    const token = (typeof KS_Auth !== 'undefined' && KS_Auth.getToken)
+        ? KS_Auth.getToken()
+        : (localStorage.getItem('ks_auth_token_v1') || sessionStorage.getItem('ks_auth_token_v1') || '');
+    return token ? { 'Authorization': `Bearer ${token}` } : {};
+}
+
+async function _ksWlcGetLocal() {
+    const res = await fetch(`${BACKEND_URL}/monitor/devices`, { headers: _ksWlcAuthHeader() });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return (data.devices || data).find(d => d.name === 'Local') || null;
+}
+
+async function _ksWlcGetProviders() {
+    const res = await fetch(`${BACKEND_URL}/links/proveedores`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (data.proveedores || []).map(p => typeof p === 'object' ? p.dominio : p);
+}
+
+function ksWlcRenderProviders(provs, perProv, perAz) {
+    const wrap = document.getElementById('ks-wlc-providers');
+    if (!wrap) return;
+    if (!provs.length) { wrap.innerHTML = '<div style="color:var(--tm);font-size:.8rem">Sin proveedores activos</div>'; return; }
+    wrap.innerHTML = provs.map(p => `
+        <div style="display:flex;align-items:center;gap:.8rem;padding:.42rem .65rem;background:var(--bg2,#111);border-radius:7px;flex-wrap:wrap;border:1px solid var(--bd)">
+            <span style="font-weight:600;min-width:150px;font-size:.84rem">🌐 ${p}</span>
+            <span style="font-size:.78rem;color:var(--tm)">Scrapers generales: <strong style="color:var(--s)">${perProv}</strong></span>
+            <span style="font-size:.78rem;color:var(--tm)">Comparadores Amazon: <strong style="color:var(--p)">${perAz}</strong></span>
+        </div>
+    `).join('');
+}
+
+function ksWlcUpdateBadge(mode) {
+    const badge = document.getElementById('ks-wlc-status-badge');
+    const label = document.getElementById('ks-wlc-mode-label');
+    const btnOn  = document.getElementById('ks-wlc-btn-on');
+    const btnOff = document.getElementById('ks-wlc-btn-off');
+    if (!badge) return;
+    const colors = { off: '#e55', normal: '#f90', amazon: '#09f', both: '#3c3' };
+    const labels = { off: 'Apagado', normal: 'Solo Generales', amazon: 'Solo Amazon', both: 'Activo (ambos)' };
+    badge.style.background = colors[mode] || '#555';
+    badge.style.color = '#fff';
+    badge.textContent = labels[mode] || mode;
+    if (label) label.textContent = labels[mode] || mode;
+    if (btnOn)  btnOn.disabled  = mode === 'both';
+    if (btnOff) btnOff.disabled = mode === 'off';
+}
+
+async function ksWlcLoad() {
+    const msg = document.getElementById('ks-wlc-msg');
+    try {
+        [_ksWlcLocalDevice, _ksWlcProviders] = await Promise.all([_ksWlcGetLocal(), _ksWlcGetProviders()]);
+        if (!_ksWlcLocalDevice) { if(msg){msg.style.color='var(--w)';msg.textContent='Worker "Local" no encontrado';} return; }
+
+        const numProvs = Math.max(1, _ksWlcProviders.length);
+        const g = parseInt(_ksWlcLocalDevice.normal_concurrency ?? 9);
+        const a = parseInt(_ksWlcLocalDevice.amazon_processes  ?? 3);
+        const perProv  = Math.max(1, Math.round(g / numProvs));
+        const perAz    = Math.max(1, Math.round(a / numProvs));
+
+        const pi = document.getElementById('ks-wlc-per-prov');
+        const ai = document.getElementById('ks-wlc-amazon-per-prov');
+        if (pi) pi.value = perProv;
+        if (ai) ai.value = perAz;
+
+        // Orden y región
+        const orderSel = document.getElementById('ks-wlc-url-order-mode');
+        const regionIn = document.getElementById('ks-wlc-region');
+        const regionHint = document.getElementById('ks-wlc-region-hint');
+        if (orderSel) orderSel.value = _ksWlcLocalDevice.url_order_mode || 'manual';
+        if (regionIn) regionIn.value = _ksWlcLocalDevice.region || '';
+        if (regionHint) {
+            const r = _ksWlcLocalDevice.region || '';
+            regionHint.textContent = r ? `→ solo proveedores de "${r}"` : '→ todas las regiones';
+        }
+
+        ksWlcRenderProviders(_ksWlcProviders, perProv, perAz);
+        ksWlcUpdateBadge(_ksWlcLocalDevice.mode || 'off');
+
+        if (msg) { msg.style.color='var(--s)'; msg.textContent='Cargado'; setTimeout(()=>{if(msg)msg.textContent='';},2000); }
+    } catch(e) {
+        if (msg) { msg.style.color='var(--d)'; msg.textContent=`Error: ${e.message}`; }
+    }
+}
+
+async function ksWlcSaveOrderMode(value) {
+    const omsg = document.getElementById('ks-wlc-order-msg');
+    if (omsg) { omsg.style.color='var(--tm)'; omsg.textContent='Guardando…'; }
+    try {
+        if (!_ksWlcLocalDevice) await ksWlcLoad();
+        if (!_ksWlcLocalDevice) throw new Error('Worker "Local" no encontrado');
+        const res = await fetch(`${BACKEND_URL}/monitor/devices/${encodeURIComponent(_ksWlcLocalDevice.id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', ..._ksWlcAuthHeader() },
+            body: JSON.stringify({ url_order_mode: value }),
+        });
+        if (!res.ok) { const e=await res.json().catch(()=>({})); throw new Error(e.detail||`HTTP ${res.status}`); }
+        _ksWlcLocalDevice.url_order_mode = value;
+        if (omsg) {
+            omsg.style.color='var(--s)';
+            omsg.textContent = value === 'demand' ? 'El supervisor seguirá el algoritmo de demanda' : 'Orden manual activo';
+            setTimeout(()=>{ if(omsg)omsg.textContent=''; },3500);
+        }
+    } catch(e) {
+        if (omsg) { omsg.style.color='var(--d)'; omsg.textContent=`Error: ${e.message}`; }
+    }
+}
+
+async function ksWlcSaveRegion(raw) {
+    const omsg = document.getElementById('ks-wlc-order-msg');
+    const regionHint = document.getElementById('ks-wlc-region-hint');
+    const region = raw.trim().toLowerCase() || null;
+    if (omsg) { omsg.style.color='var(--tm)'; omsg.textContent='Guardando región…'; }
+    try {
+        if (!_ksWlcLocalDevice) await ksWlcLoad();
+        if (!_ksWlcLocalDevice) throw new Error('Worker "Local" no encontrado');
+        const res = await fetch(`${BACKEND_URL}/monitor/devices/${encodeURIComponent(_ksWlcLocalDevice.id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', ..._ksWlcAuthHeader() },
+            body: JSON.stringify({ region }),
+        });
+        if (!res.ok) { const e=await res.json().catch(()=>({})); throw new Error(e.detail||`HTTP ${res.status}`); }
+        _ksWlcLocalDevice.region = region;
+        if (regionHint) regionHint.textContent = region ? `→ solo proveedores de "${region}"` : '→ todas las regiones';
+        if (omsg) {
+            omsg.style.color='var(--s)';
+            omsg.textContent = region ? `Región "${region}" guardada` : 'Sin filtro de región';
+            setTimeout(()=>{ if(omsg)omsg.textContent=''; },3000);
+        }
+    } catch(e) {
+        if (omsg) { omsg.style.color='var(--d)'; omsg.textContent=`Error: ${e.message}`; }
+    }
+}
+
+async function ksWlcSave() {
+    const msg = document.getElementById('ks-wlc-msg');
+    const pi  = document.getElementById('ks-wlc-per-prov');
+    const ai  = document.getElementById('ks-wlc-amazon-per-prov');
+    const perProv = Math.max(1, parseInt(pi?.value || '3'));
+    const perAz   = Math.max(1, parseInt(ai?.value || '1'));
+    if (msg) { msg.style.color='var(--tm)'; msg.textContent='Guardando…'; }
+    try {
+        if (!_ksWlcLocalDevice) await ksWlcLoad();
+        if (!_ksWlcLocalDevice) throw new Error('Worker "Local" no encontrado');
+        const numProvs = Math.max(1, _ksWlcProviders.length);
+        const totalG = perProv * numProvs;
+        const totalA = perAz  * numProvs;
+        const res = await fetch(`${BACKEND_URL}/monitor/devices/${encodeURIComponent(_ksWlcLocalDevice.id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', ..._ksWlcAuthHeader() },
+            body: JSON.stringify({ normal_concurrency: totalG, amazon_processes: totalA }),
+        });
+        if (!res.ok) { const e=await res.json().catch(()=>({})); throw new Error(e.detail||`HTTP ${res.status}`); }
+        _ksWlcLocalDevice.normal_concurrency = totalG;
+        _ksWlcLocalDevice.amazon_processes   = totalA;
+        ksWlcRenderProviders(_ksWlcProviders, perProv, perAz);
+        if (msg) { msg.style.color='var(--s)'; msg.textContent=`Guardado · ${totalG} gen (${perProv}×${numProvs}) · ${totalA} amz (${perAz}×${numProvs})`; setTimeout(()=>{if(msg)msg.textContent='';},4000); }
+    } catch(e) {
+        if (msg) { msg.style.color='var(--d)'; msg.textContent=`Error: ${e.message}`; }
+    }
+}
+
+async function ksWlcSetMode(mode) {
+    const msg = document.getElementById('ks-wlc-msg');
+    if (msg) { msg.style.color='var(--tm)'; msg.textContent='Aplicando…'; }
+    try {
+        if (!_ksWlcLocalDevice) await ksWlcLoad();
+        if (!_ksWlcLocalDevice) throw new Error('Worker "Local" no encontrado');
+        const res = await fetch(`${BACKEND_URL}/monitor/devices/${encodeURIComponent(_ksWlcLocalDevice.id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', ..._ksWlcAuthHeader() },
+            body: JSON.stringify({ mode }),
+        });
+        if (!res.ok) { const e=await res.json().catch(()=>({})); throw new Error(e.detail||`HTTP ${res.status}`); }
+        const updated = (await res.json().catch(()=>({}))).device || {};
+        _ksWlcLocalDevice.mode = updated.mode || mode;
+        ksWlcUpdateBadge(_ksWlcLocalDevice.mode);
+        if (msg) { msg.style.color='var(--s)'; msg.textContent=_ksWlcLocalDevice.mode==='both'?'Worker activado':'Worker detenido'; setTimeout(()=>{if(msg)msg.textContent='';},3000); }
+    } catch(e) {
+        if (msg) { msg.style.color='var(--d)'; msg.textContent=`Error: ${e.message}`; }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Actualizar desglose en tiempo real al mover los sliders
+    const pi = document.getElementById('ks-wlc-per-prov');
+    const ai = document.getElementById('ks-wlc-amazon-per-prov');
+    const refresh = () => ksWlcRenderProviders(_ksWlcProviders, parseInt(pi?.value||'3'), parseInt(ai?.value||'1'));
+    if (pi) pi.addEventListener('input', refresh);
+    if (ai) ai.addEventListener('input', refresh);
+    setTimeout(ksWlcLoad, 1400);
+});
+</script>
+</body>
+</html>

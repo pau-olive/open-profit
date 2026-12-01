@@ -1,0 +1,31 @@
+# Worker remoto HTTP-only — standalone (contexto: distributed-worker/)
+# Para uso en Docker Desktop Windows/Linux sin necesitar el repo completo.
+
+FROM mcr.microsoft.com/playwright/python:v1.53.0-jammy
+
+WORKDIR /app
+
+COPY requirements.worker.txt /tmp/requirements.worker.txt
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r /tmp/requirements.worker.txt
+
+RUN mkdir -p /app/app /app/worker_pypackages
+COPY app/__init__.py /app/app/__init__.py
+COPY app/remote_worker.py /app/app/remote_worker.py
+COPY app/worker_browser.py /app/app/worker_browser.py
+COPY app/worker_normal_playwright.py /app/app/worker_normal_playwright.py
+COPY app/worker_runtime_manifest.py /app/app/worker_runtime_manifest.py
+COPY validator/web_scraper.py /validator/web_scraper.py
+COPY validator/manual_capture_runtime.py /validator/manual_capture_runtime.py
+
+COPY entrypoint.sh /entrypoint.sh
+COPY cleanup-worker.sh /app/distributed-worker/cleanup-worker.sh
+RUN chmod +x /entrypoint.sh
+RUN chmod +x /app/distributed-worker/cleanup-worker.sh
+
+ENV PYTHONPATH=/app:/app/worker_pypackages
+
+ENTRYPOINT ["/entrypoint.sh"]

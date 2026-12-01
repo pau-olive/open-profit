@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Contabilidad para Vendedores Amazon — Beneficios por Liquidación | Open Profit</title>
+  <meta name="description" content="Controla los beneficios reales de tu negocio en Amazon por períodos de liquidación. Contabilidad integrada en el mismo software donde encuentras los productos rentables.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/feature-contabilidad.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/feature-contabilidad.html">
+  <meta property="og:title" content="Contabilidad para Vendedores Amazon — Beneficios por Liquidación | Open Profit">
+  <meta property="og:description" content="Controla los beneficios reales de tu negocio en Amazon por períodos de liquidación. Contabilidad integrada en el mismo software donde encuentras los productos rentables.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contabilidad para Vendedores Amazon — Beneficios por Liquidación | Open Profit">
+  <meta name="twitter:description" content="Controla los beneficios reales de tu negocio en Amazon por períodos de liquidación. Contabilidad integrada en el mismo software donde encuentras los productos rentables.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="feature-wide.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script><style>*{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#f0f7f3;overflow-x:hidden;color:#1e293b}
+
+    .app-mock{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;background:#f5f5f5;color:#1e293b;line-height:1.4;overflow:hidden}
+    .am-hdr{background:linear-gradient(135deg,#1a7043 0%,#115030 100%);color:white;padding:9px 14px;display:flex;align-items:center;gap:10px}
+    .am-brand{font-weight:800;font-size:13px;letter-spacing:-.3px;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+    .am-brand .am-logo-pill{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;border-radius:4px;flex-shrink:0;padding:1px}
+    .am-brand .am-logo-pill img{width:18px;height:18px;object-fit:contain;display:block}
+    .am-tabs{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+    .am-tab{padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;white-space:nowrap;transition:all .15s;border:none;background:transparent;font-family:inherit}
+    .am-tab:hover{color:white;background:rgba(255,255,255,.15)}
+    .am-tab.am-active{background:white;color:#1a7043}
+    .am-tab-sq{border-radius:5px!important;font-size:9.5px}
+    .am-btn{border:1px solid #d1d5db;border-radius:6px;padding:4px 10px;font-size:11px;background:white;color:#475569;cursor:pointer;font-family:inherit;font-weight:600;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+    .am-btn:hover{background:#f0fdf4;border-color:#1a7043;color:#1a7043}
+    .am-btn.am-green{background:#1a7043;color:white;border-color:#1a7043}
+    .am-btn.am-red{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+    .am-btn.am-red:hover{background:#dc2626;color:white}
+    .am-pos{color:#16a34a;font-weight:700}
+    .am-neg{color:#dc2626;font-weight:700}
+    .am-warn{color:#ca8a04;font-weight:700}
+    .am-toast{position:absolute;bottom:10px;right:10px;z-index:99;background:#1a7043;color:white;border-radius:8px;padding:7px 13px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+    .am-toast.show{opacity:1;transform:translateY(0)}
+    .am-ct-layout{display:grid;grid-template-columns:170px 1fr;height:360px}
+    .am-ct-sidebar{background:white;border-right:1px solid #e2e8f0;overflow-y:auto;padding:10px 8px}
+    .am-ct-sidebar-title{font-weight:800;font-size:12px;margin-bottom:2px}
+    .am-ct-sidebar-sub{font-size:10px;color:#64748b;margin-bottom:8px}
+    .am-ct-sidebar-btns{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+    .am-ct-period{border:1px solid #e2e8f0;border-radius:8px;padding:7px 8px;cursor:pointer;background:white;text-align:left;font-family:inherit;transition:all .15s;margin-bottom:4px;width:100%}
+    .am-ct-period:hover{border-color:#1a7043;background:#f0fdf4}
+    .am-ct-period.am-active{border-color:#1a7043;background:#f0fdf4;box-shadow:0 0 0 2px rgba(26,112,67,.12)}
+    .am-ct-period-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+    .am-ct-period-id{font-weight:700;font-size:10.5px}
+    .am-ct-period-dates{font-size:9px;color:#64748b;margin-bottom:3px}
+    .am-ct-period-net{display:flex;justify-content:space-between;font-size:10px}
+    .am-ct-badge{font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:999px}
+    .am-ct-badge-open{background:#fef9c3;color:#854d0e}
+    .am-ct-badge-paid{background:#dcfce7;color:#166534}
+    .am-ct-main{padding:10px 12px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:8px}
+    .am-ct-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}
+    .am-ct-tabs{display:flex;gap:3px}
+    .am-ct-tab{border:1px solid #e2e8f0;border-radius:6px;padding:3px 9px;font-size:10px;font-weight:600;background:white;color:#64748b;cursor:pointer;font-family:inherit;transition:all .15s}
+    .am-ct-tab.am-active{background:#1a7043;color:white;border-color:#1a7043}
+    .am-ct-tab:hover:not(.am-active){background:#f0fdf4;color:#1a7043;border-color:#1a7043}
+    .am-ct-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+    .am-ct-card{background:white;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px}
+    .am-ct-card-lbl{font-size:9px;color:#64748b;font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px}
+    .am-ct-card-val{font-size:13px;font-weight:800;color:#1e293b;margin-bottom:1px}
+    .am-ct-card-foot{font-size:8.5px;color:#94a3b8}
+    .am-ct-card.am-bank .am-ct-card-val{color:#1a7043}
+    .am-ct-card.am-pending .am-ct-card-val{color:#ca8a04}
+    .am-ct-panel{background:white;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
+    .am-ct-panel-title{font-weight:700;font-size:11px;margin-bottom:1px}
+    .am-ct-panel-sub{font-size:9px;color:#64748b;margin-bottom:6px}
+    .am-ct-pl-row{display:flex;justify-content:space-between;font-size:10.5px;padding:2px 0;border-bottom:1px solid #f1f5f9}
+    .am-ct-pl-row:last-child{border-bottom:none;font-weight:700;font-size:11px;padding-top:4px;border-top:2px solid #e2e8f0;margin-top:2px}
+    .am-ct-view{display:none;flex-direction:column;gap:6px}
+    .am-ct-view.am-active{display:flex}
+    .am-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+    .am-metric{background:white;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px}
+    .am-metric-lbl{font-size:9px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+    .am-metric-val{font-size:16px;font-weight:800;color:#1a7043}
+    .am-metric-sub{font-size:8.5px;color:#94a3b8;margin-top:1px}
+    .am-table-wrap{border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+    .am-table{width:100%;border-collapse:collapse;font-size:11px;background:white}
+    .am-table th{background:#f8fafc;color:#94a3b8;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;padding:6px 10px;text-align:left;border-bottom:1px solid #e2e8f0}
+    .am-table td{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+    .am-table tr:last-child td{border-bottom:none}
+    .am-table tr:hover td{background:#f0fdf4!important}
+    .app-window{background:#fff;border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden;animation:win-float 5s ease-in-out infinite}
+    @keyframes win-float{0%,100%{transform:translateY(0) rotateX(2deg) rotateY(-3deg)}50%{transform:translateY(-10px) rotateX(2deg) rotateY(-3deg)}}
+    .app-window:hover{animation:none;transform:rotateX(0) rotateY(0)!important;transition:transform .4s ease}
+    .app-window-bar{background:#1a7043;padding:9px 12px;display:flex;align-items:center;gap:8px}
+    .app-window-dots{display:flex;gap:5px}
+    .aw-dot{width:10px;height:10px;border-radius:50%}
+    .aw-dot.r{background:#ff5f57}
+    .aw-dot.y{background:#febc2e}
+    .aw-dot.g{background:#28c840}
+    .app-window-url{background:rgba(255,255,255,.15);border-radius:4px;padding:2px 10px;font-size:9.5px;color:rgba(255,255,255,.8);font-family:monospace;margin-left:auto}
+
+    .feat-hero{background:linear-gradient(135deg,#0a3d1f 0%,#15803d 60%,#22c55e 100%);padding:120px 3% 80px;min-height:70vh;position:relative;overflow:hidden}
+    .feat-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(167,243,208,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(167,243,208,.08) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+    .feat-hero-inner{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+    .feat-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(167,243,208,.12);border:1px solid rgba(167,243,208,.35);border-radius:999px;padding:.25rem .9rem;font-size:.7rem;font-weight:700;color:#a7f3d0;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+    .feat-h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.1;margin-bottom:.9rem}
+    .feat-h1 em{font-style:normal;color:#a7f3d0}
+    .feat-desc{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.7;margin-bottom:1.6rem;}
+    .feat-cta{display:inline-flex;align-items:center;gap:.5rem;background:white;color:#0a3d1f;padding:.75rem 1.5rem;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+    .feat-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+    .mockup-wrap{perspective:1200px}
+
+    .feat-content{max-width:1600px;margin:0 auto;padding:5rem 7%}
+    .feat-section{margin-bottom:5rem}
+    .section-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#1a7043;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;padding:.2rem .6rem;background:rgba(26,112,67,.08);border-radius:4px;border-left:2px solid #1a7043}
+    .section-title{font-family:'Outfit',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;letter-spacing:-.04em;color:#0a1f12;line-height:1.1;margin-bottom:.7rem}
+    .section-lead{font-size:1rem;color:#374151;line-height:1.75;margin-bottom:2rem}
+    .info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-top:1.5rem}
+    .info-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:14px;padding:1.4rem;transition:all .2s}
+    .info-card:hover{border-color:#1a7043;transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,112,67,.1)}
+    .info-card-icon{font-size:1.5rem;margin-bottom:.7rem}
+    .info-card-title{font-weight:800;color:#0a1f12;font-size:.95rem;margin-bottom:.4rem}
+    .info-card-desc{font-size:.82rem;color:#475569;line-height:1.65}
+    .report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1.5rem}
+    .report-card{background:white;border-radius:14px;padding:1.5rem;border-left:4px solid #1a7043;box-shadow:0 2px 12px rgba(26,112,67,.06);transition:all .2s}
+    .report-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,112,67,.12)}
+    .report-card-title{font-weight:800;color:#0a1f12;font-size:.95rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+    .report-card-desc{font-size:.82rem;color:#475569;line-height:1.65}
+    .flow-steps{display:flex;flex-direction:column;gap:.7rem;margin-top:1.5rem}
+    .flow-step{background:white;border:1px solid rgba(26,112,67,.1);border-radius:10px;padding:1rem 1.3rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .2s}
+    .flow-step:hover{border-color:#1a7043}
+    .flow-step-num{width:28px;height:28px;background:#1a7043;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.75rem;color:white;flex-shrink:0;margin-top:1px}
+    .flow-step-title{font-weight:700;color:#0a1f12;font-size:.88rem;margin-bottom:.2rem}
+    .flow-step-desc{font-size:.8rem;color:#475569;line-height:1.6}
+    .integration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+    .int-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:12px;padding:1.3rem;transition:all .2s}
+    .int-card:hover{border-color:#1a7043;box-shadow:0 4px 16px rgba(26,112,67,.1)}
+    .int-card-icon{font-size:1.3rem;margin-bottom:.6rem}
+    .int-card-title{font-weight:800;color:#0a1f12;font-size:.9rem;margin-bottom:.35rem}
+    .int-card-desc{font-size:.8rem;color:#475569;line-height:1.65}
+    .highlight-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:14px;padding:1.8rem 2rem;margin-top:1.5rem}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .feat-hero-inner{grid-template-columns:1fr}
+      .mockup-wrap{display:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Contabilidad Amazon","item":"https://open-profit.com/feature-contabilidad.html"}
+    ]
+  }
+  </script>
+</head>
+<body><nav class="nav" id="nav"><a href="/" class="nav-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>Open Profit
+  </a><div class="nav-links" id="nav-links"><a href="landing.html" class="nav-link">Inicio</a><a href="precios.html" class="nav-link">Precios</a><a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a><a href="curso.html" class="nav-link">Curso</a><a href="extension.html" class="nav-link">Extensión</a><div class="nav-dropdown" id="dd-tools"><button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button><div class="nav-dropdown-menu"><a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a><a href="feature-rentabilidad.html" class="nav-dd-item">Inventario FBA y FBM</a><a href="feature-contabilidad.html" class="nav-dd-item nav-dd-item-active">Contabilidad</a><a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a><a href="feature-guardados.html" class="nav-dd-item">Guardados</a></div></div></div><a href="login.html" class="nav-cta">Acceder al Panel →</a><button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav><section class="feat-hero"><div class="feat-hero-inner"><div><div class="feat-badge"> Gestión financiera</div><h1 class="feat-h1">Tu contabilidad de Amazon <em>totalmente automatizada</em></h1><p class="feat-desc">Open Profit registra y organiza automáticamente todas tus liquidaciones de Amazon: ventas FBA y FBM, devoluciones, tarifas y gastos externos. P&amp;L en tiempo real, sin hojas de cálculo manuales.</p><a href="register.html" class="feat-cta">Ver mi contabilidad →</a></div><div class="mockup-wrap"><div class="app-window"><div class="app-window-bar"><div class="app-window-dots"><span class="aw-dot r"></span><span class="aw-dot y"></span><span class="aw-dot g"></span></div><span class="app-window-url">open-profit.com/contabilidad</span></div><div class="app-mock" style="position:relative"><div class="am-hdr"><span class="am-brand"><span class="am-logo-pill"><img src="assets/logo-op.png" alt=""></span>Open Profit</span><nav class="am-tabs"><button class="am-tab">Buscador</button><button class="am-tab">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq am-active">CONT.</button><button class="am-tab"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></nav></div><div class="am-ct-layout"><!-- SIDEBAR --><div class="am-ct-sidebar"><div class="am-ct-sidebar-title">Liquidaciones</div><div class="am-ct-sidebar-sub">3 periodos registrados</div><div class="am-ct-sidebar-btns"><button class="am-btn am-green" style="font-size:10px;padding:4px 8px" onclick="ctShowToast('+ Ingreso añadido')">+ Ingreso</button><button class="am-btn am-red" style="font-size:10px;padding:4px 8px" onclick="ctShowToast('+ Gasto añadido')">+ Gasto</button></div><button class="am-ct-period am-active" onclick="ctSelectPeriod(0,this)"><div class="am-ct-period-top"><span class="am-ct-period-id">LIQ-2025-05</span><span class="am-ct-badge am-ct-badge-open">Pendiente</span></div><div class="am-ct-period-dates">01/05 — 31/05/2025</div><div class="am-ct-period-net"><span style="color:#64748b;font-size:10px">Neto:</span><span class="am-pos">+1.247,80€</span></div></button><button class="am-ct-period" onclick="ctSelectPeriod(1,this)"><div class="am-ct-period-top"><span class="am-ct-period-id">LIQ-2025-04</span><span class="am-ct-badge am-ct-badge-paid">Cobrado</span></div><div class="am-ct-period-dates">01/04 — 30/04/2025</div><div class="am-ct-period-net"><span style="color:#64748b;font-size:10px">Neto:</span><span class="am-pos">+2.108,40€</span></div></button><button class="am-ct-period" onclick="ctSelectPeriod(2,this)"><div class="am-ct-period-top"><span class="am-ct-period-id">LIQ-2025-03</span><span class="am-ct-badge am-ct-badge-paid">Cobrado</span></div><div class="am-ct-period-dates">01/03 — 31/03/2025</div><div class="am-ct-period-net"><span style="color:#64748b;font-size:10px">Neto:</span><span class="am-pos">+1.890,20€</span></div></button></div><!-- MAIN --><div class="am-ct-main"><div class="am-ct-topbar"><div style="font-weight:700;font-size:12px" id="ct-period-title">LIQ-2025-05 · 01/05 — 31/05/2025</div><div class="am-ct-tabs"><button class="am-ct-tab am-active" onclick="ctSwitchView('resumen',this)">Resumen</button><button class="am-ct-tab" onclick="ctSwitchView('historial',this)">Historial</button><button class="am-ct-tab" onclick="ctSwitchView('metricas',this)">Métricas</button></div></div><!-- RESUMEN --><div class="am-ct-view am-active" id="ct-view-resumen"><div class="am-ct-cards"><div class="am-ct-card am-bank"><div class="am-ct-card-lbl">En banco</div><div class="am-ct-card-val">1.247,80€</div><div class="am-ct-card-foot">Cobrado Amazon</div></div><div class="am-ct-card am-pending"><div class="am-ct-card-lbl">Pendiente</div><div class="am-ct-card-val">312,40€</div><div class="am-ct-card-foot">Próxima liquidación</div></div><div class="am-ct-card"><div class="am-ct-card-lbl">Gastos externos</div><div class="am-ct-card-val am-neg">-184,00€</div><div class="am-ct-card-foot">Proveedor + envío</div></div></div><div class="am-ct-panel"><div class="am-ct-panel-title">P&amp;L Mayo 2025</div><div class="am-ct-panel-sub">Cuenta de resultados del periodo</div><div class="am-ct-pl-row"><span>Ventas FBA</span><span class="am-pos">+3.218,40€</span></div><div class="am-ct-pl-row"><span>Ventas FBM</span><span class="am-pos">+412,20€</span></div><div class="am-ct-pl-row"><span>Devoluciones</span><span class="am-neg">-89,30€</span></div><div class="am-ct-pl-row"><span>Tarifas Amazon</span><span class="am-neg">-1.842,50€</span></div><div class="am-ct-pl-row"><span>Gastos proveedor</span><span class="am-neg">-184,00€</span></div><div class="am-ct-pl-row"><span>Gastos envío FBA</span><span class="am-neg">-267,00€</span></div><div class="am-ct-pl-row"><span style="font-weight:700">Beneficio neto</span><span class="am-pos" style="font-weight:700">+1.247,80€</span></div></div></div><!-- HISTORIAL --><div class="am-ct-view" id="ct-view-historial"><div class="am-table-wrap"><table class="am-table"><thead><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th>Importe</th><th></th></tr></thead><tbody id="ct-hist-tbody"><tr><td style="font-size:10px;color:#94a3b8">01/05</td><td style="font-size:10.5px">Ventas FBA semana 1</td><td><span style="background:#dcfce7;color:#15803d;border-radius:4px;padding:1px 6px;font-size:9.5px;font-weight:700">Ingreso</span></td><td class="am-pos">+842,30€</td><td><button class="am-btn am-red" style="padding:2px 6px;font-size:9.5px" onclick="ctDeleteRow(this)"></button></td></tr><tr><td style="font-size:10px;color:#94a3b8">07/05</td><td style="font-size:10.5px">Ventas FBA semana 2</td><td><span style="background:#dcfce7;color:#15803d;border-radius:4px;padding:1px 6px;font-size:9.5px;font-weight:700">Ingreso</span></td><td class="am-pos">+910,50€</td><td><button class="am-btn am-red" style="padding:2px 6px;font-size:9.5px" onclick="ctDeleteRow(this)"></button></td></tr><tr><td style="font-size:10px;color:#94a3b8">12/05</td><td style="font-size:10.5px">Pedido TechParts SL</td><td><span style="background:#fee2e2;color:#dc2626;border-radius:4px;padding:1px 6px;font-size:9.5px;font-weight:700">Gasto</span></td><td class="am-neg">-184,00€</td><td><button class="am-btn am-red" style="padding:2px 6px;font-size:9.5px" onclick="ctDeleteRow(this)"></button></td></tr><tr><td style="font-size:10px;color:#94a3b8">15/05</td><td style="font-size:10.5px">Ventas FBM</td><td><span style="background:#dcfce7;color:#15803d;border-radius:4px;padding:1px 6px;font-size:9.5px;font-weight:700">Ingreso</span></td><td class="am-pos">+412,20€</td><td><button class="am-btn am-red" style="padding:2px 6px;font-size:9.5px" onclick="ctDeleteRow(this)"></button></td></tr></tbody></table></div></div><!-- MÉTRICAS --><div class="am-ct-view" id="ct-view-metricas"><div class="am-metrics"><div class="am-metric"><div class="am-metric-lbl">Margen neto</div><div class="am-metric-val">33,8%</div><div class="am-metric-sub">Mayo 2025</div></div><div class="am-metric"><div class="am-metric-lbl">Ticket medio</div><div class="am-metric-val">24,70€</div><div class="am-metric-sub">Por unidad vendida</div></div><div class="am-metric"><div class="am-metric-lbl">Unidades vendidas</div><div class="am-metric-val">147</div><div class="am-metric-sub">FBA + FBM</div></div><div class="am-metric"><div class="am-metric-lbl">Devoluciones</div><div class="am-metric-val am-warn" style="font-size:16px">2,4%</div><div class="am-metric-sub">Tasa devolución</div></div><div class="am-metric"><div class="am-metric-lbl">ROI stock</div><div class="am-metric-val">678%</div><div class="am-metric-sub">Capital invertido</div></div><div class="am-metric"><div class="am-metric-lbl">vs mes anterior</div><div class="am-metric-val am-neg" style="font-size:16px">-40%</div><div class="am-metric-sub">Ventas totales</div></div></div></div></div></div><div class="am-toast" id="ct-toast">Acción completada</div></div></div></div></div>
+</section><main class="feat-content"><section class="feat-section reveal"><span class="section-tag">Sistema de liquidaciones</span><h2 class="section-title">Cómo funciona el sistema Amazon</h2><p class="section-lead">Para llevar bien la contabilidad de tu negocio en Amazon es fundamental entender cómo funciona el ciclo de liquidaciones de la plataforma. Amazon no te paga en tiempo real — acumula tus ventas y te hace transferencias periódicas llamadas liquidaciones.</p><div class="info-cards"><div class="info-card"><div class="info-card-title">Ciclo de liquidaciones de 14 días</div><p class="info-card-desc">Amazon genera liquidaciones cada 14 días aproximadamente. En cada liquidación incluye todas las ventas del periodo, las tarifas cobradas (referral, fulfillment, almacenamiento), las devoluciones recibidas y el saldo de ajustes. El saldo neto se transfiere a tu cuenta bancaria registrada.</p></div><div class="info-card"><div class="info-card-title">Registro automático en Open Profit</div><p class="info-card-desc">Open Profit se conecta con tu cuenta de Amazon Seller Central mediante la API de reportes y descarga automáticamente cada liquidación cuando está disponible. Parsea el XML de la liquidación y categoriza cada línea en ventas, devoluciones, tarifas y ajustes.</p></div><div class="info-card"><div class="info-card-title">P&amp;L en tiempo real</div><p class="info-card-desc">Con cada liquidación registrada, Open Profit actualiza automáticamente tu Cuenta de Resultados (P&amp;L). Puedes ver el resultado del periodo actual, comparar con periodos anteriores y ver la evolución mensual y anual de tu negocio en Amazon con un solo clic.</p></div><div class="info-card"><div class="info-card-title">Balance banco vs pendiente Amazon</div><p class="info-card-desc">Open Profit distingue entre el dinero ya cobrado (transferido a tu banco) y el dinero pendiente de cobro (acumulado en tu cuenta de Amazon pero aún no transferido). Así puedes tener una imagen real de tu flujo de caja en todo momento.</p></div></div><div class="highlight-box"><div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;color:#0a1f12;margin-bottom:.8rem">¿Cada cuánto te paga Amazon?</div><p style="font-size:.9rem;color:#374151;line-height:1.75">Amazon realiza la transferencia bancaria automáticamente cada 14 días, siempre que el saldo neto sea positivo y superior a 1€. Si tu saldo está retenido (por reclamaciones, A-to-Z, o cuenta nueva), el pago se puede retrasar. Open Profit muestra claramente el estado de cada liquidación: pendiente, en proceso o cobrada, para que siempre sepas cuándo esperar el próximo ingreso.</p></div></section><section class="feat-section reveal"><span class="section-tag">Qué registra Open Profit</span><h2 class="section-title">Visibilidad completa de todos tus movimientos</h2><p class="section-lead">Open Profit registra y categoriza automáticamente todos los tipos de movimientos financieros de tu negocio en Amazon, tanto los que vienen de la plataforma como los gastos externos que añades manualmente.</p><div class="report-grid"><div class="report-card"><div class="report-card-title">Ventas FBA</div><p class="report-card-desc">Todas las ventas de productos gestionados con Fulfillment by Amazon, incluyendo precio de venta, unidades y mercado de origen (ES, DE, FR, IT, UK, etc.). Desglose diario y por producto disponible en el historial.</p></div><div class="report-card"><div class="report-card-title">Ventas FBM</div><p class="report-card-desc">Ventas de productos gestionados directamente por el vendedor (Fulfilled by Merchant). Se registran por separado para poder analizar el rendimiento de cada modelo de forma independiente.</p></div><div class="report-card"><div class="report-card-title">↩ Devoluciones y reembolsos</div><p class="report-card-desc">Todas las devoluciones de clientes y reembolsos emitidos, con la fecha y motivo (si está disponible en la API). Open Profit calcula automáticamente la tasa de devolución mensual y te avisa si supera el umbral configurado.</p></div><div class="report-card"><div class="report-card-title">Tarifas Amazon desglosadas</div><p class="report-card-desc">Todas las tarifas de Amazon categorizadas: referral fee, fulfillment fee, tarifa de almacenamiento, tarifa de almacenamiento de largo plazo, tarifa de eliminación y cualquier cargo adicional o ajuste por disputas.</p></div><div class="report-card"><div class="report-card-title">Gastos de proveedor</div><p class="report-card-desc">Gastos de compra de mercancía al proveedor que introduces manualmente o importas desde CSV. Se asocian al periodo contable correspondiente para calcular el margen real del negocio incluyendo el coste de los productos vendidos (COGS).</p></div><div class="report-card"><div class="report-card-title">IVA y gastos fiscales</div><p class="report-card-desc">Registro de IVA soportado (en compras) e IVA repercutido (en ventas) para facilitar la liquidación trimestral con tu gestoría. También registra los gastos de IVA OSS si vendes en mercados europeos bajo el régimen de ventanilla única.</p></div></div></section><section class="feat-section reveal"><span class="section-tag">Informes disponibles</span><h2 class="section-title">Los informes que necesitas para gestionar tu negocio</h2><p class="section-lead">Open Profit genera automáticamente todos los informes financieros que necesita un vendedor de Amazon para tener el control total de su negocio y para trabajar con su gestoría o asesor fiscal con datos estructurados y precisos.</p><div class="info-cards"><div class="info-card"><div class="info-card-title">Resumen de liquidación</div><p class="info-card-desc">Para cada liquidación de Amazon: detalle completo de ventas brutas, devoluciones, tarifas desglosadas, ajustes y saldo neto transferido. Disponible en formato PDF y CSV para adjuntar a tu contabilidad o enviarlo a tu gestor.</p></div><div class="info-card"><div class="info-card-title">P&amp;L mensual y anual</div><p class="info-card-desc">Cuenta de resultados mensual con ingresos, coste de mercancía, tarifas Amazon, gastos logísticos y beneficio neto. Vista anual con comparativa mes a mes para identificar tendencias de crecimiento o caídas estacionales.</p></div><div class="info-card"><div class="info-card-title">Balance banco vs Amazon</div><p class="info-card-desc">Reconciliación entre el saldo de tu cuenta bancaria recibido de Amazon y el saldo pendiente dentro de la plataforma. Útil para planning de tesorería y para detectar cualquier discrepancia entre lo que Amazon dice haberte pagado y lo que realmente has recibido.</p></div><div class="info-card"><div class="info-card-title">Métricas por canal</div><p class="info-card-desc">Comparativa FBA vs FBM con ingresos, márgenes, unidades y ROI de cada canal por separado. Útil para decidir si potenciar uno u otro modelo en función del rendimiento real de los últimos meses en tu negocio específico.</p></div></div></section><section class="feat-section reveal"><span class="section-tag">Flujo de trabajo contable</span><h2 class="section-title">Tu proceso contable mes a mes</h2><p class="section-lead">Así es como funciona el ciclo de trabajo contable con Open Profit. El objetivo es que en menos de 30 minutos al mes tengas todo tu P&amp;L actualizado y listo para compartir con tu gestoría.</p><div class="flow-steps"><div class="flow-step"><div class="flow-step-num">1</div><div><div class="flow-step-title">Importación automática de liquidaciones</div><div class="flow-step-desc">Cuando Amazon genera una nueva liquidación, Open Profit la detecta automáticamente a través de la API de Seller Central y la importa en tu panel de contabilidad. No necesitas descargar nada manualmente. El proceso completo tarda menos de 5 minutos desde que Amazon cierra el periodo.</div></div></div><div class="flow-step"><div class="flow-step-num">2</div><div><div class="flow-step-title">Revisar y categorizar movimientos</div><div class="flow-step-desc">Open Profit categoriza automáticamente el 95% de los movimientos. Revisa los que quedan sin categorizar (normalmente ajustes especiales o reclamaciones) y asígnalos manualmente a la categoría correcta. Esto tarda normalmente menos de 10 minutos por liquidación.</div></div></div><div class="flow-step"><div class="flow-step-num">3</div><div><div class="flow-step-title">Añadir gastos externos</div><div class="flow-step-desc">Introduce manualmente (o importa desde CSV) los gastos del periodo que no vienen de Amazon: facturas de proveedores, costes de envío a almacenes FBA, packaging, publicidad externa (Google Ads, Meta), suscripciones de software y cualquier otro coste del negocio.</div></div></div><div class="flow-step"><div class="flow-step-num">4</div><div><div class="flow-step-title">Revisar el P&amp;L del mes</div><div class="flow-step-desc">Con todos los datos introducidos, abre el informe P&amp;L mensual. Revisa los márgenes, compara con el mes anterior e identifica cualquier variación importante. Open Profit marca automáticamente con alertas los conceptos que han variado más de un 20% respecto al mes anterior.</div></div></div><div class="flow-step"><div class="flow-step-num">5</div><div><div class="flow-step-title">Exportar a tu gestoría</div><div class="flow-step-desc">Descarga el P&amp;L en PDF o el detalle completo en Excel/CSV y envíaselo a tu gestor contable. Open Profit exporta en un formato estándar que cualquier gestoría puede importar directamente en su software contable (Sage, ContaPlus, Holded, etc.).</div></div></div></div></section><section class="feat-section reveal"><span class="section-tag">Integración con facturación</span><h2 class="section-title">Conectado con tu sistema de facturas</h2><p class="section-lead">La contabilidad de Open Profit no es un módulo aislado. Está integrada con el módulo de Facturación para que los datos de ventas generen automáticamente los justificantes fiscales necesarios y tu ciclo contable sea completamente automático.</p><div class="integration-grid"><div class="int-card"><div class="int-card-title">Generación automática de facturas</div><p class="int-card-desc">Cuando se registra una venta en la liquidación de Amazon, Open Profit puede generar automáticamente el justificante de venta correspondiente con los datos fiscales de tu empresa, el NIF del comprador (si está disponible) y el IVA aplicable según el país de destino.</p></div><div class="int-card"><div class="int-card-title">IVA y régimen fiscal</div><p class="int-card-desc">Open Profit calcula automáticamente el IVA aplicable a cada venta según el país del comprador y el régimen fiscal configurado (IVA ordinario, IVA OSS, exento). El informe trimestral de IVA se genera automáticamente listo para presentar.</p></div><div class="int-card"><div class="int-card-title">Conexión con Holded y Sage</div><p class="int-card-desc">Si usas Holded, Sage, ContaPlus o cualquier software contable con API, Open Profit puede sincronizar automáticamente todos los movimientos sin necesidad de exportar e importar manualmente. Contacta con soporte para activar la integración específica de tu software.</p></div><div class="int-card"><div class="int-card-title">IRPF y pagos fraccionados</div><p class="int-card-desc">Para vendedores autónomos, Open Profit calcula automáticamente la base imponible para el pago fraccionado trimestral de IRPF (modelo 130) basándose en el P&amp;L acumulado del año. Una estimación útil para no tener sorpresas al final del ejercicio fiscal.</p></div></div></section></main><section class="contact" id="contact"><div class="contact-inner reveal"><div class="contact-text"><span class="section-tag">Contacto</span><h2>¿Tienes alguna pregunta?</h2><p>Escríbenos y te respondemos lo antes posible.</p><div class="contact-info"><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div></div></div><form class="contact-form" id="contactForm" onsubmit="handleContact(event)"><div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="cName" placeholder="Tu nombre" required></div></div><div class="form-row two-col"><div class="form-group"><label>Correo electrónico</label><input type="email" id="cEmail" placeholder="correo@ejemplo.com" required></div><div class="form-group"><label>Teléfono</label><input type="tel" id="cPhone" placeholder="Tu teléfono"></div></div><div class="form-group"><label>Mensaje</label><textarea id="cMsg" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div><button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button><div id="cStatus" class="contact-status hidden"></div></form></div>
+</section><footer class="footer"><div class="footer-inner"><div class="footer-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit
+    </div><nav class="footer-legal"><a href="landing.html">Inicio</a><a href="precios.html">Precios</a><a href="extension.html">Extensión</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a></nav><a href="login.html" class="footer-cta">Acceder al Panel →</a></div>
+</footer><script>
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('nav-scrolled',window.scrollY>50);});
+document.getElementById('nav-burger').addEventListener('click',function(){const nl=document.getElementById('nav-links');const open=nl.classList.toggle('open');this.setAttribute('aria-expanded',open);});
+function toggleNavDD(){document.getElementById('dd-tools').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#dd-tools')) document.getElementById('dd-tools').classList.remove('open');});
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+async function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'),st=document.getElementById('cStatus');
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,phone:document.getElementById('cPhone').value,message:document.getElementById('cMsg').value})});
+    if(r.ok){st.className='contact-status success';st.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  }catch{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+
+// CONTABILIDAD MOCKUP
+const ctPeriods=[
+  {title:'LIQ-2025-05 · 01/05 — 31/05/2025'},
+  {title:'LIQ-2025-04 · 01/04 — 30/04/2025'},
+  {title:'LIQ-2025-03 · 01/03 — 31/03/2025'}
+];
+let currentCtTab='resumen';
+
+function ctSelectPeriod(idx,btn){
+  document.querySelectorAll('.am-ct-period').forEach(b=>b.classList.remove('am-active'));
+  btn.classList.add('am-active');
+  document.getElementById('ct-period-title').textContent=ctPeriods[idx].title;
+}
+
+function ctSwitchView(view,btn){
+  document.querySelectorAll('.am-ct-tab').forEach(b=>b.classList.remove('am-active'));
+  btn.classList.add('am-active');
+  document.querySelectorAll('.am-ct-view').forEach(v=>v.classList.remove('am-active'));
+  document.getElementById('ct-view-'+view).classList.add('am-active');
+}
+
+function ctDeleteRow(btn){
+  const row=btn.closest('tr');
+  row.style.opacity='0';row.style.transition='opacity .3s';
+  setTimeout(()=>row.remove(),300);
+  ctShowToast('Movimiento eliminado');
+}
+
+function ctShowToast(msg){
+  const t=document.getElementById('ct-toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+</script>
+</body>
+</html>

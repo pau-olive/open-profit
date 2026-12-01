@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Open Profit - Rentabilidad</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778202360">
+    <style>
+        /* ────────────────────────────────────────
+           TOKENS VERDE / BLANCO
+        ──────────────────────────────────────── */
+        :root {
+            --g:  #16a34a;
+            --gd: #15803d;
+            --gl: #22c55e;
+            --gt: #dcfce7;
+            --gb: #bbf7d0;
+            --g2: #f0fdf4;
+        }
+
+        /* ── TABS FBA / FBM ── */
+        .renta-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 1.1rem;
+        }
+        .renta-tab {
+            padding: .55rem 1.5rem;
+            font-size: .88rem;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            border: none;
+            background: none;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: color .15s, border-color .15s;
+            font-family: inherit;
+            letter-spacing: -.01em;
+        }
+        .renta-tab:hover { color: var(--gd); }
+        .renta-tab.active {
+            color: var(--gd);
+            border-bottom-color: var(--gd);
+        }
+        .tab-badge {
+            display: inline-block;
+            font-size: .65rem;
+            font-weight: 700;
+            padding: .08rem .4rem;
+            border-radius: 4px;
+            margin-left: .35rem;
+            vertical-align: middle;
+        }
+        .renta-tab.active .tab-badge-fba { background: var(--gt); color: var(--gd); }
+        .renta-tab.active .tab-badge-fbm { background: #dbeafe; color: #1d4ed8; }
+        .renta-tab:not(.active) .tab-badge { background: #f1f5f9; color: #94a3b8; }
+
+        .mode-fba .renta-title-mode { color: var(--gd); }
+        .mode-fbm .renta-title-mode { color: #1d4ed8; }
+        .renta-title-mode {
+            font-size: .78rem; font-weight: 600;
+            color: #94a3b8; margin-left: .5rem; vertical-align: middle;
+        }
+
+        /* ── INFO PANELS ── */
+        .info-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 700px) { .info-panels { grid-template-columns: 1fr; } }
+
+        .info-card {
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 1.4rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--g), var(--gl));
+        }
+        .info-card-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: var(--g2);
+            border: 1px solid var(--gb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: .9rem;
+        }
+        .info-card-title {
+            font-size: .95rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: .35rem;
+            letter-spacing: -.02em;
+        }
+        .info-card-desc {
+            font-size: .8rem;
+            color: #475569;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+
+        /* API card specifics */
+        .api-endpoint {
+            background: var(--g2);
+            border: 1px solid var(--gb);
+            border-radius: 8px;
+            padding: .55rem .8rem;
+            font-family: 'Courier New', monospace;
+            font-size: .74rem;
+            color: var(--gd);
+            margin-bottom: .45rem;
+            word-break: break-all;
+        }
+        .api-endpoint strong {
+            display: inline-block;
+            background: var(--gt);
+            color: var(--gd);
+            border-radius: 4px;
+            padding: .05rem .35rem;
+            font-weight: 800;
+            font-size: .68rem;
+            margin-right: .4rem;
+        }
+        .api-note {
+            font-size: .74rem;
+            color: #64748b;
+            display: flex;
+            align-items: flex-start;
+            gap: .4rem;
+            margin-top: .7rem;
+            line-height: 1.5;
+        }
+        .api-note::before {
+            content: '🔑';
+            flex-shrink: 0;
+            font-size: .8rem;
+        }
+
+        /* Vigilancia card specifics */
+        .ar-step {
+            display: flex;
+            gap: .75rem;
+            align-items: flex-start;
+            margin-bottom: .7rem;
+        }
+        .ar-step:last-child { margin-bottom: 0; }
+        .ar-num {
+            width: 22px; height: 22px;
+            border-radius: 6px;
+            background: var(--gt);
+            border: 1px solid var(--gb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: .72rem; font-weight: 800;
+            color: var(--gd);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .ar-step-text { font-size: .8rem; color: #374151; line-height: 1.6; }
+        .ar-step-text strong { color: #0f172a; font-weight: 700; }
+        .ar-badge {
+            display: inline-block;
+            font-size: .65rem; font-weight: 700;
+            padding: .06rem .38rem;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+        .ar-badge.green { background: var(--gt); color: var(--gd); }
+        .ar-badge.amber { background: #fef9c3; color: #92400e; }
+        .ar-badge.pro   { background: #e0e7ff; color: #4338ca; }
+    </style>
+    <script>
+        /* Fija data-lista en el body ANTES de que listas.js lea `destino` */
+        (function() {
+            var p = new URLSearchParams(location.search);
+            var tab = (p.get('tab') || 'fba').toLowerCase();
+            if (tab !== 'fba' && tab !== 'fbm') tab = 'fba';
+            document.write('<body class="page-lista mode-' + tab + '" data-lista="' + tab + '">');
+        })();
+    </script>
+</head>
+
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+
+        <a href="settings.html?v=1777235574" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab ks-tab-rect" href="index.html">Buscador de productos</a>
+            <a class="ks-tab ks-tab-rect active" href="rentabilidad.html">Rentabilidad</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">Mi Contabilidad</a>
+            <a class="ks-tab ks-tab-square" href="api.html">API</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="18"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+
+            <div class="productos-header">
+                <h1>Rentabilidad <span class="renta-title-mode" id="renta-mode-label"></span></h1>
+                <div class="ks-lista-actions">
+                    <button id="ks-btn-recargar" class="btn btn-nav" type="button">Recargar</button>
+                    <div class="posicion-indicador">
+                        <span id="ks-total">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TABS FBA / FBM ── -->
+            <div class="renta-tabs">
+                <button class="renta-tab" id="tab-fba" onclick="switchTab('fba')">
+                    Fulfillment by Amazon <span class="tab-badge tab-badge-fba">FBA</span>
+                </button>
+                <button class="renta-tab" id="tab-fbm" onclick="switchTab('fbm')">
+                    Fulfillment by Merchant <span class="tab-badge tab-badge-fbm">FBM</span>
+                </button>
+            </div>
+
+            <!-- ── FILTROS ── -->
+            <div class="ks-filtros" id="ks-filter-panel" aria-label="Buscador y filtros">
+                <div id="ks-filter-upgrade-cta" style="display:none;background:#fef9c3;border-radius:8px;padding:10px 16px;margin-bottom:8px;font-size:0.9em;color:#92400e;">
+                    Los filtros avanzados están disponibles desde el plan <strong>Pro</strong>.
+                    <a href="subscripcion.html" style="color:#16a34a;font-weight:600;margin-left:6px;">Ver planes →</a>
+                </div>
+                <div id="ks-filter-content" class="ks-filtros-row">
+                    <label class="ks-field">
+                        <span class="ks-field-label">Buscar</span>
+                        <input id="ks-filter-q" class="ks-input" type="search" placeholder="Nombre / ASIN / proveedor…" autocomplete="off" />
+                    </label>
+                    <label class="ks-field">
+                        <span class="ks-field-label">ASIN</span>
+                        <input id="ks-filter-asin" class="ks-input" type="search" placeholder="B0..." autocomplete="off" />
+                    </label>
+                    <label class="ks-field">
+                        <span class="ks-field-label">Proveedor</span>
+                        <select id="ks-filter-prov" class="ks-select">
+                            <option value="">– Proveedor –</option>
+                        </select>
+                    </label>
+                    <label class="ks-field" data-plan-gate="pro">
+                        <span class="ks-field-label">Profit (€)</span>
+                        <div class="ks-range">
+                            <input id="ks-filter-profit-min" class="ks-input" inputmode="decimal" placeholder="min" />
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-filter-profit-max" class="ks-input" inputmode="decimal" placeholder="max" />
+                        </div>
+                    </label>
+                    <label class="ks-field" data-plan-gate="pro">
+                        <span class="ks-field-label">Ventas/mes</span>
+                        <div class="ks-range">
+                            <input id="ks-filter-ventas-min" class="ks-input" type="number" inputmode="numeric" placeholder="min" min="0" step="1" />
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-filter-ventas-max" class="ks-input" type="number" inputmode="numeric" placeholder="max" min="0" step="1" />
+                        </div>
+                    </label>
+                    <label class="ks-field" data-plan-gate="pro">
+                        <span class="ks-field-label">ROI (%)</span>
+                        <div class="ks-range">
+                            <input id="ks-filter-roi-min" class="ks-input" inputmode="decimal" placeholder="min" />
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-filter-roi-max" class="ks-input" inputmode="decimal" placeholder="max" />
+                        </div>
+                    </label>
+                    <label class="ks-field" data-plan-gate="pro">
+                        <span class="ks-field-label">Precio Amazon (€)</span>
+                        <div class="ks-range">
+                            <input id="ks-filter-price-min" class="ks-input" inputmode="decimal" placeholder="min" />
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-filter-price-max" class="ks-input" inputmode="decimal" placeholder="max" />
+                        </div>
+                    </label>
+                    <label class="ks-field" data-plan-gate="pro">
+                        <span class="ks-field-label">Precio Prov (€)</span>
+                        <div class="ks-range">
+                            <input id="ks-filter-provprice-min" class="ks-input" inputmode="decimal" placeholder="min" />
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-filter-provprice-max" class="ks-input" inputmode="decimal" placeholder="max" />
+                        </div>
+                    </label>
+                    <button id="ks-filter-clear" class="btn btn-nav" type="button">Limpiar</button>
+                </div>
+            </div>
+
+            <!-- ── RESUMEN ── -->
+            <div class="ks-summary" role="status">
+                <div class="ks-summary-item">
+                    <span class="ks-summary-label">Beneficio de ventas:</span>
+                    <span id="ks-beneficio" class="ks-summary-value">-</span>
+                </div>
+                <div class="ks-summary-item">
+                    <span class="ks-summary-label">Productos:</span>
+                    <span id="ks-count" class="ks-summary-value">-</span>
+                </div>
+            </div>
+
+            <!-- ── TABLA ── -->
+            <div class="ks-table-wrap">
+                <table class="ks-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>ASIN</th>
+                            <th>Proveedor</th>
+                            <th>Marketplace</th>
+                            <th>Precio Amazon</th>
+                            <th>Profit</th>
+                            <th>ROI</th>
+                            <th>Ventas</th>
+                            <th>Acciones</th>
+                            <th style="width:72px;min-width:72px;white-space:normal;text-align:center">Vigilancia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ks-tbody">
+                        <tr><td colspan="10" class="ks-muted">Cargando…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ── INVENTARIO / VENTAS EN TIEMPO REAL ── -->
+            <div class="info-panels" style="margin-top:2rem">
+
+                <div class="info-card">
+                    <div class="info-card-icon">📦</div>
+                    <div class="info-card-title">Inventario en tiempo real</div>
+                    <p class="info-card-desc">
+                        Consulta el stock disponible de cada producto en tu lista — tanto en almacén FBA como en tus instalaciones para FBM. Open Profit sincroniza los datos con tu cuenta de Amazon para que siempre veas la situación real sin entrar a Seller Central.
+                    </p>
+                    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
+                        <span style="background:var(--gt);color:var(--gd);border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700">Stock FBA en almacén</span>
+                        <span style="background:#dbeafe;color:#1d4ed8;border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700">Stock FBM propio</span>
+                        <span style="background:#fef9c3;color:#92400e;border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700">Alerta de rotura</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">📈</div>
+                    <div class="info-card-title">Ventas en tiempo real</div>
+                    <p class="info-card-desc">
+                        Visualiza las ventas de cada producto al día: unidades vendidas, ingresos generados y profit acumulado. Los datos se actualizan continuamente para que puedas reaccionar rápido si un producto despega o frena.
+                    </p>
+                    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
+                        <span style="background:var(--gt);color:var(--gd);border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700">Unidades / día</span>
+                        <span style="background:var(--gt);color:var(--gd);border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700">Ingresos acumulados</span>
+                        <span style="background:#e0e7ff;color:#4338ca;border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700">Plan Pro</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">🔄</div>
+                    <div class="info-card-title">Vigilancia diaria</div>
+                    <p class="info-card-desc">
+                        Activa el interruptor <strong>Vigilancia</strong> en cualquier fila de la tabla. El sistema revisará ese producto cada 24 h y te avisará si el precio de Amazon cambia o si deja de ser rentable.
+                    </p>
+                    <a href="auto-repaso.html" style="display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;color:var(--gd);text-decoration:none;margin-top:.6rem">
+                        Ver guía completa →
+                    </a>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">🔌</div>
+                    <div class="info-card-title">Acceso vía API</div>
+                    <p class="info-card-desc">
+                        Consulta tus listas FBA y FBM desde cualquier herramienta externa — scripts, Google Sheets, automatizaciones — usando tu API Key personal. Todos los campos en JSON.
+                    </p>
+                    <a href="api.html" style="display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;color:var(--gd);text-decoration:none;margin-top:.6rem">
+                        Ver documentación API →
+                    </a>
+                </div>
+
+            </div>
+            <!-- /info-panels -->
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span class="footer-brand">Open Profit</span>
+        <p>&copy; 2026 Open Profit.</p>
+    </footer>
+
+    <script>
+        function switchTab(mode) {
+            var url = new URL(location.href);
+            url.searchParams.set('tab', mode);
+            location.replace(url.toString());
+        }
+
+        (function() {
+            var lista = document.body.dataset.lista || 'fba';
+            document.getElementById('tab-' + lista).classList.add('active');
+            document.getElementById('renta-mode-label').textContent = lista.toUpperCase();
+            /* actualiza los snippets de la API para reflejar el modo activo */
+            var other = lista === 'fba' ? 'fbm' : 'fba';
+            var d1 = document.getElementById('api-destino-1'); if (d1) d1.textContent = lista;
+            var d2 = document.getElementById('api-destino-2'); if (d2) d2.textContent = other;
+        })();
+    </script>
+
+    <script src="auth.js?v=1777235574"></script>
+    <script src="auth_gate.js?v=1777235574"></script>
+    <script src="notifications_widget.js?v=1777235574"></script>
+    <script src="account_widget.js?v=1777235574"></script>
+    <script src="guardados_store.js?v=1777235574"></script>
+    <script src="hazmat.js"></script>
+    <script src="listas.js?v=1778202360"></script>
+    <script src="notas.js?v=1777235574"></script>
+    <script src="calculadora.js"></script>
+</body>
+</html>

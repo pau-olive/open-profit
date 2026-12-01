@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Open Profit — Software de Arbitrage para Encontrar Productos Rentables en Amazon</title>
+  <meta name="description" content="Open Profit escanea proveedores automáticamente, compara precios con Amazon y te entrega los productos rentables listos para comprar y revender. El software de arbitrage para vendedores Amazon.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/">
+  <meta property="og:title" content="Open Profit — Software de Arbitrage para Encontrar Productos Rentables en Amazon">
+  <meta property="og:description" content="Open Profit escanea proveedores automáticamente, compara precios con Amazon y te entrega los productos rentables listos para comprar y revender. El software de arbitrage para vendedores Amazon.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Open Profit — Software de Arbitrage para Encontrar Productos Rentables en Amazon">
+  <meta name="twitter:description" content="Open Profit escanea proveedores automáticamente, compara precios con Amazon y te entrega los productos rentables listos para comprar y revender. El software de arbitrage para vendedores Amazon.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+  .app-mock{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;background:#f5f5f5;color:#1e293b;line-height:1.4;overflow:hidden}
+  .am-hdr{background:linear-gradient(135deg,#1a7043 0%,#115030 100%);color:white;padding:9px 14px;display:flex;align-items:center;gap:10px}
+  .am-brand{font-weight:800;font-size:13px;letter-spacing:-.3px;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+  .am-brand .am-logo-pill{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;border-radius:4px;flex-shrink:0;padding:1px}
+  .am-brand .am-logo-pill img{width:18px;height:18px;object-fit:contain;display:block}
+  .am-tabs{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+  .am-tab{padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;white-space:nowrap;transition:all .15s;border:none;background:transparent;font-family:inherit}
+  .am-tab:hover{color:white;background:rgba(255,255,255,.15)}
+  .am-tab.am-active{background:white;color:#1a7043}
+  .am-tab-sq{border-radius:5px!important;font-size:9.5px}
+  .am-body{padding:10px 12px}
+  .am-page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .am-page-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+  .am-page-actions{display:flex;gap:6px;align-items:center}
+  .am-pill{background:#e2e8f0;border-radius:999px;padding:2px 9px;font-size:10.5px;color:#64748b;font-weight:600}
+  .am-pill-green{background:#dcfce7;color:#15803d}
+  .am-btn{border:1px solid #d1d5db;border-radius:6px;padding:4px 10px;font-size:11px;background:white;color:#475569;cursor:pointer;font-family:inherit;font-weight:600;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+  .am-btn:hover{background:#f0fdf4;border-color:#1a7043;color:#1a7043}
+  .am-btn.am-green{background:#1a7043;color:white;border-color:#1a7043}
+  .am-btn.am-green:hover{background:#115030}
+  .am-btn.am-gray{background:#6c757d;color:white;border-color:#6c757d}
+  .am-btn.am-red{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+  .am-btn.am-red:hover{background:#dc2626;color:white;border-color:#dc2626}
+  .am-btn.am-saved{background:#dcfce7!important;color:#15803d!important;border-color:#86efac!important}
+  .am-filters{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+  .am-input{border:1px solid #e2e8f0;border-radius:6px;padding:4px 8px;font-size:11px;color:#64748b;background:white;outline:none;font-family:inherit;transition:border-color .15s;min-width:0}
+  .am-input:focus{border-color:#1a7043}
+  .am-select{border:1px solid #e2e8f0;border-radius:6px;padding:4px 7px;font-size:11px;color:#64748b;background:white;outline:none;font-family:inherit;cursor:pointer}
+  .am-range{display:flex;align-items:center;gap:3px}
+  .am-range-sep{color:#94a3b8;font-size:10px}
+  .am-summary{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:6px 12px;display:flex;gap:18px;margin-bottom:8px;font-size:11px}
+  .am-sum-lbl{color:#64748b}
+  .am-sum-val{font-weight:800;color:#16a34a}
+  .am-table-wrap{border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+  .am-table{width:100%;border-collapse:collapse;font-size:11px;background:white}
+  .am-table th{background:#f8fafc;color:#94a3b8;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;padding:6px 10px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+  .am-table td{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+  .am-table tr:last-child td{border-bottom:none}
+  .am-table tr:hover td{background:#f0fdf4!important;transition:.1s}
+  .am-table tr{cursor:pointer}
+  .am-prod-name{font-weight:600;color:#1e293b;margin-bottom:1px}
+  .am-asin{font-family:monospace;font-size:10px;color:#94a3b8}
+  .am-prov{color:#475569;font-size:10.5px}
+  .am-kv{font-size:10.5px;color:#64748b}
+  .am-k{font-weight:600;color:#94a3b8;margin-right:2px}
+  .am-pos{color:#16a34a;font-weight:700}
+  .am-neg{color:#dc2626;font-weight:700}
+  .am-warn{color:#ca8a04;font-weight:700}
+  .am-tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:700}
+  .am-tag-fba{background:#dbeafe;color:#1d4ed8}
+  .am-tag-fbm{background:#d1fae5;color:#065f46}
+  .am-row-empty td{text-align:center;color:#94a3b8;padding:18px;font-style:italic}
+  .am-toast{position:absolute;bottom:10px;right:10px;z-index:99;background:#1a7043;color:white;border-radius:8px;padding:7px 13px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+  .am-toast.show{opacity:1;transform:translateY(0)}
+  .am-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+  .am-col{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+  .am-col-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700;font-size:12px}
+  .am-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .am-badge-orange{background:#ff6b35;color:white}
+  .am-badge-gray{background:#e2e8f0;color:#475569}
+  .am-prod-img{width:100%;height:70px;background:#f1f5f9;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:8px}
+  .am-price-big{font-size:1.35rem;font-weight:900;color:#1a7043;margin:6px 0 4px}
+  .am-avail{font-size:10.5px;margin-bottom:8px}
+  .am-price-label{font-size:10.5px;color:#64748b;margin-bottom:2px}
+  .am-update-row{display:flex;align-items:center;gap:4px;margin-top:6px}
+  .am-euro{font-weight:700;font-size:12px;color:#475569}
+  .am-update-row .am-input{flex:1}
+  .am-profit-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .am-profit-block{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:10px 12px}
+  .am-profit-title{font-weight:800;font-size:11px;color:#1a7043;margin-bottom:7px}
+  .am-profit-row{display:flex;justify-content:space-between;font-size:10.5px;color:#64748b;padding:2px 0;border-bottom:1px solid rgba(0,0,0,.04)}
+  .am-profit-row:last-child{border-bottom:none}
+  .am-profit-net{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#1e293b;padding:5px 0 3px;margin-top:3px;border-top:2px solid #bbf7d0}
+  .am-profit-actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .am-nav-row{display:flex;gap:6px;margin-top:8px;justify-content:center}
+  .am-ct-layout{display:grid;grid-template-columns:195px 1fr}
+  .am-ct-sidebar{background:white;border-right:1px solid #e2e8f0;overflow-y:auto;padding:12px 10px}
+  .am-ct-sidebar-title{font-weight:800;font-size:13px;margin-bottom:2px}
+  .am-ct-sidebar-sub{font-size:10.5px;color:#64748b;margin-bottom:10px}
+  .am-ct-sidebar-btns{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+  .am-ct-period{border:1px solid #e2e8f0;border-radius:9px;padding:9px 10px;cursor:pointer;background:white;text-align:left;font-family:inherit;transition:all .15s;margin-bottom:5px;width:100%}
+  .am-ct-period:hover{border-color:#1a7043;background:#f0fdf4}
+  .am-ct-period.am-active{border-color:#1a7043;background:#f0fdf4;box-shadow:0 0 0 2px rgba(26,112,67,.12)}
+  .am-ct-period-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+  .am-ct-period-id{font-weight:700;font-size:11.5px}
+  .am-ct-period-dates{font-size:9.5px;color:#64748b;margin-bottom:4px}
+  .am-ct-period-net{display:flex;justify-content:space-between;font-size:10.5px}
+  .am-ct-badge{font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px}
+  .am-ct-badge-open{background:#fef9c3;color:#854d0e}
+  .am-ct-badge-paid{background:#dcfce7;color:#166534}
+  .am-ct-main{padding:10px 12px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:8px}
+  .am-ct-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}
+  .am-ct-topbar-actions{display:flex;gap:4px;flex-wrap:wrap}
+  .am-ct-tabs{display:flex;gap:3px}
+  .am-ct-tab{border:1px solid #e2e8f0;border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:600;background:white;color:#64748b;cursor:pointer;font-family:inherit;transition:all .15s}
+  .am-ct-tab.am-active{background:#1a7043;color:white;border-color:#1a7043}
+  .am-ct-tab:hover:not(.am-active){background:#f0fdf4;color:#1a7043;border-color:#1a7043}
+  .am-ct-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .am-ct-card{background:white;border:1px solid #e2e8f0;border-radius:9px;padding:9px 10px}
+  .am-ct-card-lbl{font-size:9.5px;color:#64748b;font-weight:600;margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px}
+  .am-ct-card-val{font-size:14px;font-weight:800;color:#1e293b;margin-bottom:1px}
+  .am-ct-card-foot{font-size:9px;color:#94a3b8}
+  .am-ct-card.am-bank .am-ct-card-val{color:#1a7043}
+  .am-ct-card.am-pending .am-ct-card-val{color:#ca8a04}
+  .am-ct-panel{background:white;border:1px solid #e2e8f0;border-radius:9px;padding:9px 10px}
+  .am-ct-panel-title{font-weight:700;font-size:11.5px;margin-bottom:2px}
+  .am-ct-panel-sub{font-size:10px;color:#64748b;margin-bottom:7px}
+  .am-ct-pl-row{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #f1f5f9}
+  .am-ct-pl-row:last-child{border-bottom:none;font-weight:700;font-size:12px;padding-top:5px;border-top:2px solid #e2e8f0;margin-top:2px}
+  .am-ct-view{display:none;flex-direction:column;gap:8px}
+  .am-ct-view.am-active{display:flex}
+  .am-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .am-metric{background:white;border:1px solid #e2e8f0;border-radius:9px;padding:9px 12px}
+  .am-metric-lbl{font-size:9.5px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+  .am-metric-val{font-size:18px;font-weight:800;color:#1a7043}
+  .am-metric-sub{font-size:9px;color:#94a3b8;margin-top:1px}
+  .am-ct-add-form{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:12px;display:none;flex-direction:column;gap:6px}
+  .am-ct-add-form.show{display:flex}
+  .am-ct-add-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .am-ct-add-row label{font-size:10.5px;color:#64748b;font-weight:600;white-space:nowrap}
+  .am-ct-add-row .am-input{flex:1;min-width:80px}
+  .hero-view{display:none}
+  .hero-view.am-active{display:block}
+  /* Mockup: tabs debajo del brand en móvil */
+  @media (max-width: 700px) {
+    .am-hdr{flex-wrap:wrap;padding:7px 10px 5px}
+    .am-brand{flex:1}
+    .am-tabs{flex:0 0 100%;margin-top:4px;border-top:1px solid rgba(255,255,255,0.15);padding-top:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;scrollbar-width:none}
+    .am-tabs::-webkit-scrollbar{display:none}
+    .am-tab{flex-shrink:0}
+  }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Open Profit",
+    "url": "https://open-profit.com/",
+    "logo": "https://open-profit.com/assets/logo-op.png",
+    "description": "Open Profit es el software de arbitrage para Amazon: escanea proveedores automáticamente, compara precios y entrega productos rentables listos para comprar y revender en FBA o FBM."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Open Profit",
+    "alternateName": ["software arbitrage amazon", "herramienta arbitrage amazon", "scraper productos amazon rentables"],
+    "description": "Software de arbitrage para Amazon que escanea webs de proveedores automáticamente, compara precios con Amazon y entrega productos rentables listos para comprar y revender en FBA o FBM. Incluye análisis de márgenes, calculadora FBA/FBM y contabilidad integrada.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://open-profit.com/",
+    "inLanguage": "es",
+    "keywords": "software arbitrage amazon, encontrar productos rentables amazon, herramienta arbitrage amazon, scraper productos amazon, arbitraje online amazon, productos para vender amazon, sourcing amazon, software fba amazon",
+    "featureList": [
+      "Scraping automático de webs de proveedores",
+      "Comparación automática precio proveedor vs Amazon",
+      "Productos rentables listos para comprar y revender",
+      "Análisis de margen FBA y FBM por producto",
+      "Calculadora de rentabilidad y ROI",
+      "Contabilidad integrada por liquidaciones Amazon",
+      "Monitorización de inventario FBA y FBM",
+      "Soporte para marketplaces europeos de Amazon"
+    ],
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "EUR",
+      "lowPrice": "50",
+      "highPrice": "186",
+      "offerCount": "3",
+      "offers": [
+        {"@type":"Offer","name":"Starter","price":"50","priceCurrency":"EUR","url":"https://open-profit.com/precios.html"},
+        {"@type":"Offer","name":"Essential","price":"94","priceCurrency":"EUR","url":"https://open-profit.com/precios.html"},
+        {"@type":"Offer","name":"Pro","price":"186","priceCurrency":"EUR","url":"https://open-profit.com/precios.html"}
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Open Profit",
+    "url": "https://open-profit.com/",
+    "description": "Software de arbitrage para encontrar productos rentables en Amazon. Scraper automático de proveedores, análisis FBA/FBM y contabilidad.",
+    "inLanguage": "es"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Qué es Open Profit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Profit es un software de arbitrage para Amazon que escanea webs de proveedores automáticamente, compara sus precios con Amazon y te entrega los productos rentables listos para comprar y revender. No tienes que buscar tú: el scraper trabaja por ti."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo encuentra Open Profit productos rentables en Amazon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Profit utiliza scrapers que rastrean cientos de webs de proveedores y tiendas online, obtiene sus precios en tiempo real y los compara con el precio de venta actual en Amazon. Filtra automáticamente los productos donde el margen neto tras tarifas FBA o FBM es positivo y te los muestra directamente."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿En qué se diferencia Open Profit de Actorio o Profit Path?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Profit combina el buscador automático de productos rentables por scraping con contabilidad integrada por liquidaciones Amazon, gestión de inventario FBA y FBM, y calculadora de rentabilidad, todo en una sola plataforma. Actorio y Profit Path son principalmente escáneres de proveedores."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto cuesta Open Profit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Profit tiene planes desde 50€/mes. Incluye 20 días de prueba gratuita con acceso completo, sin tarjeta de crédito ni permanencia."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>
+    Open Profit
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link nav-link-active">Inicio</a>
+    <a href="precios.html" class="nav-link">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link">Curso</a>
+    <a href="extension.html" class="nav-link">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">Inventario FBA y FBM</a>
+
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item nav-dd-item-active">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel →</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span>Open Profit — Plataforma para vendedores de Amazon</div>
+    <h1 class="hero-h1">Open Profit:<br>Encuentra productos<br><span class="hero-shimmer">que realmente</span><br>dan beneficio</h1>
+    <p class="hero-sub"><strong>Open Profit</strong> es la herramienta SaaS para vendedores de Amazon. Buscador de productos, análisis FBA &amp; FBM, contabilidad completa y comparativa de márgenes — todo en una sola plataforma.</p>
+    <div class="hero-actions">
+      <a href="register.html" class="btn-primary">Empezar gratis <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="hero-mockup-wrap">
+    <div class="hero-mockup">
+      <div class="mockup-bar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mockup-url" id="hero-url">open-profit.com/fba</span></div>
+      <div class="app-mock" id="hero-app" style="position:relative;min-height:440px">
+        <div class="am-hdr">
+          <span class="am-brand"><span class="am-logo-pill"><img src="assets/logo-op.png" alt=""></span>Open Profit</span>
+          <nav class="am-tabs" id="hero-tabs">
+            <button class="am-tab am-active" data-view="buscador">Buscador</button>
+            <button class="am-tab" data-view="fba">FBA</button>
+            <button class="am-tab" data-view="fbm">FBM</button>
+            <button class="am-tab am-tab-sq" data-view="cont">CONT.</button>
+            <button class="am-tab" data-view="guardados">
+              <svg width="13" height="13" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M6 2h12v20l-6-4-6 4V2z"/></svg>
+            </button>
+          </nav>
+        </div>
+
+        <!-- VIEW: BUSCADOR -->
+        <div class="hero-view am-active" data-view="buscador">
+          <div class="am-body">
+            <div class="am-page-hdr">
+              <div class="am-page-title">Buscador</div>
+              <span class="am-pill" id="hv-bsk-pos">1 de 5</span>
+            </div>
+            <div class="am-compare">
+              <div class="am-col">
+                <div class="am-col-hdr">Proveedor <span class="am-badge am-badge-orange" id="hv-bsk-prov-badge">TechParts SL</span></div>
+                <div class="am-prod-img" id="hv-bsk-emoji-l">🎧</div>
+                <div style="font-weight:600;font-size:11.5px;margin-bottom:4px;line-height:1.3" id="hv-bsk-prov-name">Auriculares Bluetooth Pro X2 Inalámbricos</div>
+                <div class="am-price-big" id="hv-bsk-prov-price-big">12,50 €</div>
+                <div class="am-avail am-pos">En stock</div>
+                <div class="am-price-label">Actualizar precio:</div>
+                <div class="am-update-row"><span class="am-euro">€</span><input type="number" id="hv-bsk-price-prov" value="12.50" class="am-input" step="0.01" min="0"></div>
+              </div>
+              <div class="am-col">
+                <div class="am-col-hdr">Amazon <span class="am-badge am-badge-gray" id="hv-bsk-asin">B08XCVF2MN</span></div>
+                <div class="am-prod-img" id="hv-bsk-emoji-r">🎧</div>
+                <div style="font-weight:600;font-size:11.5px;margin-bottom:4px;line-height:1.3" id="hv-bsk-amz-name">Auriculares BT Pro X2 con Cancelación Ruido</div>
+                <div class="am-price-big" id="hv-bsk-amz-price-big">28,99 €</div>
+                <div class="am-avail am-pos">Disponible</div>
+                <div class="am-price-label">Actualizar precio:</div>
+                <div class="am-update-row"><span class="am-euro">€</span><input type="number" id="hv-bsk-price-amz" value="28.99" class="am-input" step="0.01" min="0"></div>
+              </div>
+              <div class="am-profit-panel">
+                <div class="am-profit-block">
+                  <div class="am-profit-title">FBA — Fulfilled by Amazon</div>
+                  <div class="am-profit-row"><span>Precio Amazon</span><span id="hv-bsk-fba-amz">28,99 €</span></div>
+                  <div class="am-profit-row"><span>Coste producto</span><span class="am-neg" id="hv-bsk-fba-cost">-12,50 €</span></div>
+                  <div class="am-profit-row"><span>Tarifa ref. (15%)</span><span class="am-neg" id="hv-bsk-fba-ref">-4,35 €</span></div>
+                  <div class="am-profit-row"><span>Tarifa FBA</span><span class="am-neg" id="hv-bsk-fba-fee">-2,77 €</span></div>
+                  <div class="am-profit-net"><span>Profit neto</span><span id="hv-bsk-fba-profit" class="am-pos">+9,37 €</span></div>
+                  <div class="am-profit-row"><span>ROI</span><span id="hv-bsk-fba-roi" style="font-weight:700" class="am-pos">74%</span></div>
+                </div>
+                <div class="am-profit-block">
+                  <div class="am-profit-title">FBM — Fulfilled by Merchant</div>
+                  <div class="am-profit-row"><span>Precio Amazon</span><span id="hv-bsk-fbm-amz">28,99 €</span></div>
+                  <div class="am-profit-row"><span>Coste producto</span><span class="am-neg" id="hv-bsk-fbm-cost">-12,50 €</span></div>
+                  <div class="am-profit-row"><span>Tarifa ref. (15%)</span><span class="am-neg" id="hv-bsk-fbm-ref">-4,35 €</span></div>
+                  <div class="am-profit-net"><span>Profit neto</span><span id="hv-bsk-fbm-profit" class="am-pos">+12,14 €</span></div>
+                  <div class="am-profit-row"><span>ROI</span><span id="hv-bsk-fbm-roi" style="font-weight:700" class="am-pos">97%</span></div>
+                </div>
+                <div class="am-profit-actions">
+                  <button class="am-btn am-gray" onclick="hvBskToast('Modo FBM activado')">FBM</button>
+                  <button class="am-btn am-green" onclick="hvBskToast('Modo FBA activado')">FBA</button>
+                  <button class="am-btn" onclick="hvBskToast('Verificando stock…')">Verificar</button>
+                  <button id="hv-bsk-save-btn" class="am-btn" onclick="hvBskSave(this)">Guardar</button>
+                </div>
+              </div>
+            </div>
+            <div class="am-nav-row">
+              <button class="am-btn" onclick="hvBskNav(-1)">← Anterior</button>
+              <button class="am-btn" onclick="hvBskNav(1)">Siguiente →</button>
+            </div>
+          </div>
+          <div class="am-toast" id="hv-bsk-toast">Guardado en tu lista</div>
+        </div>
+
+        <!-- VIEW: FBA -->
+        <div class="hero-view" data-view="fba" hidden>
+          <div class="am-body">
+            <div class="am-page-hdr">
+              <div class="am-page-title">Lista FBA</div>
+              <div class="am-page-actions"><button class="am-btn" onclick="hvReload('hero-fba-tbody', this)">Recargar</button><span class="am-pill" id="hero-count">6 productos</span></div>
+            </div>
+            <div class="am-filters">
+              <input id="hero-search" class="am-input" placeholder="Buscar producto…" style="flex:2;max-width:160px">
+              <select id="hero-prov" class="am-select"><option value="">Todos</option><option>TechParts SL</option><option>ImportPro</option><option>ChinaImport</option><option>NaturalGoods</option><option>EcoStore</option></select>
+              <div class="am-range"><input id="hero-roi-min" class="am-input" style="width:55px" placeholder="ROI≥"><span class="am-range-sep">—</span><input id="hero-roi-max" class="am-input" style="width:55px" placeholder="≤"></div>
+              <button class="am-btn" onclick="heroReset()">Limpiar</button>
+            </div>
+            <div class="am-summary">
+              <span><span class="am-sum-lbl">Beneficio total:</span> <span class="am-sum-val" id="hero-total">+41,71 €</span></span>
+              <span><span class="am-sum-lbl">Visibles:</span> <span style="font-weight:700" id="hero-visible">6</span></span>
+            </div>
+            <div class="am-table-wrap">
+              <table class="am-table">
+                <thead><tr><th>Producto</th><th>Proveedor</th><th>Precios</th><th>Profit</th><th>ROI</th><th></th></tr></thead>
+                <tbody id="hero-tbody">
+                  <tr data-prov="TechParts SL" data-roi="78" data-profit="9.87" data-name="auriculares bt pro x2"><td><div class="am-prod-name">Auriculares BT Pro X2</div><div class="am-asin">B08XCVF2MN</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>12,50 €</div><div class="am-kv"><span class="am-k">A:</span>28,99 €</div></td><td class="am-pos">+9,87 €</td><td class="am-pos">78%</td><td><button class="am-btn" onclick="hvEdit(this,'Auriculares BT Pro X2')">Editar</button></td></tr>
+                  <tr data-prov="ImportPro" data-roi="235" data-profit="5.42" data-name="funda silicona iphone 15"><td><div class="am-prod-name">Funda Silicona iPhone 15</div><div class="am-asin">B09KL3MN4P</div></td><td class="am-prov">ImportPro</td><td><div class="am-kv"><span class="am-k">P:</span>2,30 €</div><div class="am-kv"><span class="am-k">A:</span>10,99 €</div></td><td class="am-pos">+5,42 €</td><td class="am-pos">235%</td><td><button class="am-btn" onclick="hvEdit(this,'Funda Silicona iPhone 15')">Editar</button></td></tr>
+                  <tr data-prov="ChinaImport" data-roi="172" data-profit="3.11" data-name="cable usb-c 2m trenzado"><td><div class="am-prod-name">Cable USB-C 2m Trenzado</div><div class="am-asin">B07TF8RVPQ</div></td><td class="am-prov">ChinaImport</td><td><div class="am-kv"><span class="am-k">P:</span>1,80 €</div><div class="am-kv"><span class="am-k">A:</span>8,49 €</div></td><td class="am-warn">+3,11 €</td><td class="am-warn">172%</td><td><button class="am-btn" onclick="hvEdit(this,'Cable USB-C 2m Trenzado')">Editar</button></td></tr>
+                  <tr data-prov="NaturalGoods" data-roi="236" data-profit="7.56" data-name="organizador cajón bambú"><td><div class="am-prod-name">Organizador Cajón Bambú</div><div class="am-asin">B0BNNQ2PX1</div></td><td class="am-prov">NaturalGoods</td><td><div class="am-kv"><span class="am-k">P:</span>3,20 €</div><div class="am-kv"><span class="am-k">A:</span>14,99 €</div></td><td class="am-pos">+7,56 €</td><td class="am-pos">236%</td><td><button class="am-btn" onclick="hvEdit(this,'Organizador Cajón Bambú')">Editar</button></td></tr>
+                  <tr data-prov="EcoStore" data-roi="193" data-profit="10.84" data-name="botella térmica 500ml"><td><div class="am-prod-name">Botella Térmica 500ml</div><div class="am-asin">B09X2PMLQR</div></td><td class="am-prov">EcoStore</td><td><div class="am-kv"><span class="am-k">P:</span>5,60 €</div><div class="am-kv"><span class="am-k">A:</span>21,99 €</div></td><td class="am-pos">+10,84 €</td><td class="am-pos">193%</td><td><button class="am-btn" onclick="hvEdit(this,'Botella Térmica 500ml')">Editar</button></td></tr>
+                  <tr data-prov="TechParts SL" data-roi="70" data-profit="4.89" data-name="guantes nitrilo caja 100"><td><div class="am-prod-name">Guantes Nitrilo Caja 100</div><div class="am-asin">B08M5FZ7KQ</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>6,90 €</div><div class="am-kv"><span class="am-k">A:</span>18,49 €</div></td><td class="am-warn">+4,89 €</td><td class="am-warn">70%</td><td><button class="am-btn" onclick="hvEdit(this,'Guantes Nitrilo Caja 100')">Editar</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="am-toast" id="hv-fba-toast">✓</div>
+        </div>
+
+        <!-- VIEW: FBM -->
+        <div class="hero-view" data-view="fbm" hidden>
+          <div class="am-body">
+            <div class="am-page-hdr">
+              <div class="am-page-title">Lista FBM</div>
+              <div class="am-page-actions"><button class="am-btn" onclick="hvReload('hero-fbm-tbody', this)">Recargar</button><span class="am-pill" id="hv-fbm-count">5 productos</span></div>
+            </div>
+            <div class="am-filters">
+              <input id="hv-fbm-search" class="am-input" placeholder="Buscar producto…" style="flex:2;max-width:160px">
+              <select id="hv-fbm-prov" class="am-select"><option value="">Todos</option><option>TechParts SL</option><option>ImportPro</option><option>NaturalGoods</option><option>EcoStore</option></select>
+              <button class="am-btn" onclick="hvFbmReset()">Limpiar</button>
+            </div>
+            <div class="am-summary">
+              <span><span class="am-sum-lbl">Beneficio total FBM:</span> <span class="am-sum-val" id="hv-fbm-total">+38,93 €</span></span>
+              <span><span class="am-sum-lbl">Visibles:</span> <span style="font-weight:700" id="hv-fbm-visible">5</span></span>
+            </div>
+            <div class="am-table-wrap">
+              <table class="am-table">
+                <thead><tr><th>Producto</th><th>Proveedor</th><th>Precios</th><th>Profit</th><th>ROI</th><th></th></tr></thead>
+                <tbody id="hv-fbm-tbody">
+                  <tr data-prov="ImportPro" data-name="funda silicona iphone 15"><td><div class="am-prod-name">Funda Silicona iPhone 15</div><div class="am-asin">B09KL3MN4P</div></td><td class="am-prov">ImportPro</td><td><div class="am-kv"><span class="am-k">P:</span>2,30 €</div><div class="am-kv"><span class="am-k">A:</span>10,99 €</div></td><td class="am-pos">+6,92 €</td><td class="am-pos">300%</td><td><button class="am-btn" onclick="hvEdit(this,'Funda Silicona iPhone 15')">Editar</button></td></tr>
+                  <tr data-prov="TechParts SL" data-name="soporte móvil coche mag"><td><div class="am-prod-name">Soporte Móvil Coche Mag</div><div class="am-asin">B0C3TQKL9N</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>4,10 €</div><div class="am-kv"><span class="am-k">A:</span>17,99 €</div></td><td class="am-pos">+11,19 €</td><td class="am-pos">272%</td><td><button class="am-btn" onclick="hvEdit(this,'Soporte Móvil Coche Mag')">Editar</button></td></tr>
+                  <tr data-prov="NaturalGoods" data-name="set velas soja aroma"><td><div class="am-prod-name">Set Velas Soja Aroma</div><div class="am-asin">B0D7MCQXXX</div></td><td class="am-prov">NaturalGoods</td><td><div class="am-kv"><span class="am-k">P:</span>4,20 €</div><div class="am-kv"><span class="am-k">A:</span>16,49 €</div></td><td class="am-pos">+9,82 €</td><td class="am-pos">234%</td><td><button class="am-btn" onclick="hvEdit(this,'Set Velas Soja Aroma')">Editar</button></td></tr>
+                  <tr data-prov="EcoStore" data-name="bolsa reutilizable pack3"><td><div class="am-prod-name">Bolsas Reutilizables x3</div><div class="am-asin">B09M5FZ7KQ</div></td><td class="am-prov">EcoStore</td><td><div class="am-kv"><span class="am-k">P:</span>2,80 €</div><div class="am-kv"><span class="am-k">A:</span>9,49 €</div></td><td class="am-pos">+5,27 €</td><td class="am-pos">188%</td><td><button class="am-btn" onclick="hvEdit(this,'Bolsas Reutilizables x3')">Editar</button></td></tr>
+                  <tr data-prov="TechParts SL" data-name="hub usb 4 puertos 3.0"><td><div class="am-prod-name">Hub USB 4 Puertos 3.0</div><div class="am-asin">B0B9RTZ2PL</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>3,50 €</div><div class="am-kv"><span class="am-k">A:</span>11,99 €</div></td><td class="am-warn">+5,73 €</td><td class="am-warn">164%</td><td><button class="am-btn" onclick="hvEdit(this,'Hub USB 4 Puertos 3.0')">Editar</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW: CONTABILIDAD -->
+        <div class="hero-view" data-view="cont" hidden>
+          <div class="am-ct-layout" style="height:440px">
+            <div class="am-ct-sidebar">
+              <div class="am-ct-sidebar-title">Contabilidad</div>
+              <div class="am-ct-sidebar-sub">Liquidaciones Amazon</div>
+              <div class="am-ct-sidebar-btns">
+                <button class="am-btn am-green" onclick="hvCtShowAddForm('ingreso')">+ Ingreso</button>
+                <button class="am-btn" onclick="hvCtShowAddForm('gasto')">+ Gasto</button>
+              </div>
+              <button class="am-ct-period am-active" onclick="hvCtSelectPeriod(this,0)">
+                <div class="am-ct-period-top"><span class="am-ct-period-id">Liq-2604</span><span class="am-ct-badge am-ct-badge-open">Abierta</span></div>
+                <div class="am-ct-period-dates">01 abr – 14 abr 2026</div>
+                <div class="am-ct-period-net"><span style="font-size:9px;color:#64748b">Beneficio neto</span><span class="am-pos" style="font-size:11px;font-weight:700">+3.480,22 €</span></div>
+              </button>
+              <button class="am-ct-period" onclick="hvCtSelectPeriod(this,1)">
+                <div class="am-ct-period-top"><span class="am-ct-period-id">Liq-2601</span><span class="am-ct-badge am-ct-badge-paid">Cobrada</span></div>
+                <div class="am-ct-period-dates">15 mar – 31 mar 2026</div>
+                <div class="am-ct-period-net"><span style="font-size:9px;color:#64748b">Beneficio neto</span><span class="am-pos" style="font-size:11px;font-weight:700">+2.941,08 €</span></div>
+              </button>
+              <button class="am-ct-period" onclick="hvCtSelectPeriod(this,2)">
+                <div class="am-ct-period-top"><span class="am-ct-period-id">Liq-2598</span><span class="am-ct-badge am-ct-badge-paid">Cobrada</span></div>
+                <div class="am-ct-period-dates">01 mar – 14 mar 2026</div>
+                <div class="am-ct-period-net"><span style="font-size:9px;color:#64748b">Beneficio neto</span><span class="am-pos" style="font-size:11px;font-weight:700">+1.872,55 €</span></div>
+              </button>
+            </div>
+            <div class="am-ct-main">
+              <div class="am-ct-topbar">
+                <div class="am-ct-tabs">
+                  <button class="am-ct-tab am-active" onclick="hvCtTab(this,'resumen')">Resumen</button>
+                  <button class="am-ct-tab" onclick="hvCtTab(this,'historial')">Historial</button>
+                  <button class="am-ct-tab" onclick="hvCtTab(this,'metricas')">Métricas</button>
+                </div>
+              </div>
+              <div class="am-ct-add-form" id="hv-ct-add-form">
+                <div style="font-weight:700;font-size:11.5px" id="hv-ct-add-title">+ Nuevo ingreso</div>
+                <div class="am-ct-add-row">
+                  <label>Descripción</label>
+                  <input class="am-input" id="hv-ct-add-desc" placeholder="Ej: Venta de producto…" style="flex:1">
+                </div>
+                <div class="am-ct-add-row">
+                  <label>Importe €</label>
+                  <input class="am-input" id="hv-ct-add-amount" type="number" placeholder="0.00" style="width:80px">
+                  <select class="am-select" id="hv-ct-add-canal"><option>FBA</option><option>FBM</option></select>
+                  <button class="am-btn am-green" onclick="hvCtAddRow()">Añadir</button>
+                  <button class="am-btn" onclick="document.getElementById('hv-ct-add-form').classList.remove('show')">✕</button>
+                </div>
+              </div>
+              <div class="am-ct-view am-active" id="hv-ct-view-resumen">
+                <div class="am-ct-cards">
+                  <div class="am-ct-card am-bank"><div class="am-ct-card-lbl">Saldo Banco</div><div class="am-ct-card-val" id="hv-ct-banco">3.480,22 €</div><div class="am-ct-card-foot">Cobrado − gastos</div></div>
+                  <div class="am-ct-card am-pending"><div class="am-ct-card-lbl">Pendiente Amazon</div><div class="am-ct-card-val" id="hv-ct-pendiente">1.240,15 €</div><div class="am-ct-card-foot">Próxima liquidación</div></div>
+                  <div class="am-ct-card"><div class="am-ct-card-lbl">Saldo Total</div><div class="am-ct-card-val" id="hv-ct-total">4.720,37 €</div><div class="am-ct-card-foot">Banco + pendiente</div></div>
+                </div>
+                <div class="am-ct-panel">
+                  <div class="am-ct-panel-title">Mini P&amp;L</div>
+                  <div class="am-ct-panel-sub" id="hv-ct-pl-sub">Liq-2604 · 01 abr – 14 abr 2026</div>
+                  <div class="am-ct-pl-row"><span>Ingresos</span><span class="am-pos" id="hv-ct-pl-ing">+4.820,42 €</span></div>
+                  <div class="am-ct-pl-row"><span>Gastos</span><span class="am-neg" id="hv-ct-pl-gas">-1.340,20 €</span></div>
+                  <div class="am-ct-pl-row"><span>Beneficio neto</span><span class="am-pos" id="hv-ct-pl-net">+3.480,22 €</span></div>
+                </div>
+              </div>
+              <div class="am-ct-view" id="hv-ct-view-historial">
+                <div class="am-table-wrap">
+                  <table class="am-table">
+                    <thead><tr><th>Fecha</th><th>Descripción</th><th>Canal</th><th>Importe</th><th></th></tr></thead>
+                    <tbody id="hv-ct-tbody">
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">13/04/26</td><td>Venta Auriculares BT Pro X2 ×3</td><td><span class="am-tag am-tag-fba">FBA</span></td><td class="am-pos">+86,97 €</td><td><button class="am-btn am-red" onclick="hvCtDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">12/04/26</td><td>Tarifa almacenamiento FBA</td><td><span class="am-tag am-tag-fba">FBA</span></td><td class="am-neg">-34,20 €</td><td><button class="am-btn am-red" onclick="hvCtDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">11/04/26</td><td>Venta Funda iPhone 15 ×12</td><td><span class="am-tag am-tag-fbm">FBM</span></td><td class="am-pos">+131,88 €</td><td><button class="am-btn am-red" onclick="hvCtDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">10/04/26</td><td>Compra stock ImportPro</td><td><span class="am-tag am-tag-fbm">FBM</span></td><td class="am-neg">-276,00 €</td><td><button class="am-btn am-red" onclick="hvCtDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">09/04/26</td><td>Venta Soporte Móvil ×8</td><td><span class="am-tag am-tag-fba">FBA</span></td><td class="am-pos">+143,92 €</td><td><button class="am-btn am-red" onclick="hvCtDeleteRow(this)">🗑</button></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="am-ct-view" id="hv-ct-view-metricas">
+                <div class="am-metrics">
+                  <div class="am-metric"><div class="am-metric-lbl">Margen neto</div><div class="am-metric-val">72,2%</div><div class="am-metric-sub">Liq-2604</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Ventas FBA</div><div class="am-metric-val">3.412 €</div><div class="am-metric-sub">abr 2026</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Ventas FBM</div><div class="am-metric-val">1.408 €</div><div class="am-metric-sub">abr 2026</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Gastos totales</div><div class="am-metric-val" style="color:#dc2626">1.340 €</div><div class="am-metric-sub">abr 2026</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Pedidos</div><div class="am-metric-val">47</div><div class="am-metric-sub">este período</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Ticket medio</div><div class="am-metric-val">18,5 €</div><div class="am-metric-sub">por pedido</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW: GUARDADOS -->
+        <div class="hero-view" data-view="guardados" hidden>
+          <div class="am-body">
+            <div class="am-page-hdr">
+              <div class="am-page-title">Guardados</div>
+              <span class="am-pill am-pill-green" id="hv-grd-count">5 guardados</span>
+            </div>
+            <div class="am-filters">
+              <input id="hv-grd-search" class="am-input" placeholder="Nombre / ASIN…" style="flex:2;max-width:150px">
+              <select id="hv-grd-prov" class="am-select"><option value="">Todos</option><option>TechParts SL</option><option>ImportPro</option><option>NaturalGoods</option><option>EcoStore</option></select>
+              <button class="am-btn" onclick="hvGrdReset()">Limpiar</button>
+            </div>
+            <div class="am-table-wrap">
+              <table class="am-table">
+                <thead><tr><th>Producto</th><th>Proveedor</th><th>Precios</th><th>Profit</th><th>ROI</th><th></th></tr></thead>
+                <tbody id="hv-grd-tbody">
+                  <tr data-prov="TechParts SL" data-name="auriculares bt pro x2"><td><div class="am-prod-name">Auriculares BT Pro X2</div><div class="am-asin">B08XCVF2MN</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>12,50 €</div><div class="am-kv"><span class="am-k">A:</span>28,99 €</div></td><td class="am-pos">+9,87 €</td><td class="am-pos">78%</td><td><button class="am-btn am-red" onclick="hvGrdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="ImportPro" data-name="funda silicona iphone 15"><td><div class="am-prod-name">Funda Silicona iPhone 15</div><div class="am-asin">B09KL3MN4P</div></td><td class="am-prov">ImportPro</td><td><div class="am-kv"><span class="am-k">P:</span>2,30 €</div><div class="am-kv"><span class="am-k">A:</span>10,99 €</div></td><td class="am-pos">+5,42 €</td><td class="am-pos">235%</td><td><button class="am-btn am-red" onclick="hvGrdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="NaturalGoods" data-name="organizador cajón bambú"><td><div class="am-prod-name">Organizador Cajón Bambú</div><div class="am-asin">B0BNNQ2PX1</div></td><td class="am-prov">NaturalGoods</td><td><div class="am-kv"><span class="am-k">P:</span>3,20 €</div><div class="am-kv"><span class="am-k">A:</span>14,99 €</div></td><td class="am-pos">+7,56 €</td><td class="am-pos">236%</td><td><button class="am-btn am-red" onclick="hvGrdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="TechParts SL" data-name="soporte móvil coche mag"><td><div class="am-prod-name">Soporte Móvil Coche Mag</div><div class="am-asin">B0C3TQKL9N</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>4,10 €</div><div class="am-kv"><span class="am-k">A:</span>17,99 €</div></td><td class="am-pos">+9,22 €</td><td class="am-pos">224%</td><td><button class="am-btn am-red" onclick="hvGrdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="EcoStore" data-name="botella térmica 500ml"><td><div class="am-prod-name">Botella Térmica 500ml</div><div class="am-asin">B09X2PMLQR</div></td><td class="am-prov">EcoStore</td><td><div class="am-kv"><span class="am-k">P:</span>5,60 €</div><div class="am-kv"><span class="am-k">A:</span>21,99 €</div></td><td class="am-pos">+10,84 €</td><td class="am-pos">193%</td><td><button class="am-btn am-red" onclick="hvGrdDelete(this)">🗑</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="stat-item"><span class="stat-num" data-target="500">0</span><span class="stat-suffix">+</span><span class="stat-label">Productos analizados</span></div>
+  <div class="stat-div"></div>
+  <div class="stat-item"><span class="stat-num" data-target="2">0</span><span class="stat-label">Canales FBA &amp; FBM</span></div>
+  <div class="stat-div"></div>
+  <div class="stat-item"><span class="stat-num" data-target="100">0</span><span class="stat-suffix">%</span><span class="stat-label">Control contable</span></div>
+  <div class="stat-div"></div>
+  <div class="stat-item"><span class="stat-num" data-target="5">0</span><span class="stat-label">Módulos integrados</span></div>
+</section>
+
+<section class="features" id="features">
+  <div class="features-header reveal">
+    <span class="section-tag">Funcionalidades</span>
+    <h2>Todo lo que necesitas para vender en Amazon</h2>
+    <p>Desde encontrar el producto hasta cerrar la contabilidad, sin salir de la plataforma.</p>
+  </div>
+
+  <!-- F1: Buscador -->
+  <div class="feat-row reveal">
+    <div class="feat-text">
+      <div class="feat-number">01</div>
+      <h3>Buscador de Productos</h3>
+      <p>Modifica los precios del proveedor o de Amazon y observa cómo cambian el profit y el ROI al instante, tanto para FBA como para FBM.</p>
+      <ul class="feat-list">
+        <li>Cambia los precios y recalcula en vivo</li>
+        <li>Cálculo automático FBA y FBM</li>
+        <li>Navega con Anterior / Siguiente</li>
+        <li>Guarda con un clic</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="feat-mockup-frame">
+        <div class="mockup-bar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mockup-url">open-profit.com/buscador</span></div>
+        <div class="app-mock" style="position:relative">
+          <div class="am-hdr">
+            <span class="am-brand">Open Profit</span>
+            <nav class="am-tabs" data-tabs>
+              <button class="am-tab am-active">Buscador</button><button class="am-tab">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq">CONT.</button><button class="am-tab"><svg width="13" height="13" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M6 2h12v20l-6-4-6 4V2z"/></svg></button>
+            </nav>
+          </div>
+          <div class="am-body">
+            <div class="am-page-hdr">
+              <div class="am-page-title">Buscador</div>
+              <span class="am-pill" id="bsk-pos">1 de 5</span>
+            </div>
+            <div class="am-compare">
+              <div class="am-col">
+                <div class="am-col-hdr">Proveedor <span class="am-badge am-badge-orange" id="bsk-prov-badge">TechParts SL</span></div>
+                <div class="am-prod-img" id="bsk-emoji-l">🎧</div>
+                <div style="font-weight:600;font-size:11.5px;margin-bottom:4px;line-height:1.3" id="bsk-prov-name">Auriculares Bluetooth Pro X2 Inalámbricos</div>
+                <div class="am-price-big" id="bsk-prov-price-big">12,50 €</div>
+                <div class="am-avail am-pos">En stock</div>
+                <div class="am-price-label">Actualizar precio:</div>
+                <div class="am-update-row"><span class="am-euro">€</span><input type="number" id="bsk-price-prov" value="12.50" class="am-input" step="0.01" min="0"></div>
+              </div>
+              <div class="am-col">
+                <div class="am-col-hdr">Amazon <span class="am-badge am-badge-gray" id="bsk-asin">B08XCVF2MN</span></div>
+                <div class="am-prod-img" id="bsk-emoji-r">🎧</div>
+                <div style="font-weight:600;font-size:11.5px;margin-bottom:4px;line-height:1.3" id="bsk-amz-name">Auriculares BT Pro X2 con Cancelación Ruido</div>
+                <div class="am-price-big" id="bsk-amz-price-big">28,99 €</div>
+                <div class="am-avail am-pos">Disponible</div>
+                <div class="am-price-label">Actualizar precio:</div>
+                <div class="am-update-row"><span class="am-euro">€</span><input type="number" id="bsk-price-amz" value="28.99" class="am-input" step="0.01" min="0"></div>
+              </div>
+              <div class="am-profit-panel">
+                <div class="am-profit-block">
+                  <div class="am-profit-title">FBA — Fulfilled by Amazon</div>
+                  <div class="am-profit-row"><span>Precio Amazon</span><span id="bsk-fba-amz">28,99 €</span></div>
+                  <div class="am-profit-row"><span>Coste producto</span><span class="am-neg" id="bsk-fba-cost">-12,50 €</span></div>
+                  <div class="am-profit-row"><span>Tarifa ref. (15%)</span><span class="am-neg" id="bsk-fba-ref">-4,35 €</span></div>
+                  <div class="am-profit-row"><span>Tarifa FBA</span><span class="am-neg" id="bsk-fba-fee">-2,77 €</span></div>
+                  <div class="am-profit-net"><span>Profit neto</span><span id="bsk-fba-profit" class="am-pos">+9,37 €</span></div>
+                  <div class="am-profit-row"><span>ROI</span><span id="bsk-fba-roi" style="font-weight:700" class="am-pos">74%</span></div>
+                </div>
+                <div class="am-profit-block">
+                  <div class="am-profit-title">FBM — Fulfilled by Merchant</div>
+                  <div class="am-profit-row"><span>Precio Amazon</span><span id="bsk-fbm-amz">28,99 €</span></div>
+                  <div class="am-profit-row"><span>Coste producto</span><span class="am-neg" id="bsk-fbm-cost">-12,50 €</span></div>
+                  <div class="am-profit-row"><span>Tarifa ref. (15%)</span><span class="am-neg" id="bsk-fbm-ref">-4,35 €</span></div>
+                  <div class="am-profit-net"><span>Profit neto</span><span id="bsk-fbm-profit" class="am-pos">+12,14 €</span></div>
+                  <div class="am-profit-row"><span>ROI</span><span id="bsk-fbm-roi" style="font-weight:700" class="am-pos">97%</span></div>
+                </div>
+                <div class="am-profit-actions">
+                  <button class="am-btn am-gray">FBM</button>
+                  <button class="am-btn am-green">FBA</button>
+                  <button class="am-btn">Verificar</button>
+                  <button id="bsk-save-btn" class="am-btn" onclick="bskSave(this)">Guardar</button>
+                </div>
+              </div>
+            </div>
+            <div class="am-nav-row">
+              <button class="am-btn" onclick="bskNav(-1)">← Anterior</button>
+              <button class="am-btn" onclick="bskNav(1)">Siguiente →</button>
+            </div>
+          </div>
+          <div class="am-toast" id="bsk-toast">Guardado en tu lista</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F2: Lista FBA -->
+  <div class="feat-row feat-row-reverse reveal">
+    <div class="feat-text">
+      <div class="feat-number">02</div>
+      <h3>Lista FBA</h3>
+      <p>Filtra en tiempo real por nombre, proveedor y rango de ROI. El resumen de beneficio se actualiza automáticamente con cada filtro.</p>
+      <ul class="feat-list">
+        <li>Filtrado instantáneo por todos los campos</li>
+        <li>Resumen de beneficio actualizado en vivo</li>
+        <li>Cálculo de tarifas FBA incluido</li>
+        <li>Acciones rápidas por producto</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="feat-mockup-frame">
+        <div class="mockup-bar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mockup-url">open-profit.com/fba</span></div>
+        <div class="app-mock">
+          <div class="am-hdr">
+            <span class="am-brand">Open Profit</span>
+            <nav class="am-tabs" data-tabs>
+              <button class="am-tab">Buscador</button><button class="am-tab am-active">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq">CONT.</button><button class="am-tab"><svg width="13" height="13" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M6 2h12v20l-6-4-6 4V2z"/></svg></button>
+            </nav>
+          </div>
+          <div class="am-body">
+            <div class="am-page-hdr">
+              <div class="am-page-title">Lista FBA</div>
+              <div class="am-page-actions"><button class="am-btn">Recargar</button><span class="am-pill" id="fba-count">6 productos</span></div>
+            </div>
+            <div class="am-filters">
+              <input id="fba-search" class="am-input" placeholder="Buscar…" style="flex:2;max-width:140px">
+              <select id="fba-prov" class="am-select"><option value="">Todos</option><option>TechParts SL</option><option>ImportPro</option><option>ChinaImport</option><option>NaturalGoods</option><option>EcoStore</option></select>
+              <div class="am-range"><input id="fba-roi-min" class="am-input" style="width:52px" placeholder="ROI≥"><span class="am-range-sep">—</span><input id="fba-roi-max" class="am-input" style="width:52px" placeholder="≤"></div>
+              <button class="am-btn" onclick="fbaReset()">Limpiar</button>
+            </div>
+            <div class="am-summary">
+              <span><span class="am-sum-lbl">Beneficio total FBA:</span> <span class="am-sum-val" id="fba-total">+41,71 €</span></span>
+              <span><span class="am-sum-lbl">Visibles:</span> <span style="font-weight:700" id="fba-visible">6</span></span>
+            </div>
+            <div class="am-table-wrap">
+              <table class="am-table">
+                <thead><tr><th>Producto</th><th>Proveedor</th><th>Precios</th><th>Profit</th><th>ROI</th><th></th></tr></thead>
+                <tbody id="fba-tbody">
+                  <tr data-prov="TechParts SL" data-roi="78" data-profit="9.87" data-name="auriculares bt pro x2"><td><div class="am-prod-name">Auriculares BT Pro X2</div><div class="am-asin">B08XCVF2MN</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>12,50 €</div><div class="am-kv"><span class="am-k">A:</span>28,99 €</div></td><td class="am-pos">+9,87 €</td><td class="am-pos">78%</td><td><button class="am-btn">Editar</button></td></tr>
+                  <tr data-prov="ImportPro" data-roi="235" data-profit="5.42" data-name="funda silicona iphone 15"><td><div class="am-prod-name">Funda Silicona iPhone 15</div><div class="am-asin">B09KL3MN4P</div></td><td class="am-prov">ImportPro</td><td><div class="am-kv"><span class="am-k">P:</span>2,30 €</div><div class="am-kv"><span class="am-k">A:</span>10,99 €</div></td><td class="am-pos">+5,42 €</td><td class="am-pos">235%</td><td><button class="am-btn">Editar</button></td></tr>
+                  <tr data-prov="ChinaImport" data-roi="172" data-profit="3.11" data-name="cable usb-c 2m trenzado"><td><div class="am-prod-name">Cable USB-C 2m Trenzado</div><div class="am-asin">B07TF8RVPQ</div></td><td class="am-prov">ChinaImport</td><td><div class="am-kv"><span class="am-k">P:</span>1,80 €</div><div class="am-kv"><span class="am-k">A:</span>8,49 €</div></td><td class="am-warn">+3,11 €</td><td class="am-warn">172%</td><td><button class="am-btn">Editar</button></td></tr>
+                  <tr data-prov="NaturalGoods" data-roi="236" data-profit="7.56" data-name="organizador cajón bambú"><td><div class="am-prod-name">Organizador Cajón Bambú</div><div class="am-asin">B0BNNQ2PX1</div></td><td class="am-prov">NaturalGoods</td><td><div class="am-kv"><span class="am-k">P:</span>3,20 €</div><div class="am-kv"><span class="am-k">A:</span>14,99 €</div></td><td class="am-pos">+7,56 €</td><td class="am-pos">236%</td><td><button class="am-btn">Editar</button></td></tr>
+                  <tr data-prov="EcoStore" data-roi="193" data-profit="10.84" data-name="botella térmica 500ml"><td><div class="am-prod-name">Botella Térmica 500ml</div><div class="am-asin">B09X2PMLQR</div></td><td class="am-prov">EcoStore</td><td><div class="am-kv"><span class="am-k">P:</span>5,60 €</div><div class="am-kv"><span class="am-k">A:</span>21,99 €</div></td><td class="am-pos">+10,84 €</td><td class="am-pos">193%</td><td><button class="am-btn">Editar</button></td></tr>
+                  <tr data-prov="TechParts SL" data-roi="70" data-profit="4.89" data-name="guantes nitrilo caja 100"><td><div class="am-prod-name">Guantes Nitrilo Caja 100</div><div class="am-asin">B08M5FZ7KQ</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>6,90 €</div><div class="am-kv"><span class="am-k">A:</span>18,49 €</div></td><td class="am-warn">+4,89 €</td><td class="am-warn">70%</td><td><button class="am-btn">Editar</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F3: Contabilidad -->
+  <div class="feat-row reveal">
+    <div class="feat-text">
+      <div class="feat-number">03</div>
+      <h3>Contabilidad</h3>
+      <p>Cambia de liquidación, añade ingresos o gastos con el formulario inline, y explora las pestañas Resumen, Historial y Métricas.</p>
+      <ul class="feat-list">
+        <li>Selecciona liquidaciones desde el sidebar</li>
+        <li>Añade ingresos y gastos al instante</li>
+        <li>Elimina transacciones con animación</li>
+        <li>Vistas Resumen, Historial y Métricas</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="feat-mockup-frame">
+        <div class="mockup-bar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mockup-url">open-profit.com/contabilidad</span></div>
+        <div class="app-mock">
+          <div class="am-hdr">
+            <span class="am-brand">Open Profit</span>
+            <nav class="am-tabs" data-tabs>
+              <button class="am-tab">Buscador</button><button class="am-tab">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq am-active">CONT.</button><button class="am-tab"><svg width="13" height="13" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M6 2h12v20l-6-4-6 4V2z"/></svg></button>
+            </nav>
+          </div>
+          <div class="am-ct-layout" style="height:420px">
+            <div class="am-ct-sidebar">
+              <div class="am-ct-sidebar-title">Contabilidad</div>
+              <div class="am-ct-sidebar-sub">Liquidaciones Amazon</div>
+              <div class="am-ct-sidebar-btns">
+                <button class="am-btn am-green" onclick="ctShowAddForm('ingreso')">+ Ingreso</button>
+                <button class="am-btn" onclick="ctShowAddForm('gasto')">+ Gasto</button>
+              </div>
+              <button class="am-ct-period am-active" onclick="ctSelectPeriod(this,0)">
+                <div class="am-ct-period-top"><span class="am-ct-period-id">Liq-2604</span><span class="am-ct-badge am-ct-badge-open">Abierta</span></div>
+                <div class="am-ct-period-dates">01 abr – 14 abr 2026</div>
+                <div class="am-ct-period-net"><span style="font-size:9px;color:#64748b">Beneficio neto</span><span class="am-pos" style="font-size:11px;font-weight:700">+3.480,22 €</span></div>
+              </button>
+              <button class="am-ct-period" onclick="ctSelectPeriod(this,1)">
+                <div class="am-ct-period-top"><span class="am-ct-period-id">Liq-2601</span><span class="am-ct-badge am-ct-badge-paid">Cobrada</span></div>
+                <div class="am-ct-period-dates">15 mar – 31 mar 2026</div>
+                <div class="am-ct-period-net"><span style="font-size:9px;color:#64748b">Beneficio neto</span><span class="am-pos" style="font-size:11px;font-weight:700">+2.941,08 €</span></div>
+              </button>
+              <button class="am-ct-period" onclick="ctSelectPeriod(this,2)">
+                <div class="am-ct-period-top"><span class="am-ct-period-id">Liq-2598</span><span class="am-ct-badge am-ct-badge-paid">Cobrada</span></div>
+                <div class="am-ct-period-dates">01 mar – 14 mar 2026</div>
+                <div class="am-ct-period-net"><span style="font-size:9px;color:#64748b">Beneficio neto</span><span class="am-pos" style="font-size:11px;font-weight:700">+1.872,55 €</span></div>
+              </button>
+            </div>
+            <div class="am-ct-main">
+              <div class="am-ct-topbar">
+                <div class="am-ct-tabs">
+                  <button class="am-ct-tab am-active" onclick="ctTab(this,'resumen')">Resumen</button>
+                  <button class="am-ct-tab" onclick="ctTab(this,'historial')">Historial</button>
+                  <button class="am-ct-tab" onclick="ctTab(this,'metricas')">Métricas</button>
+                </div>
+              </div>
+              <div class="am-ct-add-form" id="ct-add-form">
+                <div style="font-weight:700;font-size:11.5px" id="ct-add-title">+ Nuevo ingreso</div>
+                <div class="am-ct-add-row">
+                  <label>Descripción</label>
+                  <input class="am-input" id="ct-add-desc" placeholder="Ej: Venta de producto…" style="flex:1">
+                </div>
+                <div class="am-ct-add-row">
+                  <label>Importe €</label>
+                  <input class="am-input" id="ct-add-amount" type="number" placeholder="0.00" style="width:80px">
+                  <select class="am-select" id="ct-add-canal"><option>FBA</option><option>FBM</option></select>
+                  <button class="am-btn am-green" onclick="ctAddRow()">Añadir</button>
+                  <button class="am-btn" onclick="document.getElementById('ct-add-form').classList.remove('show')">✕</button>
+                </div>
+              </div>
+              <div class="am-ct-view am-active" id="ct-view-resumen">
+                <div class="am-ct-cards">
+                  <div class="am-ct-card am-bank"><div class="am-ct-card-lbl">Saldo Banco</div><div class="am-ct-card-val" id="ct-banco">3.480,22 €</div><div class="am-ct-card-foot">Cobrado − gastos</div></div>
+                  <div class="am-ct-card am-pending"><div class="am-ct-card-lbl">Pendiente Amazon</div><div class="am-ct-card-val" id="ct-pendiente">1.240,15 €</div><div class="am-ct-card-foot">Próxima liquidación</div></div>
+                  <div class="am-ct-card"><div class="am-ct-card-lbl">Saldo Total</div><div class="am-ct-card-val" id="ct-total">4.720,37 €</div><div class="am-ct-card-foot">Banco + pendiente</div></div>
+                </div>
+                <div class="am-ct-panel">
+                  <div class="am-ct-panel-title">Mini P&amp;L</div>
+                  <div class="am-ct-panel-sub" id="ct-pl-sub">Liq-2604 · 01 abr – 14 abr 2026</div>
+                  <div class="am-ct-pl-row"><span>Ingresos</span><span class="am-pos" id="ct-pl-ing">+4.820,42 €</span></div>
+                  <div class="am-ct-pl-row"><span>Gastos</span><span class="am-neg" id="ct-pl-gas">-1.340,20 €</span></div>
+                  <div class="am-ct-pl-row"><span>Beneficio neto</span><span class="am-pos" id="ct-pl-net">+3.480,22 €</span></div>
+                </div>
+              </div>
+              <div class="am-ct-view" id="ct-view-historial">
+                <div class="am-table-wrap">
+                  <table class="am-table">
+                    <thead><tr><th>Fecha</th><th>Descripción</th><th>Canal</th><th>Importe</th><th></th></tr></thead>
+                    <tbody id="ct-tbody">
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">13/04/26</td><td>Venta Auriculares BT Pro X2 ×3</td><td><span class="am-tag am-tag-fba">FBA</span></td><td class="am-pos">+86,97 €</td><td><button class="am-btn am-red" onclick="ctDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">12/04/26</td><td>Tarifa almacenamiento FBA</td><td><span class="am-tag am-tag-fba">FBA</span></td><td class="am-neg">-34,20 €</td><td><button class="am-btn am-red" onclick="ctDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">11/04/26</td><td>Venta Funda iPhone 15 ×12</td><td><span class="am-tag am-tag-fbm">FBM</span></td><td class="am-pos">+131,88 €</td><td><button class="am-btn am-red" onclick="ctDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">10/04/26</td><td>Compra stock ImportPro</td><td><span class="am-tag am-tag-fbm">FBM</span></td><td class="am-neg">-276,00 €</td><td><button class="am-btn am-red" onclick="ctDeleteRow(this)">🗑</button></td></tr>
+                      <tr><td style="color:#64748b;font-size:10px;white-space:nowrap">09/04/26</td><td>Venta Soporte Móvil ×8</td><td><span class="am-tag am-tag-fba">FBA</span></td><td class="am-pos">+143,92 €</td><td><button class="am-btn am-red" onclick="ctDeleteRow(this)">🗑</button></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="am-ct-view" id="ct-view-metricas">
+                <div class="am-metrics">
+                  <div class="am-metric"><div class="am-metric-lbl">Margen neto</div><div class="am-metric-val">72,2%</div><div class="am-metric-sub">Liq-2604</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Ventas FBA</div><div class="am-metric-val">3.412 €</div><div class="am-metric-sub">abr 2026</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Ventas FBM</div><div class="am-metric-val">1.408 €</div><div class="am-metric-sub">abr 2026</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Gastos totales</div><div class="am-metric-val" style="color:#dc2626">1.340 €</div><div class="am-metric-sub">abr 2026</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Pedidos</div><div class="am-metric-val">47</div><div class="am-metric-sub">este período</div></div>
+                  <div class="am-metric"><div class="am-metric-lbl">Ticket medio</div><div class="am-metric-val">18,5 €</div><div class="am-metric-sub">por pedido</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F4: Guardados -->
+  <div class="feat-row feat-row-reverse reveal">
+    <div class="feat-text">
+      <div class="feat-number">04 — 05</div>
+      <h3>Lista FBM &amp; Guardados</h3>
+      <p>Mismos filtros en tiempo real que FBA para tu canal Merchant. En Guardados, busca y elimina productos de tu lista personal con animación.</p>
+      <ul class="feat-list">
+        <li>Filtrado instantáneo por nombre y proveedor</li>
+        <li>Elimina productos con animación</li>
+        <li>Contador de guardados actualizado</li>
+        <li>Profit siempre visible</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="feat-mockup-frame">
+        <div class="mockup-bar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mockup-url">open-profit.com/guardados</span></div>
+        <div class="app-mock">
+          <div class="am-hdr">
+            <span class="am-brand">Open Profit</span>
+            <nav class="am-tabs" data-tabs>
+              <button class="am-tab">Buscador</button><button class="am-tab">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq">CONT.</button><button class="am-tab am-active"><svg width="13" height="13" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M6 2h12v20l-6-4-6 4V2z"/></svg></button>
+            </nav>
+          </div>
+          <div class="am-body">
+            <div class="am-page-hdr">
+              <div class="am-page-title">Guardados</div>
+              <span class="am-pill am-pill-green" id="grd-count">5 guardados</span>
+            </div>
+            <div class="am-filters">
+              <input id="grd-search" class="am-input" placeholder="Nombre / ASIN…" style="flex:2;max-width:150px">
+              <select id="grd-prov" class="am-select"><option value="">Todos</option><option>TechParts SL</option><option>ImportPro</option><option>NaturalGoods</option><option>EcoStore</option></select>
+              <button class="am-btn" onclick="grdReset()">Limpiar</button>
+            </div>
+            <div class="am-table-wrap">
+              <table class="am-table">
+                <thead><tr><th>Producto</th><th>Proveedor</th><th>Precios</th><th>Profit</th><th>ROI</th><th></th></tr></thead>
+                <tbody id="grd-tbody">
+                  <tr data-prov="TechParts SL" data-name="auriculares bt pro x2"><td><div class="am-prod-name">Auriculares BT Pro X2</div><div class="am-asin">B08XCVF2MN</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>12,50 €</div><div class="am-kv"><span class="am-k">A:</span>28,99 €</div></td><td class="am-pos">+9,87 €</td><td class="am-pos">78%</td><td><button class="am-btn am-red" onclick="grdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="ImportPro" data-name="funda silicona iphone 15"><td><div class="am-prod-name">Funda Silicona iPhone 15</div><div class="am-asin">B09KL3MN4P</div></td><td class="am-prov">ImportPro</td><td><div class="am-kv"><span class="am-k">P:</span>2,30 €</div><div class="am-kv"><span class="am-k">A:</span>10,99 €</div></td><td class="am-pos">+5,42 €</td><td class="am-pos">235%</td><td><button class="am-btn am-red" onclick="grdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="NaturalGoods" data-name="organizador cajón bambú"><td><div class="am-prod-name">Organizador Cajón Bambú</div><div class="am-asin">B0BNNQ2PX1</div></td><td class="am-prov">NaturalGoods</td><td><div class="am-kv"><span class="am-k">P:</span>3,20 €</div><div class="am-kv"><span class="am-k">A:</span>14,99 €</div></td><td class="am-pos">+7,56 €</td><td class="am-pos">236%</td><td><button class="am-btn am-red" onclick="grdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="TechParts SL" data-name="soporte móvil coche mag"><td><div class="am-prod-name">Soporte Móvil Coche Mag</div><div class="am-asin">B0C3TQKL9N</div></td><td class="am-prov">TechParts SL</td><td><div class="am-kv"><span class="am-k">P:</span>4,10 €</div><div class="am-kv"><span class="am-k">A:</span>17,99 €</div></td><td class="am-pos">+9,22 €</td><td class="am-pos">224%</td><td><button class="am-btn am-red" onclick="grdDelete(this)">🗑</button></td></tr>
+                  <tr data-prov="EcoStore" data-name="botella térmica 500ml"><td><div class="am-prod-name">Botella Térmica 500ml</div><div class="am-asin">B09X2PMLQR</div></td><td class="am-prov">EcoStore</td><td><div class="am-kv"><span class="am-k">P:</span>5,60 €</div><div class="am-kv"><span class="am-k">A:</span>21,99 €</div></td><td class="am-pos">+10,84 €</td><td class="am-pos">193%</td><td><button class="am-btn am-red" onclick="grdDelete(this)">🗑</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-cta" id="precios" style="padding:110px 5%;background:linear-gradient(180deg,#fff 0%,var(--green-pale) 100%);position:relative;overflow:hidden">
+  <div style="max-width:1100px;margin:0 auto" class="reveal">
+    <div style="text-align:center;max-width:680px;margin:0 auto 60px">
+      <span class="section-tag">Precios</span>
+      <h2 style="font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;color:var(--green-dark);margin:0.75rem 0 1rem;font-family:'Outfit',sans-serif">Elige el plan que impulsa tu negocio</h2>
+      <p style="font-size:1.05rem;color:var(--text-muted);line-height:1.75">4 planes pensados para cada etapa: desde empezar a vender hasta gestionar una operación europea completa. 20 días de prueba gratis en todos.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1100px;margin:0 auto 2.5rem" class="pricing-cta-grid">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.2rem;text-align:center;box-shadow:0 4px 18px rgba(26,112,67,.06);transition:transform .3s,box-shadow .3s" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 38px rgba(26,112,67,.15)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 18px rgba(26,112,67,.06)'">
+        <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:.95rem;letter-spacing:1.5px;color:var(--green-main);margin-bottom:.6rem">STARTER</div>
+        <div style="font-size:.82rem;color:#9ca3af;text-decoration:line-through;margin-bottom:.1rem">50€/mes</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;color:var(--green-dark);line-height:1">25€<span style="font-size:.85rem;color:var(--text-muted);font-weight:500">/mes</span></div>
+        <div style="font-size:.78rem;color:var(--text-muted);margin-top:.4rem">50% dto. primer mes — luego 50€/mes</div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.2rem;text-align:center;box-shadow:0 4px 18px rgba(26,112,67,.06);transition:transform .3s,box-shadow .3s" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 38px rgba(26,112,67,.15)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 18px rgba(26,112,67,.06)'">
+        <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:.95rem;letter-spacing:1.5px;color:var(--green-main);margin-bottom:.6rem">ESSENTIAL</div>
+        <div style="font-size:.82rem;color:#9ca3af;text-decoration:line-through;margin-bottom:.1rem">94€/mes</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;color:var(--green-dark);line-height:1">47€<span style="font-size:.85rem;color:var(--text-muted);font-weight:500">/mes</span></div>
+        <div style="font-size:.78rem;color:var(--text-muted);margin-top:.4rem">50% dto. primer mes — luego 94€/mes</div>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--green-main) 0%,var(--green-dark) 100%);border-radius:16px;padding:1.4rem 1.2rem;text-align:center;box-shadow:0 14px 34px rgba(26,112,67,.25);color:#fff;position:relative;transform:translateY(-6px)">
+        <div style="position:absolute;top:-10px;right:12px;background:var(--green-light);color:var(--green-dark);font-family:'Outfit',sans-serif;font-weight:800;font-size:.65rem;letter-spacing:.5px;padding:.2rem .6rem;border-radius:50px;text-transform:uppercase">Más popular</div>
+        <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:.95rem;letter-spacing:1.5px;color:#fff;margin-bottom:.6rem">PRO</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.55);text-decoration:line-through;margin-bottom:.1rem">186€/mes</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;color:#fff;line-height:1">93€<span style="font-size:.85rem;opacity:.7;font-weight:500">/mes</span></div>
+        <div style="font-size:.78rem;opacity:.8;margin-top:.4rem">50% dto. primer mes — luego 186€/mes</div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.2rem;text-align:center;box-shadow:0 4px 18px rgba(26,112,67,.06);transition:transform .3s,box-shadow .3s" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 38px rgba(26,112,67,.15)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 18px rgba(26,112,67,.06)'">
+        <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:.95rem;letter-spacing:1.5px;color:var(--green-main);margin-bottom:.6rem">ENTERPRISE</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;color:var(--green-dark);line-height:1;margin-top:.5rem">Contactar</div>
+        <div style="font-size:.78rem;color:var(--text-muted);margin-top:.4rem">Precio personalizado · soporte dedicado</div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <a href="precios.html" class="btn-primary" style="background:linear-gradient(135deg,var(--green-main) 0%,var(--green-dark) 100%);color:#fff">Ver comparativa completa
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <style>
+    @media (max-width:900px){.pricing-cta-grid{grid-template-columns:repeat(2,1fr)!important}}
+    @media (max-width:520px){.pricing-cta-grid{grid-template-columns:1fr!important}}
+  </style>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-text">
+      <span class="section-tag">Contacto</span>
+      <h2>¿Tienes alguna pregunta?</h2>
+      <p>Escríbenos y te respondemos lo antes posible.</p>
+      <div class="contact-info">
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div>
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="contactName" placeholder="Tu nombre" required></div></div>
+      <div class="form-row two-col">
+        <div class="form-group"><label>Correo electrónico</label><input type="email" id="contactEmail" placeholder="correo@ejemplo.com" required></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="contactPhone" placeholder="Tu teléfono" required></div>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea id="contactMessage" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div>
+      <button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      <div id="contactStatus" class="contact-status hidden"></div>
+    </form>
+  </div>
+</section>
+
+<section class="about-section" id="about" aria-label="Qué es Open Profit">
+  <div class="about-inner">
+    <h2>¿Qué es Open Profit?</h2>
+    <p><strong>Open Profit</strong> es una plataforma SaaS diseñada específicamente para vendedores de Amazon que quieren maximizar su rentabilidad. Con <strong>Open Profit</strong> puedes analizar productos FBA (Fulfilled by Amazon) y FBM (Fulfilled by Merchant), calcular márgenes y ROI en tiempo real, gestionar tu contabilidad de ventas y mantener una lista de productos guardados para seguimiento.</p>
+    <p>A diferencia de otras herramientas, <strong>Open Profit</strong> centraliza el buscador de productos, el análisis comparativo proveedor-Amazon, la contabilidad por liquidaciones y las listas FBA/FBM en una única interfaz web sin necesidad de instalar nada.</p>
+    <div class="about-links">
+      <a href="login.html">Acceder a Open Profit →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit</div>
+    <nav class="footer-legal">
+      <a href="aviso-legal.html">Aviso Legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="terminos.html">Términos</a>
+      <a href="politica-cookies.html">Cookies</a>
+    </nav>
+    <p>&copy; 2026 Open Profit. Todos los derechos reservados.</p>
+    <a href="login.html" class="footer-cta">Acceder al Panel →</a>
+  </div>
+</footer>
+
+<!-- ── Cookie banner ──────────────────────────────────── -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:0; left:0; right:0;
+  z-index:9999; background:#fff; border-top:1px solid #e2e8f0;
+  box-shadow:0 -2px 12px rgba(0,0,0,.08); padding:12px 24px;
+  align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap;">
+  <p style="margin:0; font-size:0.83em; color:#475569; line-height:1.5; flex:1; min-width:200px;">
+    Usamos cookies técnicas para el funcionamiento de la plataforma.
+    <a href="politica-cookies.html" style="color:#1a7043; font-weight:600;">Política de cookies</a>
+  </p>
+  <div style="display:flex; gap:8px; flex-shrink:0;">
+    <button id="cookie-deny" style="background:none; border:1px solid #cbd5e1; color:#64748b;
+      padding:7px 16px; border-radius:7px; font-size:0.82em; font-weight:600; cursor:pointer;">
+      Denegar
+    </button>
+    <button id="cookie-accept" style="background:#1a7043; color:#fff; border:none;
+      padding:7px 18px; border-radius:7px; font-size:0.82em; font-weight:600; cursor:pointer;">
+      Aceptar
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  if(localStorage.getItem('cookies_ok') || localStorage.getItem('cookies_denied')) return;
+  document.getElementById('cookie-banner').style.display = 'flex';
+  document.getElementById('cookie-accept').addEventListener('click', function(){
+    localStorage.setItem('cookies_ok', '1');
+    document.getElementById('cookie-banner').style.display = 'none';
+  });
+  document.getElementById('cookie-deny').addEventListener('click', function(){
+    localStorage.setItem('cookies_denied', '1');
+    document.getElementById('cookie-banner').style.display = 'none';
+  });
+})();
+</script>
+
+<script src="landing.js" defer></script>
+<script>
+// Scroll reveal
+document.querySelectorAll('.reveal').forEach(r =>
+  new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('active')), {threshold:.1}).observe(r));
+
+// Navbar scroll
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('nav-scrolled', window.scrollY > 40), { passive: true });
+
+// Counters
+document.querySelectorAll('.stat-num').forEach(el =>
+  new IntersectionObserver(e => e.forEach(x => {
+    if (!x.isIntersecting) return;
+    const t = +el.dataset.target, s = performance.now();
+    const tick = n => { const p = Math.min((n-s)/1400,1), ease = 1-Math.pow(1-p,3); el.textContent = Math.round(ease*t); if(p<1) requestAnimationFrame(tick); else el.textContent=t; };
+    requestAnimationFrame(tick);
+  }), {threshold:.5}).observe(el));
+
+// Tab switching (generic — for feature-row tabs)
+document.querySelectorAll('[data-tabs]').forEach(nav =>
+  nav.querySelectorAll('.am-tab').forEach(tab =>
+    tab.addEventListener('click', () => {
+      nav.querySelectorAll('.am-tab').forEach(t => t.classList.remove('am-active'));
+      tab.classList.add('am-active');
+    })));
+
+// ── HERO TABS ─────────────────────────────────────────────
+(function(){
+  const tabsEl = document.getElementById('hero-tabs');
+  const app = document.getElementById('hero-app');
+  const urlEl = document.getElementById('hero-url');
+  if(!tabsEl || !app) return;
+  const URLS = {buscador:'open-profit.com/buscador', fba:'open-profit.com/fba', fbm:'open-profit.com/fbm', cont:'open-profit.com/contabilidad', guardados:'open-profit.com/guardados', notas:'open-profit.com/notas', facturacion:'open-profit.com/facturacion'};
+  tabsEl.querySelectorAll('.am-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const v = tab.dataset.view;
+      tabsEl.querySelectorAll('.am-tab').forEach(t => t.classList.remove('am-active'));
+      tab.classList.add('am-active');
+      app.querySelectorAll('.hero-view').forEach(view => {
+        const active = view.dataset.view === v;
+        view.classList.toggle('am-active', active);
+        view.hidden = !active;
+      });
+      if(urlEl && URLS[v]) urlEl.textContent = URLS[v];
+    });
+  });
+})();
+
+// ── HERO: Notas helpers ────────────────────────────────────
+function hvNotasNew(){
+  hvToast('hv-notas-toast','Nota añadida');
+}
+function hvFactToast(btn){
+  const orig=btn.textContent;
+  btn.textContent='Generando…'; btn.disabled=true;
+  setTimeout(()=>{btn.textContent=orig; btn.disabled=false; hvToast('hv-fact-toast','PDF generado');},800);
+}
+
+// ── HERO: Auto-animation ───────────────────────────────────
+(function(){
+  const app    = document.getElementById('hero-app');
+  const tabsEl = document.getElementById('hero-tabs');
+  if(!app||!tabsEl) return;
+
+  let stopped = false;
+  const tids = [];
+
+  function schedTick(fn, delay){
+    const id = setTimeout(()=>{ if(!stopped) fn(); }, delay);
+    tids.push(id);
+  }
+
+  function switchTab(view){
+    tabsEl.querySelectorAll('.am-tab').forEach(t=>{
+      t.classList.toggle('am-active', t.dataset.view===view);
+    });
+    app.querySelectorAll('.hero-view').forEach(v=>{
+      const on = v.dataset.view===view;
+      v.classList.toggle('am-active', on);
+      v.hidden = !on;
+    });
+    const urlEl = document.getElementById('hero-url');
+    const URLS = {buscador:'open-profit.com/buscador', fba:'open-profit.com/fba', fbm:'open-profit.com/fbm', cont:'open-profit.com/contabilidad', guardados:'open-profit.com/guardados', notas:'open-profit.com/notas', facturacion:'open-profit.com/facturacion'};
+    if(urlEl&&URLS[view]) urlEl.textContent=URLS[view];
+  }
+
+  function runSequence(){
+    // [0s]  Buscador already active
+    schedTick(()=> hvBskNav(1),                2000);   // producto 2
+    schedTick(()=> hvBskNav(1),                3500);   // producto 3
+    schedTick(()=>{                                      // simulate price edit → recalc
+      const inp=document.getElementById('hv-bsk-price-prov');
+      if(inp){ inp.value=11.00; inp.dispatchEvent(new Event('input')); }
+    }, 5000);
+    schedTick(()=>{                                      // guardar producto
+      const btn=document.getElementById('hv-bsk-save-btn');
+      if(btn) hvBskSave(btn);
+    }, 7000);
+    schedTick(()=> switchTab('fba'),            9000);
+    schedTick(()=>{                                      // simulate filter text
+      const inp=document.getElementById('hero-search');
+      if(inp){ inp.value='Aur'; inp.dispatchEvent(new Event('input')); }
+    }, 11000);
+    schedTick(()=> switchTab('fbm'),           13000);
+    schedTick(()=> switchTab('cont'),          15000);
+    schedTick(()=>{                                      // switch period
+      const btn=document.querySelector('#hero-app .am-ct-period:nth-child(2)');
+      if(btn) hvCtSelectPeriod(btn,1);
+    }, 16500);
+    schedTick(()=> switchTab('guardados'),     18000);
+    schedTick(()=>{                                      // reset and loop
+      hvBskIdx=0;
+      const inp=document.getElementById('hv-bsk-price-prov');
+      if(inp){ inp.value=HV_BSK[0].pp; inp.dispatchEvent(new Event('input')); }
+      const si=document.getElementById('hero-search');
+      if(si) si.value='';
+      switchTab('buscador');
+      if(!stopped) runSequence();
+    }, 20000);
+  }
+
+  // Stop on any human interaction
+  function stopAnim(){ stopped=true; tids.forEach(clearTimeout); }
+  app.addEventListener('click', stopAnim, {once:true});
+  app.addEventListener('input', stopAnim, {once:true});
+  tabsEl.addEventListener('click', stopAnim, {once:true});
+
+  runSequence();
+})();
+
+// ── HERO: generic toast helper ─────────────────────────────
+function hvToast(id, msg){
+  const t = document.getElementById(id);
+  if(!t) return;
+  if(msg) t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+// ── HERO: Buscador (compare view) ─────────────────────────
+const HV_BSK = [
+  {prov:'TechParts SL', emoji:'🎧', asin:'B08XCVF2MN', pn:'Auriculares Bluetooth Pro X2 Inalámbricos', an:'Auriculares BT Pro X2 con Cancelación Ruido', pp:12.50, ap:28.99, fee:2.77},
+  {prov:'ImportPro',    emoji:'📱', asin:'B09KL3MN4P', pn:'Funda Silicona iPhone 15 Transparente',      an:'Funda Silicona para iPhone 15 — Carcasa Suave', pp:2.30, ap:10.99, fee:1.50},
+  {prov:'ChinaImport',  emoji:'🔌', asin:'B07TF8RVPQ', pn:'Cable USB-C 2m Trenzado Nylon',              an:'Cable USB-C 2m Carga Rápida 60W',              pp:1.80, ap:8.49,  fee:1.20},
+  {prov:'NaturalGoods', emoji:'🪵', asin:'B0BNNQ2PX1', pn:'Organizador Cajón Bambú Sostenible',         an:'Organizador de Cajón Bambú — 6 Compartimentos', pp:3.20, ap:14.99, fee:1.90},
+  {prov:'EcoStore',     emoji:'🍶', asin:'B09X2PMLQR', pn:'Botella Térmica 500ml Acero Inox',           an:'Botella de Agua Térmica 500ml Inoxidable',      pp:5.60, ap:21.99, fee:2.20},
+];
+let hvBskIdx = 0;
+const hvFmt = n => n.toFixed(2).replace('.',',') + ' €';
+const hvSgn = v => (v>=0?'+':'')+hvFmt(v);
+const hvCls = v => v>=0 ? 'am-pos' : 'am-neg';
+
+function hvBskRender(){
+  const p = HV_BSK[hvBskIdx];
+  const pp = parseFloat(document.getElementById('hv-bsk-price-prov').value) || p.pp;
+  const ap = parseFloat(document.getElementById('hv-bsk-price-amz').value) || p.ap;
+  const ref = ap*0.15, fbaP = ap-pp-ref-p.fee, fbmP = ap-pp-ref;
+  const fbaROI = pp>0?(fbaP/pp)*100:0, fbmROI = pp>0?(fbmP/pp)*100:0;
+  document.getElementById('hv-bsk-pos').textContent = (hvBskIdx+1)+' de '+HV_BSK.length;
+  document.getElementById('hv-bsk-prov-badge').textContent = p.prov;
+  document.getElementById('hv-bsk-asin').textContent = p.asin;
+  document.getElementById('hv-bsk-emoji-l').textContent = p.emoji;
+  document.getElementById('hv-bsk-emoji-r').textContent = p.emoji;
+  document.getElementById('hv-bsk-prov-name').textContent = p.pn;
+  document.getElementById('hv-bsk-amz-name').textContent = p.an;
+  document.getElementById('hv-bsk-prov-price-big').textContent = hvFmt(pp);
+  document.getElementById('hv-bsk-amz-price-big').textContent = hvFmt(ap);
+  document.getElementById('hv-bsk-fba-amz').textContent = hvFmt(ap);
+  document.getElementById('hv-bsk-fba-cost').textContent = '-'+hvFmt(pp);
+  document.getElementById('hv-bsk-fba-ref').textContent = '-'+hvFmt(ref);
+  document.getElementById('hv-bsk-fba-fee').textContent = '-'+hvFmt(p.fee);
+  document.getElementById('hv-bsk-fbm-amz').textContent = hvFmt(ap);
+  document.getElementById('hv-bsk-fbm-cost').textContent = '-'+hvFmt(pp);
+  document.getElementById('hv-bsk-fbm-ref').textContent = '-'+hvFmt(ref);
+  const fp=document.getElementById('hv-bsk-fba-profit'); fp.textContent=hvSgn(fbaP); fp.className=hvCls(fbaP);
+  const mp=document.getElementById('hv-bsk-fbm-profit'); mp.textContent=hvSgn(fbmP); mp.className=hvCls(fbmP);
+  const fr=document.getElementById('hv-bsk-fba-roi');   fr.textContent=Math.round(fbaROI)+'%'; fr.className=hvCls(fbaP);
+  const mr=document.getElementById('hv-bsk-fbm-roi');   mr.textContent=Math.round(fbmROI)+'%'; mr.className=hvCls(fbmP);
+  const sb=document.getElementById('hv-bsk-save-btn'); sb.classList.remove('am-saved'); sb.textContent='Guardar';
+}
+function hvBskNav(dir){
+  hvBskIdx = (hvBskIdx+dir+HV_BSK.length)%HV_BSK.length;
+  document.getElementById('hv-bsk-price-prov').value = HV_BSK[hvBskIdx].pp;
+  document.getElementById('hv-bsk-price-amz').value = HV_BSK[hvBskIdx].ap;
+  hvBskRender();
+}
+function hvBskSave(btn){ btn.classList.add('am-saved'); btn.textContent='Guardado'; hvToast('hv-bsk-toast','Guardado en tu lista'); }
+function hvBskToast(msg){ hvToast('hv-bsk-toast', ''+msg); }
+document.getElementById('hv-bsk-price-prov').addEventListener('input', hvBskRender);
+document.getElementById('hv-bsk-price-amz').addEventListener('input', hvBskRender);
+
+// ── HERO: Recargar / Editar (generic) ─────────────────────
+function hvReload(tbodyId, btn){
+  const orig = btn.textContent;
+  btn.textContent='⟳ Recargando…'; btn.disabled=true;
+  const tb=document.getElementById(tbodyId) || document.getElementById('hero-tbody');
+  setTimeout(()=>{
+    btn.textContent='Actualizado'; btn.classList.add('am-green');
+    setTimeout(()=>{btn.textContent=orig; btn.disabled=false; btn.classList.remove('am-green');}, 900);
+  }, 600);
+}
+function hvEdit(btn, name){
+  const cell = btn.closest('td');
+  const prev = btn.textContent;
+  btn.textContent='Editado';
+  btn.classList.add('am-green');
+  hvToast('hv-fba-toast', 'Editando: '+(name||'producto'));
+  setTimeout(()=>{btn.textContent=prev; btn.classList.remove('am-green');}, 1500);
+}
+
+// ── HERO: FBM filter ──────────────────────────────────────
+function hvFbmFilter(){
+  const q=(document.getElementById('hv-fbm-search').value||'').toLowerCase();
+  const pv=document.getElementById('hv-fbm-prov').value;
+  let vis=0;
+  document.querySelectorAll('#hv-fbm-tbody tr:not(.am-row-empty)').forEach(r=>{
+    const ok=(!q||r.dataset.name.includes(q))&&(!pv||r.dataset.prov===pv);
+    r.style.display = ok?'':'none'; if(ok) vis++;
+  });
+  document.getElementById('hv-fbm-count').textContent = vis+' producto'+(vis!==1?'s':'');
+  document.getElementById('hv-fbm-visible').textContent = vis;
+  updateEmpty('hv-fbm-tbody', vis, 6);
+}
+function hvFbmReset(){ ['hv-fbm-search','hv-fbm-prov'].forEach(id=>document.getElementById(id).value=''); hvFbmFilter(); }
+['hv-fbm-search','hv-fbm-prov'].forEach(id=>document.getElementById(id).addEventListener('input', hvFbmFilter));
+
+// ── HERO: Guardados ───────────────────────────────────────
+function hvGrdFilter(){
+  const q=(document.getElementById('hv-grd-search').value||'').toLowerCase();
+  const pv=document.getElementById('hv-grd-prov').value;
+  let vis=0;
+  document.querySelectorAll('#hv-grd-tbody tr:not(.am-row-empty)').forEach(r=>{
+    const ok=(!q||r.dataset.name.includes(q))&&(!pv||r.dataset.prov===pv);
+    r.style.display = ok?'':'none'; if(ok) vis++;
+  });
+  document.getElementById('hv-grd-count').textContent = vis+' guardado'+(vis!==1?'s':'');
+  updateEmpty('hv-grd-tbody', vis, 6);
+}
+function hvGrdReset(){ ['hv-grd-search','hv-grd-prov'].forEach(id=>document.getElementById(id).value=''); hvGrdFilter(); }
+function hvGrdDelete(btn){
+  const row=btn.closest('tr');
+  row.style.cssText='transition:opacity .3s,transform .3s;opacity:0;transform:translateX(20px)';
+  setTimeout(()=>{row.remove(); hvGrdFilter();}, 300);
+}
+['hv-grd-search','hv-grd-prov'].forEach(id=>document.getElementById(id).addEventListener('input', hvGrdFilter));
+
+// ── HERO: Contabilidad ────────────────────────────────────
+const HV_CT_PERIODS=[
+  {id:'Liq-2604',dates:'01 abr – 14 abr 2026',banco:'3.480,22 €',pend:'1.240,15 €',total:'4.720,37 €',ing:'+4.820,42 €',gas:'-1.340,20 €',net:'+3.480,22 €'},
+  {id:'Liq-2601',dates:'15 mar – 31 mar 2026',banco:'2.941,08 €',pend:'980,55 €',  total:'3.921,63 €',ing:'+4.020,18 €',gas:'-1.079,10 €',net:'+2.941,08 €'},
+  {id:'Liq-2598',dates:'01 mar – 14 mar 2026',banco:'1.872,55 €',pend:'640,00 €',  total:'2.512,55 €',ing:'+2.760,30 €',gas:'-887,75 €',  net:'+1.872,55 €'},
+];
+function hvCtSelectPeriod(btn, idx){
+  btn.closest('.am-ct-sidebar').querySelectorAll('.am-ct-period').forEach(p=>p.classList.remove('am-active'));
+  btn.classList.add('am-active');
+  const d=HV_CT_PERIODS[idx];
+  document.getElementById('hv-ct-banco').textContent=d.banco;
+  document.getElementById('hv-ct-pendiente').textContent=d.pend;
+  document.getElementById('hv-ct-total').textContent=d.total;
+  document.getElementById('hv-ct-pl-sub').textContent=d.id+' · '+d.dates;
+  document.getElementById('hv-ct-pl-ing').textContent=d.ing;
+  document.getElementById('hv-ct-pl-gas').textContent=d.gas;
+  document.getElementById('hv-ct-pl-net').textContent=d.net;
+}
+function hvCtTab(btn, view){
+  btn.closest('.am-ct-tabs').querySelectorAll('.am-ct-tab').forEach(t=>t.classList.remove('am-active'));
+  btn.classList.add('am-active');
+  ['resumen','historial','metricas'].forEach(v=>{
+    document.getElementById('hv-ct-view-'+v).classList.toggle('am-active', v===view);
+  });
+}
+function hvCtShowAddForm(type){
+  const f=document.getElementById('hv-ct-add-form');
+  document.getElementById('hv-ct-add-title').textContent = type==='ingreso' ? '+ Nuevo ingreso' : '+ Nuevo gasto';
+  f.classList.add('show');
+  setTimeout(()=>document.getElementById('hv-ct-add-desc').focus(), 100);
+}
+function hvCtAddRow(){
+  const desc=document.getElementById('hv-ct-add-desc').value.trim();
+  const amt=parseFloat(document.getElementById('hv-ct-add-amount').value);
+  const canal=document.getElementById('hv-ct-add-canal').value;
+  if(!desc||isNaN(amt)) return;
+  const isIng=document.getElementById('hv-ct-add-title').textContent.includes('ingreso');
+  const sign=isIng?'+':'-', c=isIng?'am-pos':'am-neg';
+  const tag=canal==='FBA'?'<span class="am-tag am-tag-fba">FBA</span>':'<span class="am-tag am-tag-fbm">FBM</span>';
+  const now=new Date(), dd=String(now.getDate()).padStart(2,'0'), mm=String(now.getMonth()+1).padStart(2,'0'), yy=String(now.getFullYear()).slice(-2);
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td style="color:#64748b;font-size:10px;white-space:nowrap">${dd}/${mm}/${yy}</td><td>${desc}</td><td>${tag}</td><td class="${c}">${sign}${amt.toFixed(2).replace('.',',')} €</td><td><button class="am-btn am-red" onclick="hvCtDeleteRow(this)">🗑</button></td>`;
+  document.getElementById('hv-ct-tbody').prepend(tr);
+  tr.style.cssText='opacity:0;transform:translateY(-8px);transition:all .3s';
+  requestAnimationFrame(()=>{tr.style.opacity='1';tr.style.transform='translateY(0)';});
+  document.getElementById('hv-ct-add-desc').value='';
+  document.getElementById('hv-ct-add-amount').value='';
+  document.getElementById('hv-ct-add-form').classList.remove('show');
+  const btn=document.querySelector('#hv-ct-view-historial').parentElement.querySelector('.am-ct-tab:nth-child(2)');
+  // switch to historial
+  document.querySelectorAll('#hero-app .am-ct-tab').forEach(t=>t.classList.remove('am-active'));
+  document.querySelectorAll('#hero-app .am-ct-tab')[1].classList.add('am-active');
+  ['resumen','historial','metricas'].forEach(v=>document.getElementById('hv-ct-view-'+v).classList.toggle('am-active', v==='historial'));
+}
+function hvCtDeleteRow(btn){
+  const row=btn.closest('tr');
+  row.style.cssText='transition:opacity .25s,transform .25s;opacity:0;transform:translateX(16px)';
+  setTimeout(()=>row.remove(),260);
+}
+
+// ── BUSCADOR ─────────────────────────────────────────────
+const BSK = [
+  {prov:'TechParts SL', emoji:'🎧', asin:'B08XCVF2MN', pn:'Auriculares Bluetooth Pro X2 Inalámbricos', an:'Auriculares BT Pro X2 con Cancelación Ruido', pp:12.50, ap:28.99, fee:2.77},
+  {prov:'ImportPro',    emoji:'📱', asin:'B09KL3MN4P', pn:'Funda Silicona iPhone 15 Transparente',      an:'Funda Silicona para iPhone 15 — Carcasa Suave', pp:2.30, ap:10.99, fee:1.50},
+  {prov:'ChinaImport',  emoji:'🔌', asin:'B07TF8RVPQ', pn:'Cable USB-C 2m Trenzado Nylon',             an:'Cable USB-C 2m Carga Rápida 60W',              pp:1.80, ap:8.49,  fee:1.20},
+  {prov:'NaturalGoods', emoji:'🪵', asin:'B0BNNQ2PX1', pn:'Organizador Cajón Bambú Sostenible',         an:'Organizador de Cajón Bambú — 6 Compartimentos', pp:3.20, ap:14.99, fee:1.90},
+  {prov:'EcoStore',     emoji:'🍶', asin:'B09X2PMLQR', pn:'Botella Térmica 500ml Acero Inox',           an:'Botella de Agua Térmica 500ml Inoxidable',      pp:5.60, ap:21.99, fee:2.20},
+];
+let bskIdx = 0;
+const fmt  = n => n.toFixed(2).replace('.',',') + ' €';
+const sgn  = v => (v>=0?'+':'')+fmt(v);
+const cls  = v => v>=0 ? 'am-pos' : 'am-neg';
+
+function bskRender() {
+  const p  = BSK[bskIdx];
+  const pp = parseFloat(document.getElementById('bsk-price-prov').value)||p.pp;
+  const ap = parseFloat(document.getElementById('bsk-price-amz').value)||p.ap;
+  const ref = ap*0.15, fbaP = ap-pp-ref-p.fee, fbmP = ap-pp-ref;
+  const fbaROI = pp>0?(fbaP/pp)*100:0, fbmROI = pp>0?(fbmP/pp)*100:0;
+  document.getElementById('bsk-pos').textContent          = (bskIdx+1)+' de '+BSK.length;
+  document.getElementById('bsk-prov-badge').textContent   = p.prov;
+  document.getElementById('bsk-asin').textContent         = p.asin;
+  document.getElementById('bsk-emoji-l').textContent      = p.emoji;
+  document.getElementById('bsk-emoji-r').textContent      = p.emoji;
+  document.getElementById('bsk-prov-name').textContent    = p.pn;
+  document.getElementById('bsk-amz-name').textContent     = p.an;
+  document.getElementById('bsk-prov-price-big').textContent = fmt(pp);
+  document.getElementById('bsk-amz-price-big').textContent  = fmt(ap);
+  document.getElementById('bsk-fba-amz').textContent      = fmt(ap);
+  document.getElementById('bsk-fba-cost').textContent     = '-'+fmt(pp);
+  document.getElementById('bsk-fba-ref').textContent      = '-'+fmt(ref);
+  document.getElementById('bsk-fba-fee').textContent      = '-'+fmt(p.fee);
+  document.getElementById('bsk-fbm-amz').textContent      = fmt(ap);
+  document.getElementById('bsk-fbm-cost').textContent     = '-'+fmt(pp);
+  document.getElementById('bsk-fbm-ref').textContent      = '-'+fmt(ref);
+  const fp=document.getElementById('bsk-fba-profit'); fp.textContent=sgn(fbaP); fp.className=cls(fbaP);
+  const mp=document.getElementById('bsk-fbm-profit'); mp.textContent=sgn(fbmP); mp.className=cls(fbmP);
+  const fr=document.getElementById('bsk-fba-roi');   fr.textContent=Math.round(fbaROI)+'%'; fr.className=cls(fbaP);
+  const mr=document.getElementById('bsk-fbm-roi');   mr.textContent=Math.round(fbmROI)+'%'; mr.className=cls(fbmP);
+  const sb=document.getElementById('bsk-save-btn');  sb.classList.remove('am-saved'); sb.textContent='Guardar';
+}
+
+function bskNav(dir) {
+  bskIdx = (bskIdx+dir+BSK.length)%BSK.length;
+  document.getElementById('bsk-price-prov').value = BSK[bskIdx].pp;
+  document.getElementById('bsk-price-amz').value  = BSK[bskIdx].ap;
+  bskRender();
+}
+
+function bskSave(btn) {
+  btn.classList.add('am-saved'); btn.textContent = 'Guardado';
+  const t = document.getElementById('bsk-toast');
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.getElementById('bsk-price-prov').addEventListener('input', bskRender);
+document.getElementById('bsk-price-amz').addEventListener('input',  bskRender);
+
+// ── HERO FILTER ───────────────────────────────────────────
+function heroFilter() {
+  const q=document.getElementById('hero-search').value.toLowerCase();
+  const pv=document.getElementById('hero-prov').value;
+  const rn=parseFloat(document.getElementById('hero-roi-min').value)||0;
+  const rx=parseFloat(document.getElementById('hero-roi-max').value)||Infinity;
+  let vis=0, tot=0;
+  document.querySelectorAll('#hero-tbody tr:not(.am-row-empty)').forEach(r => {
+    const ok = (!q||r.dataset.name.includes(q)) && (!pv||r.dataset.prov===pv) && +r.dataset.roi>=rn && +r.dataset.roi<=rx;
+    r.style.display = ok ? '' : 'none';
+    if(ok){vis++; tot+=parseFloat(r.dataset.profit);}
+  });
+  document.getElementById('hero-count').textContent   = vis+' producto'+(vis!==1?'s':'');
+  document.getElementById('hero-visible').textContent = vis;
+  document.getElementById('hero-total').textContent   = (tot>=0?'+':'')+tot.toFixed(2).replace('.',',')+' €';
+  updateEmpty('hero-tbody', vis, 6);
+}
+function heroReset(){['hero-search','hero-prov','hero-roi-min','hero-roi-max'].forEach(id=>{const el=document.getElementById(id);el.value='';});heroFilter();}
+['hero-search','hero-prov','hero-roi-min','hero-roi-max'].forEach(id=>document.getElementById(id).addEventListener('input',heroFilter));
+
+// ── FBA FILTER ────────────────────────────────────────────
+function fbaFilter() {
+  const q=document.getElementById('fba-search').value.toLowerCase();
+  const pv=document.getElementById('fba-prov').value;
+  const rn=parseFloat(document.getElementById('fba-roi-min').value)||0;
+  const rx=parseFloat(document.getElementById('fba-roi-max').value)||Infinity;
+  let vis=0, tot=0;
+  document.querySelectorAll('#fba-tbody tr:not(.am-row-empty)').forEach(r => {
+    const ok = (!q||r.dataset.name.includes(q)) && (!pv||r.dataset.prov===pv) && +r.dataset.roi>=rn && +r.dataset.roi<=rx;
+    r.style.display = ok ? '' : 'none';
+    if(ok){vis++; tot+=parseFloat(r.dataset.profit);}
+  });
+  document.getElementById('fba-count').textContent   = vis+' producto'+(vis!==1?'s':'');
+  document.getElementById('fba-visible').textContent = vis;
+  document.getElementById('fba-total').textContent   = (tot>=0?'+':'')+tot.toFixed(2).replace('.',',')+' €';
+  updateEmpty('fba-tbody', vis, 6);
+}
+function fbaReset(){['fba-search','fba-prov','fba-roi-min','fba-roi-max'].forEach(id=>{document.getElementById(id).value='';});fbaFilter();}
+['fba-search','fba-prov','fba-roi-min','fba-roi-max'].forEach(id=>document.getElementById(id).addEventListener('input',fbaFilter));
+
+// ── GUARDADOS ─────────────────────────────────────────────
+function grdFilter() {
+  const q=document.getElementById('grd-search').value.toLowerCase();
+  const pv=document.getElementById('grd-prov').value;
+  let vis=0;
+  document.querySelectorAll('#grd-tbody tr:not(.am-row-empty)').forEach(r => {
+    const ok = (!q||r.dataset.name.includes(q)) && (!pv||r.dataset.prov===pv);
+    r.style.display = ok ? '' : 'none';
+    if(ok) vis++;
+  });
+  document.getElementById('grd-count').textContent = vis+' guardado'+(vis!==1?'s':'');
+  updateEmpty('grd-tbody', vis, 5);
+}
+function grdReset(){['grd-search','grd-prov'].forEach(id=>{document.getElementById(id).value='';});grdFilter();}
+function grdDelete(btn) {
+  const row=btn.closest('tr');
+  row.style.cssText='transition:opacity .3s,transform .3s;opacity:0;transform:translateX(20px)';
+  setTimeout(()=>{row.remove(); grdFilter();}, 300);
+}
+['grd-search','grd-prov'].forEach(id=>document.getElementById(id).addEventListener('input',grdFilter));
+
+// ── CONTABILIDAD ──────────────────────────────────────────
+const CT_PERIODS = [
+  {id:'Liq-2604',dates:'01 abr – 14 abr 2026',banco:'3.480,22 €',pend:'1.240,15 €',total:'4.720,37 €',ing:'+4.820,42 €',gas:'-1.340,20 €',net:'+3.480,22 €'},
+  {id:'Liq-2601',dates:'15 mar – 31 mar 2026',banco:'2.941,08 €',pend:'980,55 €',  total:'3.921,63 €',ing:'+4.020,18 €',gas:'-1.079,10 €',net:'+2.941,08 €'},
+  {id:'Liq-2598',dates:'01 mar – 14 mar 2026',banco:'1.872,55 €',pend:'640,00 €',  total:'2.512,55 €',ing:'+2.760,30 €',gas:'-887,75 €',  net:'+1.872,55 €'},
+];
+function ctSelectPeriod(btn,idx){
+  btn.closest('.am-ct-sidebar').querySelectorAll('.am-ct-period').forEach(p=>p.classList.remove('am-active'));
+  btn.classList.add('am-active');
+  const d=CT_PERIODS[idx];
+  document.getElementById('ct-banco').textContent     = d.banco;
+  document.getElementById('ct-pendiente').textContent = d.pend;
+  document.getElementById('ct-total').textContent     = d.total;
+  document.getElementById('ct-pl-sub').textContent    = d.id+' · '+d.dates;
+  document.getElementById('ct-pl-ing').textContent    = d.ing;
+  document.getElementById('ct-pl-gas').textContent    = d.gas;
+  document.getElementById('ct-pl-net').textContent    = d.net;
+}
+function ctTab(btn,view){
+  btn.closest('.am-ct-tabs').querySelectorAll('.am-ct-tab').forEach(t=>t.classList.remove('am-active'));
+  btn.classList.add('am-active');
+  ['resumen','historial','metricas'].forEach(v=>{
+    const el=document.getElementById('ct-view-'+v);
+    if(el) el.classList.toggle('am-active',v===view);
+  });
+}
+function ctShowAddForm(tipo){
+  document.getElementById('ct-add-title').textContent = tipo==='ingreso'?'+ Nuevo ingreso':'+ Nuevo gasto';
+  document.getElementById('ct-add-form').classList.add('show');
+  document.getElementById('ct-add-desc').focus();
+  // switch to historial
+  const hBtn=document.querySelector('.am-ct-tab:nth-child(2)');
+  if(hBtn) ctTab(hBtn,'historial');
+}
+function ctAddRow(){
+  const desc=document.getElementById('ct-add-desc').value.trim();
+  const amt=parseFloat(document.getElementById('ct-add-amount').value);
+  const canal=document.getElementById('ct-add-canal').value;
+  if(!desc||isNaN(amt)) return;
+  const isIng=document.getElementById('ct-add-title').textContent.includes('ingreso');
+  const sign=isIng?'+':'-', c=isIng?'am-pos':'am-neg';
+  const tag=canal==='FBA'?'<span class="am-tag am-tag-fba">FBA</span>':'<span class="am-tag am-tag-fbm">FBM</span>';
+  const now=new Date(), dd=String(now.getDate()).padStart(2,'0'), mm=String(now.getMonth()+1).padStart(2,'0'), yy=String(now.getFullYear()).slice(-2);
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td style="color:#64748b;font-size:10px;white-space:nowrap">${dd}/${mm}/${yy}</td><td>${desc}</td><td>${tag}</td><td class="${c}">${sign}${amt.toFixed(2).replace('.',',')} €</td><td><button class="am-btn am-red" onclick="ctDeleteRow(this)">🗑</button></td>`;
+  document.getElementById('ct-tbody').prepend(tr);
+  tr.style.cssText='opacity:0;transform:translateY(-8px);transition:all .3s';
+  requestAnimationFrame(()=>{tr.style.opacity='1';tr.style.transform='translateY(0)';});
+  document.getElementById('ct-add-desc').value='';
+  document.getElementById('ct-add-amount').value='';
+  document.getElementById('ct-add-form').classList.remove('show');
+}
+function ctDeleteRow(btn){
+  const row=btn.closest('tr');
+  row.style.cssText='transition:opacity .25s,transform .25s;opacity:0;transform:translateX(16px)';
+  setTimeout(()=>row.remove(),260);
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+function updateEmpty(tbodyId, vis, cols) {
+  const tb=document.getElementById(tbodyId);
+  const eb=tb.querySelector('.am-row-empty');
+  if(vis===0 && !eb){const tr=document.createElement('tr');tr.className='am-row-empty';tr.innerHTML=`<td colspan="${cols}">Sin resultados para ese filtro</td>`;tb.appendChild(tr);}
+  else if(vis>0 && eb) eb.remove();
+}
+
+// ── CONTACT ───────────────────────────────────────────────
+document.getElementById('contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'), status=document.getElementById('contactStatus');
+  btn.disabled=true; btn.textContent='Enviando…';
+  try {
+    const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('contactName').value,email:document.getElementById('contactEmail').value,phone:document.getElementById('contactPhone').value,message:document.getElementById('contactMessage').value})});
+    if(res.ok){status.className='contact-status success';status.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else throw new Error();
+  } catch {status.className='contact-status error';status.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;
+  btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+});
+
+// Init hero Buscador view
+if(typeof hvBskRender==='function') hvBskRender();
+
+// ── HAMBURGER MENU ─────────────────────────────────────────
+(function() {
+  const burger = document.getElementById('nav-burger');
+  const links  = document.getElementById('nav-links');
+  if (!burger || !links) return;
+  burger.addEventListener('click', function() {
+    const open = links.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  // Cerrar al hacer click en un link
+  links.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      links.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

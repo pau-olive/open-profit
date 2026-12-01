@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>Ajustes (Admin) - Open Profit</title>
+    <!-- El acceso se controla por admin_only_guard.js (requiere is_superuser o role=admin) -->
+    <link rel="stylesheet" href="styles.css?v=1778202360">
+</head>
+<body>
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+
+        <a href="settings.html" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab ks-tab-rect" href="index.html">Buscador de productos</a>
+            <a class="ks-tab ks-tab-rect" href="fba.html">Productos FBA</a>
+            <a class="ks-tab ks-tab-rect" href="fbm.html">Productos FBM</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">Mi Contabilidad</a>
+            <a class="ks-tab ks-tab-square" href="api.html">API</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="18"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            <h1>Ajustes (Administración)</h1>
+
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="users">Usuarios</button>
+                <button class="tab-btn" data-tab="monitor">Monitor</button>
+                <button class="tab-btn" data-tab="panel">Panel</button>
+                <button class="tab-btn" data-tab="logs">Logs</button>
+            </div>
+
+            <div id="users-tab" class="tab-content active">
+                <div class="settings-container">
+                    <div id="ks-users-root"></div>
+                </div>
+            </div>
+
+            <div id="panel-tab" class="tab-content">
+                <div id="ks-advanced-settings" class="advanced-settings">
+                    <div class="advanced-header">
+                        <div>
+                            <h2>Panel Ajustable</h2>
+                            <p class="advanced-subtitle">Ajustes del monitor y controles (se guardan en este navegador)</p>
+                        </div>
+                        <div class="advanced-actions">
+                            <button class="btn" id="ks-btn-export">Exportar</button>
+                            <button class="btn" id="ks-btn-import">Importar</button>
+                            <button class="btn btn-danger" id="ks-btn-reset">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="advanced-grid">
+                        <nav class="advanced-nav" aria-label="Secciones">
+                            <button class="advanced-nav-btn active" data-section="monitoring">Monitorización</button>
+                            <button class="advanced-nav-btn" data-section="review">Revisión</button>
+                            <button class="advanced-nav-btn" data-section="controls">Controles</button>
+                            <button class="advanced-nav-btn" data-section="ia">IA</button>
+                            <button class="advanced-nav-btn" data-section="ui">Interfaz</button>
+                            <button class="advanced-nav-btn" data-section="links">Links</button>
+                            <button class="advanced-nav-btn" data-section="providers">Proveedores</button>
+                            <button class="advanced-nav-btn" data-section="billing">Facturación</button>
+                            <button class="advanced-nav-btn" data-section="debug">Debug</button>
+                        </nav>
+
+                        <section class="advanced-content">
+                            <div class="advanced-card" data-section="monitoring">
+                                <h3>Monitorización</h3>
+                                <div class="advanced-row">
+                                    <label for="ks-refresh-sec">Intervalo de refresco</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-refresh-sec" type="range" min="1" max="30" step="1" value="5">
+                                        <span class="value-pill"><span id="ks-refresh-sec-val">5</span>s</span>
+                                    </div>
+                                    <small class="advanced-hint">Afecta a la pestaña Monitor (en esta página).</small>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label class="toggle">
+                                        <input id="ks-auto-refresh" type="checkbox" checked>
+                                        <span class="toggle-ui"></span>
+                                        <span>Auto refresco al abrir Monitor</span>
+                                    </label>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Alertas CPU/RAM (colores)</label>
+                                    <div class="advanced-split">
+                                        <div class="advanced-mini">
+                                            <div class="mini-label">CPU warning</div>
+                                            <input id="ks-cpu-warn" type="range" min="50" max="95" step="1" value="75">
+                                            <div class="mini-value"><span id="ks-cpu-warn-val">75</span>%</div>
+                                        </div>
+                                        <div class="advanced-mini">
+                                            <div class="mini-label">CPU crítico</div>
+                                            <input id="ks-cpu-crit" type="range" min="60" max="99" step="1" value="90">
+                                            <div class="mini-value"><span id="ks-cpu-crit-val">90</span>%</div>
+                                        </div>
+                                        <div class="advanced-mini">
+                                            <div class="mini-label">RAM warning</div>
+                                            <input id="ks-ram-warn" type="range" min="50" max="95" step="1" value="75">
+                                            <div class="mini-value"><span id="ks-ram-warn-val">75</span>%</div>
+                                        </div>
+                                        <div class="advanced-mini">
+                                            <div class="mini-label">RAM crítico</div>
+                                            <input id="ks-ram-crit" type="range" min="60" max="99" step="1" value="90">
+                                            <div class="mini-value"><span id="ks-ram-crit-val">90</span>%</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Dispositivos (workers)</label>
+                                    <div class="advanced-control">
+                                        <button class="btn" id="ks-devices-refresh" type="button">Refrescar</button>
+                                        <button class="btn" id="ks-devices-add" type="button">Añadir dispositivo</button>
+                                    </div>
+                                    <small class="advanced-hint">Crea una clave por dispositivo. En el PC remoto solo necesitas <strong>SERVER_URL</strong> + <strong>DEVICE_KEY</strong>.</small>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label></label>
+                                    <div class="advanced-control" style="width: 100%;">
+                                        <div id="ks-devices-lastkey" class="inline-hint" style="margin-bottom: 0.5rem;"></div>
+                                        <div id="ks-devices-table" class="ks-table-wrap"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="review">
+                                <h3>Revisión</h3>
+
+                                <div class="advanced-row">
+                                    <label for="ks-review-time">Hora de revisión</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-review-time" type="time" value="05:30">
+                                    </div>
+                                    <small class="advanced-hint">A esta hora se lanza una verificación automática diaria (FBA → FBM, una por una).</small>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Progreso</label>
+                                    <div class="advanced-control" aria-label="Progreso de revisión">
+                                        <span class="inline-hint">0</span>
+                                        <div class="progress-bar" aria-label="Barra de progreso">
+                                            <div id="ks-review-progress-fill" class="progress-fill" style="width: 0%;"></div>
+                                            <div id="ks-review-progress-text" class="progress-text">0%</div>
+                                        </div>
+                                        <span class="inline-hint">100</span>
+                                    </div>
+                                    <small class="advanced-hint">Se actualiza automáticamente mientras se verifica la lista.</small>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="controls">
+                                <h3>Controles</h3>
+                                <div class="advanced-row">
+                                    <label for="ks-default-general">Scrapers generales: valor por defecto</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-default-general" type="number" min="1" max="10" value="1">
+                                        <small class="inline-hint">Se aplica al input del Monitor</small>
+                                    </div>
+                                </div>
+                                <div class="advanced-row">
+                                    <label for="ks-default-amazon">Scrapers Amazon: valor por defecto</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-default-amazon" type="number" min="1" max="5" value="1">
+                                        <small class="inline-hint">Se aplica al input del Monitor</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="ia">
+                                <h3>IA</h3>
+                                <div class="advanced-row">
+                                    <label for="ks-ia-level">Nivel de exigencia</label>
+                                    <div class="advanced-control">
+                                        <select id="ks-ia-level">
+                                            <option value="1">1 - Muy Fácil (acepta casi todo)</option>
+                                            <option value="2">2 - Fácil (más permisivo)</option>
+                                            <option value="3">3 - Normal (equilibrado)</option>
+                                            <option value="4">4 - Estricto</option>
+                                            <option value="5">5 - Muy Estricto (solo exactos)</option>
+                                        </select>
+                                        <span class="value-pill" title="Umbral base actual">umbral: <span id="ks-ia-umbral">-</span></span>
+                                    </div>
+                                    <small class="advanced-hint">Esto se guarda en el backend (afecta a todos los scrapers).</small>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label for="ks-prefiltro-level">Prefiltro (antes de IA)</label>
+                                    <div class="advanced-control">
+                                        <select id="ks-prefiltro-level">
+                                            <option value="1">1 - Muy permisivo</option>
+                                            <option value="2">2 - Permisivo</option>
+                                            <option value="3">3 - Normal</option>
+                                            <option value="4">4 - Estricto</option>
+                                            <option value="5">5 - Muy estricto</option>
+                                        </select>
+                                        <span class="value-pill" title="Umbral prefiltro actual">umbral: <span id="ks-prefiltro-umbral">-</span></span>
+                                    </div>
+                                    <small class="advanced-hint">Filtra rápido antes de llamar a la IA. Se guarda en el backend.</small>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Métricas (15m)</label>
+                                    <div class="advanced-control">
+                                        <span class="value-pill" title="Comparaciones intentadas en los últimos 15m">Intentadas: <span id="ks-ia-attempted-15m">-</span></span>
+                                        <span class="value-pill" title="Comparaciones guardadas en los últimos 15m">Guardadas: <span id="ks-ia-saved-15m">-</span></span>
+                                        <span class="value-pill" title="Productos rentables en los últimos 15m">Rentables: <span id="ks-ia-rentables-15m">-</span></span>
+                                    </div>
+                                    <small class="advanced-hint">Sirve para entender por qué la velocidad puede ser 0 (p.ej. si no hay intentadas/guardadas).</small>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Estado</label>
+                                    <div class="advanced-control">
+                                        <span id="ks-ia-status" class="inline-hint">Cargando configuración...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="ui">
+                                <h3>Interfaz</h3>
+                                <div class="advanced-row">
+                                    <label class="toggle">
+                                        <input id="ks-compact" type="checkbox">
+                                        <span class="toggle-ui"></span>
+                                        <span>Modo compacto (menos márgenes)</span>
+                                    </label>
+                                </div>
+                                <div class="advanced-row">
+                                    <label class="toggle">
+                                        <input id="ks-show-toasts" type="checkbox" checked>
+                                        <span class="toggle-ui"></span>
+                                        <span>Mostrar avisos (toasts)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="links">
+                                <h3>Crear Links</h3>
+                                <p class="advanced-subtitle">Genera y añade nuevas URLs de proveedores al sistema</p>
+
+                                <div class="prov-tabs">
+                                    <button class="prov-tab prov-tab--active" id="ks-tab-usar-proveedor" onclick="ksShowTab('usar-proveedor')">Usar Proveedor Existente</button>
+                                    <button class="prov-tab" id="ks-tab-crear-proveedor" onclick="ksShowTab('crear-proveedor')">Crear Nuevo Proveedor</button>
+                                    <button class="prov-tab" id="ks-tab-descubrir-proveedor" onclick="ksShowTab('descubrir-proveedor')"> Importar Descubrimiento</button>
+                                </div>
+
+                                <div id="ks-tab-usar-proveedor-content" style="display: block;">
+                                    <div class="advanced-row" style="background: #e8f5e9; padding: 10px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #4CAF50;">
+                                        <label style="color: #2e7d32; font-weight: bold;">Última URL añadida:</label>
+                                        <div class="advanced-control">
+                                            <span id="ks-ultima-url" style="font-family: monospace; font-size: 0.85em; color: #1565c0; word-break: break-all;">Cargando...</span>
+                                            <small id="ks-ultima-url-total" style="display: block; margin-top: 5px; color: #666;"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="advanced-row" style="background: #fff3e0; padding: 10px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #ff9800;">
+                                        <label style="color: #e65100; font-weight: bold;">Eliminar últimas URLs añadidas</label>
+                                        <div class="advanced-control">
+                                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                                <input id="ks-links-delete-count" type="number" min="1" max="10000" value="1" style="width: 120px; padding: 8px;" title="Cantidad a eliminar">
+                                                <button class="btn btn-danger" onclick="ksDeleteLastLinks()">Eliminar</button>
+                                                <small class="advanced-hint" style="margin: 0;">Borra del final del CSV (las más recientes).</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="advanced-row" style="background: #e3f2fd; padding: 10px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #2196f3;">
+                                        <label style="color: #0d47a1; font-weight: bold;">Revisar y borrar (últimas 100)</label>
+                                        <div class="advanced-control">
+                                            <details id="ks-links-last-details" style="width: 100%;">
+                                                <summary style="cursor: pointer; font-weight: 600;">Ver últimas 100 URLs</summary>
+                                                <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                                                    <button class="btn btn-primary" onclick="ksLoadLastUrls(100)">↻ Cargar/Actualizar</button>
+                                                    <button class="btn btn-secondary" onclick="ksSelectAllLastUrls(true)">Seleccionar todo</button>
+                                                    <button class="btn btn-secondary" onclick="ksSelectAllLastUrls(false)">Quitar selección</button>
+                                                    <button class="btn btn-danger" onclick="ksDeleteSelectedUrls()">Eliminar seleccionadas</button>
+                                                    <small id="ks-links-last-count" style="color: #555;"></small>
+                                                </div>
+                                                <div id="ks-links-last-list" style="margin-top: 10px; max-height: 260px; overflow-y: auto; border: 1px solid #cfd8dc; border-radius: 6px; padding: 8px; background: white;"></div>
+                                                <small style="display:block; margin-top:8px; color:#666;">Se borra por posición exacta en el CSV. Si el scraper ya está corriendo, los cambios afectan sobre todo a próximas vueltas.</small>
+                                            </details>
+                                        </div>
+                                    </div>
+
+                                    <div class="advanced-row">
+                                        <label for="ks-links-proveedor">Proveedor:</label>
+                                        <div class="advanced-control">
+                                            <select id="ks-links-proveedor" class="ks-input" style="width: 100%; padding: 8px;">
+                                                <option value="">Selecciona un proveedor...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="advanced-row">
+                                        <label for="ks-links-url">URL Base:</label>
+                                        <div class="advanced-control">
+                                            <input id="ks-links-url" type="text" placeholder="https://www.carrefour.es/electrodomesticos/...">
+                                            <small class="advanced-hint">La URL de la primera página del apartado</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="advanced-row">
+                                        <label for="ks-links-paginas">Número de Páginas:</label>
+                                        <div class="advanced-control">
+                                            <input id="ks-links-paginas" type="number" min="1" max="100" value="5">
+                                            <small class="advanced-hint">Cuántas páginas tiene esa sección</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="advanced-row">
+                                        <label for="ks-links-descripcion">Descripción:</label>
+                                        <div class="advanced-control">
+                                            <input id="ks-links-descripcion" type="text" value="Extrae todos los productos">
+                                            <small class="advanced-hint">Descripción para identificar estas URLs</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="advanced-row">
+                                        <button class="btn btn-primary" onclick="ksPreviewLinks()">Ver Preview</button>
+                                    </div>
+
+                                    <div id="ks-links-preview" class="links-preview" style="display: none;">
+                                        <h4>Preview de URLs a Crear</h4>
+                                        <div id="ks-links-preview-list" class="links-list" style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; border-radius: 5px; margin: 10px 0; background: #f9f9f9;"></div>
+                                        <small id="ks-links-preview-count" style="display: block; margin-top: 5px; color: #666;"></small>
+                                        <div style="margin-top: 10px;">
+                                            <button class="btn btn-success" onclick="ksCreateLinks()">Crear y Guardar</button>
+                                            <button class="btn btn-secondary" onclick="ksHidePreview()">Cancelar</button>
+                                        </div>
+                                    </div>
+
+                                    <div id="ks-links-status" class="execution-status hidden" style="margin-top: 15px;">
+                                        <div class="status-message" id="ks-links-status-message"></div>
+                                    </div>
+
+                                    <div class="advanced-row" style="background:#fff; padding:10px; border-radius:8px; margin-top: 15px; border-left:4px solid #b71c1c;">
+                                        <label style="color:#b71c1c; font-weight:bold;">Incidencias (URLs eliminadas)</label>
+                                        <div class="advanced-control">
+                                            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                                                <button class="btn btn-secondary" onclick="ksLoadIncidenciasUrls(100)">↻ Cargar/Actualizar</button>
+                                                <select id="ks-dedup-keep" style="padding:8px;" title="Qué aparición conservar al deduplicar">
+                                                    <option value="first" selected>Conservar primera</option>
+                                                    <option value="last">Conservar última</option>
+                                                </select>
+                                                <button class="btn btn-danger" onclick="ksDedupUrls()">Eliminar duplicadas</button>
+                                                <small id="ks-incidencias-count" style="color:#555;"></small>
+                                            </div>
+                                            <div id="ks-incidencias-list" style="margin-top:10px; max-height: 260px; overflow-y:auto; border:1px solid #ef9a9a; border-radius:6px; padding:8px; background:#fff5f5;"></div>
+                                            <small style="display:block; margin-top:8px; color:#666;">Aquí quedan registradas las URLs que el sistema eliminó automáticamente por dar error y extraer 0 productos.</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ks-tab-crear-proveedor-content" style="display: none;">
+                                    <div class="prov-section">
+                                        <div class="prov-section-header">
+                                            <span class="prov-section-icon">🌐</span>
+                                            <div>
+                                                <h4 class="prov-section-title">Identificación</h4>
+                                                <p class="prov-section-desc">Dominio del proveedor a registrar</p>
+                                            </div>
+                                        </div>
+                                        <div class="prov-field">
+                                            <label for="ks-crear-proveedor-dominio">Dominio</label>
+                                            <input id="ks-crear-proveedor-dominio" type="text" placeholder="ejemplo.es" class="prov-input">
+                                            <small class="prov-hint">Nombre único del dominio. Ej: carrefour.es, fnac.es</small>
+                                        </div>
+                                        <div class="prov-field">
+                                            <label for="ks-crear-proveedor-nombre">Nombre</label>
+                                            <input id="ks-crear-proveedor-nombre" type="text" placeholder="Ej: Carrefour" class="prov-input">
+                                            <small class="prov-hint">El nombre público que verán los usuarios en el buscador.</small>
+                                        </div>
+                                        <div class="prov-field">
+                                            <label for="ks-crear-proveedor-logo">Logo (Imagen)</label>
+                                            <input id="ks-crear-proveedor-logo" type="file" accept="image/png, image/jpeg, image/webp" class="prov-input" style="padding: 4px;">
+                                            <small class="prov-hint">Sube una imagen o logo (PNG/JPG) para mostrar en la lista.</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="prov-section">
+                                        <div class="prov-section-header">
+                                            <span class="prov-section-icon">📄</span>
+                                            <div>
+                                                <h4 class="prov-section-title">Paginación</h4>
+                                                <p class="prov-section-desc">Cómo se navegan las páginas de productos</p>
+                                            </div>
+                                        </div>
+                                        <div class="prov-fields-grid">
+                                            <div class="prov-field">
+                                                <label for="ks-crear-proveedor-paginador">Tipo</label>
+                                                <select id="ks-crear-proveedor-paginador" class="prov-input">
+                                                    <option value="offset">Offset (?offset=20&limit=20)</option>
+                                                    <option value="path_num">Path Numérico (/page/2)</option>
+                                                    <option value="query_param">Query Parameter (?page=2)</option>
+                                                </select>
+                                            </div>
+                                            <div class="prov-field">
+                                                <label for="ks-crear-proveedor-incremento">Incremento</label>
+                                                <input id="ks-crear-proveedor-incremento" type="number" min="1" value="20" class="prov-input">
+                                                <small class="prov-hint">Items por página</small>
+                                            </div>
+                                        </div>
+                                        <div class="prov-field">
+                                            <label for="ks-crear-proveedor-formato">Formato del paginador</label>
+                                            <input id="ks-crear-proveedor-formato" type="text" placeholder="?offset={OFFSET}&limit=20" class="prov-input">
+                                            <small class="prov-hint">Usa <code>{OFFSET}</code> para offset o <code>{NUM}</code> para número de página</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="prov-section prov-section--selectors">
+                                        <div class="prov-section-header">
+                                            <span class="prov-section-icon">🏷️</span>
+                                            <div>
+                                                <h4 class="prov-section-title">Selectores CSS del producto</h4>
+                                                <p class="prov-section-desc">Indica los selectores CSS para que el sistema localice cada dato en la web. Puedes poner varios separados por coma.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="prov-subgroup">
+                                            <div class="prov-subgroup-label">Precios</div>
+                                            <div class="prov-fields-grid">
+                                                <div class="prov-field">
+                                                    <label for="ks-crear-proveedor-sel-precio">Precio (listado)</label>
+                                                    <input id="ks-crear-proveedor-sel-precio" type="text" placeholder=".product-price, .price" class="prov-input prov-input--code">
+                                                    <small class="prov-hint">Página de listado (muchos productos)</small>
+                                                </div>
+                                                <div class="prov-field prov-field--highlight">
+                                                    <label for="ks-crear-proveedor-sel-precio-ficha">Precio (ficha producto) <span class="prov-badge">Verificador</span></label>
+                                                    <input id="ks-crear-proveedor-sel-precio-ficha" type="text" placeholder=".buybox__price--current, .product-detail__price" class="prov-input prov-input--code">
+                                                    <small class="prov-hint">Selector que usa el botón <strong>Verificar</strong> en la ficha individual. Inspecciónalo con F12.</small>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="prov-subgroup">
+                                            <div class="prov-subgroup-label">Datos del producto</div>
+                                            <div class="prov-fields-grid prov-fields-grid--3">
+                                                <div class="prov-field">
+                                                    <label for="ks-crear-proveedor-sel-nombre">Nombre</label>
+                                                    <input id="ks-crear-proveedor-sel-nombre" type="text" placeholder=".product-title, h2" class="prov-input prov-input--code">
+                                                    <small class="prov-hint">Título del producto</small>
+                                                </div>
+                                                <div class="prov-field">
+                                                    <label for="ks-crear-proveedor-sel-imagen">Imagen</label>
+                                                    <input id="ks-crear-proveedor-sel-imagen" type="text" placeholder="img.product-image" class="prov-input prov-input--code">
+                                                    <small class="prov-hint">Imagen del producto</small>
+                                                </div>
+                                                <div class="prov-field">
+                                                    <label for="ks-crear-proveedor-apartados">Contenedor</label>
+                                                    <input id="ks-crear-proveedor-apartados" type="text" placeholder=".product-card" class="prov-input prov-input--code">
+                                                    <small class="prov-hint">Contenedor que envuelve cada producto</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="prov-actions">
+                                        <button class="btn btn-success prov-btn-create" onclick="ksCrearNuevoProveedor()">Crear Proveedor</button>
+                                    </div>
+
+                                    <div id="ks-crear-proveedor-status" class="execution-status hidden" style="margin-top: 15px;">
+                                        <div class="status-message" id="ks-crear-proveedor-status-message"></div>
+                                    </div>
+                                </div>
+
+                                <!-- ── NUEVA PESTAÑA: Importar Descubrimiento ── -->
+                                <div id="ks-tab-descubrir-proveedor-content" style="display: none;">
+                                    <div class="prov-section" style="background:#f0f4ff; border-left:4px solid #3b5bdb; padding:16px; border-radius:8px; margin-bottom:16px;">
+                                        <h4 style="margin:0 0 6px 0; color:#3b5bdb;">Importar Descubrimiento</h4>
+                                        <p style="margin:0; color:#555; font-size:0.92em;">
+                                            Importa proveedores y URLs descubiertas con la aplicación de escritorio
+                                            <strong>KingStar Discover</strong>.
+                                            Selecciona el archivo <code>.json</code> exportado y se crearán
+                                            los proveedores y URLs automáticamente.
+                                        </p>
+                                        <p style="margin:8px 0 0 0; color:#888; font-size:0.85em;">
+                                            Se realizará una copia de seguridad automática antes de importar.
+                                        </p>
+                                    </div>
+
+                                    <div class="prov-section">
+                                        <div class="prov-field">
+                                            <label for="ks-discover-import-file">Archivo JSON de descubrimiento</label>
+                                            <input id="ks-discover-import-file" type="file" accept=".json" class="prov-input" style="padding:8px;" onchange="ksPreviewImportFile(this)">
+                                            <small class="prov-hint">Exportado desde KingStar Discover (.json)</small>
+                                        </div>
+                                        <div id="ks-discover-metadata" style="display:none; margin-top:1.5rem;">
+                                            <div class="prov-field">
+                                                <label for="ks-discover-nombre">Nombre Público</label>
+                                                <input id="ks-discover-nombre" type="text" placeholder="Ej: PcComponentes" class="prov-input">
+                                                <small class="prov-hint">Nombre de la tienda que se mostrará en el buscador.</small>
+                                            </div>
+                                            <div class="prov-field" style="margin-top:1rem;">
+                                                <label for="ks-discover-logo">Logo (Imagen)</label>
+                                                <input id="ks-discover-logo" type="file" accept="image/png, image/jpeg, image/webp" class="prov-input" style="padding: 4px;">
+                                                <small class="prov-hint">Sube una imagen o logo (PNG/JPG) del proveedor descubierto.</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Preview -->
+                                    <div id="ks-discover-import-preview" style="display:none; margin-bottom:16px;">
+                                        <div class="prov-section" style="background:#fffbe6; border-left:4px solid #f5a623; padding:14px; border-radius:8px;">
+                                            <h5 style="margin:0 0 8px 0; color:#b7791f;">Vista previa</h5>
+                                            <div id="ks-discover-import-preview-body" style="font-size:0.92em; color:#555;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Script y normalización opcional para importación -->
+                                    <div class="prov-section" style="border:1px solid #e0e0e0; border-radius:8px; padding:16px; margin-bottom:16px;">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                                            <div>
+                                                <h4 class="prov-section-title">Script y normalización <span class="prov-badge" style="background:#2a2b3d;color:#9aa5ce;">Opcional</span></h4>
+                                                <p class="prov-section-desc">Si lo dejas en blanco se usará el scraper por defecto para todos los proveedores importados. Solo rellénalo si quieres asignar un script o normalización común a todos ellos.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="prov-field">
+                                            <label for="ks-discover-scrape-script">Script Python (Kingstar Discover)</label>
+                                            <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                                                <button class="btn" type="button" onclick="ksProvTplInsert('ks-discover-scrape-script','python')" style="font-size:11px;padding:3px 10px;" title="Plantilla base Python">Plantilla Python</button>
+                                                <button class="btn" type="button" onclick="document.getElementById('ks-discover-scrape-script').value=''" style="font-size:11px;padding:3px 10px;">Limpiar</button>
+                                            </div>
+                                            <textarea id="ks-discover-scrape-script" rows="12" class="prov-input" style="font-family:Consolas,monospace;font-size:11px;" placeholder="# requirements: requests, beautifulsoup4
+import sys, json
+url = sys.argv[1]
+productos = [{'nombre': 'Ej', 'precio': '10.0', 'imagen': '', 'url': url}]
+print(json.dumps(productos))"></textarea>
+                                            <small class="prov-hint">Opcional. Si lo dejas vacío se usará el scraper por defecto de Playwright. Debe imprimir un JSON por stdout.</small>
+                                            
+                                            <div style="margin-top:10px; padding:12px; background:#f5f7f9; border-radius:6px; border:1px solid #d0d6e0;">
+                                                <label for="ks-discover-test-url" style="font-size:11px; font-weight:bold;">Prueba en vivo</label>
+                                                <div style="display:flex;gap:6px;margin-top:4px;">
+                                                    <input type="text" id="ks-discover-test-url" class="prov-input" placeholder="https://..." style="flex:1; font-size:11px; padding:6px;">
+                                                    <button class="btn" type="button" onclick="ksTestScrapeScript()" style="background:#4a6cf7; color:white; font-size:11px; padding:6px 12px; border:none; border-radius:4px; cursor:pointer;">▶ Probar Script</button>
+                                                </div>
+                                                <pre id="ks-discover-test-output" style="font-family:Consolas,monospace; font-size:10px; background:#1e1e1e; color:#00ff00; padding:10px; border-radius:4px; margin-top:8px; display:none; max-height:200px; overflow-y:auto; white-space: pre-wrap;"></pre>
+                                            </div>
+                                        </div>
+
+                                        <div class="prov-field">
+                                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                                                <label for="ks-discover-normalize-json" style="margin:0;">normalize_json</label>
+                                            </div>
+                                            <textarea id="ks-discover-normalize-json" rows="6" class="prov-input" style="font-family:Consolas,monospace;font-size:11px;">{}</textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="prov-actions">
+                                        <button type="button" class="btn btn-success prov-btn-create" id="ks-discover-import-btn" onclick="ksImportDiscovery()" disabled>Empezar Importación</button>
+                                    </div>
+
+                                    <div id="ks-discover-status" class="execution-status hidden" style="margin-top: 15px; display:none;">
+                                        <div class="status-message">
+                                            <strong id="ks-discover-status-title"></strong><br>
+                                            <span id="ks-discover-status-text"></span>
+                                            <progress id="ks-discover-progress" style="width:100%; margin-top:8px;" value="0" max="100"></progress>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="providers" style="display:none;">
+                                <h3>Gestión de Proveedores</h3>
+                                <p class="ks-muted" style="font-size:0.85rem;margin-bottom:1rem;">Edita el nombre público y el logo de los proveedores existentes.</p>
+
+                                <div class="advanced-row">
+                                    <label for="ks-manage-prov-select">Seleccionar Proveedor:</label>
+                                    <div class="advanced-control">
+                                        <select id="ks-manage-prov-select" class="ks-input" style="width: 100%; padding: 8px;" onchange="ksOnManageProveedorSelect(this)">
+                                            <option value="">Selecciona un proveedor...</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="ks-manage-prov-panel" style="display: none; background: #f9fafb; padding: 16px; border-radius: 8px; margin-top: 15px; border: 1px solid #e5e7eb;">
+                                    <div class="prov-field" style="margin-bottom: 12px;">
+                                        <label style="display:block; font-size: 0.85em; font-weight:600; margin-bottom: 4px;">Nombre Público</label>
+                                        <input id="ks-manage-prov-nombre" type="text" class="prov-input" placeholder="Ej: PcComponentes">
+                                    </div>
+                                    <div class="prov-field" style="margin-bottom: 16px;">
+                                        <label style="display:block; font-size: 0.85em; font-weight:600; margin-bottom: 4px;">Logo (Imagen)</label>
+                                        <input id="ks-manage-prov-logo" type="file" accept="image/png, image/jpeg, image/webp" class="prov-input" style="padding: 4px;">
+                                        <small class="prov-hint">Sube una imagen o logo (PNG/JPG) para este proveedor.</small>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="ksGuardarEdicionProveedor()">Guardar Cambios</button>
+                                    <span id="ks-manage-prov-msg" style="margin-left:12px; font-size:0.9em; font-weight: 500;"></span>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="billing">
+                                <h3>Datos de Facturación (Empresa)</h3>
+                                <p class="ks-muted" style="font-size:0.85rem;margin-bottom:1rem;">Configura los datos fiscales de Open Profit para que aparezcan en las facturas automáticas emitidas a los usuarios.</p>
+
+                                <div class="advanced-row">
+                                    <label for="ks-billing-company">Nombre / Razón Social</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-billing-company" class="ks-input" type="text" placeholder="Ej: Open Profit S.L.">
+                                    </div>
+                                </div>
+                                <div class="advanced-row">
+                                    <label for="ks-billing-nif">NIF / CIF</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-billing-nif" class="ks-input" type="text" placeholder="Ej: B12345678">
+                                    </div>
+                                </div>
+                                <div class="advanced-row">
+                                    <label for="ks-billing-address">Dirección</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-billing-address" class="ks-input" type="text" placeholder="Ej: Calle Principal 1">
+                                    </div>
+                                </div>
+                                <div class="advanced-row">
+                                    <label>C.P. y Ciudad</label>
+                                    <div class="advanced-control" style="display:flex;gap:0.5rem;">
+                                        <input id="ks-billing-zip" class="ks-input" type="text" placeholder="08001" style="width:30%;">
+                                        <input id="ks-billing-city" class="ks-input" type="text" placeholder="Barcelona" style="width:70%;">
+                                    </div>
+                                </div>
+                                <div class="advanced-row">
+                                    <label for="ks-billing-country">País</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-billing-country" class="ks-input" type="text" placeholder="España" value="España">
+                                    </div>
+                                </div>
+                                <div class="advanced-row">
+                                    <label for="ks-billing-contact">Email de Contacto</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-billing-contact" class="ks-input" type="email" placeholder="contacto@open-profit.com">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="advanced-card" data-section="debug">
+                                <h3>Debug</h3>
+                                <div class="advanced-row">
+                                    <label class="toggle">
+                                        <input id="ks-debug" type="checkbox" checked>
+                                        <span class="toggle-ui"></span>
+                                        <span>Logs de depuración en consola</span>
+                                    </label>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Puertos Docker (host)</label>
+                                    <div class="advanced-control">
+                                        <div class="advanced-split">
+                                            <div class="advanced-mini" style="min-width: 180px;">
+                                                <div class="mini-label">Backend API</div>
+                                                <input id="ks-docker-backend-port" type="number" min="1" max="65535" value="8000">
+                                                <div class="mini-value">KS_BACKEND_PORT</div>
+                                            </div>
+                                            <div class="advanced-mini" style="min-width: 180px;">
+                                                <div class="mini-label">Postgres</div>
+                                                <input id="ks-docker-postgres-port" type="number" min="1" max="65535" value="5432">
+                                                <div class="mini-value">KS_POSTGRES_PORT</div>
+                                            </div>
+                                            <div class="advanced-mini" style="min-width: 180px;">
+                                                <div class="mini-label">pgAdmin</div>
+                                                <input id="ks-docker-pgadmin-port" type="number" min="1" max="65535" value="5050">
+                                                <div class="mini-value">KS_PGADMIN_PORT</div>
+                                            </div>
+                                            <div class="advanced-mini" style="min-width: 180px;">
+                                                <div class="mini-label">Frontend (Docker)</div>
+                                                <input id="ks-docker-frontend-port" type="number" min="1" max="65535" value="3000">
+                                                <div class="mini-value">KS_DOCKER_FRONTEND_PORT</div>
+                                            </div>
+                                        </div>
+                                        <small class="advanced-hint">Estos valores deben coincidir con los puertos publicados en <strong>backend/docker-compose.yml</strong> (variables en tu <strong>backend/.env</strong>).</small>
+                                    </div>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Puerto del Frontend (para Nginx)</label>
+                                    <div class="advanced-control">
+                                        <div class="advanced-split">
+                                            <div class="advanced-mini" style="min-width: 180px;">
+                                                <div class="mini-label">Puerto</div>
+                                                <input id="ks-frontend-local-port" type="number" min="1" max="65535" value="5500">
+                                                <div class="mini-value">Ej: 5500</div>
+                                            </div>
+                                        </div>
+                                        <small class="advanced-hint">Cuando uses Nginx público, aquí indicas el puerto interno al que Nginx debe hacer proxy del frontend.</small>
+                                    </div>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label>Nginx fuera de Docker</label>
+                                    <div class="advanced-control">
+                                        <div class="ks-actions" style="gap: 8px; flex-wrap: wrap;">
+                                            <button id="ks-nginx-copy-backend-cmd" class="btn" type="button">Copiar comando: backend</button>
+                                            <button id="ks-nginx-copy-cert-cmd" class="btn" type="button">Copiar comando: certs</button>
+                                            <button id="ks-nginx-copy-config" class="btn btn-success" type="button">Copiar config Nginx</button>
+                                        </div>
+                                        <small class="advanced-hint">Guía completa en el repo: <strong>nginx-host/README.md</strong>. Esto genera un <strong>server</strong> que hace proxy de <strong>/</strong> al puerto del frontend y de <strong>/api/</strong> al puerto del backend.</small>
+
+                                        <div class="advanced-split" style="margin-top: 10px;">
+                                            <div class="advanced-mini" style="min-width: 240px;">
+                                                <div class="mini-label">Ruta del proyecto (Windows)</div>
+                                                <input id="ks-nginx-project-path" type="text" placeholder="C:\\ruta\\a\\open-profit">
+                                                <div class="mini-value">Se convierte a C:/... para Nginx</div>
+                                            </div>
+                                            <div class="advanced-mini" style="min-width: 180px;">
+                                                <div class="mini-label">Puerto HTTPS</div>
+                                                <input id="ks-nginx-port" type="number" min="1" max="65535" value="3000">
+                                                <div class="mini-value">Por defecto 3000</div>
+                                            </div>
+                                        </div>
+
+                                        <pre id="ks-nginx-config-output" class="preview-box" style="margin-top: 10px; white-space: pre-wrap;">(rellena la ruta del proyecto para generar la config)</pre>
+                                    </div>
+                                </div>
+
+                                <div class="advanced-row">
+                                    <label for="ks-backend-url">Backend URL (solo UI)</label>
+                                    <div class="advanced-control">
+                                        <input id="ks-backend-url" type="text" placeholder="http://localhost:8000">
+                                        <small class="inline-hint">Para Nginx host déjalo vacío (usa <strong>/api</strong>). Solo sirve para pruebas de UI.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <aside class="advanced-preview">
+                            <h3>Vista previa</h3>
+                            <pre id="ks-settings-preview" class="preview-box">{}</pre>
+                            <div class="preview-footnote">Guardado en localStorage: <strong>ks_ui_settings_v1</strong></div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+            <div id="logs-tab" class="tab-content">
+                <div class="settings-container">
+                    <div class="ks-logs-toolbar">
+                        <div class="ks-logs-group">
+                            <div class="ks-logs-label">Vista</div>
+                            <div id="ks-logs-mode" class="ks-logs-chips" role="group" aria-label="Vista de logs">
+                                <button class="ks-chip active" type="button" data-mode="simple">Simple</button>
+                                <button class="ks-chip" type="button" data-mode="pro">Profesional</button>
+                            </div>
+                        </div>
+
+                        <div class="ks-logs-group">
+                            <div class="ks-logs-label">Categoría</div>
+                            <div id="ks-logs-cats" class="ks-logs-chips" role="group" aria-label="Categorías">
+                                <button class="ks-chip active" type="button" data-category="todo">Todo</button>
+                                <button class="ks-chip" type="button" data-category="navegaciones">Navegaciones</button>
+                                <button class="ks-chip" type="button" data-category="comparaciones">Comparaciones</button>
+                                <button class="ks-chip" type="button" data-category="revision">Revisión</button>
+                                <button class="ks-chip" type="button" data-category="scraper_script">Scraper script</button>
+                                <button class="ks-chip" type="button" data-category="eliminados_productos">Eliminados</button>
+                                <button class="ks-chip" type="button" data-category="productos_guardados">Guardados</button>
+                                <button class="ks-chip" type="button" data-category="productos_fbm">FBM</button>
+                                <button class="ks-chip" type="button" data-category="productos_fba">FBA</button>
+                                <button class="ks-chip" type="button" data-category="fallos_web">Fallos web</button>
+                            </div>
+                        </div>
+
+                        <div class="ks-logs-group">
+                            <div class="ks-logs-label">Últimos</div>
+                            <div id="ks-logs-limit" class="ks-logs-chips" role="group" aria-label="Límite">
+                                <button class="ks-chip" type="button" data-limit="50">50</button>
+                                <button class="ks-chip active" type="button" data-limit="100">100</button>
+                                <button class="ks-chip" type="button" data-limit="300">300</button>
+                            </div>
+                        </div>
+
+                        <div class="ks-logs-group">
+                            <div class="ks-logs-label">Fecha</div>
+                            <div class="ks-logs-dates">
+                                <input id="ks-logs-from" class="ks-input" type="datetime-local" step="1" placeholder="Desde">
+                                <input id="ks-logs-to" class="ks-input" type="datetime-local" step="1" placeholder="Hasta">
+                            </div>
+                        </div>
+
+                        <div class="ks-logs-actions">
+                            <button class="btn" id="ks-logs-refresh" type="button">Refrescar</button>
+                            <div id="ks-logs-status" class="ks-logs-status">—</div>
+                        </div>
+                    </div>
+
+                    <div id="ks-logs-simple" class="ks-logs-list">Selecciona una categoría para ver los logs…</div>
+                    <pre id="ks-logs-pro" class="ks-logs-output hidden"></pre>
+                    <p class="settings-note">Los logs se guardan en el backend (Docker). Si la red falla, “Guardados" también queda como fallback en este navegador.</p>
+                </div>
+            </div>
+
+            <div id="monitor-tab" class="tab-content">
+                <div class="monitor-container">
+                    <div class="connection-status">
+                        <span id="status-indicator" class="status-dot"></span>
+                        <span id="status-text">Conectando...</span>
+                        <span id="last-update" class="last-update"></span>
+                    </div>
+
+                    <div class="ks-monitor-metrics-box">
+                        <div class="ks-monitor-device-box">
+                            <div class="ks-monitor-device-label">Dispositivo:</div>
+                            <select id="ks-monitor-device" class="ks-input ks-monitor-device-select"></select>
+                            <div class="ks-monitor-device-actions">
+                                <button id="ks-monitor-device-add" class="ks-icon-btn" type="button" title="Añadir dispositivo" aria-label="Añadir dispositivo">
+                                    <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 5v14" />
+                                        <path d="M5 12h14" />
+                                    </svg>
+                                </button>
+                                <button id="ks-monitor-device-rename" class="ks-icon-btn" type="button" title="Renombrar dispositivo" aria-label="Renombrar dispositivo">✎</button>
+                                <button id="ks-monitor-device-del" class="ks-icon-btn ks-icon-btn-danger" type="button" title="Eliminar dispositivo" aria-label="Eliminar dispositivo">
+                                    <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 6h18" />
+                                        <path d="M8 6V4h8v2" />
+                                        <path d="M6 6l1 14h10l1-14" />
+                                        <path d="M10 11v6" />
+                                        <path d="M14 11v6" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="ks-monitor-inline-field ks-monitor-inline-field-right">
+                                <div class="ks-monitor-device-label">Modo:</div>
+                                <select id="ks-monitor-intensity" class="ks-input ks-monitor-inline-select">
+                                    <option value="apagado">Apagado</option>
+                                    <option value="manual">Manual</option>
+                                    <option value="ligero">Ligero</option>
+                                    <option value="medio">Medio</option>
+                                    <option value="alto">Alto</option>
+                                    <option value="extremo">Extremo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">Scrapers Activos</div>
+                            <div class="metric-content">
+                                <div class="metric-row">
+                                    <span>Generales:</span>
+                                    <strong id="scrapers-general">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Amazon:</span>
+                                    <strong id="scrapers-amazon">0</strong>
+                                </div>
+                                <div class="metric-row total">
+                                    <span>Total:</span>
+                                    <strong id="scrapers-total">0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card highlight-card">
+                            <div class="metric-header">Productos Rentables</div>
+                            <div class="metric-content">
+                                <div class="metric-row">
+                                    <span>Total:</span>
+                                    <strong id="products-approved">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Últimos 15m:</span>
+                                    <strong id="products-approved-15m">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Cada:</span>
+                                    <strong id="time-between-hits">N/A</strong> min
+                                </div>
+                                <div class="metric-row last-hit">
+                                    <span>Último acierto:</span>
+                                    <strong id="last-hit-time">N/A</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">Tasa de Éxito</div>
+                            <div class="metric-content">
+                                <div class="metric-row">
+                                    <span>Comparación:</span>
+                                    <strong id="success-comparison">0</strong>%
+                                </div>
+                                <div class="metric-row">
+                                    <span>Aprobación:</span>
+                                    <strong id="success-approval">0</strong>%
+                                </div>
+                                <div class="metric-row">
+                                    <span>Scraping:</span>
+                                    <strong id="success-scraping">0</strong>%
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">Progreso URLs</div>
+                            <div class="metric-content">
+                                <div class="metric-row">
+                                    <span>Progreso:</span>
+                                    <strong id="urls-progress">0/0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Vueltas:</span>
+                                    <strong id="urls-vueltas">0</strong>
+                                </div>
+                                <div class="metric-row url-display">
+                                    <span>Última URL:</span>
+                                    <span id="urls-last-text" class="url-truncated" title="">-</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Estado:</span>
+                                    <strong id="urls-last-status">-</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">Velocidad</div>
+                            <div class="metric-content">
+                                <div class="metric-row">
+                                    <span>Actividad:</span>
+                                    <strong id="speed-scraping">0</strong> /min
+                                </div>
+                                <div class="metric-row">
+                                    <span>Comparaciones (15m):</span>
+                                    <strong id="comparisons-15m">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Rentables:</span>
+                                    <strong id="rentables-15m">0</strong> en 15m
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">CPU y RAM</div>
+                            <div class="metric-content">
+                                <div class="metric-row">
+                                    <span>CPU:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="cpu-bar" style="width: 0%"></div>
+                                        <span class="progress-text" id="cpu-percent">0%</span>
+                                    </div>
+                                </div>
+                                <div class="metric-row">
+                                    <span>RAM:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="ram-bar" style="width: 0%"></div>
+                                        <span class="progress-text" id="ram-percent">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">Productos</div>
+                            <div class="metric-content">
+                                <div class="metric-row">
+                                    <span>Scrapeados:</span>
+                                    <strong id="products-scraped">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Productos comparados:</span>
+                                    <strong id="products-compared">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Eliminados:</span>
+                                    <strong id="products-failed" style="color: #e74c3c;">0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        </div>
+                    </div>
+
+                    <div class="scrapers-control">
+                        <h3>Control de Scrapers</h3>
+                        <p class="control-info">Ejecutar o detener scrapers según la carga actual del sistema</p>
+                        <p class="control-info">Eliminados total: <strong id="deleted-count">0</strong></p>
+
+                        <div class="control-section">
+                            <label>Scrapers Generales configurados (objetivo):</label>
+                            <div class="scraper-controls">
+                                <input type="number" id="scraper-count" min="1" max="500" value="1">
+                                <button id="start-scrapers-btn" class="btn btn-success" onclick="executeScrapers()">▶️ Ejecutar</button>
+                                <button id="stop-scrapers-btn" class="btn btn-danger" onclick="stopScrapers()">⏹️ Detener</button>
+                            </div>
+                            <small class="control-hint">Este número es la configuración objetivo. Los activos reales se muestran arriba.</small>
+                        </div>
+
+                        <div class="control-section">
+                            <label>Comparadores Amazon configurados (objetivo):</label>
+                            <div class="scraper-controls">
+                                <input type="number" id="amazon-scraper-count" min="1" max="500" value="1">
+                                <button id="start-amazon-btn" class="btn btn-success" onclick="executeAmazonScrapers()">▶️ Ejecutar</button>
+                                <button id="stop-amazon-btn" class="btn btn-danger" onclick="stopAmazonScrapers()">⏹️ Detener</button>
+                            </div>
+                            <small class="control-hint">Este número es la configuración objetivo. Los activos reales se muestran arriba; los comparadores pesan más.</small>
+                        </div>
+
+                        <div id="execution-status" class="execution-status hidden">
+                            <div class="status-message" id="status-message"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="history-section">
+                        <h3>Histórico de Aciertos</h3>
+                        <div class="history-info">
+                            <p>Últimos 24 horas: <strong id="daily-approved">0</strong> productos aprobados</p>
+                            <p>Promedio: <strong id="hourly-average">0</strong> productos/hora</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span class="footer-brand">Open Profit</span>
+        <p>&copy; 2026 Open Profit.</p>
+    </footer>
+
+    <div id="ks-device-tutorial-overlay" class="ks-modal-overlay hidden" aria-hidden="true">
+        <div class="ks-modal" role="dialog" aria-modal="true" aria-labelledby="ks-device-tutorial-title">
+            <div class="advanced-card ks-modal-card">
+                <button id="ks-device-tutorial-close" class="ks-modal-close" type="button" aria-label="Cerrar">✕</button>
+                <h3 id="ks-device-tutorial-title">Tutorial (PC remoto)</h3>
+                <div id="ks-device-tutorial-text" class="ks-modal-body"></div>
+                <div id="ks-device-tutorial-status" class="ks-status"></div>
+                <div class="ks-actions ks-modal-actions">
+                    <button id="ks-device-tutorial-sync" class="btn btn-success" type="button">Sincronizar</button>
+                    <button id="ks-device-tutorial-cancel" class="btn" type="button">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js?v=1777235574"></script>
+    <script src="auth_gate.js?v=1777235574"></script>
+    <script src="notifications_widget.js?v=1777235574"></script>
+    <script src="account_widget.js?v=1777235574"></script>
+    <script src="admin_only_guard.js?v=1777235574"></script>
+    <script src="admin_users_tab.js?v=1777235574"></script>
+    <script src="monitor.js?v=1777235574"></script>
+    <script src="admin_billing_tab.js?v=1777235574"></script>
+    <script src="worker_devices.js?v=1777235574"></script>
+    <script src="notas.js?v=1777235574"></script>
+    <script src="calculadora.js"></script>
+</body>
+</html>

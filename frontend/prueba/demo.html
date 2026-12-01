@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo en vivo — Open Profit</title>
+  <link rel="icon" type="image/png" href="assets/logo-op.png">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+  :root {
+    --g: #1a7043; --gd: #0d3d22; --gl: #6ee7b7;
+    --acc: #f59e0b; --bg: #f0f7f3;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* ── HERO ── */
+  .demo-hero {
+    background: linear-gradient(135deg, #062211 0%, #0d3d22 45%, #1a7043 100%);
+    padding: 120px 6% 60px; position: relative; overflow: hidden;
+  }
+  .demo-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231a7043' fill-opacity='0.08'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .demo-hero-inner { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .demo-badge { display: inline-flex; align-items: center; gap: .4rem; background: rgba(245,158,11,.18); border: 1px solid rgba(245,158,11,.4); border-radius: 999px; padding: .25rem .9rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #fcd34d; margin-bottom: .9rem; }
+  .demo-hero h1 { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -.05em; color: #fff; line-height: 1.1; margin-bottom: .8rem; }
+  .demo-hero h1 .hl { color: #6ee7b7; }
+  .demo-hero p { font-size: 1.05rem; color: rgba(255,255,255,.75); max-width: 580px; margin: 0 auto 2rem; line-height: 1.7; }
+  .demo-steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .demo-step { display: flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 12px; padding: .55rem 1rem; font-size: .82rem; color: rgba(255,255,255,.85); font-weight: 500; }
+  .demo-step-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(110,231,183,.3); color: #6ee7b7; font-weight: 800; font-size: .75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Outfit', sans-serif; }
+
+  /* ── MAIN LAYOUT ── */
+  .demo-layout { max-width: 1600px; margin: 0 auto; padding: 2rem 2%; display: grid; grid-template-columns: 1fr 420px; gap: 1.5rem; align-items: start; }
+
+  /* ── APP PANEL ── */
+  .demo-app-panel { background: #fff; border-radius: 18px; box-shadow: 0 4px 30px rgba(0,0,0,.1); overflow: hidden; }
+  .demo-app-header { background: linear-gradient(135deg, #1a7043, #0d3d22); padding: .75rem 1.2rem; display: flex; align-items: center; gap: .75rem; }
+  .demo-app-dots { display: flex; gap: 5px; }
+  .demo-app-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .demo-app-dot:nth-child(1){background:#ff5f57} .demo-app-dot:nth-child(2){background:#febc2e} .demo-app-dot:nth-child(3){background:#28c840}
+  .demo-app-title { color: rgba(255,255,255,.85); font-size: .85rem; font-weight: 600; flex: 1; }
+  .demo-app-live { display: flex; align-items: center; gap: .35rem; background: rgba(110,231,183,.2); border: 1px solid rgba(110,231,183,.4); border-radius: 999px; padding: .2rem .65rem; font-size: .68rem; font-weight: 700; color: #6ee7b7; text-transform: uppercase; letter-spacing: .07em; }
+  .demo-app-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #6ee7b7; animation: pulse-dot 1.5s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+  .demo-iframe-wrap { position: relative; }
+  .demo-iframe-wrap iframe { width: 100%; height: 70vh; min-height: 500px; border: none; display: block; }
+  .demo-iframe-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; z-index: 10; transition: opacity .4s; }
+  .demo-iframe-overlay.hidden { opacity: 0; pointer-events: none; }
+  .demo-iframe-icon { font-size: 4rem; }
+  .demo-iframe-title { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 800; color: #fff; text-align: center; }
+  .demo-iframe-desc { font-size: .88rem; color: rgba(255,255,255,.65); text-align: center; max-width: 300px; line-height: 1.6; }
+  .btn-launch { display: inline-flex; align-items: center; gap: .5rem; background: linear-gradient(135deg, #1a7043, #10b981); color: #fff; font-weight: 700; font-size: 1rem; padding: .85rem 2rem; border-radius: 50px; border: none; cursor: pointer; font-family: 'Outfit', sans-serif; box-shadow: 0 4px 18px rgba(26,112,67,.4); transition: transform .2s, box-shadow .2s; text-decoration: none; }
+  .btn-launch:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,112,67,.55); }
+
+  /* ── DEMO PANEL ── */
+  .demo-panel { display: flex; flex-direction: column; gap: 1rem; }
+
+  /* LOGIN CARD */
+  .demo-login-card { background: #fff; border: 1px solid rgba(26,112,67,.12); border-radius: 18px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+  .demo-card-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1rem; color: #0a1f12; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+  .demo-field { margin-bottom: .8rem; }
+  .demo-label { display: block; font-size: .8rem; font-weight: 600; color: #374151; margin-bottom: .3rem; }
+  .demo-input { width: 100%; border: 1px solid #e5e7eb; border-radius: 8px; padding: .6rem .85rem; font-size: .88rem; font-family: 'DM Sans', sans-serif; color: #111; transition: border-color .15s; outline: none; }
+  .demo-input:focus { border-color: #1a7043; box-shadow: 0 0 0 2px rgba(26,112,67,.12); }
+  .btn-demo-login { width: 100%; padding: .7rem; background: linear-gradient(135deg, #1a7043, #10b981); color: #fff; font-weight: 700; font-size: .92rem; font-family: 'Outfit', sans-serif; border: none; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .5rem; transition: opacity .2s, transform .15s; }
+  .btn-demo-login:hover { transform: translateY(-1px); opacity: .92; }
+  .btn-demo-login:disabled { opacity: .6; cursor: wait; }
+  .demo-login-status { font-size: .8rem; text-align: center; margin-top: .6rem; min-height: 1.2em; }
+  .demo-login-status.ok { color: #15803d; font-weight: 600; }
+  .demo-login-status.err { color: #dc2626; font-weight: 600; }
+
+  /* PRODUCTOS CARD */
+  .demo-products-card { background: #fff; border: 1px solid rgba(26,112,67,.12); border-radius: 18px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,.05); flex: 1; }
+  .demo-products-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: .5rem; }
+  .btn-fetch { display: inline-flex; align-items: center; gap: .4rem; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-weight: 700; font-size: .85rem; font-family: 'Outfit', sans-serif; border: none; border-radius: 10px; padding: .55rem 1.1rem; cursor: pointer; transition: transform .15s, box-shadow .15s; box-shadow: 0 2px 10px rgba(245,158,11,.35); white-space: nowrap; }
+  .btn-fetch:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(245,158,11,.5); }
+  .btn-fetch:disabled { opacity: .6; cursor: wait; }
+  .demo-fetch-status { font-size: .78rem; color: #6b7280; margin-top: .4rem; min-height: 1em; }
+  .demo-fetch-status.loading { color: #f59e0b; }
+  .demo-fetch-status.ok { color: #15803d; font-weight: 600; }
+  .demo-fetch-status.err { color: #dc2626; }
+
+  /* PRODUCT LIST */
+  .demo-prod-list { display: flex; flex-direction: column; gap: .65rem; max-height: 55vh; overflow-y: auto; padding-right: .25rem; scrollbar-width: thin; scrollbar-color: #d1d5db transparent; }
+  .demo-prod-item { background: #f8fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: .85rem 1rem; display: flex; gap: .8rem; align-items: flex-start; transition: border-color .2s, background .2s; animation: pi-in .3s ease both; cursor: pointer; text-decoration: none; }
+  .demo-prod-item:nth-child(2){animation-delay:.04s} .demo-prod-item:nth-child(3){animation-delay:.08s}
+  .demo-prod-item:nth-child(4){animation-delay:.12s} .demo-prod-item:nth-child(5){animation-delay:.16s}
+  .demo-prod-item:nth-child(6){animation-delay:.20s} .demo-prod-item:nth-child(7){animation-delay:.24s}
+  .demo-prod-item:nth-child(8){animation-delay:.28s} .demo-prod-item:nth-child(9){animation-delay:.32s}
+  .demo-prod-item:nth-child(10){animation-delay:.36s}
+  @keyframes pi-in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .demo-prod-item:hover { border-color: rgba(26,112,67,.4); background: #f0fdf4; }
+  .demo-prod-img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: #e5e7eb; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; overflow: hidden; }
+  .demo-prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .demo-prod-body { flex: 1; min-width: 0; }
+  .demo-prod-name { font-size: .84rem; font-weight: 600; color: #111; line-height: 1.35; margin-bottom: .3rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .demo-prod-asin { font-size: .72rem; color: #94a3b8; font-family: monospace; margin-bottom: .4rem; }
+  .demo-prod-metrics { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .demo-prod-m { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: .2rem .55rem; }
+  .demo-prod-m-val { font-size: .82rem; font-weight: 800; font-family: 'Outfit', sans-serif; }
+  .demo-prod-m-lbl { font-size: .68rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .04em; }
+  .demo-prod-roi-good { color: #15803d; }
+  .demo-prod-roi-med { color: #b45309; }
+  .demo-prod-roi-low { color: #dc2626; }
+  .demo-prod-amz-badge { display: inline-flex; align-items: center; gap: .25rem; background: #dbeafe; color: #1e40af; font-size: .7rem; font-weight: 700; padding: .18rem .5rem; border-radius: 5px; text-decoration: none; }
+  .demo-prod-amz-badge:hover { background: #bfdbfe; }
+
+  /* EMPTY STATE */
+  .demo-empty { text-align: center; padding: 2.5rem 1rem; color: #9ca3af; }
+  .demo-empty-icon { font-size: 3rem; margin-bottom: .6rem; opacity: .6; }
+  .demo-empty-text { font-size: .88rem; line-height: 1.6; }
+
+  /* SKELETON */
+  .demo-skeleton { background: #f3f4f6; border-radius: 8px; animation: skel 1.2s ease-in-out infinite; }
+  @keyframes skel { 0%,100%{opacity:1} 50%{opacity:.5} }
+  .demo-skel-row { display: flex; gap: .7rem; align-items: center; padding: .7rem; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: .6rem; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1100px){ .demo-layout { grid-template-columns: 1fr; } .demo-panel { flex-direction: row; } .demo-login-card,.demo-products-card { flex: 1; } }
+  @media(max-width:700px){ .demo-panel { flex-direction: column; } .demo-iframe-wrap iframe { height: 50vh; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="landing.html" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>
+    Open Profit
+  </a>
+    <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link nav-link-active">Inicio</a>
+    <a href="precios.html" class="nav-link">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link">Curso</a>
+    <a href="extension.html" class="nav-link">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">FBA &amp; FBM — Rentabilidad</a>
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel →</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="demo-hero">
+  <div class="demo-hero-inner">
+    <div class="demo-badge">Demo en vivo · Datos reales</div>
+    <h1>Prueba Open Profit<br><span class="hl">en tiempo real</span></h1>
+    <p>Explora la app directamente, inicia sesión con tu cuenta y descubre los 10 productos rentables más recientes de la base de datos real.</p>
+    <div class="demo-steps">
+      <div class="demo-step"><span class="demo-step-num">1</span>Pulsa "Cargar app" para abrir la aplicación</div>
+      <div class="demo-step"><span class="demo-step-num">2</span>Inicia sesión con tu cuenta</div>
+      <div class="demo-step"><span class="demo-step-num">3</span>Pulsa "Ver 10 productos rentables"</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYOUT -->
+<div class="demo-layout">
+
+  <!-- APP IFRAME -->
+  <div class="demo-app-panel">
+    <div class="demo-app-header">
+      <div class="demo-app-dots">
+        <div class="demo-app-dot"></div>
+        <div class="demo-app-dot"></div>
+        <div class="demo-app-dot"></div>
+      </div>
+      <span class="demo-app-title" id="iframe-url-display">Open Profit — App</span>
+      <div class="demo-app-live">En vivo</div>
+    </div>
+    <div class="demo-iframe-wrap">
+      <div class="demo-iframe-overlay" id="iframe-overlay">
+        <div class="demo-iframe-icon">🚀</div>
+        <div class="demo-iframe-title">App lista para cargar</div>
+        <div class="demo-iframe-desc">Pulsa el botón para abrir la aplicación Open Profit directamente aquí y explorarla como si fuera real.</div>
+        <button class="btn-launch" onclick="launchApp()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Cargar la app
+        </button>
+      </div>
+      <iframe id="app-iframe" src="about:blank" title="Open Profit Demo" allow="same-origin" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+    </div>
+  </div>
+
+  <!-- PANEL LATERAL -->
+  <div class="demo-panel">
+
+    <!-- LOGIN CARD -->
+    <div class="demo-login-card">
+      <div class="demo-card-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Iniciar sesión
+      </div>
+      <div class="demo-field">
+        <label class="demo-label">Email</label>
+        <input class="demo-input" type="email" id="demo-email" placeholder="tu@email.com" autocomplete="email">
+      </div>
+      <div class="demo-field">
+        <label class="demo-label">Contraseña</label>
+        <input class="demo-input" type="password" id="demo-pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn-demo-login" id="btn-login" onclick="doLogin()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Acceder
+      </button>
+      <div class="demo-login-status" id="login-status"></div>
+    </div>
+
+    <!-- PRODUCTOS CARD -->
+    <div class="demo-products-card">
+      <div class="demo-products-header">
+        <div class="demo-card-title" style="margin:0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Productos rentables
+        </div>
+        <button class="btn-fetch" id="btn-fetch" onclick="fetchProductos()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Ver 10 productos reales
+        </button>
+      </div>
+      <div class="demo-fetch-status" id="fetch-status">Inicia sesión primero para cargar productos reales.</div>
+
+      <div id="demo-products-list" class="demo-prod-list">
+        <div class="demo-empty">
+          <div class="demo-empty-icon">📦</div>
+          <div class="demo-empty-text">Aquí aparecerán los 10 productos más rentables de la base de datos real de Open Profit.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:3rem">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-logo"><span class="op-logo-pill" style="width:28px;height:28px;border-radius:7px"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit</div>
+      <p class="footer-tagline">La herramienta más completa para vendedores de Amazon en España.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Producto</div>
+      <a href="index.html" class="footer-link">Buscador de Productos</a>
+      <a href="fba.html" class="footer-link">Lista FBA</a>
+      <a href="fbm.html" class="footer-link">Lista FBM</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Recursos</div>
+      <a href="curso.html" class="footer-link">Curso Arbitrage</a>
+      <a href="precios.html" class="footer-link">Planes</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-legal"><span>© 2024 Open Profit. Todos los derechos reservados.</span></div></div>
+</footer>
+
+<script>
+// ── Config
+let authToken = null;
+let BACKEND = '';
+
+function getBackendUrl() {
+  // Detecta si estamos en prod (open-profit.com) o local
+  const h = window.location.hostname;
+  const p = window.location.port;
+  if (h === 'localhost' || h === '127.0.0.1') {
+    return `http://localhost:${p === '3000' ? '3000' : '8000'}`;
+  }
+  return window.location.origin;
+}
+
+// ── Nav
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40));
+const burger = document.getElementById('nav-burger'), links = document.getElementById('nav-links');
+burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); });
+
+// ── Launch iframe
+function launchApp() {
+  const overlay = document.getElementById('iframe-overlay');
+  const iframe = document.getElementById('app-iframe');
+  const urlDisplay = document.getElementById('iframe-url-display');
+  overlay.classList.add('hidden');
+  iframe.src = 'index.html';
+  urlDisplay.textContent = 'Open Profit — Buscador de productos';
+}
+
+// ── Login
+async function doLogin() {
+  const email = document.getElementById('demo-email').value.trim();
+  const pass = document.getElementById('demo-pass').value;
+  const btn = document.getElementById('btn-login');
+  const status = document.getElementById('login-status');
+
+  if (!email || !pass) {
+    status.textContent = 'Por favor introduce email y contraseña.';
+    status.className = 'demo-login-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Conectando…';
+  status.className = 'demo-login-status';
+
+  try {
+    BACKEND = getBackendUrl();
+    const res = await fetch(`${BACKEND}/api/auth/cookie/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      credentials: 'include',
+      body: `username=${encodeURIComponent(email)}&password=${encodeURIComponent(pass)}`
+    });
+
+    if (res.ok) {
+      // También intenta bearer para obtener token
+      const res2 = await fetch(`${BACKEND}/api/auth/bearer/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        credentials: 'include',
+        body: `username=${encodeURIComponent(email)}&password=${encodeURIComponent(pass)}`
+      });
+      if (res2.ok) {
+        const data = await res2.json();
+        authToken = data.access_token;
+      }
+      status.textContent = 'Sesión iniciada correctamente';
+      status.className = 'demo-login-status ok';
+      document.getElementById('fetch-status').textContent = 'Listo. Pulsa "Ver 10 productos reales" para cargar los datos.';
+      document.getElementById('fetch-status').className = 'demo-fetch-status ok';
+    } else {
+      const data = await res.json().catch(() => ({}));
+      status.textContent = data.detail || 'Error de credenciales. Verifica tu email y contraseña.';
+      status.className = 'demo-login-status err';
+    }
+  } catch (e) {
+    status.textContent = 'No se pudo conectar al servidor. ¿Está activo?';
+    status.className = 'demo-login-status err';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ── Fetch productos rentables reales
+async function fetchProductos() {
+  const btn = document.getElementById('btn-fetch');
+  const status = document.getElementById('fetch-status');
+  const list = document.getElementById('demo-products-list');
+
+  btn.disabled = true;
+  status.textContent = 'Cargando productos desde la base de datos…';
+  status.className = 'demo-fetch-status loading';
+
+  // Mostrar skeletons
+  list.innerHTML = Array(5).fill(0).map(() => `
+    <div class="demo-skel-row">
+      <div class="demo-skeleton" style="width:44px;height:44px;border-radius:8px;flex-shrink:0"></div>
+      <div style="flex:1">
+        <div class="demo-skeleton" style="height:12px;border-radius:4px;margin-bottom:6px;width:80%"></div>
+        <div class="demo-skeleton" style="height:10px;border-radius:4px;width:50%"></div>
+      </div>
+    </div>
+  `).join('');
+
+  try {
+    BACKEND = getBackendUrl();
+    const headers = { 'Accept': 'application/json' };
+    if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+    const res = await fetch(`${BACKEND}/api/productos-rentables?limite=10&offset=0`, {
+      headers,
+      credentials: 'include'
+    });
+
+    if (!res.ok) {
+      if (res.status === 401) throw new Error('No autorizado. Por favor inicia sesión primero.');
+      throw new Error(`Error ${res.status}: ${res.statusText}`);
+    }
+
+    const data = await res.json();
+    const productos = data.productos || data || [];
+
+    if (!Array.isArray(productos) || productos.length === 0) {
+      list.innerHTML = `<div class="demo-empty"><div class="demo-empty-icon">📭</div><div class="demo-empty-text">No hay productos rentables en la base de datos en este momento. El sistema estará analizando nuevas oportunidades.</div></div>`;
+      status.textContent = 'Sin datos disponibles en este momento.';
+      status.className = 'demo-fetch-status';
+    } else {
+      renderProductos(productos.slice(0, 10));
+      status.textContent = `✓ ${productos.length} productos rentables cargados desde la app real`;
+      status.className = 'demo-fetch-status ok';
+    }
+  } catch (e) {
+    list.innerHTML = `<div class="demo-empty"><div class="demo-empty-icon">⚠️</div><div class="demo-empty-text">${e.message}</div></div>`;
+    status.textContent = e.message;
+    status.className = 'demo-fetch-status err';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderProductos(productos) {
+  const list = document.getElementById('demo-products-list');
+  list.innerHTML = '';
+
+  productos.forEach((p, i) => {
+    const roi = parseFloat(p.rentabilidad_fba) || 0;
+    const roiClass = roi >= 30 ? 'demo-prod-roi-good' : roi >= 15 ? 'demo-prod-roi-med' : 'demo-prod-roi-low';
+    const roiLabel = roi >= 30 ? '🟢' : roi >= 15 ? '🟡' : '🔴';
+
+    const beneficio = parseFloat(p.beneficio_fbm || p.rentabilidad_fba) || 0;
+    const precioAmazon = parseFloat(p.precio_amazon) || 0;
+    const precioCoste = parseFloat(p.precio_proveedor) || 0;
+
+    const imgContent = p.imagen
+      ? `<img src="${escapeHtml(p.imagen)}" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='📦'">`
+      : '📦';
+
+    const amazonLink = p.url_amazon
+      ? `<a href="${escapeHtml(p.url_amazon)}" target="_blank" rel="noopener noreferrer" class="demo-prod-amz-badge" onclick="event.stopPropagation()"><svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/><polyline points='15 3 21 3 21 9'/><line x1='10' y1='14' x2='21' y2='3'/></svg>Ver en Amazon</a>`
+      : '';
+
+    const item = document.createElement('div');
+    item.className = 'demo-prod-item';
+    item.style.animationDelay = (i * 0.04) + 's';
+    if (p.url_amazon) { item.setAttribute('role', 'link'); item.style.cursor = 'pointer'; item.onclick = () => window.open(p.url_amazon, '_blank', 'noopener'); }
+    item.innerHTML = `
+      <div class="demo-prod-img">${imgContent}</div>
+      <div class="demo-prod-body">
+        <div class="demo-prod-name">${escapeHtml(p.nombre || 'Producto sin nombre')}</div>
+        ${p.asin ? `<div class="demo-prod-asin">ASIN: ${escapeHtml(p.asin)} · ${escapeHtml(p.proveedor || '')}</div>` : ''}
+        <div class="demo-prod-metrics">
+          <div class="demo-prod-m">
+            <div class="demo-prod-m-val ${roiClass}">${roiLabel} ${roi.toFixed(1)}%</div>
+            <div class="demo-prod-m-lbl">ROI FBA</div>
+          </div>
+          ${beneficio ? `<div class="demo-prod-m"><div class="demo-prod-m-val" style="color:#15803d">${beneficio > 0 ? '+' : ''}${beneficio.toFixed(2)}€</div><div class="demo-prod-m-lbl">Profit</div></div>` : ''}
+          ${precioCoste ? `<div class="demo-prod-m"><div class="demo-prod-m-val" style="color:#374151">${precioCoste.toFixed(2)}€</div><div class="demo-prod-m-lbl">Coste</div></div>` : ''}
+          ${precioAmazon ? `<div class="demo-prod-m"><div class="demo-prod-m-val" style="color:#1e40af">${precioAmazon.toFixed(2)}€</div><div class="demo-prod-m-lbl">Amazon</div></div>` : ''}
+          ${amazonLink}
+        </div>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function escapeHtml(str) {
+  if (typeof str !== 'string') return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Enter key on login
+document.getElementById('demo-pass')?.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('demo-email')?.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('demo-pass')?.focus(); });
+</script>
+<script>
+function toggleNavDD(){var w=document.getElementById('dd-tools');if(w)w.classList.toggle('open');}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.nav-dropdown')){var w=document.getElementById('dd-tools');if(w)w.classList.remove('open');}});
+</script>
+</body>
+</html>

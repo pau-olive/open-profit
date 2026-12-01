@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Open Profit - Sugerencias</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778202360">
+    <style>
+        .sug-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.2rem 1.5rem 4rem;
+        }
+
+        /* ── Hero ── */
+        .sug-hero {
+            background: linear-gradient(135deg, #1a7043 0%, #115030 100%);
+            border-radius: 12px;
+            padding: 2rem 2rem 1.8rem;
+            margin-bottom: 1.8rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .sug-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .sug-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30px; left: 30%;
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+        }
+        .sug-hero-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        .sug-hero-sub {
+            font-size: 0.93rem;
+            opacity: 0.82;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 520px;
+        }
+
+        /* ── Layout dos columnas ── */
+        .sug-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.4rem;
+            align-items: start;
+        }
+        @media (max-width: 680px) {
+            .sug-layout { grid-template-columns: 1fr; }
+        }
+
+        /* ── Formulario ── */
+        .sug-card {
+            background: #fff;
+            border: 1px solid #d8e4d8;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(26,112,67,0.06);
+        }
+
+        .sug-chips-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #4a6b52;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+        .sug-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+        .sug-chip {
+            background: #f0f7f2;
+            border: 1px solid #b8d4bc;
+            border-radius: 20px;
+            color: #2d5a3d;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.28rem 0.75rem;
+            cursor: pointer;
+            transition: background 0.13s, border-color 0.13s, color 0.13s;
+            font-family: inherit;
+        }
+        .sug-chip:hover { background: #d4edda; border-color: #8fbe9f; }
+        .sug-chip.selected {
+            background: #1a7043;
+            border-color: #1a7043;
+            color: #fff;
+        }
+
+        .sug-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #4a6b52;
+            margin-bottom: 0.5rem;
+        }
+        .sug-textarea {
+            width: 100%;
+            min-height: 130px;
+            resize: vertical;
+            background: #f8fbf9;
+            border: 1px solid #b8d4bc;
+            border-radius: 7px;
+            color: #1a2e1e;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            padding: 0.7rem 0.9rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            outline: none;
+        }
+        .sug-textarea:focus {
+            border-color: #1a7043;
+            box-shadow: 0 0 0 3px rgba(26,112,67,0.1);
+        }
+        .sug-textarea::placeholder { color: #9ab09e; }
+
+        .sug-char-count {
+            font-size: 0.76rem;
+            color: #9ab09e;
+            text-align: right;
+            margin-top: 0.3rem;
+        }
+        .sug-char-count.over { color: #c0392b; }
+
+        .sug-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+        .sug-btn {
+            background: #1a7043;
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 0.55rem 1.5rem;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .sug-btn:hover:not(:disabled) { background: #145a35; }
+        .sug-btn:active:not(:disabled) { transform: scale(0.98); }
+        .sug-btn:disabled { background: #a8c9b4; cursor: not-allowed; }
+
+        .sug-status {
+            margin-top: 0.7rem;
+            font-size: 0.875rem;
+            min-height: 18px;
+            text-align: center;
+        }
+        .sug-status.error  { color: #c0392b; }
+        .sug-status.success { color: #1a7043; }
+        .sug-form-inner.hidden { display: none; }
+
+        /* ── Confirmación ── */
+        .sug-confirm {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 1.8rem 1rem;
+            text-align: center;
+        }
+        .sug-confirm.visible { display: flex; }
+        .sug-confirm-icon {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: #e8f5ee;
+            border: 2px solid #a8d8b8;
+            display: flex; align-items: center; justify-content: center;
+            color: #1a7043;
+        }
+        .sug-confirm-title { font-size: 1.05rem; font-weight: 700; color: #1a2e1e; margin: 0; }
+        .sug-confirm-body  { font-size: 0.88rem; color: #555; line-height: 1.65; margin: 0; max-width: 360px; }
+        .sug-confirm-back {
+            background: none; border: none;
+            color: #1a7043; font-family: inherit; font-size: 0.83rem; font-weight: 600;
+            cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0;
+        }
+        .sug-confirm-back:hover { color: #145a35; }
+
+        /* ── Sidebar ── */
+        .sug-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+        .sug-info-card {
+            background: #fff;
+            border: 1px solid #d8e4d8;
+            border-radius: 10px;
+            padding: 1.1rem 1.2rem;
+        }
+        .sug-info-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #4a6b52;
+            margin: 0 0 0.8rem;
+        }
+        .sug-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+        .sug-step {
+            display: flex; align-items: flex-start; gap: 0.6rem;
+            font-size: 0.83rem; color: #444; line-height: 1.5;
+        }
+        .sug-step-num {
+            flex-shrink: 0;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: #1a7043;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            margin-top: 1px;
+        }
+
+        .sug-commitment {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.9rem 1rem;
+            background: #f0f7f2;
+            border: 1px solid #c8e0cf;
+            border-radius: 8px;
+        }
+        .sug-commitment-icon {
+            flex-shrink: 0; width: 30px; height: 30px;
+            border-radius: 6px; background: #d4edda;
+            display: flex; align-items: center; justify-content: center;
+            color: #1a7043;
+        }
+        .sug-commitment-text { font-size: 0.81rem; color: #3d6647; line-height: 1.55; }
+        .sug-commitment-text strong { color: #1a4a2e; font-weight: 700; }
+
+        /* ── Historial visual ── */
+        .sug-recent {
+            background: #fff;
+            border: 1px solid #d8e4d8;
+            border-radius: 10px;
+            padding: 1.1rem 1.2rem;
+        }
+        .sug-recent-title {
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+            text-transform: uppercase; color: #4a6b52; margin: 0 0 0.8rem;
+        }
+        .sug-recent-items { display: flex; flex-direction: column; gap: 0.55rem; }
+        .sug-recent-item {
+            display: flex; align-items: center; gap: 0.6rem;
+            font-size: 0.82rem; color: #333;
+        }
+        .sug-recent-dot {
+            flex-shrink: 0; width: 8px; height: 8px;
+            border-radius: 50%; background: #1a7043;
+        }
+        .sug-recent-tag {
+            font-size: 0.7rem; font-weight: 700;
+            background: #e8f5ee; color: #1a7043;
+            border-radius: 4px; padding: 1px 6px;
+            margin-left: auto; white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="page-sugerencias">
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+        <a href="settings.html" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab ks-tab-rect" href="index.html">Buscador de productos</a>
+            <a class="ks-tab ks-tab-rect" href="fba.html">Venta en FBA</a>
+            <a class="ks-tab ks-tab-rect" href="fbm.html">Venta en FBM</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">Mi Contabilidad</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="18"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="main-content">
+        <div class="sug-page">
+
+            <div class="sug-hero">
+                <div class="sug-hero-title">¿Tienes una idea para mejorar Open Profit?</div>
+                <p class="sug-hero-sub">Tu opinión es la brújula con la que construimos el producto. Cada sugerencia llega directamente al equipo y las más valoradas pasan al siguiente ciclo de desarrollo.</p>
+            </div>
+
+            <div class="sug-layout">
+                <!-- Formulario -->
+                <div>
+                    <div class="sug-card">
+                        <div class="sug-form-inner" id="sug-form-inner">
+                            <span class="sug-chips-label">Categoría</span>
+                            <div class="sug-chips" id="sug-chips">
+                                <button class="sug-chip" type="button" data-cat="Nueva funcionalidad">Nueva funcionalidad</button>
+                                <button class="sug-chip" type="button" data-cat="Mejora existente">Mejora existente</button>
+                                <button class="sug-chip" type="button" data-cat="Rendimiento">Rendimiento</button>
+                                <button class="sug-chip" type="button" data-cat="Diseño / UX">Diseño / UX</button>
+                                <button class="sug-chip" type="button" data-cat="Integraciones">Integraciones</button>
+                                <button class="sug-chip" type="button" data-cat="Otro">Otro</button>
+                            </div>
+
+                            <label class="sug-label" for="sug-texto">Tu sugerencia</label>
+                            <textarea
+                                class="sug-textarea"
+                                id="sug-texto"
+                                maxlength="2000"
+                                placeholder="Describe qué funcionalidad añadirías, qué mejorarías o qué echas en falta…"
+                                aria-label="Texto de la sugerencia"
+                            ></textarea>
+                            <div class="sug-char-count" id="sug-char-count">0 / 2000</div>
+
+                            <div class="sug-actions">
+                                <button class="sug-btn" id="sug-submit" type="button" disabled>Enviar sugerencia</button>
+                            </div>
+                            <div class="sug-status" id="sug-status" role="status" aria-live="polite"></div>
+                        </div>
+
+                        <div class="sug-confirm" id="sug-confirm" aria-live="polite">
+                            <div class="sug-confirm-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <p class="sug-confirm-title">¡Sugerencia recibida, gracias!</p>
+                            <p class="sug-confirm-body">La revisaremos e intentaremos implementarla lo antes posible. Tu cuenta queda registrada como autora de esta propuesta.</p>
+                            <button class="sug-confirm-back" id="sug-back" type="button">Enviar otra sugerencia</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sug-sidebar">
+                    <div class="sug-info-card">
+                        <div class="sug-info-title">¿Cómo funciona?</div>
+                        <ul class="sug-steps">
+                            <li class="sug-step">
+                                <span class="sug-step-num">1</span>
+                                <span>Elige una categoría y describe tu idea con el máximo detalle posible.</span>
+                            </li>
+                            <li class="sug-step">
+                                <span class="sug-step-num">2</span>
+                                <span>El equipo la revisa y la puntúa según impacto y viabilidad.</span>
+                            </li>
+                            <li class="sug-step">
+                                <span class="sug-step-num">3</span>
+                                <span>Las más votadas entran directamente en el roadmap del siguiente sprint.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sug-recent">
+                        <div class="sug-recent-title">Implementado recientemente</div>
+                        <div class="sug-recent-items">
+                            <div class="sug-recent-item">
+                                <span class="sug-recent-dot"></span>
+                                <span>Estimación de ventas por mercado europeo</span>
+                                <span class="sug-recent-tag">Live</span>
+                            </div>
+                            <div class="sug-recent-item">
+                                <span class="sug-recent-dot"></span>
+                                <span>Filtros avanzados por ROI y profit</span>
+                                <span class="sug-recent-tag">Live</span>
+                            </div>
+                            <div class="sug-recent-item">
+                                <span class="sug-recent-dot"></span>
+                                <span>Panel de contabilidad por liquidaciones</span>
+                                <span class="sug-recent-tag">Live</span>
+                            </div>
+                            <div class="sug-recent-item">
+                                <span class="sug-recent-dot"></span>
+                                <span>Auto-revisión diaria de productos guardados</span>
+                                <span class="sug-recent-tag">Live</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sug-commitment">
+                        <div class="sug-commitment-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <p class="sug-commitment-text">
+                            <strong>Tu voz construye el producto.</strong> Cada sugerencia queda vinculada a tu cuenta y es revisada personalmente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="auth_gate.js"></script>
+    <script src="monitor.js"></script>
+    <script src="notas.js"></script>
+    <script src="calculadora.js"></script>
+    <script src="notifications_widget.js"></script>
+    <script src="account_widget.js"></script>
+    <script>
+    (() => {
+        const textarea   = document.getElementById('sug-texto');
+        const charCount  = document.getElementById('sug-char-count');
+        const submitBtn  = document.getElementById('sug-submit');
+        const statusEl   = document.getElementById('sug-status');
+        const formInner  = document.getElementById('sug-form-inner');
+        const confirmEl  = document.getElementById('sug-confirm');
+        const backBtn    = document.getElementById('sug-back');
+        const MAX = 2000;
+        let selectedCat = '';
+
+        document.querySelectorAll('.sug-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.sug-chip').forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                selectedCat = chip.dataset.cat;
+            });
+        });
+
+        function setStatus(msg, kind) {
+            statusEl.textContent = msg;
+            statusEl.className = 'sug-status' + (kind ? ' ' + kind : '');
+        }
+
+        textarea.addEventListener('input', () => {
+            const len = textarea.value.length;
+            charCount.textContent = `${len} / ${MAX}`;
+            charCount.className = 'sug-char-count' + (len >= MAX ? ' over' : '');
+            submitBtn.disabled = len === 0 || len > MAX;
+            setStatus('', '');
+        });
+
+        submitBtn.addEventListener('click', async () => {
+            const base = textarea.value.trim();
+            if (!base) return;
+            const texto = selectedCat ? `[${selectedCat}] ${base}` : base;
+
+            submitBtn.disabled = true;
+            setStatus('Enviando…', '');
+
+            try {
+                const api = window.KS_AUTH;
+                if (!api || typeof api.authFetch !== 'function') throw new Error('No se pudo verificar la sesión. Recarga la página.');
+
+                const res = await api.authFetch(`${BACKEND_URL}/sugerencias/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ texto }),
+                });
+
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    throw new Error(data?.detail || `Error ${res.status}`);
+                }
+
+                formInner.classList.add('hidden');
+                confirmEl.classList.add('visible');
+
+            } catch (err) {
+                setStatus(err.message || 'Error al enviar. Inténtalo de nuevo.', 'error');
+                submitBtn.disabled = false;
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            textarea.value = '';
+            charCount.textContent = `0 / ${MAX}`;
+            charCount.className = 'sug-char-count';
+            submitBtn.disabled = true;
+            selectedCat = '';
+            document.querySelectorAll('.sug-chip').forEach(c => c.classList.remove('selected'));
+            setStatus('', '');
+            confirmEl.classList.remove('visible');
+            formInner.classList.remove('hidden');
+        });
+    })();
+    </script>
+</body>
+</html>

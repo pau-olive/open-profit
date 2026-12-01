@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Buscador Automático de Productos Rentables para Vender en Amazon — Open Profit</title>
+  <meta name="description" content="El scraper de Open Profit rastrea webs de proveedores, compara con Amazon y te entrega los productos rentables para comprar y revender. Busca productos para hacer arbitrage sin esfuerzo.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/feature-buscador.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/feature-buscador.html">
+  <meta property="og:title" content="Buscador Automático de Productos Rentables para Vender en Amazon — Open Profit">
+  <meta property="og:description" content="El scraper de Open Profit rastrea webs de proveedores, compara con Amazon y te entrega los productos rentables para comprar y revender. Busca productos para hacer arbitrage sin esfuerzo.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buscador Automático de Productos Rentables para Vender en Amazon — Open Profit">
+  <meta name="twitter:description" content="El scraper de Open Profit rastrea webs de proveedores, compara con Amazon y te entrega los productos rentables para comprar y revender. Busca productos para hacer arbitrage sin esfuerzo.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="feature-wide.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script><style>*{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#f0f7f3;overflow-x:hidden;color:#1e293b}
+
+    .app-mock{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;background:#f5f5f5;color:#1e293b;line-height:1.4;overflow:hidden}
+    .am-hdr{background:linear-gradient(135deg,#1a7043 0%,#115030 100%);color:white;padding:9px 14px;display:flex;align-items:center;gap:10px}
+    .am-brand{font-weight:800;font-size:13px;letter-spacing:-.3px;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+    .am-brand .am-logo-pill{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;border-radius:4px;flex-shrink:0;padding:1px}
+    .am-brand .am-logo-pill img{width:18px;height:18px;object-fit:contain;display:block}
+    .am-tabs{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+    .am-tab{padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;white-space:nowrap;transition:all .15s;border:none;background:transparent;font-family:inherit}
+    .am-tab:hover{color:white;background:rgba(255,255,255,.15)}
+    .am-tab.am-active{background:white;color:#1a7043}
+    .am-tab-sq{border-radius:5px!important;font-size:9.5px}
+    .am-body{padding:10px 12px}
+    .am-page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .am-page-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+    .am-pill{background:#e2e8f0;border-radius:999px;padding:2px 9px;font-size:10.5px;color:#64748b;font-weight:600}
+    .am-pill-green{background:#dcfce7;color:#15803d}
+    .am-btn{border:1px solid #d1d5db;border-radius:6px;padding:4px 10px;font-size:11px;background:white;color:#475569;cursor:pointer;font-family:inherit;font-weight:600;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+    .am-btn:hover{background:#f0fdf4;border-color:#1a7043;color:#1a7043}
+    .am-btn.am-green{background:#1a7043;color:white;border-color:#1a7043}
+    .am-btn.am-green:hover{background:#115030}
+    .am-btn.am-saved{background:#dcfce7!important;color:#15803d!important;border-color:#86efac!important}
+    .am-input{border:1px solid #e2e8f0;border-radius:6px;padding:4px 8px;font-size:11px;color:#64748b;background:white;outline:none;font-family:inherit;transition:border-color .15s;min-width:0}
+    .am-input:focus{border-color:#1a7043}
+    .am-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+    .am-col{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+    .am-col-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700;font-size:12px}
+    .am-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+    .am-badge-orange{background:#ff6b35;color:white}
+    .am-badge-gray{background:#e2e8f0;color:#475569}
+    .am-prod-img{width:100%;height:70px;background:#f1f5f9;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:8px}
+    .am-price-big{font-size:1.35rem;font-weight:900;color:#1a7043;margin:6px 0 4px}
+    .am-avail{font-size:10.5px;margin-bottom:8px}
+    .am-price-label{font-size:10.5px;color:#64748b;margin-bottom:2px}
+    .am-update-row{display:flex;align-items:center;gap:4px;margin-top:6px}
+    .am-euro{font-weight:700;font-size:12px;color:#475569}
+    .am-update-row .am-input{flex:1}
+    .am-profit-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+    .am-profit-block{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:10px 12px}
+    .am-profit-title{font-weight:800;font-size:11px;color:#1a7043;margin-bottom:7px}
+    .am-profit-row{display:flex;justify-content:space-between;font-size:10.5px;color:#64748b;padding:2px 0;border-bottom:1px solid rgba(0,0,0,.04)}
+    .am-profit-row:last-child{border-bottom:none}
+    .am-profit-net{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#1e293b;padding:5px 0 3px;margin-top:3px;border-top:2px solid #bbf7d0}
+    .am-profit-actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .am-pos{color:#16a34a;font-weight:700}
+    .am-neg{color:#dc2626;font-weight:700}
+    .am-toast{position:absolute;bottom:10px;right:10px;z-index:99;background:#1a7043;color:white;border-radius:8px;padding:7px 13px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+    .am-toast.show{opacity:1;transform:translateY(0)}
+    .app-window{background:#fff;border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden;animation:win-float 5s ease-in-out infinite}
+    @keyframes win-float{0%,100%{transform:translateY(0) rotateX(2deg) rotateY(-3deg)}50%{transform:translateY(-10px) rotateX(2deg) rotateY(-3deg)}}
+    .app-window:hover{animation:none;transform:rotateX(0) rotateY(0)!important;transition:transform .4s ease}
+    .app-window-bar{background:#1a7043;padding:9px 12px;display:flex;align-items:center;gap:8px}
+    .app-window-dots{display:flex;gap:5px}
+    .aw-dot{width:10px;height:10px;border-radius:50%}
+    .aw-dot.r{background:#ff5f57}
+    .aw-dot.y{background:#febc2e}
+    .aw-dot.g{background:#28c840}
+    .app-window-url{background:rgba(255,255,255,.15);border-radius:4px;padding:2px 10px;font-size:9.5px;color:rgba(255,255,255,.8);font-family:monospace;margin-left:auto}
+
+    .feat-hero{background:linear-gradient(135deg,#062211 0%,#0d3d22 50%,#1a7043 100%);padding:120px 3% 80px;min-height:70vh;position:relative;overflow:hidden}
+    .feat-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(110,231,183,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,183,.1) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+    .feat-hero-inner{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+    .feat-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.35);border-radius:999px;padding:.25rem .9rem;font-size:.7rem;font-weight:700;color:#a7f3d0;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+    .feat-badge-dot{width:6px;height:6px;border-radius:50%;background:#6ee7b7;animation:bdot 2s infinite;display:inline-block}
+    @keyframes bdot{0%,100%{opacity:1}50%{opacity:.4}}
+    .feat-h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.1;margin-bottom:.9rem}
+    .feat-h1 em{font-style:normal;color:#6ee7b7}
+    .feat-desc{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.7;margin-bottom:1.6rem;}
+    .feat-cta{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,#1a7043,#10b981);color:white;padding:.75rem 1.5rem;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(26,112,67,.4)}
+    .feat-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,112,67,.55)}
+    .mockup-wrap{perspective:1200px}
+
+    .feat-content{max-width:1600px;margin:0 auto;padding:5rem 7%}
+    .feat-section{margin-bottom:5rem}
+    .section-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#1a7043;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;padding:.2rem .6rem;background:rgba(26,112,67,.08);border-radius:4px;border-left:2px solid #1a7043}
+    .section-title{font-family:'Outfit',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;letter-spacing:-.04em;color:#0a1f12;line-height:1.1;margin-bottom:.7rem}
+    .section-lead{font-size:1rem;color:#374151;line-height:1.75;margin-bottom:2rem}
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:1.5rem}
+    .step-card{background:white;border:1px solid rgba(26,112,67,.12);border-radius:14px;padding:1.5rem;transition:all .25s}
+    .step-card:hover{border-color:#1a7043;transform:translateY(-3px);box-shadow:0 8px 30px rgba(26,112,67,.12)}
+    .step-num{width:38px;height:38px;background:linear-gradient(135deg,#1a7043,#10b981);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:900;font-size:1rem;color:white;margin-bottom:1rem}
+    .step-title{font-weight:800;color:#0a1f12;font-size:.95rem;margin-bottom:.4rem}
+    .step-desc{font-size:.82rem;color:#475569;line-height:1.65}
+    .filters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem;margin-top:1.5rem}
+    .filter-item{background:white;border:1px solid rgba(26,112,67,.1);border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:flex-start;gap:.9rem;transition:all .2s}
+    .filter-item:hover{border-color:#1a7043;box-shadow:0 4px 16px rgba(26,112,67,.1)}
+    .filter-icon{width:36px;height:36px;background:rgba(26,112,67,.08);border:1px solid rgba(26,112,67,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .filter-name{font-weight:700;color:#0a1f12;font-size:.86rem;margin-bottom:.25rem}
+    .filter-desc{font-size:.77rem;color:#64748b;line-height:1.5}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;margin-top:1.5rem}
+    .info-block{background:white;border:1px solid rgba(26,112,67,.1);border-radius:14px;padding:1.6rem}
+    .info-block-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;color:#0a1f12;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+    .info-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid #f1f5f9;font-size:.85rem}
+    .info-row:last-child{border-bottom:none}
+    .info-row-lbl{color:#475569}
+    .info-row-val{font-weight:700;color:#1a7043}
+    .tip-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
+    .tip-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:12px;padding:1.3rem 1.4rem;transition:all .2s}
+    .tip-card:hover{border-color:#1a7043;transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,112,67,.1)}
+    .tip-icon{font-size:1.4rem;margin-bottom:.7rem}
+    .tip-title{font-weight:800;color:#0a1f12;font-size:.88rem;margin-bottom:.35rem}
+    .tip-text{font-size:.8rem;color:#475569;line-height:1.65}
+    .highlight-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:14px;padding:1.8rem 2rem;margin-top:1.5rem}
+    .highlight-box-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;color:#0a1f12;margin-bottom:.8rem}
+    .highlight-box p{font-size:.9rem;color:#374151;line-height:1.75}
+    .flow-steps{display:flex;flex-direction:column;gap:.7rem;margin-top:1.5rem}
+    .flow-step{background:white;border:1px solid rgba(26,112,67,.1);border-radius:10px;padding:1rem 1.3rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .2s}
+    .flow-step:hover{border-color:#1a7043}
+    .flow-step-num{width:28px;height:28px;background:#1a7043;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.75rem;color:white;flex-shrink:0;margin-top:1px}
+    .flow-step-title{font-weight:700;color:#0a1f12;font-size:.88rem;margin-bottom:.2rem}
+    .flow-step-desc{font-size:.8rem;color:#475569;line-height:1.6}
+    .metrics-explainer{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+    .metric-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:12px;padding:1.2rem;text-align:center;transition:all .2s}
+    .metric-card:hover{border-color:#1a7043;transform:translateY(-2px)}
+    .metric-val{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;color:#1a7043;margin-bottom:.3rem}
+    .metric-lbl{font-size:.8rem;font-weight:700;color:#0a1f12;margin-bottom:.3rem}
+    .metric-desc{font-size:.75rem;color:#64748b;line-height:1.5}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .feat-hero-inner{grid-template-columns:1fr}
+      .mockup-wrap{display:none}
+      .two-col{grid-template-columns:1fr}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Buscador de Productos Rentables Amazon","item":"https://open-profit.com/feature-buscador.html"}
+    ]
+  }
+  </script>
+</head>
+<body><nav class="nav" id="nav"><a href="/" class="nav-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>Open Profit
+  </a><div class="nav-links" id="nav-links"><a href="landing.html" class="nav-link">Inicio</a><a href="precios.html" class="nav-link">Precios</a><a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a><a href="curso.html" class="nav-link">Curso</a><a href="extension.html" class="nav-link">Extensión</a><div class="nav-dropdown" id="dd-tools"><button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button><div class="nav-dropdown-menu"><a href="feature-buscador.html" class="nav-dd-item nav-dd-item-active">Buscador de Productos</a><a href="feature-rentabilidad.html" class="nav-dd-item">Inventario FBA y FBM</a><a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a><a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a><a href="feature-guardados.html" class="nav-dd-item">Guardados</a></div></div></div><a href="login.html" class="nav-cta">Acceder al Panel →</a><button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav><section class="feat-hero"><div class="feat-hero-inner"><div><div class="feat-badge"><span class="feat-badge-dot"></span>Búsqueda inteligente</div><h1 class="feat-h1">Encuentra los productos <em>más rentables</em> de tus proveedores</h1><p class="feat-desc">El Buscador de Open Profit analiza en tiempo real todos los productos de tus proveedores cruzando precios de Amazon en 10 mercados europeos. Filtra por ROI, profit neto, BSR y mucho más para encontrar exactamente las oportunidades que buscas.</p><a href="register.html" class="feat-cta">Empezar gratis <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="mockup-wrap"><div class="app-window"><div class="app-window-bar"><div class="app-window-dots"><span class="aw-dot r"></span><span class="aw-dot y"></span><span class="aw-dot g"></span></div><span class="app-window-url">open-profit.com/buscador</span></div><div class="app-mock" style="position:relative;min-height:420px"><div class="am-hdr"><span class="am-brand"><span class="am-logo-pill"><img src="assets/logo-op.png" alt=""></span>Open Profit</span><nav class="am-tabs"><button class="am-tab am-active">Buscador</button><button class="am-tab">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq">CONT.</button><button class="am-tab"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></nav></div><div class="am-body"><div class="am-page-hdr"><div class="am-page-title">Buscador de Productos</div><span class="am-pill" id="bsk-pos">1 de 3</span></div><div class="am-compare"><div class="am-col"><div class="am-col-hdr">Proveedor <span class="am-badge am-badge-orange" id="bsk-prov-badge">TechParts SL</span></div><div class="am-prod-img" id="bsk-emoji"></div><div style="font-weight:600;font-size:11.5px;margin-bottom:4px;line-height:1.3" id="bsk-prov-name">Auriculares Bluetooth Pro X2</div><div class="am-price-big" id="bsk-prov-price-big">12,50 €</div><div class="am-avail am-pos">En stock </div><div class="am-price-label">Actualizar precio:</div><div class="am-update-row"><span class="am-euro">€</span><input type="number" id="bsk-price-prov" value="12.50" class="am-input" step="0.01" min="0" style="width:70px"></div></div><div class="am-col"><div class="am-col-hdr">Amazon <span class="am-badge am-badge-gray" id="bsk-asin">B08XCVF2MN</span></div><div class="am-prod-img" id="bsk-emoji-r"></div><div style="font-weight:600;font-size:11.5px;margin-bottom:4px;line-height:1.3" id="bsk-amz-name">Auriculares BT Pro X2 Cancelación Ruido</div><div class="am-price-big" id="bsk-amz-price-big">28,99 €</div><div class="am-avail am-pos">Disponible </div><div class="am-price-label">Actualizar precio:</div><div class="am-update-row"><span class="am-euro">€</span><input type="number" id="bsk-price-amz" value="28.99" class="am-input" step="0.01" min="0" style="width:70px"></div></div><div class="am-profit-panel"><div class="am-profit-block"><div class="am-profit-title">FBA — Fulfilled by Amazon</div><div class="am-profit-row"><span>Precio Amazon</span><span id="bsk-fba-amz">28,99 €</span></div><div class="am-profit-row"><span>Coste producto</span><span class="am-neg" id="bsk-fba-cost">-12,50 €</span></div><div class="am-profit-row"><span>Tarifa ref. (15%)</span><span class="am-neg" id="bsk-fba-ref">-4,35 €</span></div><div class="am-profit-row"><span>Tarifa fulfillment</span><span class="am-neg" id="bsk-fba-fulfil">-2,77 €</span></div><div class="am-profit-net"><span>Profit neto</span><span class="am-pos" id="bsk-fba-net">+9,37 €</span></div><div style="font-size:10px;color:#16a34a;font-weight:700;margin-top:3px" id="bsk-fba-roi">ROI: 74%</div></div><div class="am-profit-block"><div class="am-profit-title">FBM — Fulfilled by Merchant</div><div class="am-profit-row"><span>Precio Amazon</span><span id="bsk-fbm-amz">28,99 €</span></div><div class="am-profit-row"><span>Coste producto</span><span class="am-neg" id="bsk-fbm-cost">-12,50 €</span></div><div class="am-profit-row"><span>Tarifa ref. (15%)</span><span class="am-neg" id="bsk-fbm-ref">-4,35 €</span></div><div class="am-profit-net"><span>Profit neto</span><span class="am-pos" id="bsk-fbm-net">+12,14 €</span></div><div style="font-size:10px;color:#16a34a;font-weight:700;margin-top:3px" id="bsk-fbm-roi">ROI: 97%</div></div><div class="am-profit-actions"><button class="am-btn" onclick="bskPrev()">← Anterior</button><button class="am-btn am-green" onclick="bskNext()">Siguiente →</button><button class="am-btn" id="bsk-btn-save" onclick="bskSave()" style="margin-left:auto">Guardar</button></div></div></div></div><div class="am-toast" id="bsk-toast"> Guardado en tu lista</div></div></div></div></div>
+</section><main class="feat-content"><section class="feat-section reveal"><span class="section-tag">Cómo funciona</span><h2 class="section-title">El motor de búsqueda automático</h2><p class="section-lead">El Buscador de Open Profit no es una herramienta manual. Es un sistema de scraping y matching automatizado que trabaja en background 24/7 para que cada vez que entres al panel encuentres cientos de oportunidades ya calculadas y ordenadas por rentabilidad.</p><div class="steps-grid"><div class="step-card"><div class="step-num">1</div><div class="step-title">Scraping del catálogo del proveedor</div><p class="step-desc">Open Profit recorre automáticamente el catálogo de tus proveedores configurados — incluyendo nombre, EAN/GTIN, precio y disponibilidad de cada producto. El scraping se ejecuta según la frecuencia configurada en tu plan (4h en Premium, 1h en Pro).</p></div><div class="step-card"><div class="step-num">2</div><div class="step-title">Matching con ASIN en Amazon</div><p class="step-desc">Cada producto del proveedor se cruza contra Amazon usando el EAN (código de barras) y el nombre normalizado. El sistema asigna el ASIN más relevante para cada mercado europeo, con una tasa de acierto superior al 94% en catálogos con EAN correcto.</p></div><div class="step-card"><div class="step-num">3</div><div class="step-title">Cálculo de rentabilidad</div><p class="step-desc">Con el precio del proveedor y el precio actual en Amazon, Open Profit calcula automáticamente el profit neto FBA y FBM, aplicando las tarifas reales de Amazon: referral fee por categoría, fulfillment fee según peso y dimensiones, y almacenamiento estimado.</p></div><div class="step-card"><div class="step-num">4</div><div class="step-title">Ranking por ROI y profit</div><p class="step-desc">Los resultados se presentan ordenados de mayor a menor rentabilidad. Puedes reordenar en cualquier momento por ROI, profit neto, BSR o precio Amazon. El sistema actualiza el ranking automáticamente cada vez que cambia un precio en alguno de los dos extremos.</p></div></div><div class="highlight-box"><div class="highlight-box-title">Actualización automática en background</div><p>No tienes que hacer nada. Cada vez que un proveedor actualiza precios o Amazon cambia el precio de venta, Open Profit recalcula la rentabilidad de todos los productos afectados y actualiza tu lista en tiempo real. En el plan Premium y superior, la frecuencia de actualización es de cada 4 horas. Recibirás una notificación si un producto supera el umbral de rentabilidad que hayas configurado.</p></div></section><section class="feat-section reveal"><span class="section-tag">Filtros disponibles</span><h2 class="section-title">Filtra con precisión quirúrgica</h2><p class="section-lead">El Buscador incluye más de 15 filtros combinables para que encuentres exactamente el tipo de oportunidad que buscas. Puedes guardar tus configuraciones de filtros como presets y aplicarlas con un solo clic la próxima sesión.</p><div class="filters-grid"><div class="filter-item"><div><div class="filter-name">Proveedor</div><div class="filter-desc">Filtra por uno o varios proveedores de tu lista configurada. Ideal para comparar rentabilidad entre mayoristas o centrarte en un catálogo específico.</div></div></div><div class="filter-item"><div><div class="filter-name">ROI mínimo (%)</div><div class="filter-desc">Establece el retorno sobre inversión mínimo que debe tener un producto para aparecer en resultados. Recomendado: 30% o superior para tener margen de seguridad.</div></div></div><div class="filter-item"><div><div class="filter-name">Profit mínimo (€)</div><div class="filter-desc">Beneficio neto mínimo en euros por unidad. Importante combinarlo con ROI para evitar productos con alto ROI pero profit absoluto insuficiente para cubrir imprevistos.</div></div></div><div class="filter-item"><div><div class="filter-name">Precio proveedor (rango)</div><div class="filter-desc">Filtra por rango de precio de coste. Útil para buscar productos dentro de tu presupuesto de compra y evitar sobrepasar el capital disponible por unidad.</div></div></div><div class="filter-item"><div><div class="filter-name">Precio Amazon (rango)</div><div class="filter-desc">Precio de venta en Amazon dentro de un rango. Útil para segmentar entre productos de bajo precio (impulso) y alto precio (premium) con distintas estrategias de stock.</div></div></div><div class="filter-item"><div><div class="filter-name">BSR (Best Seller Rank)</div><div class="filter-desc">Filtra por rango de BSR. Valores bajos (ej: &lt;50.000) indican buena velocidad de ventas. Evita comprar productos con BSR muy alto que pueden quedarse en almacén meses.</div></div></div><div class="filter-item"><div><div class="filter-name">Mercado europeo</div><div class="filter-desc">Elige entre ES, DE, FR, IT, UK, NL, PL, SE, BE y TR. Compara en qué mercado es más rentable vender cada producto y optimiza tu estrategia Pan-EU.</div></div></div><div class="filter-item"><div><div class="filter-name">Solo FBA rentable</div><div class="filter-desc">Muestra únicamente productos donde el profit FBA es positivo, cubriendo todas las tarifas de Amazon (referral + fulfillment + almacenamiento) con beneficio neto real.</div></div></div><div class="filter-item"><div><div class="filter-name">Solo FBM rentable</div><div class="filter-desc">Filtra productos donde FBM es rentable aunque FBA no lo sea. Ideal si gestionas tu propio almacén y envíos directos al cliente sin pasar por la red logística de Amazon.</div></div></div><div class="filter-item"><div><div class="filter-name">Categoría Amazon</div><div class="filter-desc">Filtra por las categorías de Amazon en las que tienes permiso de venta o experiencia. Evita mostrar resultados de categorías restringidas para tu cuenta.</div></div></div><div class="filter-item"><div><div class="filter-name">Buy Box activa</div><div class="filter-desc">Filtra si el producto tiene Buy Box activa y quién la tiene actualmente (FBA, FBM, propio Amazon). Prioriza listings donde Amazon no compite directamente.</div></div></div><div class="filter-item"><div><div class="filter-name">Ventas/mes estimadas</div><div class="filter-desc">Estimación de unidades vendidas al mes basada en el BSR y tablas de calibración por categoría y mercado. Filtra por mínimo de ventas mensuales para asegurar rotación.</div></div></div></div></section><section class="feat-section reveal"><span class="section-tag">Interpretación de resultados</span><h2 class="section-title">Entiende cada número al detalle</h2><p class="section-lead">El Buscador muestra muchos datos por producto. Esta sección explica qué significa cada métrica y cómo usarla para tomar la mejor decisión de compra con la máxima seguridad.</p><div class="two-col"><div><div class="info-block"><div class="info-block-title">Métricas FBA</div><div class="info-row"><span class="info-row-lbl">Precio Amazon</span><span class="info-row-val">PVP actual en Amazon</span></div><div class="info-row"><span class="info-row-lbl">Coste producto</span><span class="info-row-val">Precio del proveedor</span></div><div class="info-row"><span class="info-row-lbl">Tarifa referral</span><span class="info-row-val">8–15% del PVP según categoría</span></div><div class="info-row"><span class="info-row-lbl">Tarifa fulfillment</span><span class="info-row-val">Según peso/dimensiones (2,50–5,50€)</span></div><div class="info-row"><span class="info-row-lbl">Almacenamiento est.</span><span class="info-row-val">0,15–0,25 €/unidad/mes aprox.</span></div><div class="info-row"><span class="info-row-lbl">Profit neto</span><span class="info-row-val">Lo que te queda en el bolsillo</span></div><div class="info-row"><span class="info-row-lbl">ROI FBA</span><span class="info-row-val">(Profit FBA / Coste) × 100</span></div></div><div class="info-block" style="margin-top:1rem"><div class="info-block-title">Métricas FBM</div><div class="info-row"><span class="info-row-lbl">Precio Amazon</span><span class="info-row-val">PVP actual en Amazon</span></div><div class="info-row"><span class="info-row-lbl">Coste producto</span><span class="info-row-val">Precio del proveedor</span></div><div class="info-row"><span class="info-row-lbl">Tarifa referral</span><span class="info-row-val">8–15% del PVP (igual que FBA)</span></div><div class="info-row"><span class="info-row-lbl">Sin fulfillment fee</span><span class="info-row-val">Tú gestionas el envío al cliente</span></div><div class="info-row"><span class="info-row-lbl">Profit neto FBM</span><span class="info-row-val">Siempre mayor que FBA en bruto</span></div><div class="info-row"><span class="info-row-lbl">ROI FBM</span><span class="info-row-val">Generalmente 20–40% más que FBA</span></div></div></div><div><div class="info-block"><div class="info-block-title">ROI vs Margen — la diferencia clave</div><p style="font-size:.85rem;color:#374151;line-height:1.75;margin-bottom:1rem">El <strong>ROI (Return on Investment)</strong> mide cuánto ganas respecto a lo que inviertes en stock. Un ROI del 74% significa que por cada 100€ invertidos recuperas 174€ — es decir, 74€ de ganancia sobre el capital invertido.</p><p style="font-size:.85rem;color:#374151;line-height:1.75;margin-bottom:1rem">El <strong>margen bruto</strong> mide la ganancia como porcentaje del precio de venta. Un margen del 35% significa que 35 céntimos de cada euro vendido son beneficio antes de otros costes. Útil para comparar con márgenes de otros negocios.</p><p style="font-size:.85rem;color:#374151;line-height:1.75;margin-bottom:1rem">El <strong>BSR (Best Seller Rank)</strong> es el ranking de ventas de Amazon dentro de su categoría. Cuanto más bajo es el número, más se vende. Un BSR de #5.000 en Electrónica es excelente (top 0,01%). Un BSR de #800.000 puede suponer meses de espera para vender una unidad.</p><div style="background:#fef9c3;border:1px solid #fde68a;border-radius:9px;padding:.9rem;margin-top:1rem"><div style="font-size:.78rem;color:#92400e;font-weight:700;margin-bottom:.4rem">Regla de oro de la rentabilidad</div><p style="font-size:.8rem;color:#78350f;line-height:1.6">Busca siempre: ROI &gt;30% <strong>Y</strong> profit neto &gt;5€ <strong>Y</strong> BSR &lt;100.000. Esa combinación te garantiza productos vendibles con margen suficiente para absorber devoluciones, bajadas de precio y gastos imprevistos.</p></div></div></div></div><div class="metrics-explainer"><div class="metric-card"><div class="metric-val">30%</div><div class="metric-lbl">ROI mínimo recomendado</div><div class="metric-desc">Por debajo de este nivel los imprevistos eliminan el beneficio fácilmente</div></div><div class="metric-card"><div class="metric-val">5€</div><div class="metric-lbl">Profit mínimo absoluto</div><div class="metric-desc">Profit en euros para cubrir devoluciones y gastos variables imprevistos</div></div><div class="metric-card"><div class="metric-val">100k</div><div class="metric-lbl">BSR máximo sugerido</div><div class="metric-desc">Por encima de 100.000 el tiempo de rotación puede ser excesivamente largo</div></div><div class="metric-card"><div class="metric-val">15%</div><div class="metric-lbl">Tarifa referral máxima</div><div class="metric-desc">En Electronics y la mayoría de categorías estándar de Amazon España</div></div></div></section><section class="feat-section reveal"><span class="section-tag">Flujo de trabajo</span><h2 class="section-title">De cero a pedido en 30 minutos</h2><p class="section-lead">Este es el proceso de trabajo recomendado para sacar el máximo partido al Buscador de Open Profit y pasar de tener un proveedor configurado a tener un pedido de stock rentable listo para enviar a Amazon FBA o gestionar con FBM.</p><div class="flow-steps"><div class="flow-step"><div class="flow-step-num">1</div><div><div class="flow-step-title">Configura tus proveedores en Settings</div><div class="flow-step-desc">Ve a Configuración → Proveedores y añade las URLs de catálogo de tus proveedores (TechParts, Ingram Micro, TD Synnex, Carrefour Pro, etc.). Open Profit guarda las credenciales de forma segura y cifrada con AES-256.</div></div></div><div class="flow-step"><div class="flow-step-num">2</div><div><div class="flow-step-title">Espera el primer scraping (15–60 min)</div><div class="flow-step-desc">El primer scraping de un proveedor nuevo tarda entre 15 minutos y 1 hora dependiendo del tamaño del catálogo y la velocidad de la API del proveedor. Recibirás una notificación cuando esté listo. Los scrapings posteriores son incrementales y mucho más rápidos (2–5 min).</div></div></div><div class="flow-step"><div class="flow-step-num">3</div><div><div class="flow-step-title">Aplica los filtros básicos: ROI &gt;30% y Profit &gt;5€</div><div class="flow-step-desc">Con estos dos filtros combinados obtendrás la lista de productos con mejor relación riesgo/rentabilidad. Para la primera sesión no apliques más filtros — explora el catálogo completo de oportunidades que genera el sistema y familiarízate con los resultados típicos de cada proveedor.</div></div></div><div class="flow-step"><div class="flow-step-num">4</div><div><div class="flow-step-title">Revisa los 20 mejores candidatos en detalle</div><div class="flow-step-desc">Abre cada producto en detalle. Verifica el BSR y su historial de precios en Keepa (si lo tienes integrado), y revisa cuántos vendedores activos hay en el listing de Amazon. Evita listings con muchos vendedores a menos que puedas competir en precio, condición o velocidad de envío.</div></div></div><div class="flow-step"><div class="flow-step-num">5</div><div><div class="flow-step-title">Guarda los favoritos en tu lista de seguimiento</div><div class="flow-step-desc">Haz clic en el botón Guardar de cada producto que te interese. Esto los añade a tu lista de Guardados, donde puedes hacer seguimiento continuo, activar el Vigilancia y consultarlos desde la extensión Chrome cuando navegues por las webs del proveedor en tiempo real.</div></div></div><div class="flow-step"><div class="flow-step-num">6</div><div><div class="flow-step-title">Verifica precios antes de hacer el pedido</div><div class="flow-step-desc">Antes de realizar el pedido al proveedor, actualiza manualmente el precio en el Buscador para confirmar que los datos siguen siendo actuales. Los precios en Amazon pueden cambiar en horas. El sistema actualiza automáticamente pero siempre conviene verificar justo antes de comprar.</div></div></div><div class="flow-step"><div class="flow-step-num">7</div><div><div class="flow-step-title">Activa Vigilancia para seguimiento post-compra</div><div class="flow-step-desc">Una vez tengas el stock comprado y en camino, activa el Vigilancia para que Open Profit vigile automáticamente si el precio de Amazon cae y te notifique si la rentabilidad baja del umbral que configures. Así puedes ajustar tu precio de venta a tiempo antes de recibir la mercancía.</div></div></div></div></section><section class="feat-section reveal"><span class="section-tag">Consejos de experto</span><h2 class="section-title">Lo que hacen los vendedores de alto ROI</h2><p class="section-lead">Después de analizar los patrones de los usuarios más rentables de Open Profit, hemos identificado los hábitos y técnicas que marcan la diferencia entre encontrar buenos productos y encontrar oportunidades extraordinariamente rentables de forma consistente.</p><div class="tip-cards"><div class="tip-card"><div class="tip-title">Filtra por profit en €, no solo por ROI</div><p class="tip-text">Un producto con ROI del 300% pero profit de 0,50€ no sirve para nada práctico. Siempre combina ROI mínimo del 30% con profit absoluto mínimo de 5€ por unidad. Así aseguras que el beneficio cubre devoluciones, bajadas de precio y cualquier improvisto del proceso logístico.</p></div><div class="tip-card"><div class="tip-title">Revisa el historial BSR, no solo el actual</div><p class="tip-text">El BSR actual es una foto del momento. Un producto puede estar en BSR #3.000 hoy porque tuvo un pico de ventas por una oferta o temporada especial. Comprueba el historial de 90 días en Keepa para ver si el BSR es estable o volátil antes de invertir en stock.</p></div><div class="tip-card"><div class="tip-title">Compara siempre entre mercados europeos</div><p class="tip-text">Muchos vendedores se limitan a Amazon.es y pierden grandes oportunidades. Usa el filtro de mercado para ver si el mismo producto tiene más margen en DE, FR o IT. Con Pan-EU de Amazon puedes vender en todos los mercados con un solo listing y aprovechar el mejor PVP disponible.</p></div><div class="tip-card"><div class="tip-title">Confirma precios justo antes del pedido</div><p class="tip-text">Los precios en Amazon cambian en tiempo real. Aunque Open Profit actualiza automáticamente, confirma el precio actual de Amazon y del proveedor justo antes de hacer el pedido. Un cambio del 10–15% en el precio de venta puede eliminar completamente el margen calculado.</p></div><div class="tip-card"><div class="tip-title">Prioriza listings con Buy Box compartida</div><p class="tip-text">Si Amazon tiene stock propio del producto o hay un vendedor dominante con miles de reseñas y años de historial, ganar la Buy Box es muy difícil. Busca listings con Buy Box compartida entre varios vendedores FBA o listings donde el ganador actual tiene un historial reciente y precio elevado.</p></div><div class="tip-card"><div class="tip-title">Considera FBM para productos pesados o voluminosos</div><p class="tip-text">Las tarifas de fulfillment de Amazon escalan rápido con el peso y las dimensiones del paquete. Para productos de más de 1 kg o con dimensiones grandes (categoría Oversized), compara siempre FBA vs FBM. Si tienes almacén propio, FBM puede ser 30–40% más rentable por unidad.</p></div></div></section></main><section class="contact" id="contact"><div class="contact-inner reveal"><div class="contact-text"><span class="section-tag">Contacto</span><h2>¿Tienes alguna pregunta?</h2><p>Escríbenos y te respondemos lo antes posible.</p><div class="contact-info"><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div></div></div><form class="contact-form" id="contactForm" onsubmit="handleContact(event)"><div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="cName" placeholder="Tu nombre" required></div></div><div class="form-row two-col"><div class="form-group"><label>Correo electrónico</label><input type="email" id="cEmail" placeholder="correo@ejemplo.com" required></div><div class="form-group"><label>Teléfono</label><input type="tel" id="cPhone" placeholder="Tu teléfono"></div></div><div class="form-group"><label>Mensaje</label><textarea id="cMsg" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div><button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button><div id="cStatus" class="contact-status hidden"></div></form></div>
+</section><footer class="footer"><div class="footer-inner"><div class="footer-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit
+    </div><nav class="footer-legal"><a href="landing.html">Inicio</a><a href="precios.html">Precios</a><a href="extension.html">Extensión</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a></nav><a href="login.html" class="footer-cta">Acceder al Panel →</a></div>
+</footer><script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('nav-scrolled',window.scrollY>50);
+});
+document.getElementById('nav-burger').addEventListener('click',function(){
+  const nl=document.getElementById('nav-links');
+  const open=nl.classList.toggle('open');
+  this.setAttribute('aria-expanded',open);
+});
+function toggleNavDD(){
+  document.getElementById('dd-tools').classList.toggle('open');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#dd-tools')) document.getElementById('dd-tools').classList.remove('open');
+});
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});
+},{threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+async function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'),st=document.getElementById('cStatus');
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,phone:document.getElementById('cPhone').value,message:document.getElementById('cMsg').value})});
+    if(r.ok){st.className='contact-status success';st.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  }catch{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+
+// BUSCADOR MOCKUP
+const bskProducts=[
+  {name:'Auriculares Bluetooth Pro X2',amzName:'Auriculares BT Pro X2 Cancelación Ruido',emoji:'🎧',asin:'B08XCVF2MN',prov:'TechParts SL',provPrice:12.50,amzPrice:28.99,fbaRef:.15,fbaFulfil:2.77,fbmRef:.15},
+  {name:'Funda Silicona iPhone 15',amzName:'Funda Silicona iPhone 15 Premium',emoji:'📱',asin:'B0CKLM5YPR',prov:'AccesoriosPlus',provPrice:2.30,amzPrice:10.99,fbaRef:.15,fbaFulfil:2.77,fbmRef:.15},
+  {name:'Botella Térmica 500ml',amzName:'Botella Térmica Inox 500ml Deportiva',emoji:'🍶',asin:'B07YR3XTQM',prov:'HomeGoods ES',provPrice:5.60,amzPrice:21.99,fbaRef:.15,fbaFulfil:2.38,fbmRef:.15}
+];
+let bskIdx=0,bskSaved=[false,false,false];
+function fmt(n){return n.toFixed(2).replace('.',',');}
+function bskCalc(){
+  const p=bskProducts[bskIdx];
+  const pp=parseFloat(document.getElementById('bsk-price-prov').value)||p.provPrice;
+  const ap=parseFloat(document.getElementById('bsk-price-amz').value)||p.amzPrice;
+  const fbaRef=ap*p.fbaRef;
+  const fbaNet=ap-pp-fbaRef-p.fbaFulfil;
+  const fbaRoi=pp>0?((fbaNet/pp)*100).toFixed(0):0;
+  const fbmRef=ap*p.fbmRef;
+  const fbmNet=ap-pp-fbmRef;
+  const fbmRoi=pp>0?((fbmNet/pp)*100).toFixed(0):0;
+  document.getElementById('bsk-prov-price-big').textContent=fmt(pp)+' €';
+  document.getElementById('bsk-amz-price-big').textContent=fmt(ap)+' €';
+  document.getElementById('bsk-fba-amz').textContent=fmt(ap)+' €';
+  document.getElementById('bsk-fba-cost').textContent='-'+fmt(pp)+' €';
+  document.getElementById('bsk-fba-ref').textContent='-'+fmt(fbaRef)+' €';
+  document.getElementById('bsk-fba-fulfil').textContent='-'+fmt(p.fbaFulfil)+' €';
+  const fbaNetEl=document.getElementById('bsk-fba-net');
+  fbaNetEl.textContent=(fbaNet>=0?'+':'')+fmt(fbaNet)+' €';
+  fbaNetEl.className=fbaNet>=0?'am-pos':'am-neg';
+  document.getElementById('bsk-fba-roi').textContent='ROI: '+fbaRoi+'%';
+  document.getElementById('bsk-fbm-amz').textContent=fmt(ap)+' €';
+  document.getElementById('bsk-fbm-cost').textContent='-'+fmt(pp)+' €';
+  document.getElementById('bsk-fbm-ref').textContent='-'+fmt(fbmRef)+' €';
+  const fbmNetEl=document.getElementById('bsk-fbm-net');
+  fbmNetEl.textContent=(fbmNet>=0?'+':'')+fmt(fbmNet)+' €';
+  fbmNetEl.className=fbmNet>=0?'am-pos':'am-neg';
+  document.getElementById('bsk-fbm-roi').textContent='ROI: '+fbmRoi+'%';
+}
+function bskLoad(){
+  const p=bskProducts[bskIdx];
+  document.getElementById('bsk-pos').textContent=(bskIdx+1)+' de '+bskProducts.length;
+  document.getElementById('bsk-emoji').textContent=p.emoji;
+  document.getElementById('bsk-emoji-r').textContent=p.emoji;
+  document.getElementById('bsk-prov-name').textContent=p.name;
+  document.getElementById('bsk-amz-name').textContent=p.amzName;
+  document.getElementById('bsk-asin').textContent=p.asin;
+  document.getElementById('bsk-prov-badge').textContent=p.prov;
+  document.getElementById('bsk-price-prov').value=p.provPrice;
+  document.getElementById('bsk-price-amz').value=p.amzPrice;
+  const sb=document.getElementById('bsk-btn-save');
+  if(bskSaved[bskIdx]){sb.textContent='Guardado';sb.classList.add('am-saved');}
+  else{sb.textContent='Guardar';sb.classList.remove('am-saved');}
+  bskCalc();
+}
+function bskNext(){bskIdx=(bskIdx+1)%bskProducts.length;bskLoad();}
+function bskPrev(){bskIdx=(bskIdx-1+bskProducts.length)%bskProducts.length;bskLoad();}
+function bskSave(){
+  bskSaved[bskIdx]=!bskSaved[bskIdx];
+  const sb=document.getElementById('bsk-btn-save');
+  if(bskSaved[bskIdx]){sb.textContent='Guardado';sb.classList.add('am-saved');showToast('bsk-toast','Guardado en tu lista');}
+  else{sb.textContent='Guardar';sb.classList.remove('am-saved');}
+}
+function showToast(id,msg){
+  const t=document.getElementById(id);t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+document.getElementById('bsk-price-prov').addEventListener('input',bskCalc);
+document.getElementById('bsk-price-amz').addEventListener('input',bskCalc);
+bskLoad();
+</script>
+</body>
+</html>

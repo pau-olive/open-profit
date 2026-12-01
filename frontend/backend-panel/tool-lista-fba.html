@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Lista FBA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10);--acc:#0d9488;--acc-light:#ccfbf1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-right{margin-left:auto}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+
+.page-hero{background:linear-gradient(135deg,var(--acc) 0%,#0f766e 100%);color:#fff;padding:1.8rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:.8rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:center;gap:1rem}
+.page-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.page-hero p{font-size:.85rem;color:rgba(255,255,255,.82);max-width:560px}
+
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem}
+
+/* KPI strip */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:1rem}
+.kpi{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem;text-align:center;box-shadow:var(--sh)}
+.kpi-val{font-size:1.5rem;font-weight:800;color:var(--acc);line-height:1}
+.kpi-lbl{font-size:.68rem;color:var(--tm);margin-top:.18rem}
+
+/* Table mock */
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--bd)}
+.tbl{width:100%;border-collapse:collapse;font-size:.76rem}
+.tbl th{background:#f8fafc;padding:.42rem .65rem;text-align:left;font-weight:700;color:var(--tm);font-size:.67rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tbl td{padding:.42rem .65rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#f8fafc}
+
+/* feat rows */
+.feat-row{display:flex;gap:.8rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid #f1f5f9}
+.feat-row:last-child{border-bottom:none}
+.feat-row-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--acc-light)}
+.feat-row-body strong{display:block;font-size:.81rem;font-weight:700;margin-bottom:.15rem}
+.feat-row-body span{font-size:.77rem;color:var(--tm)}
+
+.steps{display:flex;flex-direction:column;gap:.65rem}
+.step{display:flex;gap:.75rem;align-items:flex-start}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.12rem}
+.step-body strong{display:block;font-size:.81rem;font-weight:700;margin-bottom:.12rem}
+.step-body span{font-size:.76rem;color:var(--tm)}
+
+.badge{display:inline-block;padding:.1rem .42rem;border-radius:999px;font-size:.65rem;font-weight:700}
+.badge-teal{background:var(--acc-light);color:var(--acc)}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-blue{background:var(--pt);color:var(--p)}
+.badge-orange{background:#ffedd5;color:#c2410c}
+
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.76rem;font-family:Consolas,monospace;line-height:1.7;overflow-x:auto;white-space:pre}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}
+
+.info-strip{background:var(--acc-light);border:1px solid #5eead4;border-radius:8px;padding:.65rem .9rem;display:flex;gap:.6rem;align-items:flex-start;font-size:.79rem;margin-top:.6rem}
+.info-strip-icon{font-size:1rem;flex-shrink:0}
+
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.36rem .85rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none}
+.btn-teal{background:var(--acc);color:#fff;border-color:var(--acc)}.btn-teal:hover{background:#0f766e}
+.actions{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a></div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div><h1>Lista FBA</h1>
+      <p>Productos aprobados para FBA. Márgenes por mercado y control de stock antes del envío.</p>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="kpi-strip"><div class="kpi"><div class="kpi-val" style="color:var(--p)">347</div><div class="kpi-lbl">Productos en lista</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--s)">€28.40</div><div class="kpi-lbl">Beneficio medio FBA</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--acc)">34.2%</div><div class="kpi-lbl">ROI medio</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--w)">12</div><div class="kpi-lbl">Pendientes enviar</div></div>
+  </div>
+
+  <!-- Table mock -->
+  <div class="card"><h2>Lista de productos FBA</h2>
+    <div class="tbl-wrap"><table class="tbl">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>ASIN</th>
+            <th>Mercado</th>
+            <th>Precio prov.</th>
+            <th>Precio Amazon</th>
+            <th>Margen FBA</th>
+            <th>Benef. FBA</th>
+            <th>BSR</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Sony WH-1000XM5</td>
+            <td><code style="background:#f1f5f9;padding:.08rem .28rem;border-radius:4px;font-size:.7rem">B09XS7JWHH</code></td>
+            <td><span class="badge badge-blue">DE</span></td>
+            <td>€178.00</td>
+            <td>€289.99</td>
+            <td><span style="color:var(--s);font-weight:700">38.2%</span></td>
+            <td><span style="color:var(--s);font-weight:700">+€42.10</span></td>
+            <td>#1,240</td>
+            <td><span class="badge badge-green">Activo</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">LG 27" 4K IPS</td>
+            <td><code style="background:#f1f5f9;padding:.08rem .28rem;border-radius:4px;font-size:.7rem">B0BJZM8ZLR</code></td>
+            <td><span class="badge badge-blue">ES</span></td>
+            <td>€189.00</td>
+            <td>€279.00</td>
+            <td><span style="color:var(--s);font-weight:700">28.4%</span></td>
+            <td><span style="color:var(--s);font-weight:700">+€53.80</span></td>
+            <td>#3,891</td>
+            <td><span class="badge badge-orange">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Logitech G915 TKL</td>
+            <td><code style="background:#f1f5f9;padding:.08rem .28rem;border-radius:4px;font-size:.7rem">B085RLZ1C4</code></td>
+            <td><span class="badge badge-blue">FR</span></td>
+            <td>€78.50</td>
+            <td>€139.99</td>
+            <td><span style="color:var(--s);font-weight:700">19.1%</span></td>
+            <td><span style="color:var(--s);font-weight:700">+€14.90</span></td>
+            <td>#2,105</td>
+            <td><span class="badge badge-green">Activo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="two-col"><div> <div class="card"><h2>Qué incluye la lista FBA</h2>
+        <div class="feat-row"><div class="feat-row-body"><strong>Productos aprobados</strong><span>Solo aparecen productos que han pasado la validación IA y superan el ROI y beneficio mínimos configurados.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Cálculo FBA real</strong><span>Incluye tarifa de referencia Amazon, coste de logística FBA y comparativa con FBM. Actualizado en cada ciclo.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Multi-mercado</strong><span>El mismo producto puede aparecer en varios mercados con márgenes distintos. Elige el más rentable para enviar.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Estado de envío</strong><span>Marca cada producto como pendiente, enviado a almacén FBA o activo en Amazon. Control de tu pipeline de stock.</span></div>
+        </div>
+      </div>
+
+      <div class="card"><h2>Cómo trabajar con la lista</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Revisa los aprobados</strong><span>Filtra por mercado y ROI para priorizar qué productos enviar primero al almacén FBA.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Compra en el proveedor</strong><span>Accede a la URL del proveedor directamente desde el panel y realiza el pedido.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Prepara el envío FBA</strong><span>Marca el producto como «Preparando envío» para llevar el control de tu stock en tránsito.</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Monitoriza el precio</strong><span>Las alertas de precio te avisan si el margen cambia antes de que llegue el stock al almacén.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-teal">Ver lista FBA en panel</a>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Endpoints API</h2>
+        <div class="api-box"><span class="cm"># Productos aprobados (lista FBA)</span>
+<span class="kw">GET</span> <span class="str">/api/v1/productos</span>
+  ?<span class="str">metodo</span>=<span class="str">fba</span>
+  &<span class="str">min_roi</span>=<span class="str">10</span>
+  &<span class="str">limit</span>=<span class="str">100</span>
+
+<span class="cm"># Comparación FBA por ASIN</span>
+<span class="kw">GET</span> <span class="str">/comparaciones/{id}/fba</span>
+
+<span class="cm"># Modelo: ComparacionFBA</span>
+{
+  <span class="str">"asin"</span>: <span class="str">"B09XS7JWHH"</span>,
+  <span class="str">"mercado"</span>: <span class="str">"DE"</span>,
+  <span class="str">"precio_amazon"</span>: 289.99,
+  <span class="str">"coste_fba"</span>: 18.50,
+  <span class="str">"tarifa_referencia"</span>: 43.50,
+  <span class="str">"beneficio_fba"</span>: 42.10,
+  <span class="str">"roi_fba"</span>: 38.2
+}</div>
+        <div class="info-strip">
+          <span>Los costes FBA se calculan usando las tarifas oficiales de Amazon por categoría y mercado, actualizadas periódicamente en <code style="background:rgba(13,148,136,.15);padding:.08rem .28rem;border-radius:3px">rentabilidad_calculator.py</code>.</span>
+        </div>
+      </div>
+
+      <div class="card"><h2>Info rápida</h2>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap"><span class="badge badge-teal">Modelo: ComparacionFBA</span>
+          <span class="badge badge-green">ROI mín 10%</span>
+          <span class="badge badge-blue">10 mercados EU</span>
+          <span class="badge badge-gray">rentabilidad_calculator.py</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>Lista de productos aprobados para FBA</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

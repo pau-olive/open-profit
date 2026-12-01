@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Guardados</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10);--acc:#b45309;--acc-light:#fef3c7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-right{margin-left:auto}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+
+.page-hero{background:linear-gradient(135deg,var(--acc) 0%,#92400e 100%);color:#fff;padding:1.8rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:.8rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:center;gap:1rem}
+.page-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.page-hero p{font-size:.85rem;color:rgba(255,255,255,.82);max-width:560px}
+
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
+.stat{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem;text-align:center;box-shadow:var(--sh)}
+.stat-val{font-size:1.5rem;font-weight:800;line-height:1}
+.stat-lbl{font-size:.68rem;color:var(--tm);margin-top:.18rem}
+
+/* Saved card mock */
+.saved-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.saved-card{background:#fafafa;border:1px solid var(--bd);border-radius:9px;padding:.8rem .9rem;position:relative;transition:all .18s;cursor:pointer}
+.saved-card:hover{border-color:var(--acc);box-shadow:0 2px 10px rgba(180,83,9,.12)}
+.saved-card-star{position:absolute;top:.55rem;right:.65rem;font-size:.85rem}
+.saved-card-name{font-size:.82rem;font-weight:700;margin-bottom:.18rem;padding-right:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-card-meta{font-size:.7rem;color:var(--tm)}
+.saved-card-badges{display:flex;gap:.25rem;margin-top:.35rem;flex-wrap:wrap}
+.saved-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:.45rem;padding-top:.4rem;border-top:1px solid #f1f5f9}
+.saved-card-price{font-size:.88rem;font-weight:800;color:var(--p)}
+.saved-card-roi{font-size:.75rem;font-weight:700;color:var(--s)}
+
+/* Feat rows */
+.feat-row{display:flex;gap:.8rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid #f1f5f9}
+.feat-row:last-child{border-bottom:none}
+.feat-row-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--acc-light)}
+.feat-row-body strong{display:block;font-size:.81rem;font-weight:700;margin-bottom:.15rem}
+.feat-row-body span{font-size:.77rem;color:var(--tm)}
+
+/* Tabs mock */
+.tabs-mock{display:flex;gap:.25rem;margin-bottom:.85rem;flex-wrap:wrap}
+.tab-mock{background:#f1f5f9;border:1px solid var(--bd);border-radius:6px;padding:.28rem .65rem;font-size:.75rem;font-weight:600;color:var(--tm)}
+.tab-mock.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.76rem;font-family:Consolas,monospace;line-height:1.7;overflow-x:auto;white-space:pre}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}
+
+.badge{display:inline-block;padding:.1rem .42rem;border-radius:999px;font-size:.65rem;font-weight:700}
+.badge-amber{background:var(--acc-light);color:var(--acc)}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-blue{background:var(--pt);color:var(--p)}
+.badge-gray{background:#f1f5f9;color:#64748b}
+
+.steps{display:flex;flex-direction:column;gap:.65rem}
+.step{display:flex;gap:.75rem;align-items:flex-start}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.12rem}
+.step-body strong{display:block;font-size:.81rem;font-weight:700;margin-bottom:.12rem}
+.step-body span{font-size:.76rem;color:var(--tm)}
+
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.36rem .85rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none}
+.btn-amber{background:var(--acc);color:#fff;border-color:var(--acc)}.btn-amber:hover{background:#92400e}
+.actions{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr}.saved-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a></div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div class="page-hero-icon">⭐</div>
+    <div><h1>Guardados</h1>
+      <p>Productos comparados marcados para revisión. Acceso rápido y seguimiento de precios.</p>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="stats-row"><div class="stat"><div class="stat-val" style="color:var(--acc)">84</div><div class="stat-lbl">Productos guardados</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--p)">5</div><div class="stat-lbl">Listas creadas</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--s)">31</div><div class="stat-lbl">Con alerta activa</div></div>
+  </div>
+
+  <!-- Visual mock -->
+  <div class="card"><h2>Vista de productos guardados</h2>
+    <div class="tabs-mock"><span class="tab-mock on">Todos (84)</span>
+      <span class="tab-mock">Para FBA (42)</span>
+      <span class="tab-mock">Con alerta (31)</span>
+      <span class="tab-mock">Lista Navidad</span>
+      <span class="tab-mock">Stock urgente</span>
+    </div>
+    <div class="saved-grid"><div class="saved-card"> <span class="saved-card-star">⭐</span>
+        <div class="saved-card-name">Sony WH-1000XM5</div>
+        <div class="saved-card-meta">MediaMarkt · DE · Guardado hace 2h</div>
+        <div class="saved-card-badges"><span class="badge badge-green">ROI 38%</span>
+          <span class="badge badge-blue">FBM+FBA</span>
+        </div>
+        <div class="saved-card-footer"><span class="saved-card-price">€289.99</span>
+          <span class="saved-card-roi">+€42 benef.</span>
+        </div>
+      </div>
+      <div class="saved-card"><span class="saved-card-star">⭐</span>
+        <div class="saved-card-name">LG 27" 4K IPS Nano</div>
+        <div class="saved-card-meta">PC Componentes · ES · Guardado ayer</div>
+        <div class="saved-card-badges"><span class="badge badge-green">ROI 28%</span>
+          <span class="badge badge-blue">FBM</span>
+        </div>
+        <div class="saved-card-footer"><span class="saved-card-price">€279.00</span>
+          <span class="saved-card-roi">+€53 benef.</span>
+        </div>
+      </div>
+      <div class="saved-card"><span class="saved-card-star">⭐</span>
+        <div class="saved-card-name">Logitech G915 TKL</div>
+        <div class="saved-card-meta">Carrefour · FR · Guardado hace 3d</div>
+        <div class="saved-card-badges"><span class="badge badge-green">ROI 19%</span>
+          <span class="badge badge-amber">Alerta activa</span>
+        </div>
+        <div class="saved-card-footer"><span class="saved-card-price">€139.99</span>
+          <span class="saved-card-roi">+€14 benef.</span>
+        </div>
+      </div>
+      <div class="saved-card"><span class="saved-card-star">⭐</span>
+        <div class="saved-card-name">iPad Pro 11" M4 256GB</div>
+        <div class="saved-card-meta">Carrefour · IT · Guardado hace 5d</div>
+        <div class="saved-card-badges"><span class="badge badge-green">ROI 22%</span>
+          <span class="badge badge-blue">FBA</span>
+        </div>
+        <div class="saved-card-footer"><span class="saved-card-price">€899.00</span>
+          <span class="saved-card-roi">+€197 benef.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col"><div> <div class="card"><h2>Qué puedes hacer</h2>
+        <div class="feat-row"><div class="feat-row-icon">⭐</div>
+          <div class="feat-row-body"><strong>Guardar en un clic</strong><span>Desde cualquier resultado del buscador o de la lista de comparaciones, guarda el producto con un clic para revisarlo después.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Organizar en listas</strong><span>Crea listas personalizadas (ej: «Para FBA urgente», «Comparar precios», «Navidad») y asigna productos a una o varias listas.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Activar alerta de precio</strong><span>Con un botón activa una alerta de precio en el producto guardado. Recibirás notificación cuando el margen cambie.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Ver precios actualizados</strong><span>Los datos de precio y ROI se actualizan en cada ciclo de price check, así que siempre ves la rentabilidad real.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Pasar a lista FBA</strong><span>Cuando decidas comprar, mueve el producto directamente a tu lista FBA con estado «Pendiente compra».</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Endpoints API</h2>
+        <div class="api-box"><span class="cm"># Listar guardados del usuario</span>
+<span class="kw">GET</span>  <span class="str">/guardados/</span>
+  ?<span class="str">lista</span>=<span class="str">fba-urgente</span>
+  &<span class="str">con_alerta</span>=<span class="str">true</span>
+
+<span class="cm"># Guardar producto</span>
+<span class="kw">POST</span> <span class="str">/guardados/</span>
+{
+  <span class="str">"comparacion_id"</span>: 4821,
+  <span class="str">"lista"</span>: <span class="str">"fba-urgente"</span>,
+  <span class="str">"nota"</span>: <span class="str">"Mirar el lunes"</span>
+}
+
+<span class="cm"># Actualizar (cambiar lista / nota)</span>
+<span class="kw">PATCH</span> <span class="str">/guardados/{id}</span>
+
+<span class="cm"># Eliminar guardado</span>
+<span class="kw">DELETE</span> <span class="str">/guardados/{id}</span>
+
+<span class="cm"># Listar listas del usuario</span>
+<span class="kw">GET</span>  <span class="str">/guardados/listas</span>
+<span class="kw">POST</span> <span class="str">/guardados/listas</span>
+{ <span class="str">"nombre"</span>: <span class="str">"Stock urgente"</span> }</div>
+      </div>
+
+      <div class="card"><h2>Cómo empezar</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Busca un producto interesante</strong><span>Usa el buscador o el panel de comparaciones para localizar un producto con buen margen.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Pulsa Guardar</strong><span>El producto queda en tu lista de guardados con los datos actuales de precio y ROI.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Crea listas temáticas</strong><span>Organiza tus guardados en listas para priorizar mejor qué productos comprar primero.</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Activa alertas en los mejores</strong><span>Para los productos más prometedores, activa una alerta y el sistema te avisará de cambios de precio.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-amber">Ver guardados en panel</a>
+        </div>
+      </div>
+
+      <div class="card"><h2>Info rápida</h2>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap"><span class="badge badge-amber">Modelo: ProductoAprobado</span>
+          <span class="badge badge-green">Privados por usuario</span>
+          <span class="badge badge-blue">Listas personalizadas</span>
+          <span class="badge badge-gray">Alertas integradas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>Lista de productos guardados y favoritos</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vigilancia diaria — Vigilancia automática de productos | Open Profit</title>
+  <meta name="description" content="Activa la vigilancia automatica de tus productos en Open Profit: revisamos precios y rentabilidad en Amazon en segundo plano y te avisamos cuando cambian. Nunca pierdas una oportunidad de arbitrage.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/feature-auto-repaso.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/feature-auto-repaso.html">
+  <meta property="og:title" content="Vigilancia automatica de productos | Open Profit">
+  <meta property="og:description" content="Open Profit revisa en segundo plano los precios y la rentabilidad de tus productos en Amazon y te avisa cuando cambian.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <link rel="icon" type="image/png" href="assets/logo-op.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+  :root { --g: #15803d; --gd: #052e16; --gl: #6ee7b7; }
+  * { box-sizing: border-box; }
+  body { background: #f0f7f3; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* ── HERO ── */
+  .feat-hero { background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #16a34a 100%); padding: 130px 6% 80px; position: relative; overflow: hidden; }
+  .feat-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(110,231,183,.12) 0%, transparent 70%); pointer-events: none; }
+  .feat-hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .feat-hero-text h1 { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -.05em; color: #fff; line-height: 1.1; margin-bottom: .8rem; }
+  .feat-hero-text h1 em { color: #6ee7b7; font-style: normal; }
+  .feat-hero-text p { color: rgba(255,255,255,.75); font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .feat-pill { display: inline-flex; align-items: center; gap: .35rem; background: rgba(110,231,183,.18); border: 1px solid rgba(110,231,183,.4); border-radius: 999px; padding: .22rem .8rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: #a7f3d0; margin-bottom: .9rem; }
+  .feat-cta { display: inline-flex; align-items: center; gap: .5rem; background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; font-weight: 700; font-size: .95rem; padding: .75rem 1.6rem; border-radius: 50px; text-decoration: none; box-shadow: 0 4px 18px rgba(21,128,61,.45); transition: transform .2s, box-shadow .2s; font-family: 'Outfit', sans-serif; border: 1px solid rgba(110,231,183,.3); }
+  .feat-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(21,128,61,.6); }
+
+  /* ── MOCKUP Vigilancia ── */
+  .ar-mockup { background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.5); overflow: hidden; animation: float-up 5s ease-in-out infinite; max-width: 340px; }
+  @keyframes float-up { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .ar-m-hdr { background: linear-gradient(135deg, #052e16, #15803d); padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+  .ar-m-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .ar-m-dot:nth-child(1){background:#ff5f57} .ar-m-dot:nth-child(2){background:#febc2e} .ar-m-dot:nth-child(3){background:#28c840}
+  .ar-m-title { color: rgba(255,255,255,.85); font-size: 10px; font-weight: 700; font-family: 'DM Sans', sans-serif; margin-left: 6px; }
+  .ar-m-body { padding: 10px 12px; background: #f8fafb; }
+  .ar-m-row { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 7px 9px; display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 4px; font-family: 'DM Sans', sans-serif; }
+  .ar-m-name { font-size: 9.5px; font-weight: 700; color: #111; }
+  .ar-m-sub { font-size: 7.5px; color: #94a3b8; }
+  .ar-m-toggle { width: 26px; height: 14px; border-radius: 99px; background: #16a34a; position: relative; flex-shrink: 0; }
+  .ar-m-toggle::after { content: ''; position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .ar-m-toggle.off { background: #d1d5db; }
+  .ar-m-toggle.off::after { right: auto; left: 2px; }
+  .ar-m-badge { font-size: 7px; font-weight: 700; padding: 2px 5px; border-radius: 99px; white-space: nowrap; }
+  .ar-m-badge.ok { background: #dcfce7; color: #15803d; }
+  .ar-m-badge.warn { background: #fef9c3; color: #b45309; }
+  .ar-m-badge.alert { background: #fee2e2; color: #b91c1c; }
+  .ar-m-log { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 7px; padding: 6px 9px; margin-top: 6px; }
+  .ar-m-log-title { font-size: 8px; font-weight: 700; color: #15803d; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; font-family: 'DM Sans', sans-serif; }
+  .ar-m-log-row { font-size: 8px; color: #374151; font-family: 'DM Sans', sans-serif; padding: 2px 0; border-bottom: 1px solid #d1fae5; }
+  .ar-m-log-row:last-child { border-bottom: none; }
+
+  /* ── CONTENIDO ── */
+  .feat-content { max-width: 1200px; margin: 0 auto; padding: 5rem 6%; }
+  .feat-section { margin-bottom: 5rem; }
+  .feat-section-tag { display: inline-flex; align-items: center; gap: .35rem; background: #dcfce7; border-radius: 8px; padding: .28rem .75rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #15803d; margin-bottom: .7rem; }
+  .feat-section-title { font-family: 'Outfit', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -.04em; color: #0a1f12; margin-bottom: .8rem; line-height: 1.1; }
+  .feat-section-lead { font-size: 1rem; color: #374151; line-height: 1.75; max-width: 680px; margin-bottom: 2rem; }
+
+  /* ── PASOS ── */
+  .ar-flow { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+  .ar-step { background: #fff; border: 1px solid rgba(21,128,61,.1); border-radius: 16px; padding: 1.3rem 1.5rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: border-color .2s, transform .2s; }
+  .ar-step:hover { border-color: rgba(21,128,61,.35); transform: translateX(4px); }
+  .ar-step-num { min-width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(21,128,61,.35); }
+  .ar-step h4 { font-weight: 700; font-size: .95rem; color: #111; margin: 0 0 .3rem; }
+  .ar-step p { font-size: .85rem; color: #6b7280; line-height: 1.6; margin: 0; }
+
+  /* ── FEATURE CARDS ── */
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+  .feature-card { background: #fff; border: 1px solid rgba(21,128,61,.08); border-radius: 16px; padding: 1.3rem; transition: transform .2s, box-shadow .2s; position: relative; overflow: hidden; }
+  .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #16a34a, #6ee7b7); }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(21,128,61,.12); }
+  .feature-card-icon { font-size: 1.8rem; margin-bottom: .6rem; }
+  .feature-card-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: .95rem; color: #0a1f12; margin-bottom: .35rem; }
+  .feature-card-desc { font-size: .82rem; color: #6b7280; line-height: 1.6; }
+
+  /* ── PLAN BOX ── */
+  .plan-box { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 1.8rem 2rem; display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem; }
+  .plan-box-icon { width: 52px; height: 52px; background: #fff; border: 1.5px solid #bbf7d0; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+  .plan-box h3 { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; color: #0a1f12; margin: 0 0 .4rem; }
+  .plan-box p { font-size: .88rem; color: #374151; line-height: 1.65; margin: 0 0 .8rem; }
+  .plan-chips { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .plan-chip { padding: .2rem .7rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+  .plan-chip.free { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .plan-chip.pro  { background: #e0e7ff; color: #4338ca; border: 1px solid #c7d2fe; }
+  .plan-chip.ent  { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+  /* ── CTA BANNER ── */
+  .feat-cta-banner { background: linear-gradient(135deg, #052e16, #15803d); border-radius: 20px; padding: 3rem; text-align: center; color: #fff; margin-bottom: 3rem; }
+  .feat-cta-banner h2 { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 900; margin-bottom: .5rem; }
+  .feat-cta-banner p { color: rgba(255,255,255,.75); margin-bottom: 1.5rem; font-size: 1rem; }
+
+  /* ── CONTACT ── */
+  .contact-section { background: #fff; }
+  .contact-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 6%; display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start; }
+  .contact-info-block h2 { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 900; color: #0a1f12; margin-bottom: .6rem; }
+  .contact-info-block p { color: #6b7280; line-height: 1.7; margin-bottom: 1.5rem; }
+  .contact-info { display: flex; flex-direction: column; gap: .8rem; }
+  .info-item { display: flex; align-items: center; gap: .7rem; font-size: .9rem; color: #374151; font-weight: 500; }
+  .info-item svg { color: #16a34a; flex-shrink: 0; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: flex; gap: 1rem; }
+  .form-row.two-col .form-group { flex: 1; }
+  .form-group { display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+  .form-group label { font-size: .82rem; font-weight: 600; color: #374151; }
+  .form-group input, .form-group textarea { border: 1.5px solid #e5e7eb; border-radius: 10px; padding: .65rem .9rem; font-size: .9rem; font-family: inherit; transition: border-color .15s; resize: vertical; }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #16a34a; }
+  .submit-btn { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: none; border-radius: 10px; padding: .8rem 1.6rem; font-size: .95rem; font-weight: 700; font-family: 'Outfit', sans-serif; cursor: pointer; display: flex; align-items: center; gap: .5rem; justify-content: center; transition: transform .15s, box-shadow .15s; }
+  .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(21,128,61,.35); }
+  .contact-status { padding: .6rem 1rem; border-radius: 8px; font-size: .85rem; font-weight: 600; margin-top: .3rem; }
+  .contact-status.hidden { display: none; }
+  .contact-status.success { background: #dcfce7; color: #15803d; }
+  .contact-status.error { background: #fee2e2; color: #b91c1c; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.active { opacity: 1; transform: none; }
+
+  @media(max-width:900px){.feat-hero-inner,.contact-inner{grid-template-columns:1fr}.ar-mockup{display:none}}
+  @media(max-width:600px){.form-row.two-col{flex-direction:column}.plan-box{flex-direction:column}}
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="landing.html" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>
+    Open Profit
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link">Inicio</a>
+    <a href="precios.html" class="nav-link">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link">Curso</a>
+    <a href="extension.html" class="nav-link">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">FBA &amp; FBM — Rentabilidad</a>
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel →</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="feat-hero">
+  <div class="feat-hero-inner">
+    <div class="feat-hero-text">
+      <div class="feat-pill">VIGILANCIA DIARIA</div>
+      <h1>Vigilancia <em>automática</em> de tus productos Amazon</h1>
+      <p>Activa el interruptor en cualquier producto de tu lista FBA o FBM y Open Profit lo revisará cada 24 horas. Si el precio cae o el margen deja de ser rentable, recibirás una alerta al instante — sin que tengas que mirar nada.</p>
+      <a href="register.html" class="feat-cta">Empezar gratis →</a>
+    </div>
+    <div>
+      <div class="ar-mockup">
+        <div class="ar-m-hdr">
+          <div class="ar-m-dot"></div><div class="ar-m-dot"></div><div class="ar-m-dot"></div>
+          <span class="ar-m-title">Vigilancia — Open Profit</span>
+        </div>
+        <div class="ar-m-body">
+          <div style="font-size:8px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:'DM Sans',sans-serif;">Productos vigilados · 3 activos</div>
+          <div class="ar-m-row">
+            <div>
+              <div class="ar-m-name">Auriculares Bluetooth XB55</div>
+              <div class="ar-m-sub">FBA · ROI 67% · 14.90 € precio</div>
+            </div>
+            <div class="ar-m-toggle"></div>
+            <span class="ar-m-badge ok">OK</span>
+          </div>
+          <div class="ar-m-row">
+            <div>
+              <div class="ar-m-name">Funda iPad Pro 12.9"</div>
+              <div class="ar-m-sub">FBA · ROI 24% · 8.50 € precio</div>
+            </div>
+            <div class="ar-m-toggle"></div>
+            <span class="ar-m-badge warn">Revisar</span>
+          </div>
+          <div class="ar-m-row">
+            <div>
+              <div class="ar-m-name">Pack pilas Duracell x20</div>
+              <div class="ar-m-sub">FBM · ROI 89% · 12.99 € precio</div>
+            </div>
+            <div class="ar-m-toggle"></div>
+            <span class="ar-m-badge ok">OK</span>
+          </div>
+          <div class="ar-m-row" style="opacity:.45">
+            <div>
+              <div class="ar-m-name">Soporte monitor ajustable</div>
+              <div class="ar-m-sub">FBA · ROI 12% · 22.00 € precio</div>
+            </div>
+            <div class="ar-m-toggle off"></div>
+            <span class="ar-m-badge" style="background:#f1f5f9;color:#94a3b8">—</span>
+          </div>
+          <div class="ar-m-log">
+            <div class="ar-m-log-title">Último repaso — hoy 07:00</div>
+            <div class="ar-m-log-row">Auriculares XB55 · precio sin cambios · OK</div>
+            <div class="ar-m-log-row">Funda iPad · precio bajó 1.20 € · ROI cayó al 24%</div>
+            <div class="ar-m-log-row">Pack pilas · precio sin cambios · OK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTENIDO ── -->
+<div class="feat-content">
+
+  <section class="feat-section reveal">
+    <div class="feat-section-tag">Cómo funciona</div>
+    <h2 class="feat-section-title">En 4 pasos, tu lista siempre al día</h2>
+    <p class="feat-section-lead">No necesitas entrar a Seller Central ni revisar precios manualmente. El sistema trabaja solo y te avisa solo cuando algo cambia.</p>
+    <div class="ar-flow">
+      <div class="ar-step">
+        <div class="ar-step-num">1</div>
+        <div>
+          <h4>Activa el interruptor en la tabla</h4>
+          <p>En la columna <strong>Vigilancia</strong> de tu lista de Rentabilidad FBA o FBM, activa el checkbox del producto. Puedes activar tantos como quieras sin límite en el plan Pro.</p>
+        </div>
+      </div>
+      <div class="ar-step">
+        <div class="ar-step-num">2</div>
+        <div>
+          <h4>El sistema lanza el análisis cada 24 horas</h4>
+          <p>Cada día Open Profit recalcula rentabilidad, profit y ROI usando el precio actual de Amazon. El resultado queda registrado en los <strong>Logs</strong> con timestamp y valores actualizados.</p>
+        </div>
+      </div>
+      <div class="ar-step">
+        <div class="ar-step-num">3</div>
+        <div>
+          <h4>Recibe la alerta si algo cambia</h4>
+          <p>Si el producto pasa de Rentable a No rentable, o si el margen baja del umbral configurado, el producto aparece marcado con <strong>Alerta</strong> en tu lista y se genera una notificación.</p>
+        </div>
+      </div>
+      <div class="ar-step">
+        <div class="ar-step-num">4</div>
+        <div>
+          <h4>Consulta el historial en Logs</h4>
+          <p>Cada repaso queda registrado. Filtra por categoría <strong>revision-diaria</strong> para ver el historial completo: precio anterior, precio nuevo, variación de profit y resultado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <div class="feat-section-tag">Qué vigila</div>
+    <h2 class="feat-section-title">Control total sin esfuerzo manual</h2>
+    <p class="feat-section-lead">El Vigilancia comprueba todos los factores clave que afectan a tu rentabilidad en Amazon cada día.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">💶</div>
+        <div class="feature-card-title">Precio de Amazon en tiempo real</div>
+        <div class="feature-card-desc">Consulta el precio de venta actual para recalcular el profit neto y el ROI con datos frescos del marketplace.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <div class="feature-card-title">Rentabilidad FBA y FBM</div>
+        <div class="feature-card-desc">Recalcula beneficio, margen y ROI usando las tarifas actuales de Amazon y el precio del proveedor que tienes guardado.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📦</div>
+        <div class="feature-card-title">Disponibilidad en Amazon</div>
+        <div class="feature-card-desc">Comprueba si el producto sigue disponible. Si se queda sin stock o cambia de vendedor, el repaso lo registra.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏆</div>
+        <div class="feature-card-title">BSR y ventas estimadas</div>
+        <div class="feature-card-desc">Actualiza el ranking de ventas (BSR) y la estimación de unidades vendidas al mes sin que tengas que buscarlo.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔔</div>
+        <div class="feature-card-title">Alertas instantáneas</div>
+        <div class="feature-card-desc">Notificación en el panel y por email cuando un producto vigilado cae por debajo de tu umbral de rentabilidad.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📋</div>
+        <div class="feature-card-title">Historial de repasos</div>
+        <div class="feature-card-desc">Consulta el log completo de cada revisión: qué cambió, cuándo y en cuánto afectó al margen de ese producto.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat-section reveal">
+    <div class="feat-section-tag">Planes</div>
+    <h2 class="feat-section-title">Disponible en todos los planes</h2>
+    <p class="feat-section-lead">El Vigilancia está incluido desde el plan gratuito. El límite de productos vigilados simultáneamente varía según tu plan.</p>
+    <div class="plan-box">
+      <div class="plan-box-icon">🔄</div>
+      <div>
+        <h3>Elige el plan que se adapta a ti</h3>
+        <p>Cualquier usuario puede activar el Vigilancia desde el primer día. Sin configuraciones complicadas ni integraciones externas.</p>
+        <div class="plan-chips">
+          <span class="plan-chip free">Gratis · 5 productos</span>
+          <span class="plan-chip pro">Pro · Sin límite</span>
+          <span class="plan-chip ent">Enterprise · Sin límite + webhooks</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="feat-cta-banner reveal">
+    <h2>Deja de revisar precios manualmente</h2>
+    <p>Activa el Vigilancia y recibe alertas solo cuando algo importa.</p>
+    <a href="register.html" class="feat-cta">Empezar gratis →</a>
+  </div>
+
+</div>
+
+<!-- ── CONTACTO ── -->
+<section class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-info-block">
+      <h2>¿Tienes dudas?</h2>
+      <p>Escríbenos y te respondemos lo antes posible.</p>
+      <div class="contact-info">
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div>
+        <div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+      <div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="cName" placeholder="Tu nombre" required></div></div>
+      <div class="form-row two-col">
+        <div class="form-group"><label>Correo electrónico</label><input type="email" id="cEmail" placeholder="correo@ejemplo.com" required></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="cPhone" placeholder="Tu teléfono"></div>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea id="cMsg" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div>
+      <button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      <div id="cStatus" class="contact-status hidden"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer" style="margin-top:0">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-logo"><span class="op-logo-pill" style="width:28px;height:28px;border-radius:7px"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Producto</div>
+      <a href="feature-buscador.html" class="footer-link">Buscador</a>
+      <a href="feature-rentabilidad.html" class="footer-link">FBA &amp; FBM</a>
+      <a href="feature-contabilidad.html" class="footer-link">Contabilidad</a>
+      <a href="feature-auto-repaso.html" class="footer-link">Vigilancia</a>
+      <a href="feature-guardados.html" class="footer-link">Guardados</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-legal"><span>© 2024 Open Profit</span></div></div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40));
+const burger = document.getElementById('nav-burger');
+const links = document.getElementById('nav-links');
+burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); });
+const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('active');io.unobserve(x.target);} }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+function toggleNavDD(id){var w=document.getElementById(id);var o=w.classList.contains("open");document.querySelectorAll(".nav-dropdown.open").forEach(function(x){x.classList.remove("open")});if(!o)w.classList.add("open")}
+document.addEventListener("click",function(e){if(!e.target.closest(".nav-dropdown"))document.querySelectorAll(".nav-dropdown.open").forEach(function(w){w.classList.remove("open")})});
+</script>
+<script>
+async function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'),st=document.getElementById('cStatus');
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,phone:document.getElementById('cPhone').value,message:document.getElementById('cMsg').value})});
+    if(r.ok){st.className='contact-status success';st.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  }catch{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+</script>
+</body>
+</html>

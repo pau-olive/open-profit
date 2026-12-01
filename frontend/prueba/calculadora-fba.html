@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Calculadora de Rentabilidad Amazon FBA y FBM Gratis — Open Profit</title>
+  <meta name="description" content="Calcula gratis el margen real de cualquier producto en Amazon FBA y FBM: tarifas, ROI y beneficio neto al instante. Sin registro. La calculadora de rentabilidad de Open Profit.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/calculadora-fba.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/calculadora-fba.html">
+  <meta property="og:title" content="Calculadora de Rentabilidad Amazon FBA y FBM Gratis — Open Profit">
+  <meta property="og:description" content="Calcula gratis el margen real de cualquier producto en Amazon FBA y FBM: tarifas, ROI y beneficio neto al instante. Sin registro. La calculadora de rentabilidad de Open Profit.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Rentabilidad Amazon FBA y FBM Gratis — Open Profit">
+  <meta name="twitter:description" content="Calcula gratis el margen real de cualquier producto en Amazon FBA y FBM: tarifas, ROI y beneficio neto al instante. Sin registro. La calculadora de rentabilidad de Open Profit.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+<style>
+
+/* ── CALC HERO (same pattern as pricing-hero) ─────────────── */
+.calc-hero {
+  padding: 130px 5% 55px;
+  background: linear-gradient(-45deg, #0d3d25, var(--green-dark), var(--green-main), #1e9955, var(--green-dark));
+  background-size: 500% 500%;
+  animation: bgShift 18s ease infinite;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.calc-hero::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridScroll 8s linear infinite;
+}
+.calc-hero-inner {
+  position: relative; z-index: 2;
+  max-width: 700px; margin: 0 auto;
+  animation: fadeUp 0.8s ease-out;
+}
+.calc-hero h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900; color: #fff;
+  line-height: 1.1; letter-spacing: -1px;
+  margin-bottom: 1rem;
+}
+.calc-hero p {
+  font-size: 0.95rem; color: rgba(255,255,255,0.78);
+  line-height: 1.7; max-width: 560px; margin: 0 auto 1.6rem;
+}
+.calc-hero .hero-trust {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.4rem; flex-wrap: wrap;
+}
+.calc-hero .trust-item {
+  display: flex; align-items: center; gap: .45rem;
+  font-size: .8rem; color: rgba(255,255,255,.65); font-weight: 500;
+}
+.calc-hero .trust-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--green-light);
+}
+
+/* ── PAGE BODY ───────────────────────────────────────────── */
+.calc-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+/* ── MODE TABS ───────────────────────────────────────────── */
+.mode-tabs-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+}
+.mode-tabs {
+  display: inline-flex;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 4px; gap: 2px;
+  box-shadow: var(--shadow-sm);
+}
+.mode-tab {
+  padding: 8px 22px; border-radius: 9px; border: none;
+  background: none; cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: .88rem; font-weight: 700;
+  color: var(--text-muted);
+  transition: background .18s, color .18s, box-shadow .18s;
+}
+.mode-tab.active {
+  background: var(--green-main); color: #fff;
+  box-shadow: 0 2px 8px rgba(26,112,67,.28);
+}
+.mode-tab:hover:not(.active) { background: var(--green-pale); color: var(--green-main); }
+
+/* ── MAIN LAYOUT: inputs left, results right ─────────────── */
+.calc-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .calc-layout { grid-template-columns: 1fr; }
+}
+
+/* ── RESULTS AREA: FBA + FBM side by side ────────────────── */
+.results-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+/* Solo un modo activo → full width */
+.results-area.single { grid-template-columns: 1fr; }
+@media (max-width: 680px) {
+  .results-area { grid-template-columns: 1fr; }
+}
+
+/* ── CARD ────────────────────────────────────────────────── */
+.op-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.op-card-header {
+  padding: 16px 22px 13px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.op-card-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.dot-fba  { background: var(--green-light); }
+.dot-fbm  { background: #3b82f6; }
+.dot-in   { background: var(--green-main); }
+.op-card-title {
+  font-family: 'Outfit', sans-serif; font-size: .95rem;
+  font-weight: 800; color: var(--green-dark); letter-spacing: -.2px;
+}
+.op-card-body { padding: 20px 22px; }
+
+/* ── FIELDS ──────────────────────────────────────────────── */
+.field { margin-bottom: 13px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: block; font-size: .76rem; font-weight: 600;
+  color: var(--text); margin-bottom: 5px;
+}
+.field-row { position: relative; display: flex; align-items: center; }
+.fsym {
+  position: absolute; left: 11px; font-size: .82rem;
+  color: var(--text-muted); pointer-events: none;
+}
+.fsym.r { left: auto; right: 11px; }
+.field input, .field select {
+  width: 100%; padding: 9px 12px 9px 26px;
+  border: 1.5px solid var(--border); border-radius: 9px;
+  background: var(--bg); color: var(--text);
+  font-family: 'DM Sans', sans-serif; font-size: .88rem;
+  outline: none; appearance: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input::-webkit-inner-spin-button { display: none; }
+.field input:focus, .field select:focus {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 3px rgba(26,112,67,.1);
+  background: #fff;
+}
+.field select { padding-left: 12px; cursor: pointer; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.sec-label {
+  font-size: .68rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .09em; margin-bottom: 11px;
+}
+
+/* ── DIVIDER ─────────────────────────────────────────────── */
+.div { height: 1px; background: var(--border); margin: 16px 0; }
+
+/* ── SLIDER ──────────────────────────────────────────────── */
+.slider-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.slider-row input[type=range] {
+  flex: 1; height: 5px; border-radius: 3px; border: none;
+  padding: 0; background: var(--border); cursor: pointer;
+  accent-color: var(--green-main);
+}
+.slider-lbl {
+  font-family: 'Outfit', sans-serif; font-size: .78rem; font-weight: 700;
+  color: var(--green-main); min-width: 50px; text-align: right;
+}
+
+/* ── TOGGLES ─────────────────────────────────────────────── */
+.tog-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+}
+.tog-row:last-of-type { border-bottom: none; }
+.tog-lbl { font-size: .8rem; color: var(--text); font-weight: 500; }
+.tog { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
+.tog input { opacity: 0; width: 0; height: 0; }
+.tog-track {
+  position: absolute; inset: 0; border-radius: 20px;
+  background: #d1d5db; cursor: pointer; transition: background .2s;
+}
+.tog input:checked + .tog-track { background: var(--green-main); }
+.tog-track::after {
+  content: ''; position: absolute; width: 14px; height: 14px;
+  border-radius: 50%; background: #fff;
+  top: 3px; left: 3px; transition: transform .2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+.tog input:checked + .tog-track::after { transform: translateX(16px); }
+
+/* ── MODO AVANZADO ───────────────────────────────────────── */
+.adv-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 0; cursor: pointer;
+}
+.adv-row-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .78rem; font-weight: 700; color: var(--green-main);
+}
+.adv-tag {
+  background: var(--green-pale); border: 1px solid rgba(26,112,67,.2);
+  color: var(--green-main); font-size: .65rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 4px; letter-spacing: .5px; text-transform: uppercase;
+}
+.adv-chevron {
+  transition: transform .25s; color: var(--text-muted); flex-shrink: 0;
+}
+.adv-chevron.open { transform: rotate(180deg); }
+#campos-adv { animation: fadeUp .2s ease both; }
+
+/* ── ASIN strip ──────────────────────────────────────────── */
+.asin-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.asin-row input {
+  flex: 1; padding: 9px 13px; border: 1.5px solid var(--border); border-radius: 9px;
+  background: #fff; color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: .84rem; outline: none; transition: border-color .2s;
+  text-transform: uppercase;
+}
+.asin-row input::placeholder { text-transform: none; color: var(--text-muted); }
+.asin-row input:focus { border-color: var(--green-main); box-shadow: 0 0 0 3px rgba(26,112,67,.1); }
+.btn-asin {
+  padding: 9px 14px; border-radius: 9px;
+  background: var(--green-pale); border: 1.5px solid rgba(26,112,67,.3);
+  color: var(--green-main); font-family: 'Outfit', sans-serif; font-size: .8rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: background .2s;
+}
+.btn-asin:hover { background: #dcfce7; }
+.btn-asin:disabled { opacity: .5; cursor: default; }
+
+/* ── RESULT CARD CONTENTS ────────────────────────────────── */
+.res-mode-bar {
+  display: flex; align-items: center; gap: 7px; margin-bottom: 12px;
+}
+.res-mode-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.res-mode-title {
+  font-family: 'Outfit', sans-serif; font-size: .72rem; font-weight: 800;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted);
+}
+
+.big-num-lbl {
+  font-size: .68rem; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .07em; margin-bottom: 2px;
+}
+.big-num {
+  font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 900;
+  line-height: 1; letter-spacing: -1px; margin-bottom: 14px;
+  transition: color .3s;
+}
+.big-num.pos { color: var(--green-main); }
+.big-num.neg { color: #ef4444; }
+.big-num.zero { color: var(--text-muted); }
+
+.kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.kpi {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 9px; padding: 9px 12px;
+}
+.kpi-lbl {
+  font-size: .65rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .07em; font-weight: 600; margin-bottom: 2px;
+}
+.kpi-val {
+  font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 800;
+}
+.kpi-val.pos { color: var(--green-main); }
+.kpi-val.neg { color: #ef4444; }
+.kpi-val.amber { color: #f59e0b; }
+.kpi-val.zero { color: var(--text-muted); }
+
+/* breakdown */
+.bdown {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 9px; padding: 12px 14px; margin-bottom: 12px;
+}
+.bdown-title {
+  font-size: .65rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .09em; margin-bottom: 8px;
+}
+.brow {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 3px 0; font-size: .78rem;
+}
+.brow + .brow { border-top: 1px solid var(--border); }
+.bl { color: var(--text-muted); }
+.bv { font-family: 'Outfit', sans-serif; font-size: .78rem; font-weight: 700; }
+.bv.cost { color: #ef4444; }
+.bv.inc  { color: var(--green-main); }
+.bv.haz  { color: #f59e0b; }
+.brow-total { padding-top: 7px !important; border-top: 2px solid var(--border) !important; margin-top: 3px; }
+.bl-tot { font-weight: 700; color: var(--text); }
+.bv-tot { font-family: 'Outfit', sans-serif; font-size: .85rem; font-weight: 800; }
+
+/* verdict */
+.verdict {
+  border-radius: 9px; padding: 10px 13px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: .78rem; font-weight: 600; line-height: 1.4;
+  margin-bottom: 12px;
+}
+.verdict.good { background: #f0fdf4; border: 1px solid rgba(26,112,67,.25); color: var(--green-main); }
+.verdict.warn { background: #fffbeb; border: 1px solid rgba(245,158,11,.3); color: #92400e; }
+.verdict.bad  { background: #fef2f2; border: 1px solid rgba(239,68,68,.25); color: #991b1b; }
+.verdict-ico { font-size: 14px; flex-shrink: 0; }
+
+/* donut */
+.donut-wrap {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 9px; padding: 12px 14px;
+}
+.donut-title {
+  font-size: .65rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .09em; margin-bottom: 9px;
+}
+.donut-body { display: flex; align-items: center; gap: 12px; }
+.donut-legend { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.donut-item { display: flex; align-items: center; gap: 6px; font-size: .72rem; }
+.donut-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.donut-lbl { color: var(--text-muted); flex: 1; }
+.donut-val { font-family: 'Outfit', sans-serif; font-size: .74rem; font-weight: 700; color: var(--text); }
+
+/* ── PROMO BANNER ────────────────────────────────────────── */
+.promo-wrap { max-width: 1440px; margin: 0 auto 20px; padding: 0 32px; }
+.promo-card {
+  background: linear-gradient(135deg, var(--green-main) 0%, var(--green-dark) 100%);
+  border-radius: var(--radius); padding: 30px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap; position: relative; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.promo-card::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.1), transparent 70%);
+  pointer-events: none;
+}
+.promo-text h3 {
+  font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 800;
+  color: #fff; margin-bottom: 5px;
+}
+.promo-text p { font-size: .88rem; color: rgba(255,255,255,.75); }
+.promo-text p strong { color: var(--green-light); }
+.btn-promo {
+  font-family: 'Outfit', sans-serif; font-size: .92rem; font-weight: 800;
+  background: #fff; color: var(--green-main); border: none; cursor: pointer;
+  padding: 11px 26px; border-radius: 50px; text-decoration: none;
+  white-space: nowrap; flex-shrink: 0;
+  transition: transform .15s, box-shadow .2s;
+  box-shadow: 0 4px 16px rgba(0,0,0,.13);
+}
+.btn-promo:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+
+/* ── FEATURES ────────────────────────────────────────────── */
+.feats-wrap {
+  max-width: 1440px; margin: 0 auto 60px; padding: 0 32px;
+}
+.feats-hdr { text-align: center; margin-bottom: 28px; }
+.feats-hdr h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 800;
+  color: var(--green-dark); margin: .5rem 0 .7rem;
+}
+.feats-hdr p { color: var(--text-muted); font-size: .9rem; }
+.feats-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
+}
+.feat-tile {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 18px;
+  transition: transform .2s, box-shadow .2s;
+}
+.feat-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.feat-icon { font-size: 20px; margin-bottom: 8px; }
+.feat-tile h4 {
+  font-family: 'Outfit', sans-serif; font-size: .85rem; font-weight: 800;
+  color: var(--green-dark); margin-bottom: 4px;
+}
+.feat-tile p { font-size: .76rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+.calc-footer {
+  background: var(--green-dark); padding: 22px 5%;
+  text-align: center; font-size: .78rem; color: rgba(255,255,255,.5);
+}
+.calc-footer a { color: rgba(255,255,255,.7); transition: color .2s; }
+.calc-footer a:hover { color: #fff; }
+
+/* ── STATS BAND ──────────────────────────────────────────── */
+.stats-band {
+  background: var(--green-dark);
+  padding: 3rem 5%;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; flex-wrap: wrap;
+}
+.stat-item {
+  display: flex; flex-direction: column; align-items: center;
+  padding: .5rem 3.5rem;
+}
+.stat-num {
+  font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 900;
+  color: #fff; line-height: 1; letter-spacing: -1px;
+}
+.stat-suffix {
+  font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 900;
+  color: var(--green-light); line-height: 1;
+}
+.stat-label {
+  font-size: .78rem; color: rgba(255,255,255,.5);
+  margin-top: .35rem; font-weight: 500; text-align: center;
+}
+.stat-div { width: 1px; height: 48px; background: rgba(255,255,255,.1); flex-shrink: 0; }
+
+/* ── VS BLOCK ────────────────────────────────────────────── */
+.vs-section {
+  background: var(--white);
+  padding: 80px 32px;
+  max-width: 100%;
+}
+.vs-inner {
+  max-width: 1440px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+}
+@media(max-width:860px){ .vs-inner { grid-template-columns: 1fr; } }
+.vs-text { max-width: 520px; }
+.vs-text .section-tag { margin-bottom: 1rem; }
+.vs-text h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 900;
+  color: var(--green-dark); letter-spacing: -.5px; margin-bottom: 1rem; line-height: 1.1;
+}
+.vs-text p { font-size: .95rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 1.8rem; }
+.vs-list { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+.vs-list li {
+  display: flex; align-items: flex-start; gap: .7rem;
+  font-size: .9rem; color: var(--text);
+}
+.vs-list li::before {
+  content: ''; flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px;
+  background: var(--green-pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%231a7043' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center;
+  border: 1.5px solid rgba(26,112,67,.3); border-radius: 50%;
+}
+.vs-cards { display: flex; flex-direction: column; gap: 14px; }
+.vs-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; display: flex; align-items: flex-start; gap: 14px;
+  transition: box-shadow .2s, transform .2s;
+}
+.vs-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.vs-card-icon {
+  width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.vs-card-icon.green { background: var(--green-pale); }
+.vs-card-icon.blue  { background: #eff6ff; }
+.vs-card-icon.amber { background: #fffbeb; }
+.vs-card h4 {
+  font-family: 'Outfit', sans-serif; font-size: .9rem; font-weight: 800;
+  color: var(--green-dark); margin-bottom: 3px;
+}
+.vs-card p { font-size: .78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── TESTIMONIOS ─────────────────────────────────────────── */
+.testi-section {
+  background: var(--green-pale);
+  padding: 80px 32px;
+}
+.testi-inner { max-width: 1440px; margin: 0 auto; }
+.testi-header { text-align: center; margin-bottom: 40px; }
+.testi-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900;
+  color: var(--green-dark); margin: .6rem 0 .8rem; letter-spacing: -.4px;
+}
+.testi-header p { color: var(--text-muted); font-size: .92rem; }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+}
+@media(max-width:860px){ .testi-grid { grid-template-columns: 1fr; } }
+@media(max-width:1100px){ .testi-grid { grid-template-columns: 1fr 1fr; } }
+.testi-card {
+  background: var(--white); border: 1px solid rgba(26,112,67,.12);
+  border-radius: 16px; padding: 26px 24px;
+  box-shadow: 0 4px 20px rgba(26,112,67,.08);
+  position: relative; overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.testi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(26,112,67,.14); }
+.testi-card::before {
+  content: '"'; position: absolute; top: -8px; right: 18px;
+  font-family: 'Outfit', sans-serif; font-size: 6rem; font-weight: 900;
+  color: var(--green-pale); line-height: 1; pointer-events: none;
+}
+.testi-stars { color: #f59e0b; font-size: .85rem; margin-bottom: 10px; }
+.testi-text {
+  font-size: .88rem; color: var(--text); line-height: 1.7;
+  margin-bottom: 18px; font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: #fff;
+  font-family: 'Outfit', sans-serif;
+}
+.testi-name { font-family: 'Outfit', sans-serif; font-size: .88rem; font-weight: 800; color: var(--green-dark); }
+.testi-role { font-size: .74rem; color: var(--text-muted); }
+.testi-result {
+  margin-top: 14px; padding: 10px 14px;
+  background: var(--green-pale); border-radius: 9px;
+  border: 1px solid rgba(26,112,67,.2);
+  font-size: .78rem; color: var(--green-main); font-weight: 600;
+}
+.testi-result strong { font-weight: 800; }
+
+/* ── CTA FINAL ───────────────────────────────────────────── */
+.cta-final {
+  background: linear-gradient(-45deg, #0d3d25, var(--green-dark), var(--green-main), #1e9955, var(--green-dark));
+  background-size: 500% 500%; animation: bgShift 18s ease infinite;
+  padding: 80px 5%; text-align: center; position: relative; overflow: hidden;
+}
+.cta-final::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px; animation: gridScroll 8s linear infinite;
+}
+.cta-final-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+.cta-final h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900;
+  color: #fff; letter-spacing: -1px; line-height: 1.1; margin-bottom: 1rem;
+}
+.cta-final p { font-size: 1rem; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 2rem; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-cta-white {
+  font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 800;
+  background: #fff; color: var(--green-main); border: none; cursor: pointer;
+  padding: 14px 32px; border-radius: 50px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+.btn-cta-white:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.22); }
+.btn-cta-ghost {
+  font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 700;
+  background: none; color: rgba(255,255,255,.8);
+  border: 1.5px solid rgba(255,255,255,.4); cursor: pointer;
+  padding: 13px 28px; border-radius: 50px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: border-color .2s, color .2s;
+}
+.btn-cta-ghost:hover { border-color: rgba(255,255,255,.8); color: #fff; }
+.cta-note { margin-top: 1.4rem; font-size: .78rem; color: rgba(255,255,255,.45); }
+
+@media (max-width: 600px) {
+  .calc-page { padding: 28px 16px 60px; }
+  .promo-card { padding: 22px 20px; }
+  .op-card-body { padding: 14px 14px; }
+  .big-num { font-size: 2rem; }
+  .stats-band { padding: 2rem 4%; }
+  .stat-item { padding: .5rem 1.5rem; }
+  .vs-section, .testi-section { padding: 60px 16px; }
+  .cta-final { padding: 60px 4%; }
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Rentabilidad Amazon FBA y FBM",
+    "alternateName": ["calculadora margen amazon", "calculadora fba gratis", "calcular rentabilidad amazon"],
+    "description": "Calcula gratis el margen real de cualquier producto en Amazon FBA y FBM: tarifas, ROI y beneficio neto al instante. Sin registro. Herramienta de Open Profit.",
+    "url": "https://open-profit.com/calculadora-fba.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires JavaScript",
+    "offers": {"@type":"Offer","price":"0","priceCurrency":"EUR"},
+    "publisher": {"@type":"Organization","name":"Open Profit","url":"https://open-profit.com/"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Calculadora FBA y FBM gratis","item":"https://open-profit.com/calculadora-fba.html"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- NAV (idéntico a precios.html) -->
+<nav class="nav" id="nav">
+  <a href="landing.html" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28" onerror="this.style.display='none'"></span>
+    Open Profit
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link">Inicio</a>
+    <a href="precios.html" class="nav-link">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link nav-link-active">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link">Curso</a>
+    <a href="extension.html" class="nav-link">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">FBA &amp; FBM — Rentabilidad</a>
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel →</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="calc-hero">
+  <div class="calc-hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span>Calculadora gratuita — sin registro</div>
+    <h1>Calcula tu beneficio real<br>en Amazon <span class="hero-shimmer">al instante</span></h1>
+    <p>FBA o FBM, fees desglosados, ROI y margen neto. La misma lógica de cálculo que usan los sellers profesionales.</p>
+    <div class="hero-trust">
+      <span class="trust-item"><span class="trust-dot"></span>Fees Europa 2025</span>
+      <span class="trust-item"><span class="trust-dot"></span>FBA + FBM comparados</span>
+      <span class="trust-item"><span class="trust-dot"></span>Hazmat incluido</span>
+      <span class="trust-item"><span class="trust-dot"></span>Sin registro</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE -->
+<div class="calc-page">
+
+  <!-- TABS -->
+  <div class="mode-tabs-bar">
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="ambos">FBA + FBM</button>
+      <button class="mode-tab" data-mode="fba">Solo FBA</button>
+      <button class="mode-tab" data-mode="fbm">Solo FBM</button>
+    </div>
+    <span class="section-tag">Calculadora de Rentabilidad</span>
+  </div>
+
+  <!-- LAYOUT: inputs | resultados -->
+  <div class="calc-layout">
+
+    <!-- ── INPUTS ── -->
+    <div class="op-card">
+      <div class="op-card-header">
+        <span class="op-card-dot dot-in"></span>
+        <span class="op-card-title">Datos del producto</span>
+      </div>
+      <div class="op-card-body">
+
+        <div class="asin-row">
+          <input type="text" id="inp-asin" placeholder="ASIN — rellena datos automáticamente con cuenta" maxlength="12">
+          <button class="btn-asin" disabled title="Disponible con cuenta Open Profit">Auto</button>
+        </div>
+
+        <div class="field">
+          <label>Precio de venta en Amazon</label>
+          <div class="field-row"><span class="fsym">€</span>
+            <input type="number" id="inp-precio-amazon" value="29.99" min="0" step="0.01">
+          </div>
+        </div>
+        <div class="field">
+          <label>Coste del producto (proveedor)</label>
+          <div class="field-row"><span class="fsym">€</span>
+            <input type="number" id="inp-precio-coste" value="12.50" min="0" step="0.01">
+          </div>
+        </div>
+
+        <div class="div"></div>
+        <p class="sec-label">Tarifas Amazon</p>
+
+        <div class="field">
+          <label>Categoría — tarifa por referencia</label>
+          <div class="field-row">
+            <select id="inp-categoria">
+              <option value="0.15" selected>General (15%)</option>
+              <option value="0.15">Electrónica / Hogar (15%)</option>
+              <option value="0.15">Belleza / Ropa (15%)</option>
+              <option value="0.12">Deportes / Jardín / Juguetes (12%)</option>
+              <option value="0.10">Alimentación / Bricolaje (10%)</option>
+              <option value="0.08">Libros / Música / Vídeo (8%)</option>
+              <option value="0.07">Ordenadores / Videojuegos (7%)</option>
+              <option value="0.20">Joyería (20%)</option>
+              <option value="0.17">Ropa premium (17%)</option>
+              <option value="0.16">Relojes (16%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label>Fulfilment fee FBA</label>
+            <div class="field-row"><span class="fsym">€</span>
+              <input type="number" id="inp-fba-fee" value="3.28" min="0" step="0.01">
+            </div>
+          </div>
+          <div class="field">
+            <label>Coste envío FBM</label>
+            <div class="field-row"><span class="fsym">€</span>
+              <input type="number" id="inp-envio-fbm" value="4.50" min="0" step="0.01">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label>Plan de ventas</label>
+            <div class="field-row">
+              <select id="inp-plan">
+                <option value="0">Profesional (€0/ud)</option>
+                <option value="0.99">Individual (€0,99/ud)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Unidades / mes</label>
+            <div class="field-row">
+              <input type="number" id="inp-unidades" value="50" min="1" step="1" style="padding-left:12px">
+            </div>
+          </div>
+        </div>
+
+        <div class="div"></div>
+        <p class="sec-label">Restricciones y extras</p>
+
+        <div class="field" style="margin-bottom:14px">
+          <label>Peso del producto</label>
+          <div class="slider-row">
+            <input type="range" id="inp-peso" min="50" max="30000" step="50" value="500">
+            <span class="slider-lbl" id="lbl-peso">500 g</span>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:14px">
+          <label style="display:flex;align-items:center;gap:6px">
+            Dimensiones del producto (cm)
+            <span style="font-size:.72rem;color:var(--text-muted);font-weight:400">— determinan la talla FBA automáticamente</span>
+          </label>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:4px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1">
+              <input type="number" id="inp-largo" min="0" step="0.1" placeholder="Largo" style="text-align:center">
+              <span style="font-size:.65rem;color:var(--text-muted)">Largo</span>
+            </div>
+            <span style="color:var(--text-muted);padding-top:0">×</span>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1">
+              <input type="number" id="inp-ancho" min="0" step="0.1" placeholder="Ancho" style="text-align:center">
+              <span style="font-size:.65rem;color:var(--text-muted)">Ancho</span>
+            </div>
+            <span style="color:var(--text-muted);padding-top:0">×</span>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1">
+              <input type="number" id="inp-alto" min="0" step="0.1" placeholder="Alto" style="text-align:center">
+              <span style="font-size:.65rem;color:var(--text-muted)">Alto</span>
+            </div>
+            <span style="font-size:.75rem;color:var(--text-muted);padding-top:0">cm</span>
+          </div>
+          <div id="talla-fba-badge" style="margin-top:6px;font-size:.75rem;color:var(--green-main);font-weight:600;min-height:1.2em"></div>
+        </div>
+
+        <div class="tog-row">
+          <span class="tog-lbl">Batería de litio</span>
+          <label class="tog"><input type="checkbox" id="tog-bateria"><span class="tog-track"></span></label>
+        </div>
+        <div class="tog-row">
+          <span class="tog-lbl">Hazmat (gas, líquido, corrosivo)</span>
+          <label class="tog"><input type="checkbox" id="tog-hazmat"><span class="tog-track"></span></label>
+        </div>
+        <div class="tog-row" style="margin-bottom:4px">
+          <span class="tog-lbl">Embalaje especial</span>
+          <label class="tog"><input type="checkbox" id="tog-embalaje"><span class="tog-track"></span></label>
+        </div>
+
+        <!-- Modo avanzado -->
+        <div class="div"></div>
+        <div class="adv-row" id="adv-btn" onclick="toggleAdv()">
+          <span class="adv-row-label">
+            Modo avanzado <span class="adv-tag">nuevo</span>
+          </span>
+          <svg class="adv-chevron" id="adv-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+
+        <div id="campos-adv" style="display:none">
+          <div class="field-grid" style="margin-top:6px">
+            <div class="field">
+              <label>Aranceles importación</label>
+              <div class="field-row">
+                <input type="number" id="inp-arancel" value="0" min="0" max="100" step="0.5" style="padding-left:12px;padding-right:26px">
+                <span class="fsym r">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>PPC / publicidad</label>
+              <div class="field-row">
+                <input type="number" id="inp-ppc" value="0" min="0" max="50" step="0.5" style="padding-left:12px;padding-right:26px">
+                <span class="fsym r">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>Preparación FBA (€/ud)</label>
+              <div class="field-row"><span class="fsym">€</span>
+                <input type="number" id="inp-prep-fba" value="0" min="0" step="0.01">
+              </div>
+            </div>
+            <div class="field">
+              <label>Envío entrante Amazon</label>
+              <div class="field-row"><span class="fsym">€</span>
+                <input type="number" id="inp-envio-ent" value="0" min="0" step="0.01">
+              </div>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>Almacenamiento (€/ud/mes)</label>
+              <div class="field-row"><span class="fsym">€</span>
+                <input type="number" id="inp-storage" value="0" min="0" step="0.01">
+              </div>
+            </div>
+            <div class="field">
+              <label>Mes (temporada)</label>
+              <div class="field-row">
+                <select id="inp-mes">
+                  <option value="1">Ene–Sep (base)</option>
+                  <option value="3">Oct–Dic (×3 peak)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Otros costes (€/ud)</label>
+            <div class="field-row"><span class="fsym">€</span>
+              <input type="number" id="inp-otros" value="0" min="0" step="0.01">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── RESULTS ── -->
+    <div class="results-area" id="results-area">
+
+      <!-- FBA -->
+      <div class="op-card" id="col-fba">
+        <div class="op-card-header">
+          <span class="op-card-dot dot-fba"></span>
+          <span class="op-card-title">FBA — Logística Amazon</span>
+        </div>
+        <div class="op-card-body">
+          <div class="big-num-lbl">Beneficio neto / unidad</div>
+          <div class="big-num zero" id="fba-benef">—</div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-lbl">ROI</div><div class="kpi-val zero" id="fba-roi">—</div></div>
+            <div class="kpi"><div class="kpi-lbl">Margen</div><div class="kpi-val zero" id="fba-margen">—</div></div>
+            <div class="kpi"><div class="kpi-lbl">Fees totales</div><div class="kpi-val neg" id="fba-fees">—</div></div>
+            <div class="kpi"><div class="kpi-lbl">Rent. mensual</div><div class="kpi-val zero" id="fba-mensual">—</div></div>
+          </div>
+          <div class="bdown">
+            <div class="bdown-title">Desglose FBA</div>
+            <div class="brow"><span class="bl">Precio venta</span><span class="bv inc" id="fba-br-precio">—</span></div>
+            <div class="brow"><span class="bl">Coste producto</span><span class="bv cost" id="fba-br-coste">—</span></div>
+            <div class="brow"><span class="bl">Tarifa referencia</span><span class="bv cost" id="fba-br-ref">—</span></div>
+            <div class="brow"><span class="bl">Tarifa plan</span><span class="bv cost" id="fba-br-plan">—</span></div>
+            <div class="brow"><span class="bl">Fulfilment fee</span><span class="bv cost" id="fba-br-fulf">—</span></div>
+            <div class="brow" id="fba-row-haz" style="display:none"><span class="bl">Supl. DG/Batería</span><span class="bv haz" id="fba-br-haz">—</span></div>
+            <div class="brow" id="fba-row-emb" style="display:none"><span class="bl">Embalaje especial</span><span class="bv haz" id="fba-br-emb">—</span></div>
+            <div class="brow brow-total"><span class="bl bl-tot">Beneficio neto</span><span class="bv bv-tot zero" id="fba-br-benef">—</span></div>
+          </div>
+          <div class="verdict" id="fba-verdict">
+            <span class="verdict-ico">—</span><span id="fba-verdict-txt">Introduce los datos</span>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut-title">Composición del coste</div>
+            <div class="donut-body">
+              <canvas id="donut-fba" width="80" height="80"></canvas>
+              <div class="donut-legend" id="donut-fba-leg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FBM -->
+      <div class="op-card" id="col-fbm">
+        <div class="op-card-header">
+          <span class="op-card-dot dot-fbm"></span>
+          <span class="op-card-title">FBM — Envío propio</span>
+        </div>
+        <div class="op-card-body">
+          <div class="big-num-lbl">Beneficio neto / unidad</div>
+          <div class="big-num zero" id="fbm-benef">—</div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-lbl">ROI</div><div class="kpi-val zero" id="fbm-roi">—</div></div>
+            <div class="kpi"><div class="kpi-lbl">Margen</div><div class="kpi-val zero" id="fbm-margen">—</div></div>
+            <div class="kpi"><div class="kpi-lbl">Fees totales</div><div class="kpi-val neg" id="fbm-fees">—</div></div>
+            <div class="kpi"><div class="kpi-lbl">Rent. mensual</div><div class="kpi-val zero" id="fbm-mensual">—</div></div>
+          </div>
+          <div class="bdown">
+            <div class="bdown-title">Desglose FBM</div>
+            <div class="brow"><span class="bl">Precio venta</span><span class="bv inc" id="fbm-br-precio">—</span></div>
+            <div class="brow"><span class="bl">Coste producto</span><span class="bv cost" id="fbm-br-coste">—</span></div>
+            <div class="brow"><span class="bl">Tarifa referencia</span><span class="bv cost" id="fbm-br-ref">—</span></div>
+            <div class="brow"><span class="bl">Tarifa plan</span><span class="bv cost" id="fbm-br-plan">—</span></div>
+            <div class="brow"><span class="bl">Coste envío</span><span class="bv cost" id="fbm-br-envio">—</span></div>
+            <div class="brow" id="fbm-row-emb" style="display:none"><span class="bl">Embalaje especial</span><span class="bv haz" id="fbm-br-emb">—</span></div>
+            <div class="brow brow-total"><span class="bl bl-tot">Beneficio neto</span><span class="bv bv-tot zero" id="fbm-br-benef">—</span></div>
+          </div>
+          <div class="verdict" id="fbm-verdict">
+            <span class="verdict-ico">—</span><span id="fbm-verdict-txt">Introduce los datos</span>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut-title">Composición del coste</div>
+            <div class="donut-body">
+              <canvas id="donut-fbm" width="80" height="80"></canvas>
+              <div class="donut-legend" id="donut-fbm-leg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /results-area -->
+  </div><!-- /calc-layout -->
+</div><!-- /calc-page -->
+
+<!-- STATS BAND -->
+<section class="stats-band">
+  <div class="stat-item">
+    <div style="display:flex;align-items:baseline;gap:2px">
+      <span class="stat-num">14</span><span class="stat-suffix">€</span>
+    </div>
+    <span class="stat-label">Fee medio ahorrado detectado por análisis</span>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div style="display:flex;align-items:baseline;gap:2px">
+      <span class="stat-num">+32</span><span class="stat-suffix">%</span>
+    </div>
+    <span class="stat-label">ROI medio de productos analizados</span>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div style="display:flex;align-items:baseline;gap:2px">
+      <span class="stat-num">7</span>
+    </div>
+    <span class="stat-label">Marketplaces europeos cubiertos</span>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div style="display:flex;align-items:baseline;gap:2px">
+      <span class="stat-num">20</span>
+    </div>
+    <span class="stat-label">Días de prueba gratuita completa</span>
+  </div>
+</section>
+
+<!-- VS BLOCK -->
+<section class="vs-section">
+  <div class="vs-inner">
+    <div class="vs-text">
+      <span class="section-tag">Por qué Open Profit</span>
+      <h2>Esta calculadora es solo<br>la punta del iceberg</h2>
+      <p>Calcular rentabilidad a mano está bien para empezar. Pero cuando analizas decenas de productos al día, necesitas que los números se calculen solos.</p>
+      <ul class="vs-list">
+        <li>Calcula FBA y FBM automáticamente al cargar un producto</li>
+        <li>Compara el precio del proveedor vs Amazon en tiempo real</li>
+        <li>Detecta productos hazmat sin que tengas que marcar nada</li>
+        <li>Estima ventas mensuales con datos de BSR actualizados</li>
+        <li>Guarda análisis y monitoriza cambios de precio con alertas</li>
+        <li>Contabilidad integrada: liquidaciones, facturas y gastos</li>
+      </ul>
+    </div>
+    <div class="vs-cards">
+      <div class="vs-card">
+        <div class="vs-card-icon green">⚡</div>
+        <div>
+          <h4>De horas a segundos</h4>
+          <p>Lo que tardas en rellenar esta calculadora, Open Profit lo hace automáticamente para cada producto de tu lista de análisis.</p>
+        </div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-card-icon blue">🌍</div>
+        <div>
+          <h4>Todos los mercados a la vez</h4>
+          <p>Compara rentabilidad en ES, DE, FR, IT, UK y NL simultáneamente. Sin cambiar de pestaña ni recalcular a mano.</p>
+        </div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-card-icon amber">📈</div>
+        <div>
+          <h4>Decisiones con datos reales</h4>
+          <p>Precio de proveedor actualizado, precio Amazon en vivo, historial Keepa y estimación de ventas BSR — todo en una pantalla.</p>
+        </div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-card-icon green">🧾</div>
+        <div>
+          <h4>Contabilidad sin Excel</h4>
+          <p>Registra tus liquidaciones de Amazon, facturas de proveedores y gastos operativos directamente en la plataforma.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testi-section">
+  <div class="testi-inner">
+    <div class="testi-header">
+      <span class="section-tag">Qué dicen los sellers</span>
+      <h2>Resultados reales de vendedores como tú</h2>
+      <p>Sellers que pasaron de calcular en Excel a automatizar con Open Profit.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Antes tardaba 30 minutos en analizar un producto. Ahora lo veo todo en segundos — precio proveedor, Amazon, fees y margen. Es una pasada."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--green-main)">A</div>
+          <div>
+            <div class="testi-name">Alejandro M.</div>
+            <div class="testi-role">Seller FBA — Madrid · 3 años en Amazon</div>
+          </div>
+        </div>
+        <div class="testi-result">Pasó de analizar <strong>5</strong> a <strong>40+ productos/día</strong></div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La detección hazmat me salvó de mandar un lote de baterías a FBA sin saber que llevaba surcharge. El profit real era negativo y yo ni lo sabía."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#3b82f6">S</div>
+          <div>
+            <div class="testi-name">Sara L.</div>
+            <div class="testi-role">Seller FBA/FBM — Barcelona · 2 años en Amazon</div>
+          </div>
+        </div>
+        <div class="testi-result">Detectó <strong>+€1,30/ud</strong> de coste oculto hazmat</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La comparativa de marketplaces es lo que más uso. El mismo producto me da 18% de margen en España y 31% en Alemania. Sin Open Profit no lo habría visto nunca."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#f59e0b">C</div>
+          <div>
+            <div class="testi-name">Carlos F.</div>
+            <div class="testi-role">Seller FBA multi-marketplace · 4 años en Amazon</div>
+          </div>
+        </div>
+        <div class="testi-result">Descubrió <strong>+13% margen</strong> vendiendo en DE vs ES</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="feats-wrap" style="padding-top:60px">
+  <div class="feats-hdr">
+    <span class="section-tag">Todo en una plataforma</span>
+    <h2>Más allá de la calculadora</h2>
+    <p>Automatiza el análisis de rentabilidad de cada producto que encuentres.</p>
+  </div>
+  <div class="feats-grid">
+    <div class="feat-tile"><div class="feat-icon">🔍</div><h4>Buscador automático</h4><p>Compara precios de proveedores con Amazon en tiempo real.</p></div>
+    <div class="feat-tile"><div class="feat-icon">📊</div><h4>BSR y ventas estimadas</h4><p>Estima ventas mensuales según el ranking del producto.</p></div>
+    <div class="feat-tile"><div class="feat-icon">🌍</div><h4>Multi-marketplace</h4><p>ES, DE, FR, IT, UK, NL — compara cada mercado a la vez.</p></div>
+    <div class="feat-tile"><div class="feat-icon">⚗️</div><h4>Detección Hazmat</h4><p>Detecta restricciones automáticamente y ajusta el cálculo.</p></div>
+    <div class="feat-tile"><div class="feat-icon">🧾</div><h4>Contabilidad integrada</h4><p>Facturas y liquidaciones junto a tus análisis de producto.</p></div>
+    <div class="feat-tile"><div class="feat-icon">🔔</div><h4>Alertas de precio</h4><p>Avisa cuando un producto baja de margen o sube de coste.</p></div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-final-inner">
+    <div class="hero-badge" style="margin:0 auto 1.4rem;display:inline-flex"><span class="badge-dot"></span>20 días gratis — sin tarjeta</div>
+    <h2>Empieza a tomar decisiones<br>con datos reales</h2>
+    <p>Prueba Open Profit 20 días sin límite. Cancela cuando quieras. Sin permanencia ni sorpresas.</p>
+    <div class="cta-btns">
+      <a href="register.html" class="btn-cta-white">
+        Crear cuenta gratis
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="precios.html" class="btn-cta-ghost">Ver planes y precios</a>
+    </div>
+    <p class="cta-note">Sin tarjeta de crédito · Acceso completo desde el primer día · Cancela en un clic</p>
+  </div>
+</section>
+
+<footer class="calc-footer">
+  <p>© 2025 Open Profit — <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="register.html">Crear cuenta gratis</a></p>
+</footer>
+
+<script src="hazmat.js"></script>
+<script>
+// ── NAV scroll ────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('nav-scrolled', scrollY > 40);
+});
+const burger = document.getElementById('nav-burger');
+const navLinks = document.getElementById('nav-links');
+if (burger && navLinks) {
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+}
+
+// ── TABS ─────────────────────────────────────────────────
+let calcMode = 'ambos';
+document.querySelectorAll('.mode-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calcMode = btn.dataset.mode;
+    applyLayout();
+    calcular();
+  });
+});
+function applyLayout() {
+  const ra  = document.getElementById('results-area');
+  const fba = document.getElementById('col-fba');
+  const fbm = document.getElementById('col-fbm');
+  fba.style.display = calcMode === 'fbm' ? 'none' : '';
+  fbm.style.display = calcMode === 'fba' ? 'none' : '';
+  ra.className = 'results-area' + (calcMode !== 'ambos' ? ' single' : '');
+}
+
+// ── MODO AVANZADO ─────────────────────────────────────────
+function toggleAdv() {
+  const el = document.getElementById('campos-adv');
+  const ch = document.getElementById('adv-chev');
+  const open = el.style.display === 'none';
+  el.style.display = open ? '' : 'none';
+  ch.classList.toggle('open', open);
+  if (open) calcular();
+}
+
+// ── SLIDER ────────────────────────────────────────────────
+const sliderPeso = document.getElementById('inp-peso');
+const lblPeso    = document.getElementById('lbl-peso');
+sliderPeso.addEventListener('input', () => {
+  const v = parseInt(sliderPeso.value);
+  lblPeso.textContent = v >= 1000 ? (v/1000).toFixed(v%1000===0?0:1)+' kg' : v+' g';
+  calcular();
+});
+
+// ── HAZMAT ────────────────────────────────────────────────
+function getSurcharge(g) {
+  const bat = document.getElementById('tog-bateria').checked;
+  const haz = document.getElementById('tog-hazmat').checked;
+  const tb = [[300,.30],[500,.45],[1000,.55],[3000,.70],[Infinity,.90]];
+  const th = [[300,.85],[500,1.05],[1000,1.30],[3000,1.65],[Infinity,2.00]];
+  const tv = (t,x) => { for(const [m,f] of t) if(x<=m) return f; return t[t.length-1][1]; };
+  if (haz) return tv(th, g);
+  if (bat) return tv(tb, g);
+  return 0;
+}
+function getEmb(g) {
+  if (!document.getElementById('tog-embalaje').checked) return 0;
+  const t = [[500,.60],[1000,.80],[3000,1.00],[Infinity,1.30]];
+  for(const [m,f] of t) if(g<=m) return f;
+  return 1.30;
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+const gf = id => parseFloat(document.getElementById(id)?.value)||0;
+const gi = id => parseInt(document.getElementById(id)?.value)||0;
+const eu = v => (v>=0?'+':'')+v.toFixed(2)+'€';
+const ea = v => (v<0?'−':'')+Math.abs(v).toFixed(2)+'€';
+const pc = v => (v>=0?'+':'')+v.toFixed(1)+'%';
+const cc = v => v>0.5?'pos':v<-0.5?'neg':'amber';
+
+// ── TALLA FBA ─────────────────────────────────────────────
+function getTallaLabel(peso, largo, ancho, alto) {
+  if (!window.FBA_SIZE_TIERS) return null;
+  const g = peso || 0;
+  const hasDims = largo > 0 && ancho > 0 && alto > 0;
+  if (hasDims) {
+    const dims = [largo, ancho, alto].sort((a,b)=>b-a);
+    for (const tier of window.FBA_SIZE_TIERS) {
+      const [d1,d2,d3] = tier.max_dim;
+      if (dims[0]<=d1 && dims[1]<=d2 && dims[2]<=d3 && g<=tier.max_g) return tier.name;
+    }
+  } else if (g > 0) {
+    if (g<=80)    return 'Small Letter (estimado)';
+    if (g<=460)   return 'Standard Letter (estimado)';
+    if (g<=960)   return 'Large Letter (estimado)';
+    if (g<=11900) return 'Standard Package (estimado)';
+    return 'Oversize (estimado)';
+  }
+  return null;
+}
+
+// ── CALC ──────────────────────────────────────────────────
+function calcular() {
+  const pAm   = gf('inp-precio-amazon');
+  const pCo   = gf('inp-precio-coste');
+  const tasa  = gf('inp-categoria') || 0.15;
+  const fbmE  = gf('inp-envio-fbm');
+  const plan  = gf('inp-plan');
+  const unids = gi('inp-unidades') || 1;
+  const peso  = parseInt(sliderPeso.value) || 500;
+  const largo = gf('inp-largo');
+  const ancho = gf('inp-ancho');
+  const alto  = gf('inp-alto');
+
+  // Fee FBA: si hay dims/peso usa tabla automática, si no usa input manual
+  const fbaFManual = gf('inp-fba-fee');
+  const fbaFAuto   = window.getFbaFeeByPeso ? window.getFbaFeeByPeso(peso, largo, ancho, alto) : 0;
+  // Si el usuario ha tocado el campo manual (≠ default 3.28 o tiene valor >0), lo respetamos
+  const fbaF = fbaFManual > 0 ? fbaFManual : (fbaFAuto > 0 ? fbaFAuto : 4.50);
+
+  // Mostrar talla detectada
+  const tallaLabel = getTallaLabel(peso, largo, ancho, alto);
+  const tallaEl = document.getElementById('talla-fba-badge');
+  if (tallaEl) tallaEl.textContent = tallaLabel ? `Talla FBA detectada: ${tallaLabel} — fee base: €${fbaF.toFixed(2)}` : '';
+
+  const arPct = gf('inp-arancel') / 100;
+  const ppPct = gf('inp-ppc') / 100;
+  const prep  = gf('inp-prep-fba');
+  const envE  = gf('inp-envio-ent');
+  const sto   = gf('inp-storage') * (parseInt(document.getElementById('inp-mes')?.value)||1);
+  const otros = gf('inp-otros');
+
+  const arancel  = pCo * arPct;
+  const ppcCost  = pAm * ppPct;
+  const costeTot = pCo + arancel + envE + prep + otros;
+  const surcharge = getSurcharge(peso);
+  const emb       = getEmb(peso);
+
+  const ref = Math.max(0.30, pAm * tasa);
+
+  // FBA
+  const feesFba  = ref + plan + fbaF + surcharge + sto;
+  const bFba     = pAm - feesFba - costeTot - emb - ppcCost;
+  const rFba     = costeTot>0 ? bFba/costeTot*100 : 0;
+  const mFba     = pAm>0 ? bFba/pAm*100 : 0;
+
+  // FBM
+  const feesFbm  = ref + plan + fbmE;
+  const bFbm     = pAm - feesFbm - costeTot - emb - ppcCost;
+  const rFbm     = costeTot>0 ? bFbm/costeTot*100 : 0;
+  const mFbm     = pAm>0 ? bFbm/pAm*100 : 0;
+
+  render({ p:'fba', benef:bFba, roi:rFba, mar:mFba,
+    feesT:feesFba+ppcCost, mens:bFba*unids, pAm, costeTot,
+    ref, plan, fulf:fbaF, surcharge, emb, sto, ppcCost, unids,
+    showHaz:surcharge>0, showEmb:emb>0, showSto:sto>0, showPpc:ppcCost>0 });
+
+  render({ p:'fbm', benef:bFbm, roi:rFbm, mar:mFbm,
+    feesT:feesFbm+ppcCost, mens:bFbm*unids, pAm, costeTot,
+    ref, plan, envio:fbmE, surcharge:0, emb, sto:0, ppcCost, unids,
+    showHaz:false, showEmb:emb>0, showSto:false, showPpc:ppcCost>0 });
+}
+
+// ── RENDER ────────────────────────────────────────────────
+function set(id,t){ const e=document.getElementById(id); if(e) e.textContent=t; }
+function scls(id,c){ const e=document.getElementById(id); if(!e) return; e.className=e.className.replace(/\bpos\b|\bneg\b|\bamber\b|\bzero\b/g,'').trim()+' '+c; }
+
+function render({p,benef,roi,mar,feesT,mens,pAm,costeTot,ref,plan,fulf,envio,surcharge,emb,sto,ppcCost,unids,showHaz,showEmb,showSto,showPpc}) {
+  set(`${p}-benef`, ea(benef));   scls(`${p}-benef`, cc(benef));
+  set(`${p}-roi`,   pc(roi));     scls(`${p}-roi`,   cc(roi));
+  set(`${p}-margen`,pc(mar));     scls(`${p}-margen`,cc(mar));
+  set(`${p}-fees`,  '−'+feesT.toFixed(2)+'€');
+  set(`${p}-mensual`, eu(mens));  scls(`${p}-mensual`, cc(mens));
+
+  set(`${p}-br-precio`, '+'+pAm.toFixed(2)+'€');
+  set(`${p}-br-coste`,  '−'+costeTot.toFixed(2)+'€');
+  set(`${p}-br-ref`,    '−'+ref.toFixed(2)+'€');
+  set(`${p}-br-plan`,   plan>0?'−'+plan.toFixed(2)+'€':'€0.00');
+  if(p==='fba') set('fba-br-fulf','−'+(fulf||0).toFixed(2)+'€');
+  if(p==='fbm') set('fbm-br-envio','−'+(envio||0).toFixed(2)+'€');
+
+  const rH = document.getElementById(`${p}-row-haz`);
+  if(rH){ rH.style.display=showHaz?'':'none'; if(showHaz) set(`${p}-br-haz`,'−'+surcharge.toFixed(2)+'€'); }
+  const rE = document.getElementById(`${p}-row-emb`);
+  if(rE){ rE.style.display=showEmb?'':'none'; if(showEmb) set(`${p}-br-emb`,'−'+emb.toFixed(2)+'€'); }
+
+  dynRow(p,'sto','Almacenamiento',showSto,sto);
+  dynRow(p,'ppc','PPC / publicidad',showPpc,ppcCost);
+
+  set(`${p}-br-benef`, (benef>=0?'+':'−')+Math.abs(benef).toFixed(2)+'€');
+  scls(`${p}-br-benef`, cc(benef));
+
+  // Verdict
+  const vEl=document.getElementById(`${p}-verdict`);
+  const vTx=document.getElementById(`${p}-verdict-txt`);
+  if(vEl&&vTx){
+    vEl.className='verdict';
+    if(benef>2&&roi>15){ vEl.classList.add('good'); vEl.querySelector('.verdict-ico').textContent='✅'; vTx.textContent=`Rentable — ROI ${roi.toFixed(1)}% · €${(benef*unids).toFixed(0)}/mes estimado`; }
+    else if(benef>0)   { vEl.classList.add('warn'); vEl.querySelector('.verdict-ico').textContent='⚠️'; vTx.textContent=`Margen bajo — considera subir el precio o reducir costes`; }
+    else               { vEl.classList.add('bad');  vEl.querySelector('.verdict-ico').textContent='❌'; vTx.textContent=`No rentable — pierdes ${Math.abs(benef).toFixed(2)}€ por unidad`; }
+  }
+
+  // Donut
+  const feesPuras = ref+(fulf||0)+(envio||0)+plan+surcharge+sto;
+  drawDonut(`donut-${p}`, `donut-${p}-leg`, [
+    {l:'Coste producto', v:costeTot,          c:'#ef4444'},
+    {l:'Fees Amazon',    v:feesPuras,          c:'#3b82f6'},
+    {l:'PPC',            v:ppcCost,            c:'#f59e0b'},
+    {l:'Embalaje DG',    v:emb,                c:'#f97316'},
+    {l:'Beneficio',      v:Math.max(0,benef),  c:'#2ecc71'},
+  ]);
+}
+
+function dynRow(prefix,key,label,show,val){
+  let row=document.getElementById(`${prefix}-row-${key}`);
+  if(!row&&show){
+    const anchor=document.getElementById(`${prefix}-row-emb`);
+    if(anchor){ row=document.createElement('div'); row.className='brow'; row.id=`${prefix}-row-${key}`; row.innerHTML=`<span class="bl">${label}</span><span class="bv cost" id="${prefix}-br-${key}">—</span>`; anchor.parentNode.insertBefore(row,anchor.nextSibling); }
+  }
+  if(row){ row.style.display=show?'':'none'; if(show) set(`${prefix}-br-${key}`,'−'+val.toFixed(2)+'€'); }
+}
+
+// ── DONUT ─────────────────────────────────────────────────
+function drawDonut(cid,lid,segs){
+  const c=document.getElementById(cid); if(!c) return;
+  const ctx=c.getContext('2d');
+  const [cx,cy,r,ir]=[40,40,32,19];
+  const total=segs.reduce((s,x)=>s+Math.max(0,x.v),0);
+  ctx.clearRect(0,0,80,80);
+  if(total<=0) return;
+  let a=-Math.PI/2;
+  segs.forEach(s=>{
+    if(s.v<=0) return;
+    const sl=(s.v/total)*2*Math.PI;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a,a+sl); ctx.closePath();
+    ctx.fillStyle=s.c; ctx.fill(); a+=sl;
+  });
+  ctx.beginPath(); ctx.arc(cx,cy,ir,0,2*Math.PI); ctx.fillStyle='#fff'; ctx.fill();
+  const leg=document.getElementById(lid); if(!leg) return;
+  leg.innerHTML=segs.filter(s=>s.v>0).map(s=>`<div class="donut-item"><span class="donut-dot" style="background:${s.c}"></span><span class="donut-lbl">${s.l}</span><span class="donut-val">${Math.abs(s.v).toFixed(2)}€</span></div>`).join('');
+}
+
+// ── LISTENERS ─────────────────────────────────────────────
+document.querySelectorAll('#inp-precio-amazon,#inp-precio-coste,#inp-fba-fee,#inp-envio-fbm,#inp-categoria,#inp-plan,#inp-unidades,#tog-bateria,#tog-hazmat,#tog-embalaje,#inp-arancel,#inp-ppc,#inp-prep-fba,#inp-envio-ent,#inp-storage,#inp-mes,#inp-otros,#inp-largo,#inp-ancho,#inp-alto')
+  .forEach(el => el.addEventListener('input', calcular));
+
+// ── INIT ──────────────────────────────────────────────────
+applyLayout();
+calcular();
+</script>
+<script>
+function toggleNavDD(){var w=document.getElementById('dd-tools');if(w)w.classList.toggle('open');}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.nav-dropdown')){var w=document.getElementById('dd-tools');if(w)w.classList.remove('open');}});
+</script>
+</body>
+</html>

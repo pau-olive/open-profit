@@ -1,0 +1,862 @@
+{
+  "carrefour.es": {
+    "selectores": {
+      "nombre": "a.product-card__title-link",
+      "precio": "div.prices__product-prices",
+      "imagen": "img.media__image",
+      "url": ".product-card__title-link",
+      "precio_ficha": "div.buybox__prices > span"
+    },
+    "scroll": true,
+    "click_mas": "span[aria-label='Página siguiente']",
+    "apartados": [
+      "div.product-card__content"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "incremento": 24,
+      "formato": "offset={OFFSET}"
+    },
+    "nombre": "carrefour.es",
+    "logo_url": "data:image/png;base64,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",
+    "region": "es"
+  },
+  "mediamarkt.es": {
+    "selectores": {
+      "sel_container": "div.sc-ee634e24-0",
+      "sel_nombre": "div.sc-a332ac2c-0",
+      "sel_precio": "div.mms-ui-jciMSz",
+      "sel_imagen": "picture > img",
+      "sel_precio_ficha": "div.mms-ui-jciMSz",
+      "precio_ficha": "div.mms-ui-jciMSz",
+      "nombre": "div.sc-a332ac2c-0",
+      "precio": "div.mms-ui-jciMSz",
+      "imagen": "picture > img"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.sc-ee634e24-0"
+    ],
+    "paginador": {
+      "type": "query_param",
+      "param": "page",
+      "step": 1,
+      "start": 1,
+      "page1_has_param": false,
+      "base_url": "https://www.mediamarkt.es/es/category/port%C3%A1tiles-con-windows-1551.html"
+    },
+    "region": "es"
+  },
+  "pccomponentes.com": {
+    "selectores": {
+      "sel_container": "div.productCard-Y_mbUE",
+      "sel_nombre": "h3.product-card__title",
+      "sel_precio": "span.priceBase-av5at_",
+      "sel_imagen": "img[src]",
+      "precio_ficha": "[class*='priceBoxContainer'] span.integer-KBIKRg",
+      "nombre": "h3.product-card__title",
+      "precio": "span.priceBase-av5at_",
+      "imagen": "img.image-UbNt7e"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.container-iTDhwB"
+    ],
+    "paginador": {
+      "type": "query_param",
+      "param": "page",
+      "step": 1,
+      "start": 1,
+      "page1_has_param": false,
+      "base_url": "https://www.pccomponentes.com/placas-base"
+    },
+    "region": "es"
+  },
+  "abacus.coop": {
+    "selectores": {
+      "sel_container": "div.product-tile",
+      "sel_nombre": "a.link",
+      "sel_precio": "span.sales",
+      "sel_imagen": "img.tile-image",
+      "sel_precio_ficha": "span.sales",
+      "nombre": "a.link",
+      "precio": "span.sales",
+      "imagen": "img.tile-image",
+      "precio_ficha": "span.sales"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.product-tile"
+    ],
+    "paginador": {
+      "type": "query_param",
+      "param": "pageNo",
+      "step": 1,
+      "start": 1,
+      "page1_has_param": false,
+      "base_url": "https://www.abacus.coop/ca/llibres/novelles/generes-literaris/novella-ciencia-ficcio"
+    },
+    "region": "es"
+  },
+  "decathlon.es": {
+    "selectores": {
+      "nombre": "div.product-card-details__item > h2",
+      "precio": "span.notranslate",
+      "imagen": "img.product-card-image__img",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "span.notranslate"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.product-card__container_gallery_content"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "es"
+  },
+  "maxizoo.be": {
+    "selectores": {
+      "nombre": "div.pt-head",
+      "precio": "span.p-regular-price-value",
+      "imagen": "img.image",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "span.p-regular-price-value"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.product-teaser"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "be"
+  },
+  "passion132.com": {
+    "selectores": {
+      "nombre": "h2.h3 > a",
+      "precio": "span.price",
+      "imagen": "a.thumbnail > img",
+      "url": "a.thumbnail",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "div.product-prices > div.product-price.h5 > div.current-price > span"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.thumbnail-container"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "be"
+  },
+  "perfumesclub.be": {
+    "selectores": {
+      "nombre": "div.maxLM > em",
+      "precio": "span.newPriceND",
+      "imagen": "picture > img",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "div.contPrecioNuevo"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.productList"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "be"
+  },
+  "bauhaus.se": {
+    "selectores": {
+      "nombre": "div.card__name",
+      "precio": "span.price-block__price",
+      "imagen": "div.card__visual",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "span.price-block__price"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.card__details"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "se"
+  },
+  "sportfiskeprylar.se": {
+    "selectores": {
+      "nombre": "div.product__title > a",
+      "precio": "div.product__price--regular",
+      "imagen": "a.link--overlay",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "div.container__price.d-flex > div.flex-pris > div.section > span.PrisBOLD"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.PT_Wrapper"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "se",
+    "dominio_real": "sportfishtackle.com"
+  },
+  "mediamarkt.be": {
+    "selectores": {
+      "nombre": "div.sc-a332ac2c-0",
+      "precio": "div.mms-ui-jciMSz",
+      "imagen": "picture > img",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "div.mms-ui-jciMSz"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "article.mms-ui-dlUvRw"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "be"
+  },
+  "kontrolsat.com": {
+    "selectores": {
+      "nombre": "h2.product__title",
+      "precio": "span.price",
+      "imagen": "span.thumbnail",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "section.row.area--content > div.mb--8.product-prices > div.absolute.right--0 > div.js-notifications.cursor--pointer"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "article.product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "bokus.com": {
+    "selectores": {
+      "nombre": "h3.product-list-title",
+      "precio": "span.price-large",
+      "imagen": "img.h-auto",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "div.mb-4"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "div.border-primary"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "se"
+  },
+  "elgiganten.se": {
+    "selectores": {
+      "nombre": "h2.text-balance",
+      "precio": "span.font-headline",
+      "imagen": "img.flex",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score",
+      "precio_ficha": "span.-mt-\\[6px\\]"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      "a.relative"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "se"
+  },
+  "ligatu.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "multishop.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "bygghemma.se": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "se"
+  },
+  "kuantokusta.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "novoatalho.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "proshop.se": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "se"
+  },
+  "krybuy.com": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "com"
+  },
+  "pharma24.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "pressstart.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "pscstore.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "ondisc.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "onbit.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "pccomponentes.pt": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "pt"
+  },
+  "hornbach.se": {
+    "selectores": {
+      "nombre": ".product-title, .product-name, h2, a.product",
+      "precio": [
+        ".product-price",
+        ".price",
+        ".current-price"
+      ],
+      "imagen": "img.product-image, img.thumbnail, img:first-of-type",
+      "descripcion": ".product-desc, .description, p.summary",
+      "rating": ".rating, .stars, .score"
+    },
+    "scroll": true,
+    "click_mas": null,
+    "apartados": [
+      ".product"
+    ],
+    "paginador": {
+      "tipo": "offset",
+      "formato": "query_param",
+      "incremento": 20,
+      "inicio_en": 2
+    },
+    "region": "se"
+  },
+  "lekia.se": {
+    "selectores": {
+      "nombre": "p[class*='name']",
+      "precio": "p[class*='price']",
+      "imagen": "img",
+      "url": "a",
+      "precio_ficha": ""
+    },
+    "apartados": [
+      ".global-gap-productlist > div"
+    ],
+    "scroll": false,
+    "click_mas": null,
+    "paginador": {
+      "tipo": "graphql_scroll",
+      "descripcion": "Carga infinita via GraphQL. Boton Visa fler carga 48 mas sin cambio de URL.",
+      "page_size": 48
+    },
+    "ean_in_listing": false,
+    "ean_selector": "",
+    "ean_attr": "",
+    "categoria_url_base": "https://www.lekia.se/leksaker",
+    "region": "SE",
+    "img_attr": "src"
+  },
+  "nanochip.pt": {
+    "selectores": {
+      "nombre": ".woocommerce-loop-product__title",
+      "precio": ".woocommerce-Price-amount",
+      "imagen": "img",
+      "url": "a",
+      "precio_ficha": ".woocommerce-Price-amount"
+    },
+    "apartados": [
+      "li.product"
+    ],
+    "scroll": false,
+    "click_mas": null,
+    "paginador": {
+      "tipo": "path_num",
+      "formato": "page/{NUM}/",
+      "incremento": 1,
+      "inicio_en": 2
+    },
+    "ean_in_listing": false,
+    "ean_selector": "",
+    "ean_attr": "",
+    "categoria_url_base": "https://nanochip.pt/categoria/",
+    "region": "PT",
+    "img_attr": "src",
+    "notas": "Cloudflare Turnstile — requiere FlareSolverr. REST API disponible en /wp-json/wc/store/v1"
+  },
+  "notino.pt": {
+    "selectores": {
+      "nombre": "[data-testid='product-container'] h2",
+      "precio": "[data-testid='price-component']",
+      "imagen": "[data-testid='product-container'] img",
+      "url": "[data-testid='product-container'] > a",
+      "precio_ficha": ""
+    },
+    "apartados": [
+      "[data-testid='product-container']"
+    ],
+    "scroll": false,
+    "click_mas": null,
+    "paginador": {
+      "tipo": "query_param",
+      "param": "page",
+      "incremento": 1,
+      "inicio_en": 2
+    },
+    "ean_in_listing": false,
+    "ean_selector": "",
+    "ean_attr": "",
+    "categoria_url_base": "https://www.notino.pt/perfumes/",
+    "region": "PT",
+    "img_attr": "src",
+    "notas": "React SPA + Cloudflare Turnstile en categorias. Requiere FlareSolverr."
+  },
+  "on4tech.pt": {
+    "selectores": {
+      "nombre": ".prd_title a",
+      "precio": ".prdprice_n .price",
+      "imagen": ".prd_img img",
+      "url": ".prd_img a",
+      "precio_ficha": ""
+    },
+    "apartados": [
+      ".prd_d"
+    ],
+    "scroll": false,
+    "click_mas": "button.product_button_next",
+    "paginador": {
+      "tipo": "js_click_next",
+      "boton_selector": "button.product_button_next",
+      "descripcion": "Paginacion client-side. var products=[] en JS inline contiene todos. Click en .product_button_next avanza.",
+      "incremento": 18
+    },
+    "ean_in_listing": false,
+    "ean_selector": "",
+    "ean_attr": "",
+    "categoria_url_base": "https://www.on4tech.pt/p2-c-",
+    "region": "PT",
+    "img_attr": "data-original",
+    "notas": "Paginacion 100%% client-side JS. Patron URL categoria: /p2-c-{ID}-{slug}-pt"
+  },
+  "lojashampoo.pt": {
+    "selectores": {
+      "nombre": "h4.name",
+      "precio": ".price",
+      "imagen": ".image img",
+      "url": ".image a",
+      "precio_ficha": ""
+    },
+    "apartados": [
+      "div.product-cols"
+    ],
+    "scroll": false,
+    "click_mas": null,
+    "paginador": {
+      "tipo": "query_param",
+      "param": "page",
+      "incremento": 1,
+      "inicio_en": 2
+    },
+    "ean_in_listing": false,
+    "ean_selector": "",
+    "ean_attr": "",
+    "categoria_url_base": "https://www.lojashampoo.pt/cabelo",
+    "region": "PT",
+    "img_attr": "src",
+    "notas": "OpenCart. LiteSpeed WAF bloquea IPs datacenter — requiere FlareSolverr."
+  },
+  "makro.pt": {
+    "selectores": {
+      "nombre": "[class*='product-name'] h3",
+      "precio": "[class*='price']",
+      "imagen": "img",
+      "url": "a",
+      "precio_ficha": ""
+    },
+    "apartados": [
+      "[class*='product-tile']"
+    ],
+    "scroll": false,
+    "click_mas": null,
+    "paginador": {
+      "tipo": "query_param",
+      "param": "page",
+      "incremento": 1,
+      "inicio_en": 2
+    },
+    "ean_in_listing": false,
+    "ean_selector": "",
+    "ean_attr": "",
+    "categoria_url_base": "https://www.makro.pt/produtos-promocoes",
+    "region": "PT",
+    "img_attr": "src",
+    "notas": "B2B mayorista — requiere cuenta de socio Makro. Selectores estimados, NO verificados."
+  },
+  "probems.be": {
+    "selectores": {
+      "nombre": ".card-title",
+      "precio": "[class*=\"price\"], [class*=\"prix\"]",
+      "imagen": "img",
+      "url": "a[href]",
+      "precio_ficha": ""
+    },
+    "apartados": [
+      ".card.card-custom.gutter-b"
+    ],
+    "scroll": false,
+    "click_mas": null,
+    "paginador": {
+      "tipo": "static_list",
+      "descripcion": "Cada URL de lista es una pagina independiente. No hay paginacion numerica — cada Liste-* es una categoria completa.",
+      "incremento": 0
+    },
+    "ean_in_listing": false,
+    "ean_selector": "",
+    "ean_attr": "",
+    "categoria_url_base": "https://www.probems.be/fr/",
+    "region": "BE",
+    "img_attr": "src",
+    "notas": "Tienda merchandising. Categorias son listas estaticas (Liste-arrivages, Shop-Pokemon, etc). Precio puede no estar en listing — verificar en ficha."
+  }
+}

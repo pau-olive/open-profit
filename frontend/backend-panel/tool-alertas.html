@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Alertas de precio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10);--accent:#be123c;--accent-bg:#ffe4e6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+.page-hero{background:linear-gradient(135deg,var(--accent) 0%,#9f1239 100%);color:#fff;padding:1.8rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;margin-bottom:.8rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:center;gap:1rem}
+.page-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.page-hero p{font-size:.85rem;color:rgba(255,255,255,.82);max-width:560px}
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.45rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.feat-row{display:flex;gap:.85rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid #f1f5f9}
+.feat-row:last-child{border-bottom:none}
+.feat-row-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:var(--accent-bg)}
+.feat-row-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.18rem}
+.feat-row-body span{font-size:.78rem;color:var(--tm)}
+.alert-type{display:flex;align-items:center;gap:.65rem;padding:.65rem .85rem;border-radius:8px;border:1px solid var(--bd);margin-bottom:.5rem;background:#fafafa}
+.alert-type-icon{font-size:1.2rem;flex-shrink:0}
+.alert-type strong{display:block;font-size:.82rem;font-weight:700}
+.alert-type span{font-size:.75rem;color:var(--tm)}
+.alert-type.active{border-color:#fca5a5;background:#fff5f5}
+.badge{display:inline-block;padding:.12rem .45rem;border-radius:999px;font-size:.66rem;font-weight:700}
+.badge-rose{background:var(--accent-bg);color:var(--accent)}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-blue{background:var(--pt);color:var(--p)}
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.78rem;font-family:Consolas,monospace;line-height:1.7;overflow-x:auto}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}
+.info-strip{background:var(--accent-bg);border:1px solid #fca5a5;border-radius:8px;padding:.7rem 1rem;display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;margin-top:.5rem}
+.info-strip-icon{font-size:1.1rem;flex-shrink:0}
+.steps{display:flex;flex-direction:column;gap:.7rem}
+.step{display:flex;gap:.8rem;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.step-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.15rem}
+.step-body span{font-size:.78rem;color:var(--tm)}
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.38rem .9rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none}
+.btn-rose{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-rose:hover{background:#9f1239}
+.actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a>
+  </div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div><h1>Alertas de precio</h1>
+      <p>Avisa cuando un producto baja de precio o recupera stock en los mercados EU monitorizados.</p>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="two-col"><div> <div class="card"><h2>Tipos de alerta</h2>
+        <div class="alert-type active"><div class="alert-type-icon"></div>
+          <div><strong>Bajada de precio</strong><span>Notifica cuando el precio de un producto comparado cae por debajo del umbral que defines. Ideal para reaccionar antes que la competencia.</span></div>
+        </div>
+        <div class="alert-type"><div class="alert-type-icon"></div>
+          <div><strong>Recuperación de stock</strong><span>Avisa cuando un producto que estaba sin stock vuelve a estar disponible en el proveedor o en Amazon.</span></div>
+        </div>
+        <div class="alert-type"><div class="alert-type-icon"></div>
+          <div><strong>Oportunidad de arbitraje</strong><span>El sistema detecta automáticamente cuando la diferencia entre precio proveedor y Amazon supera tu umbral de rentabilidad mínimo.</span></div>
+        </div>
+      </div>
+
+      <div class="card"><h2>Cómo configurar una alerta</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Localiza el producto</strong><span>En la pestaña de comparaciones del panel, busca el producto que quieres monitorizar.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Define el umbral</strong><span>Indica el precio máximo al que quieres ser notificado o activa la alerta de disponibilidad.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Guarda la alerta</strong><span>El sistema empieza a monitorizar ese producto en cada ciclo de price check (background automático).</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Recibe la notificación</strong><span>Aparece en el panel de notificaciones la próxima vez que el precio cruce el umbral configurado.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-rose">Ir a comparaciones</a>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Cómo funciona internamente</h2>
+        <div class="feat-row"><div class="feat-row-body"><strong>Price check en background</strong><span>price_checker.py monitoriza los precios en 5 mercados en paralelo de forma continua y actualiza ComparacionPriceCheck y ComparacionPriceHistory.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Evaluación de umbrales</strong><span>Cada vez que se actualiza un precio, se compara con las alertas activas del usuario. Si se cumple la condición, se genera una Notificacion.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Modelo Notificacion</strong><span>Almacena tipo de alerta, producto, precio que disparó la alerta, mercado y timestamp. Persiste hasta que el usuario la marca como leída.</span></div>
+        </div>
+      </div>
+
+      <div class="card"><h2>Endpoints API</h2>
+        <div class="api-box"><span class="cm"># Listar notificaciones activas</span>
+<span class="kw">GET</span>  <span class="str">/notificaciones/</span>
+
+<span class="cm"># Crear alerta de precio</span>
+<span class="kw">POST</span> <span class="str">/notificaciones/</span>
+{
+  <span class="str">"asin"</span>: <span class="str">"B08N5WRWNW"</span>,
+  <span class="str">"tipo"</span>: <span class="str">"precio"</span>,
+  <span class="str">"umbral"</span>: <span class="str">29.99</span>,
+  <span class="str">"mercado"</span>: <span class="str">"ES"</span>
+}
+
+<span class="cm"># Marcar como leída</span>
+<span class="kw">PATCH</span> <span class="str">/notificaciones/{id}/leer</span>
+
+<span class="cm"># Eliminar alerta</span>
+<span class="kw">DELETE</span> <span class="str">/notificaciones/{id}</span>
+        </div>
+        <div class="info-strip">
+          <span>Las alertas se procesan en cada ciclo de price_checker.py que corre en background. La frecuencia depende de la carga del sistema.</span>
+        </div>
+      </div>
+
+      <div class="card"><h2>Info rápida</h2>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap"><span class="badge badge-rose">Modelo: Notificacion</span>
+          <span class="badge badge-blue">price_checker.py</span>
+          <span class="badge badge-green">9 mercados EU</span>
+          <span class="badge badge-gray">Background automático</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>Alertas automáticas de precio y disponibilidad</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Monitoreo de Precios Amazon — Vigila tus Productos Rentables | Open Profit</title>
+  <meta name="description" content="Guarda los productos rentables que encuentres y monitoriza sus precios en Amazon. Recibe alertas cuando el margen cambie para comprar en el momento oportuno.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/feature-guardados.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/feature-guardados.html">
+  <meta property="og:title" content="Monitoreo de Precios Amazon — Vigila tus Productos Rentables | Open Profit">
+  <meta property="og:description" content="Guarda los productos rentables que encuentres y monitoriza sus precios en Amazon. Recibe alertas cuando el margen cambie para comprar en el momento oportuno.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Monitoreo de Precios Amazon — Vigila tus Productos Rentables | Open Profit">
+  <meta name="twitter:description" content="Guarda los productos rentables que encuentres y monitoriza sus precios en Amazon. Recibe alertas cuando el margen cambie para comprar en el momento oportuno.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="feature-wide.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script><style>*{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#f0f7f3;overflow-x:hidden;color:#1e293b}
+
+    .app-mock{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;background:#f5f5f5;color:#1e293b;line-height:1.4;overflow:hidden}
+    .am-hdr{background:linear-gradient(135deg,#1a7043 0%,#115030 100%);color:white;padding:9px 14px;display:flex;align-items:center;gap:10px}
+    .am-brand{font-weight:800;font-size:13px;letter-spacing:-.3px;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+    .am-brand .am-logo-pill{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;border-radius:4px;flex-shrink:0;padding:1px}
+    .am-brand .am-logo-pill img{width:18px;height:18px;object-fit:contain;display:block}
+    .am-tabs{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+    .am-tab{padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;white-space:nowrap;transition:all .15s;border:none;background:transparent;font-family:inherit}
+    .am-tab:hover{color:white;background:rgba(255,255,255,.15)}
+    .am-tab.am-active{background:white;color:#1a7043}
+    .am-tab-sq{border-radius:5px!important;font-size:9.5px}
+    .am-body{padding:10px 12px}
+    .am-page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .am-page-title{font-weight:700;font-size:14px}
+    .am-pill{background:#e2e8f0;border-radius:999px;padding:2px 9px;font-size:10.5px;color:#64748b;font-weight:600}
+    .am-pill-green{background:#dcfce7;color:#15803d}
+    .am-btn{border:1px solid #d1d5db;border-radius:6px;padding:4px 10px;font-size:11px;background:white;color:#475569;cursor:pointer;font-family:inherit;font-weight:600;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+    .am-btn:hover{background:#f0fdf4;border-color:#1a7043;color:#1a7043}
+    .am-btn.am-red{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+    .am-btn.am-red:hover{background:#dc2626;color:white}
+    .am-filters{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+    .am-input{border:1px solid #e2e8f0;border-radius:6px;padding:4px 8px;font-size:11px;color:#64748b;background:white;outline:none;font-family:inherit;transition:border-color .15s;min-width:0}
+    .am-input:focus{border-color:#1a7043}
+    .am-select{border:1px solid #e2e8f0;border-radius:6px;padding:4px 7px;font-size:11px;color:#64748b;background:white;outline:none;font-family:inherit;cursor:pointer}
+    .am-summary{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:6px 12px;display:flex;gap:18px;margin-bottom:8px;font-size:11px}
+    .am-sum-lbl{color:#64748b}
+    .am-sum-val{font-weight:800;color:#16a34a}
+    .am-table-wrap{border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+    .am-table{width:100%;border-collapse:collapse;font-size:11px;background:white}
+    .am-table th{background:#f8fafc;color:#94a3b8;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;padding:6px 10px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+    .am-table td{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+    .am-table tr:last-child td{border-bottom:none}
+    .am-table tr:hover td{background:#f0fdf4!important;transition:.1s}
+    .am-prod-name{font-weight:600;color:#1e293b;margin-bottom:1px}
+    .am-asin{font-family:monospace;font-size:10px;color:#94a3b8}
+    .am-pos{color:#16a34a;font-weight:700}
+    .am-neg{color:#dc2626;font-weight:700}
+    .am-bookmark{font-size:14px;cursor:pointer;transition:color .15s;color:#cbd5e1}
+    .am-bookmark.saved{color:#f59e0b}
+    .am-toast{position:absolute;bottom:10px;right:10px;z-index:99;background:#1a7043;color:white;border-radius:8px;padding:7px 13px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+    .am-toast.show{opacity:1;transform:translateY(0)}
+    .app-window{background:#fff;border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden;animation:win-float 5s ease-in-out infinite}
+    @keyframes win-float{0%,100%{transform:translateY(0) rotateX(2deg) rotateY(-3deg)}50%{transform:translateY(-10px) rotateX(2deg) rotateY(-3deg)}}
+    .app-window:hover{animation:none;transform:rotateX(0) rotateY(0)!important;transition:transform .4s ease}
+    .app-window-bar{background:#1a7043;padding:9px 12px;display:flex;align-items:center;gap:8px}
+    .app-window-dots{display:flex;gap:5px}
+    .aw-dot{width:10px;height:10px;border-radius:50%}
+    .aw-dot.r{background:#ff5f57}
+    .aw-dot.y{background:#febc2e}
+    .aw-dot.g{background:#28c840}
+    .app-window-url{background:rgba(255,255,255,.15);border-radius:4px;padding:2px 10px;font-size:9.5px;color:rgba(255,255,255,.8);font-family:monospace;margin-left:auto}
+
+    .feat-hero{background:linear-gradient(135deg,#0c1a2e 0%,#1e3a5f 50%,#1d4ed8 100%);padding:120px 3% 80px;min-height:70vh;position:relative;overflow:hidden}
+    .feat-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(147,197,253,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.08) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+    .feat-hero-inner{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+    .feat-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(147,197,253,.12);border:1px solid rgba(147,197,253,.35);border-radius:999px;padding:.25rem .9rem;font-size:.7rem;font-weight:700;color:#93c5fd;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+    .feat-badge-dot{width:6px;height:6px;border-radius:50%;background:#93c5fd;animation:bdot 2s infinite;display:inline-block}
+    @keyframes bdot{0%,100%{opacity:1}50%{opacity:.4}}
+    .feat-h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.1;margin-bottom:.9rem}
+    .feat-h1 em{font-style:normal;color:#93c5fd}
+    .feat-desc{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.7;margin-bottom:1.6rem;}
+    .feat-cta{display:inline-flex;align-items:center;gap:.5rem;background:white;color:#0c1a2e;padding:.75rem 1.5rem;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+    .feat-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+    .mockup-wrap{perspective:1200px}
+
+    .feat-content{max-width:1600px;margin:0 auto;padding:5rem 7%}
+    .feat-section{margin-bottom:5rem}
+    .section-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#1a7043;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;padding:.2rem .6rem;background:rgba(26,112,67,.08);border-radius:4px;border-left:2px solid #1a7043}
+    .section-title{font-family:'Outfit',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;letter-spacing:-.04em;color:#0a1f12;line-height:1.1;margin-bottom:.7rem}
+    .section-lead{font-size:1rem;color:#374151;line-height:1.75;margin-bottom:2rem}
+    .use-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.5rem}
+    .use-case{background:white;border:1px solid rgba(26,112,67,.1);border-radius:14px;padding:1.5rem;transition:all .2s}
+    .use-case:hover{border-color:#1a7043;transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,112,67,.1)}
+    .use-case-icon{font-size:1.5rem;margin-bottom:.7rem}
+    .use-case-title{font-weight:800;color:#0a1f12;font-size:.95rem;margin-bottom:.4rem}
+    .use-case-desc{font-size:.82rem;color:#475569;line-height:1.65}
+    .sources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+    .source-card{background:white;border:1px solid rgba(26,112,67,.1);border-radius:12px;padding:1.3rem;display:flex;align-items:flex-start;gap:.9rem;transition:all .2s}
+    .source-card:hover{border-color:#1a7043;box-shadow:0 4px 16px rgba(26,112,67,.1)}
+    .source-icon{width:40px;height:40px;background:rgba(26,112,67,.08);border:1px solid rgba(26,112,67,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .source-name{font-weight:700;color:#0a1f12;font-size:.9rem;margin-bottom:.25rem}
+    .source-desc{font-size:.8rem;color:#64748b;line-height:1.55}
+    .alert-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
+    .alert-type{background:white;border-radius:12px;padding:1.3rem;border-left:4px solid #1a7043;box-shadow:0 2px 12px rgba(0,0,0,.04);transition:all .2s}
+    .alert-type:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+    .alert-type.warning{border-left-color:#f59e0b}
+    .alert-type.danger{border-left-color:#dc2626}
+    .alert-type.info{border-left-color:#3b82f6}
+    .alert-type-icon{font-size:1.3rem;margin-bottom:.5rem}
+    .alert-type-title{font-weight:800;color:#0a1f12;font-size:.9rem;margin-bottom:.3rem}
+    .alert-type-desc{font-size:.8rem;color:#475569;line-height:1.65}
+    .org-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}
+    .org-feature{background:white;border:1px solid rgba(26,112,67,.1);border-radius:12px;padding:1.2rem;transition:all .2s}
+    .org-feature:hover{border-color:#1a7043}
+    .org-feature-icon{font-size:1.2rem;margin-bottom:.5rem}
+    .org-feature-title{font-weight:800;color:#0a1f12;font-size:.87rem;margin-bottom:.3rem}
+    .org-feature-desc{font-size:.78rem;color:#475569;line-height:1.6}
+    .highlight-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:14px;padding:1.8rem 2rem;margin-top:1.5rem}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .feat-hero-inner{grid-template-columns:1fr}
+      .mockup-wrap{display:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Monitoreo de Precios Amazon","item":"https://open-profit.com/feature-guardados.html"}
+    ]
+  }
+  </script>
+</head>
+<body><nav class="nav" id="nav"><a href="/" class="nav-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>Open Profit
+  </a><div class="nav-links" id="nav-links"><a href="landing.html" class="nav-link">Inicio</a><a href="precios.html" class="nav-link">Precios</a><a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a><a href="curso.html" class="nav-link">Curso</a><a href="extension.html" class="nav-link">Extensión</a><div class="nav-dropdown" id="dd-tools"><button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button><div class="nav-dropdown-menu"><a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a><a href="feature-rentabilidad.html" class="nav-dd-item">Inventario FBA y FBM</a><a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a><a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a><a href="feature-guardados.html" class="nav-dd-item nav-dd-item-active">Guardados</a></div></div></div><a href="login.html" class="nav-cta">Acceder al Panel →</a><button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav><section class="feat-hero"><div class="feat-hero-inner"><div><div class="feat-badge"><span class="feat-badge-dot"></span> Lista de seguimiento</div><h1 class="feat-h1">Tu lista de <em>productos rentables</em> siempre a mano</h1><p class="feat-desc">Guarda los productos más prometedores que encuentres en el Buscador, la extensión Chrome o directamente desde tus listas FBA/FBM. Accede a ellos, filtra y activa vigilancia automática con un solo clic.</p><a href="register.html" class="feat-cta">Ver mis guardados →</a></div><div class="mockup-wrap"><div class="app-window"><div class="app-window-bar"><div class="app-window-dots"><span class="aw-dot r"></span><span class="aw-dot y"></span><span class="aw-dot g"></span></div><span class="app-window-url">open-profit.com/guardados</span></div><div class="app-mock" style="position:relative;min-height:380px"><div class="am-hdr"><span class="am-brand"><span class="am-logo-pill"><img src="assets/logo-op.png" alt=""></span>Open Profit</span><nav class="am-tabs"><button class="am-tab">Buscador</button><button class="am-tab">FBA</button><button class="am-tab">FBM</button><button class="am-tab am-tab-sq">CONT.</button><button class="am-tab am-active"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></nav></div><div class="am-body"><div class="am-page-hdr"><div class="am-page-title">Guardados</div><span class="am-pill am-pill-green" id="grd-count">5 guardados</span></div><div class="am-filters"><input type="text" class="am-input" placeholder="Buscar producto..." id="grd-search" oninput="grdFilter()" style="flex:1"><select class="am-select" id="grd-prov-filter" onchange="grdFilter()"><option value="">Todos los proveedores</option><option value="TechParts SL">TechParts SL</option><option value="HomeGoods ES">HomeGoods ES</option><option value="AccesoriosPlus">AccesoriosPlus</option></select></div><div class="am-table-wrap"><table class="am-table"><thead><tr><th></th><th>Producto</th><th>Proveedor</th><th>ROI</th><th>Profit</th><th></th></tr></thead><tbody id="grd-tbody"></tbody></table></div></div><div class="am-toast" id="grd-toast">Acción completada</div></div></div></div></div>
+</section><main class="feat-content"><section class="feat-section reveal"><span class="section-tag">Para qué sirve</span><h2 class="section-title">Tu watchlist de oportunidades rentables</h2><p class="section-lead">Guardados es mucho más que una lista de favoritos. Es tu sistema de seguimiento activo de los productos más prometedores. La diferencia entre el Buscador y Guardados es fundamental: el Buscador encuentra oportunidades; Guardados te permite hacer seguimiento continuo de las que has preseleccionado.</p><div class="use-cases"><div class="use-case"><div class="use-case-title">Vigilancia continua de precios</div><p class="use-case-desc">Cuando guardas un producto, Open Profit empieza a vigilar su precio en Amazon y el precio del proveedor. Si cualquiera de los dos cambia, el sistema actualiza automáticamente el cálculo de rentabilidad. Así siempre tienes los datos al día sin hacer nada.</p></div><div class="use-case"><div class="use-case-title">Lista de pendientes de compra</div><p class="use-case-desc">Usa Guardados como lista de productos que quieres comprar pero aún no has decidido o no tienes presupuesto. Cuando llegue el momento de hacer un pedido, tienes todos los candidatos ordenados por rentabilidad en un solo lugar, sin necesidad de volver a buscar.</p></div><div class="use-case"><div class="use-case-title">Comparar entre proveedores</div><p class="use-case-desc">Guarda el mismo producto de varios proveedores y compara cuál ofrece mejor precio de coste y, por tanto, mayor margen. Útil cuando tienes el mismo producto disponible en 2-3 mayoristas diferentes con precios distintos.</p></div><div class="use-case"><div class="use-case-title">Activar alertas selectivas</div><p class="use-case-desc">Desde Guardados puedes activar el Vigilancia solo para los productos que más te interesan, sin tener que monitorizarlo todo. Configura alertas personalizadas por producto: notifícame solo si el ROI sube por encima del 50% o si el precio del proveedor baja.</p></div><div class="use-case"><div class="use-case-title">Acceso rápido desde la extensión</div><p class="use-case-desc">Los productos guardados están disponibles directamente desde la extensión Chrome de Open Profit. Cuando navegues por una web de proveedor y encuentres un producto que ya tienes guardado, la extensión te lo mostrará inmediatamente con el profit calculado y actualizado.</p></div><div class="use-case"><div class="use-case-title">Historial de cambios de precio</div><p class="use-case-desc">Open Profit guarda un historial de los cambios de precio de cada producto guardado. Puedes ver cuándo ha cambiado el precio de Amazon o del proveedor y cómo ha evolucionado la rentabilidad en el tiempo, para tomar decisiones de compra mejor informadas.</p></div></div></section><section class="feat-section reveal"><span class="section-tag">Cómo añadir productos</span><h2 class="section-title">Desde cualquier parte de Open Profit</h2><p class="section-lead">Puedes añadir productos a tu lista de Guardados desde múltiples puntos de la plataforma. No hay un único flujo — Open Profit te permite guardar donde estés para no interrumpir tu proceso de análisis.</p><div class="sources-grid"><div class="source-card"><div><div class="source-name">Desde el Buscador</div><div class="source-desc">El botón " Guardar" en la vista de comparación del Buscador añade el producto directamente a tu lista de Guardados. El producto aparece con el precio del proveedor y Amazon del momento en que lo guardaste, y se actualiza automáticamente desde ese momento.</div></div></div><div class="source-card"><div><div class="source-name">Desde la lista FBA o FBM</div><div class="source-desc">En tu lista de productos FBA o FBM, cada fila tiene un icono de marcador que puedes clicar para añadir el producto a Guardados. Útil para marcar los productos en los que más confías o los que tienen la mejor rentabilidad histórica.</div></div></div><div class="source-card"><div><div class="source-name">Desde la extensión Chrome</div><div class="source-desc">Cuando el overlay de la extensión aparece en una página de proveedor o Amazon, el botón "Guardar en lista" añade el producto directamente a tu Guardados desde el navegador, sin necesidad de abrir el panel de Open Profit. Sincronización inmediata.</div></div></div><div class="source-card"><div><div class="source-name">Importación masiva (CSV)</div><div class="source-desc">Tienes una lista existente de ASINs o EANs que quieres monitorizar? Importa un CSV con los identificadores de producto y Open Profit añade todos los productos a Guardados en un solo paso, calculando la rentabilidad de cada uno automáticamente.</div></div></div></div></section><section class="feat-section reveal"><span class="section-tag">Sistema de alertas</span><h2 class="section-title">Notificaciones cuando algo importante cambia</h2><p class="section-lead">No tienes que revisar manualmente Guardados cada día para saber si algo ha cambiado. Open Profit vigila automáticamente todos los productos guardados y te notifica cuando se produce un cambio relevante que puede afectar a tu decisión de compra o venta.</p><div class="alert-types"><div class="alert-type"><div class="alert-type-title">Alerta de precio Amazon</div><p class="alert-type-desc">Te notifica cuando el precio de venta en Amazon cambia en más de un porcentaje que configures. Tanto subidas (oportunidad de mejor margen) como bajadas (riesgo de pérdida de rentabilidad). Configurable por porcentaje y dirección del cambio.</p></div><div class="alert-type warning"><div class="alert-type-title">Alerta de rentabilidad</div><p class="alert-type-desc">La más importante: te avisa cuando el profit neto de un producto cae por debajo del umbral que has configurado (por ejemplo, ROI &lt;20% o profit &lt;3€). Si ya tienes stock comprado, esta alerta te permite ajustar el precio de venta a tiempo para no perder dinero.</p></div><div class="alert-type danger"><div class="alert-type-title">Alerta sin stock proveedor</div><p class="alert-type-desc">Cuando el proveedor marca el producto como agotado o sin disponibilidad, Open Profit te notifica para que ajustes tu plan de reabastecimiento. Útil para evitar roturas de stock en Amazon si dependes de ese proveedor para este producto específico.</p></div><div class="alert-type info"><div class="alert-type-title">Alerta de Buy Box</div><p class="alert-type-desc">Te avisa cuando el estado de la Buy Box cambia en uno de tus productos guardados: cuando la pierdes, cuando la ganas o cuando aparece un nuevo vendedor competidor con precio más bajo. Fundamental para reaccionar rápido al comportamiento de la competencia.</p></div></div><div class="highlight-box"><div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;color:#0a1f12;margin-bottom:.8rem">Canales de notificación disponibles</div><p style="font-size:.9rem;color:#374151;line-height:1.75">Las alertas de Guardados se pueden recibir por varios canales según tu plan: notificaciones en el panel de Open Profit (todos los planes), correo electrónico (Premium+), notificación push en la extensión Chrome (Pro+) y webhook a tu sistema propio (Enterprise). Configura los umbrales y canales desde Configuración → Alertas.</p></div></section><section class="feat-section reveal"><span class="section-tag">Organización y filtrado</span><h2 class="section-title">Encuentra cualquier producto en segundos</h2><p class="section-lead">A medida que vas usando Open Profit, tu lista de Guardados puede crecer hasta cientos de productos. Las herramientas de organización y filtrado te permiten encontrar cualquier producto en segundos y mantener tu lista organizada sin esfuerzo.</p><div class="org-features"><div class="org-feature"><div class="org-feature-title">Búsqueda instantánea</div><p class="org-feature-desc">Busca por nombre de producto, ASIN, EAN o nombre del proveedor. Resultados en tiempo real mientras escribes, sin necesidad de pulsar Enter. Búsqueda parcial y sin distinción de mayúsculas.</p></div><div class="org-feature"><div class="org-feature-title">Filtro por proveedor</div><p class="org-feature-desc">Filtra para ver solo los productos de un proveedor específico. Útil cuando quieres preparar un pedido a un mayorista concreto y quieres ver todos sus productos guardados con la rentabilidad actual.</p></div><div class="org-feature"><div class="org-feature-title">Filtro por mercado</div><p class="org-feature-desc">Muestra solo los productos guardados que son rentables en un mercado europeo específico (España, Alemania, Francia, etc.). Útil si gestionas cuentas en varios países.</p></div><div class="org-feature"><div class="org-feature-title">Ordenar por ROI o profit</div><p class="org-feature-desc">Ordena tu lista de guardados por ROI descendente, profit neto, fecha de guardado o fecha de última actualización. El orden se guarda entre sesiones para que siempre veas primero lo más relevante.</p></div><div class="org-feature"><div class="org-feature-title">Etiquetas personalizadas</div><p class="org-feature-desc">Asigna etiquetas personalizadas a tus productos guardados: "Pendiente de comprar", "Stock bajo", "Temporada alta", etc. Filtra por etiqueta para segmentar tu lista según tus propias categorías de trabajo.</p></div><div class="org-feature"><div class="org-feature-title">Exportar lista</div><p class="org-feature-desc">Exporta tu lista de guardados completa en CSV o Excel con todos los datos: ASIN, nombre, proveedor, precio coste, precio Amazon, profit FBA, profit FBM, ROI y fecha de guardado. Compatible con cualquier hoja de cálculo.</p></div></div></section><section class="feat-section reveal"><span class="section-tag">Integración con Vigilancia</span><h2 class="section-title">Automatiza la vigilancia desde tu lista</h2><p class="section-lead">La integración entre Guardados y Vigilancia es uno de los flujos de trabajo más potentes de Open Profit. En lugar de monitorizar todos los productos del catálogo (que puede ser enorme), puedes activar la vigilancia automática solo para los productos que ya has preseleccionado como interesantes.</p><div class="sources-grid"><div class="source-card"><div><div class="source-name">Activar desde Guardados</div><div class="source-desc">Cada producto en tu lista de Guardados tiene un toggle de Vigilancia. Actívalo para que Open Profit vigile ese producto específico con la frecuencia configurada en tu plan. Puedes activar la vigilancia en múltiples productos a la vez con el modo de selección múltiple.</div></div></div><div class="source-card"><div><div class="source-name">Revisiones priorizadas</div><div class="source-desc">Los productos con Vigilancia activo en tu lista de Guardados tienen prioridad en el ciclo de revisión. Open Profit los revisa antes que el resto del catálogo, asegurando que siempre tienes los datos más frescos de los productos que más te importan.</div></div></div><div class="source-card"><div><div class="source-name">Historial de revisiones</div><div class="source-desc">Cada producto guardado con Vigilancia activo mantiene un historial de revisiones con la fecha, el precio encontrado y el profit calculado en cada momento. Puedes ver la evolución completa del producto y detectar patrones estacionales o tendencias de precio.</div></div></div><div class="source-card"><div><div class="source-name">Umbrales de alerta personalizados</div><div class="source-desc">Para cada producto en Guardados puedes configurar umbrales de alerta individuales, diferentes del umbral global. Por ejemplo, para un producto con ROI habitualmente muy alto puedes poner un umbral más exigente que para el resto de tu lista de seguimiento.</div></div></div></div></section></main><section class="contact" id="contact"><div class="contact-inner reveal"><div class="contact-text"><span class="section-tag">Contacto</span><h2>¿Tienes alguna pregunta?</h2><p>Escríbenos y te respondemos lo antes posible.</p><div class="contact-info"><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Respuesta en menos de 24h</div><div class="info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Soporte personalizado</div></div></div><form class="contact-form" id="contactForm" onsubmit="handleContact(event)"><div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="cName" placeholder="Tu nombre" required></div></div><div class="form-row two-col"><div class="form-group"><label>Correo electrónico</label><input type="email" id="cEmail" placeholder="correo@ejemplo.com" required></div><div class="form-group"><label>Teléfono</label><input type="tel" id="cPhone" placeholder="Tu teléfono"></div></div><div class="form-group"><label>Mensaje</label><textarea id="cMsg" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea></div><button type="submit" class="submit-btn">Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button><div id="cStatus" class="contact-status hidden"></div></form></div>
+</section><footer class="footer"><div class="footer-inner"><div class="footer-logo"><span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>Open Profit
+    </div><nav class="footer-legal"><a href="landing.html">Inicio</a><a href="precios.html">Precios</a><a href="extension.html">Extensión</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a></nav><a href="login.html" class="footer-cta">Acceder al Panel →</a></div>
+</footer><script>
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('nav-scrolled',window.scrollY>50);});
+document.getElementById('nav-burger').addEventListener('click',function(){const nl=document.getElementById('nav-links');const open=nl.classList.toggle('open');this.setAttribute('aria-expanded',open);});
+function toggleNavDD(){document.getElementById('dd-tools').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#dd-tools')) document.getElementById('dd-tools').classList.remove('open');});
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+async function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn'),st=document.getElementById('cStatus');
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,phone:document.getElementById('cPhone').value,message:document.getElementById('cMsg').value})});
+    if(r.ok){st.className='contact-status success';st.textContent='Mensaje enviado. Te responderemos pronto.';e.target.reset();}
+    else{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  }catch{st.className='contact-status error';st.textContent='Error al enviar. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.innerHTML='Enviar mensaje <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+
+// GUARDADOS MOCKUP
+let grdData=[
+  {name:'Auriculares BT Pro X2',asin:'B08XCVF2MN',prov:'TechParts SL',roi:74,profit:9.37,saved:true},
+  {name:'Funda Silicona iPhone 15',asin:'B0CKLM5YPR',prov:'AccesoriosPlus',roi:235,profit:5.42,saved:true},
+  {name:'Botella Térmica 500ml',asin:'B07YR3XTQM',prov:'HomeGoods ES',roi:175,profit:9.84,saved:true},
+  {name:'Cargador USB-C 65W',asin:'B09M4JW4TK',prov:'TechParts SL',roi:91,profit:8.14,saved:true},
+  {name:'Soporte Portátil Ajustable',asin:'B08QXKRFLV',prov:'HomeGoods ES',roi:111,profit:7.57,saved:true}
+];
+let grdSearch='',grdProvFilter='';
+
+function fmt(n){return n.toFixed(2).replace('.',',');}
+
+function grdRender(){
+  const filtered=grdData.filter(p=>{
+    const s=p.name.toLowerCase().includes(grdSearch.toLowerCase());
+    const pf=grdProvFilter?p.prov===grdProvFilter:true;
+    return s&&pf;
+  });
+  const tbody=document.getElementById('grd-tbody');
+  if(!filtered.length){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:18px;font-style:italic">Sin productos guardados</td></tr>';return;}
+  tbody.innerHTML=filtered.map((p,i)=>{
+    const realIdx=grdData.indexOf(p);
+    return `<tr><td><span class="am-bookmark ${p.saved?'saved':''}" onclick="grdToggleSave(${realIdx})">${p.saved?'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'}</span></td><td><div class="am-prod-name">${p.name}</div><div class="am-asin">${p.asin}</div></td><td style="font-size:10.5px;color:#475569">${p.prov}</td><td><span class="${p.roi>=30?'am-pos':'am-neg'}">${p.roi}%</span></td><td><span class="am-pos">+${fmt(p.profit)} €</span></td><td><button class="am-btn am-red" style="padding:2px 7px;font-size:9.5px" onclick="grdDelete(${realIdx})">✕</button></td></tr>`;
+  }).join('');
+  document.getElementById('grd-count').textContent=grdData.length+' guardados';
+}
+
+function grdFilter(){
+  grdSearch=document.getElementById('grd-search').value;
+  grdProvFilter=document.getElementById('grd-prov-filter').value;
+  grdRender();
+}
+
+function grdToggleSave(idx){
+  grdData[idx].saved=!grdData[idx].saved;
+  const msg=grdData[idx].saved?'Marcado como favorito':'Desmarcado';
+  grdRender();
+  showGrdToast(msg);
+}
+
+function grdDelete(idx){
+  const name=grdData[idx].name;
+  grdData.splice(idx,1);
+  grdRender();
+  showGrdToast('Eliminado: '+name);
+}
+
+function showGrdToast(msg){
+  const t=document.getElementById('grd-toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+grdRender();
+</script>
+</body>
+</html>

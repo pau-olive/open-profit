@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Notas con Canvas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10);--accent:#0d9488;--accent-bg:#ccfbf1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-nav a.active{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);color:#fff}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+.page-hero{background:linear-gradient(135deg,var(--accent) 0%,#0f766e 100%);color:#fff;padding:1.8rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;margin-bottom:.8rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:center;gap:1rem}
+.page-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.page-hero p{font-size:.85rem;color:rgba(255,255,255,.82);max-width:560px}
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.45rem}
+.card h3{font-size:.85rem;font-weight:700;color:var(--p);margin-bottom:.55rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.feat-row{display:flex;gap:.85rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid #f1f5f9}
+.feat-row:last-child{border-bottom:none}
+.feat-row-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:var(--accent-bg)}
+.feat-row-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.18rem}
+.feat-row-body span{font-size:.78rem;color:var(--tm)}
+.badge{display:inline-block;padding:.12rem .45rem;border-radius:999px;font-size:.66rem;font-weight:700}
+.badge-teal{background:#ccfbf1;color:#0f766e}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-blue{background:var(--pt);color:var(--p)}
+.steps{display:flex;flex-direction:column;gap:.7rem}
+.step{display:flex;gap:.8rem;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.step-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.15rem}
+.step-body span{font-size:.78rem;color:var(--tm)}
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.78rem;font-family:Consolas,monospace;line-height:1.7;margin-top:.5rem;overflow-x:auto}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}
+.info-strip{background:var(--accent-bg);border:1px solid #99f6e4;border-radius:8px;padding:.7rem 1rem;display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;margin-top:.5rem}
+.info-strip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.05rem}
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.38rem .9rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none}
+.btn-teal{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-teal:hover{background:#0f766e}
+.btn-outline{background:transparent;color:var(--accent);border-color:var(--accent)}.btn-outline:hover{background:var(--accent-bg)}
+.actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a>
+  </div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div><h1>Notas con Canvas</h1>
+      <p>Notas privadas por usuario: texto libre o canvas de dibujo.</p>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="two-col"><div> <div class="card"><h2>Qué puedes hacer</h2>
+        <div class="feat-row"><div class="feat-row-body"><strong>Notas de texto libre</strong><span>Escribe cualquier contenido sin formato forzado. Ideal para anotar análisis de productos, recordatorios o instrucciones internas.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Canvas de dibujo</strong><span>Pizarra integrada para esquemas, mapas mentales o cualquier anotación visual. Trazos a mano alzada con colores y grosor ajustable.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Privadas por usuario</strong><span>Cada nota pertenece a un único usuario. Nunca son visibles por otros miembros del equipo ni por el administrador.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>CRUD completo</strong><span>Crea, edita, visualiza y borra notas desde el panel. La API soporta paginación y filtros por fecha.</span></div>
+        </div>
+      </div>
+
+      <div class="card"><h2>Cómo empezar</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Abre el panel admin</strong><span>Navega a la sección de Notas en el menú lateral del panel.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Pulsa «Nueva nota»</strong><span>Elige entre nota de texto o nota con canvas según lo que necesites.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Escribe o dibuja</strong><span>El contenido se guarda automáticamente. Puedes volver a editarla en cualquier momento.</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Organiza y archiva</strong><span>Usa el título para encontrarlas rápidamente. Elimina las que ya no necesites.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-teal">Abrir panel de notas</a>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Endpoints API</h2>
+        <div class="api-box"><span class="cm"># Listar notas del usuario autenticado</span>
+<span class="kw">GET</span>  <span class="str">/notas/</span>
+
+<span class="cm"># Crear nota de texto</span>
+<span class="kw">POST</span> <span class="str">/notas/</span>
+{
+  <span class="str">"titulo"</span>: <span class="str">"Mi nota"</span>,
+  <span class="str">"contenido"</span>: <span class="str">"Texto libre..."</span>
+}
+
+<span class="cm"># Crear nota con canvas (base64)</span>
+<span class="kw">POST</span> <span class="str">/notas/</span>
+{
+  <span class="str">"titulo"</span>: <span class="str">"Esquema"</span>,
+  <span class="str">"canvas_data"</span>: <span class="str">"data:image/png;base64,..."</span>
+}
+
+<span class="cm"># Actualizar nota</span>
+<span class="kw">PATCH</span> <span class="str">/notas/{id}</span>
+
+<span class="cm"># Eliminar nota</span>
+<span class="kw">DELETE</span> <span class="str">/notas/{id}</span>
+        </div>
+        <div class="info-strip" style="margin-top:.85rem">
+          <span>Requiere autenticación JWT. Las notas se filtran automáticamente por el usuario del token — no puedes ver las de otro usuario.</span>
+        </div>
+      </div>
+
+      <div class="card"><h2>Modelo de datos</h2>
+        <div class="feat-row"><div class="feat-row-body"><strong>NotaUsuario</strong><span style="display:block;margin-top:.3rem;font-size:.76rem;color:var(--tm)"><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">id</code> ·
+            <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">user_id</code> ·
+            <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">titulo</code> ·
+            <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">contenido</code> ·
+            <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">canvas_data</code> ·
+            <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">created_at</code> ·
+            <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">updated_at</code>
+          </span></div>
+        </div>
+        <div style="margin-top:.5rem;display:flex;gap:.3rem;flex-wrap:wrap"><span class="badge badge-teal">Router: notas.py</span>
+          <span class="badge badge-blue">Modelo: NotaUsuario</span>
+          <span class="badge badge-gray">Sin límite de notas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>Notas privadas por usuario</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

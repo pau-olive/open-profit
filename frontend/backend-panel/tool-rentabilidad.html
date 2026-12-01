@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — FBA & FBM · Rentabilidad</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#16a34a;--gd:#15803d;--gl:#22c55e;--gt:#dcfce7;--gb:#bbf7d0;--g2:#f0fdf4;
+  --p:#1565c0;--pd:#0d47a1;--pl:#42a5f5;--pt:#e3f2fd;
+  --tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0fdf4;--cb:#fff;--r:10px;
+  --sh:0 2px 8px rgba(22,163,74,.10)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+
+/* HEADER — igual en todo el panel */
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-right{margin-left:auto}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* PAGE HERO — verde */
+.page-hero{background:linear-gradient(135deg,#14532d 0%,#15803d 55%,#16a34a 100%);color:#fff;padding:2.2rem 1.5rem 2rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+.page-hero::after{content:'';position:absolute;bottom:-35px;left:-20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:.9rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:flex-start;gap:1.2rem}
+.page-hero-icon{width:58px;height:58px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.62rem;font-weight:700;padding:.18rem .65rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;color:rgba(255,255,255,.9)}
+.page-hero h1{font-size:1.65rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.35rem;line-height:1.15}
+.page-hero p{font-size:.87rem;color:rgba(255,255,255,.82);max-width:580px;line-height:1.65}
+.hero-pills{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.85rem}
+.hero-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.67rem;font-weight:700;padding:.18rem .65rem;color:rgba(255,255,255,.92)}
+
+/* MAIN */
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.3rem}
+.kpi{background:var(--cb);border:1px solid var(--gb);border-radius:var(--r);padding:.9rem 1rem;text-align:center;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gd),var(--gl))}
+.kpi-val{font-size:1.6rem;font-weight:800;color:var(--gd);line-height:1}
+.kpi-lbl{font-size:.67rem;color:var(--tm);margin-top:.2rem}
+
+/* VS STRIP */
+.vs-strip{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;margin-bottom:1.3rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--gb);box-shadow:var(--sh)}
+.vs-fba{background:linear-gradient(135deg,var(--gt) 0%,#f0fdf4 100%);padding:1.1rem 1.4rem}
+.vs-fbm{background:#fff;padding:1.1rem 1.4rem;border-left:1px solid var(--gb)}
+.vs-mid{display:flex;align-items:center;justify-content:center;background:var(--gt);font-size:.85rem;font-weight:800;color:var(--gd);border-left:1px solid var(--gb);border-right:1px solid var(--gb)}
+.vs-badge{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;border-radius:999px;padding:.18rem .65rem;margin-bottom:.4rem}
+.vs-badge-fba{background:var(--gt);color:var(--gd);border:1px solid var(--gb)}
+.vs-badge-fbm{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+.vs-title{font-size:.87rem;font-weight:800;color:var(--tx);margin-bottom:.3rem}
+.vs-desc{font-size:.77rem;color:var(--tm);line-height:1.6}
+
+/* PRO CON */
+.pro-con-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:1.3rem}
+.pro-box{background:#fff;border:1px solid var(--gb);border-radius:var(--r);padding:1.1rem 1.3rem}
+.pro-box h3{color:var(--gd);font-size:.85rem;font-weight:800;margin-bottom:.65rem}
+.con-box{background:#fff;border:1px solid #fed7aa;border-radius:var(--r);padding:1.1rem 1.3rem}
+.con-box h3{color:#c2410c;font-size:.85rem;font-weight:800;margin-bottom:.65rem}
+.pro-item,.con-item{display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.45rem;font-size:.8rem;color:var(--tx)}
+.pro-dot{width:6px;height:6px;border-radius:50%;background:var(--g);flex-shrink:0;margin-top:.38rem}
+.con-dot{width:6px;height:6px;border-radius:50%;background:#f97316;flex-shrink:0;margin-top:.38rem}
+
+/* CARD */
+.card{background:var(--cb);border:1px solid var(--gb);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* COMPARISON TABLE */
+.cmp-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.cmp-table th{background:var(--gt);padding:.52rem .7rem;text-align:left;font-weight:700;color:var(--gd);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--gb)}
+.cmp-table td{padding:.5rem .7rem;border-bottom:1px solid #f0fdf4;vertical-align:middle}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table tr:hover td{background:#f0fdf4}
+.cmp-table .hl{background:var(--gt)!important;font-weight:700}
+.cmp-table td:first-child{font-weight:600;color:var(--tm);font-size:.75rem}
+.val-g{color:var(--gd);font-weight:700}
+.val-b{color:var(--p);font-weight:700}
+.val-r{color:#dc2626;font-weight:700}
+
+/* COST ROWS */
+.cost-row{display:flex;justify-content:space-between;align-items:center;padding:.48rem 0;border-bottom:1px solid #f0fdf4;font-size:.81rem}
+.cost-row:last-child{border-bottom:none}
+.cost-lbl{color:var(--tm)}
+.cost-neg{font-weight:700;color:#dc2626}
+.cost-pos{font-weight:700;color:var(--gd)}
+.cost-total{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0 0;font-size:.9rem;font-weight:800;border-top:2px solid var(--gb);margin-top:.3rem}
+.cost-total-val{color:var(--gd)}
+.cost-roi{display:flex;justify-content:space-between;padding:.3rem 0 0;font-size:.78rem;font-weight:700;color:var(--gd)}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:.65rem}
+.step{display:flex;gap:.8rem;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.step-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.1rem}
+.step-body span{font-size:.76rem;color:var(--tm)}
+
+/* API BOX */
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.75rem;font-family:Consolas,monospace;line-height:1.75;overflow-x:auto;white-space:pre}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}
+
+/* INFO STRIP */
+.info-strip{background:var(--gt);border:1px solid var(--gb);border-radius:8px;padding:.65rem .9rem;display:flex;gap:.6rem;align-items:flex-start;font-size:.79rem;margin-top:.7rem}
+
+/* BADGES */
+.badge{display:inline-block;padding:.1rem .45rem;border-radius:999px;font-size:.65rem;font-weight:700}
+.badge-g{background:var(--gt);color:var(--gd)}
+.badge-gb{border:1px solid var(--gb)}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-blue{background:var(--pt);color:var(--p)}
+.badge-orange{background:#ffedd5;color:#c2410c}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.36rem .85rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none;white-space:nowrap}
+.btn-green{background:var(--g);color:#fff;border-color:var(--g)}.btn-green:hover{background:var(--gd)}
+.btn-green-outline{background:#fff;color:var(--gd);border-color:var(--g)}.btn-green-outline:hover{background:var(--gt)}
+.actions{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+
+/* FOOTER */
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+
+@media(max-width:700px){.two-col,.pro-con-grid,.kpi-strip{grid-template-columns:1fr}.vs-strip{grid-template-columns:1fr;border-radius:var(--r)}.vs-mid{padding:.5rem;border:none;border-top:1px solid var(--gb);border-bottom:1px solid var(--gb)}.vs-fbm{border-left:none;border-top:1px solid var(--gb)}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a></div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div><div class="page-hero-tag">Rentabilidad Amazon</div>
+      <h1>FBA y FBM — Cálculo de márgenes</h1>
+      <p>ROI, beneficio neto y costes de cada producto para FBM y FBA en los 10 mercados EU.</p>
+      <div class="hero-pills"><span class="hero-pill">ROI mín 10%</span>
+        <span class="hero-pill">Beneficio mín 1€</span>
+        <span class="hero-pill">10 mercados EU</span>
+        <span class="hero-pill">FBA vs FBM comparado</span>
+        <span class="hero-pill">Tarifas reales Amazon</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="kpi-strip"><div class="kpi"><div class="kpi-val">10%</div><div class="kpi-lbl">ROI mínimo requerido</div></div>
+    <div class="kpi"><div class="kpi-val">1€</div><div class="kpi-lbl">Beneficio mínimo neto</div></div>
+    <div class="kpi"><div class="kpi-val">10</div><div class="kpi-lbl">Mercados EU analizados</div></div>
+    <div class="kpi"><div class="kpi-val">2</div><div class="kpi-lbl">Métodos comparados</div></div>
+  </div>
+
+  <!-- FBA vs FBM -->
+  <div class="vs-strip"><div class="vs-fba"> <div class="vs-badge vs-badge-fba">FBA</div>
+      <div class="vs-title">Fulfillment by Amazon</div>
+      <div class="vs-desc">Envías stock al almacén de Amazon. Ellos gestionan el picking, packing, envío al cliente y devoluciones. Tus productos son elegibles para Prime y tienen mayor visibilidad en la Buy Box.</div>
+    </div>
+    <div class="vs-mid">vs</div>
+    <div class="vs-fbm"><div class="vs-badge vs-badge-fbm">FBM</div>
+      <div class="vs-title">Fulfillment by Merchant</div>
+      <div class="vs-desc">Gestionas tú el almacén, el empaquetado y el envío directo al cliente. Menos tarifas que FBA y mayor control del proceso, pero sin Prime automático y más carga operativa.</div>
+    </div>
+  </div>
+
+  <!-- Ventajas y consideraciones -->
+  <div class="pro-con-grid"><div class="pro-box"> <h3>Cuándo elegir FBA</h3>
+      <div class="pro-item"><div class="pro-dot"></div><span>Productos con alto volumen de ventas — Prime aumenta conversión</span></div>
+      <div class="pro-item"><div class="pro-dot"></div><span>Quieres delegar logística, envíos y devoluciones a Amazon</span></div>
+      <div class="pro-item"><div class="pro-dot"></div><span>Productos pequeños y ligeros con baja tarifa FBA relativa</span></div>
+      <div class="pro-item"><div class="pro-dot"></div><span>Escalas a muchos productos sin aumentar carga operativa</span></div>
+    </div>
+    <div class="pro-box" style="border-color:#bae6fd"><h3 style="color:#0369a1">Cuándo elegir FBM</h3>
+      <div class="pro-item"><div class="pro-dot" style="background:#0284c7"></div><span>Productos grandes o pesados donde la tarifa FBA se dispara</span></div>
+      <div class="pro-item"><div class="pro-dot" style="background:#0284c7"></div><span>Márgenes ajustados donde cada euro de tarifa importa</span></div>
+      <div class="pro-item"><div class="pro-dot" style="background:#0284c7"></div><span>Tienes ya tu propio almacén o acuerdo con un 3PL</span></div>
+      <div class="pro-item"><div class="pro-dot" style="background:#0284c7"></div><span>Productos de baja rotación donde el almacenamiento FBA encarece</span></div>
+    </div>
+  </div>
+
+  <!-- Tabla comparativa de costes + desglose -->
+  <div class="two-col"><div> <div class="card"><h2>Comparativa de costes (ejemplo práctico)</h2>
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>FBA</th>
+              <th>FBM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Precio proveedor</td><td class="val-r">−€50.00</td><td class="val-r">−€50.00</td></tr>
+            <tr><td>Precio venta Amazon</td><td class="val-g">+€89.99</td><td class="val-g">+€89.99</td></tr>
+            <tr><td>Tarifa referencia (~15%)</td><td class="val-r">−€13.50</td><td class="val-r">−€13.50</td></tr>
+            <tr><td>Coste logístico FBA</td><td class="val-r">−€5.80</td><td style="color:#94a3b8">—</td></tr>
+            <tr><td>Almacenamiento FBA</td><td class="val-r">−€0.70</td><td style="color:#94a3b8">—</td></tr>
+            <tr><td>Envío propio al cliente</td><td style="color:#94a3b8">—</td><td class="val-r">−€4.50</td></tr>
+            <tr class="hl"><td>Beneficio neto</td><td class="val-g">+€19.99</td><td class="val-g">+€21.99</td></tr>
+            <tr class="hl"><td>ROI</td><td class="val-g">40.0%</td><td class="val-g">44.0%</td></tr>
+          </tbody>
+        </table>
+        <div class="info-strip"><span>FBM tiene mayor ROI en este ejemplo porque evita las tarifas de logística FBA. Open Profit calcula esto automáticamente para cada producto y mercado.</span>
+        </div>
+      </div>
+
+      <div class="card"><h2>Flujo en Open Profit</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Scrapping automático de proveedores</strong><span>El sistema extrae el precio del producto en Carrefour, MediaMarkt, PC Componentes y más.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Búsqueda en 10 mercados EU de Amazon</strong><span>La IA valida que es el mismo producto y obtiene precio, BSR y tarifas de cada mercado.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Cálculo de rentabilidad FBA y FBM</strong><span>Para cada combinación producto + mercado se calculan ambos métodos. Solo pasan los que superan ROI ≥ 10% y beneficio ≥ 1€.</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Producto aprobado y disponible en tu lista</strong><span>Accedes al enlace del proveedor, compras y eliges el método más rentable para ese mercado.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-green">Ver productos aprobados en el panel</a>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Campos que calcula Open Profit</h2>
+        <table class="cmp-table">
+          <thead><tr><th>Campo</th><th>FBA</th><th>FBM</th></tr></thead>
+          <tbody>
+            <tr><td>precio_amazon</td><td class="val-g"></td><td class="val-g"></td></tr>
+            <tr><td>tarifa_referencia</td><td class="val-g"></td><td class="val-g"></td></tr>
+            <tr><td>coste_fba</td><td class="val-g"></td><td style="color:#94a3b8">—</td></tr>
+            <tr><td>coste_envio_fbm</td><td style="color:#94a3b8">—</td><td class="val-g"></td></tr>
+            <tr><td>beneficio_fba / fbm</td><td class="val-g"></td><td class="val-g"></td></tr>
+            <tr class="hl"><td>roi_fba / roi_fbm</td><td class="val-g"></td><td class="val-g"></td></tr>
+            <tr><td>bsr → ventas/mes</td><td class="val-g"></td><td class="val-g"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card"><h2>Endpoints API</h2>
+        <div class="api-box"><span class="cm"># Productos con rentabilidad FBA</span>
+<span class="kw">GET</span> <span class="str">/api/v1/productos</span>
+  ?<span class="str">metodo</span>=<span class="str">fba</span>&<span class="str">min_roi</span>=<span class="str">10</span>&<span class="str">mercado</span>=<span class="str">DE</span>
+
+<span class="cm"># Productos con rentabilidad FBM</span>
+<span class="kw">GET</span> <span class="str">/api/v1/productos</span>
+  ?<span class="str">metodo</span>=<span class="str">fbm</span>&<span class="str">min_roi</span>=<span class="str">10</span>&<span class="str">mercado</span>=<span class="str">ES</span>
+
+<span class="cm"># Comparación FBA de un producto</span>
+<span class="kw">GET</span> <span class="str">/comparaciones/{id}/fba</span>
+
+<span class="cm"># Comparación FBM de un producto</span>
+<span class="kw">GET</span> <span class="str">/comparaciones/{id}/fbm</span></div>
+      </div>
+
+      <div class="card"><h2>Info rápida</h2>
+        <div style="display:flex;gap:.35rem;flex-wrap:wrap"><span class="badge badge-g badge-gb">ComparacionFBA</span>
+          <span class="badge badge-g badge-gb">ComparacionFBM</span>
+          <span class="badge badge-g badge-gb">ROI mín 10%</span>
+          <span class="badge badge-g badge-gb">Beneficio mín 1€</span>
+          <span class="badge badge-gray">rentabilidad_calculator.py</span>
+          <span class="badge badge-blue">10 mercados EU</span>
+        </div>
+        <div class="info-strip" style="margin-top:.8rem"><span>Open Profit calcula FBA y FBM para cada producto y mercado usando <code style="background:rgba(22,163,74,.15);padding:.05rem .25rem;border-radius:3px">rentabilidad_calculator.py</code> con las tarifas oficiales de Amazon por categoría, actualizadas periódicamente.</span>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-green">Abrir panel</a>
+          <a href="features.html" class="btn btn-green-outline">Volver a herramientas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>FBA & FBM — Rentabilidad multi-mercado · open-profit.com</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Contabilidad</title>
+  <link rel="stylesheet" href="styles.css?v=1778202360">
+  <style>
+    body { overflow: hidden; }
+    .footer { display: none; }
+  </style>
+</head>
+<body class="page-contabilidad">
+  <header class="header">
+    <span class="header-brand">Open Profit</span>
+    <a class="settings-btn" title="Ajustes">
+      <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </a>
+    <nav class="ks-nav-tabs">
+      <a class="ks-tab" href="#">Buscador</a>
+      <a class="ks-tab" href="#">FBA</a>
+      <a class="ks-tab" href="#">FBM</a>
+      <a class="ks-tab ks-tab-square active" href="#">CONTABILIDAD</a>
+      <a class="ks-tab ks-tab-icon" href="#">
+        <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2h12v20l-6-4-6 4V2z"></path></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main class="ks-ct-layout">
+    <!-- Sidebar -->
+    <aside class="ks-ct-sidebar">
+      <div class="ks-ct-sidebar-header">
+        <h1 class="ks-ct-title">Contabilidad</h1>
+        <div class="ks-ct-subtitle">Liquidaciones Amazon</div>
+        <div class="ks-ct-sidebar-actions" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem">
+          <button class="ks-ct-btn ks-ct-btn-primary" type="button">Liquidar Amazon</button>
+          <button class="ks-ct-btn" type="button">+ Crear liquidación</button>
+        </div>
+      </div>
+
+      <div class="ks-ct-periods">
+        <button class="ks-ct-period active">
+          <div class="ks-ct-period-top">
+            <span class="ks-ct-period-id">Liq-2604</span>
+            <span class="ks-ct-badge ks-ct-badge-open">Abierta</span>
+          </div>
+          <div class="ks-ct-period-dates">01 abr – 14 abr 2026</div>
+          <div class="ks-ct-period-net">
+            <span class="ks-ct-period-net-k">Beneficio neto</span>
+            <span class="ks-ct-period-net-v" style="color:#16a34a">+3.480,22 €</span>
+          </div>
+        </button>
+        <button class="ks-ct-period">
+          <div class="ks-ct-period-top">
+            <span class="ks-ct-period-id">Liq-2601</span>
+            <span class="ks-ct-badge ks-ct-badge-paid">Cobrada</span>
+          </div>
+          <div class="ks-ct-period-dates">15 mar – 31 mar 2026</div>
+          <div class="ks-ct-period-net">
+            <span class="ks-ct-period-net-k">Beneficio neto</span>
+            <span class="ks-ct-period-net-v" style="color:#16a34a">+2.941,08 €</span>
+          </div>
+        </button>
+        <button class="ks-ct-period">
+          <div class="ks-ct-period-top">
+            <span class="ks-ct-period-id">Liq-2598</span>
+            <span class="ks-ct-badge ks-ct-badge-paid">Cobrada</span>
+          </div>
+          <div class="ks-ct-period-dates">01 mar – 14 mar 2026</div>
+          <div class="ks-ct-period-net">
+            <span class="ks-ct-period-net-k">Beneficio neto</span>
+            <span class="ks-ct-period-net-v" style="color:#16a34a">+1.872,55 €</span>
+          </div>
+        </button>
+        <button class="ks-ct-period">
+          <div class="ks-ct-period-top">
+            <span class="ks-ct-period-id">Liq-2594</span>
+            <span class="ks-ct-badge ks-ct-badge-paid">Cobrada</span>
+          </div>
+          <div class="ks-ct-period-dates">15 feb – 28 feb 2026</div>
+          <div class="ks-ct-period-net">
+            <span class="ks-ct-period-net-k">Beneficio neto</span>
+            <span class="ks-ct-period-net-v" style="color:#16a34a">+2.213,90 €</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <section class="ks-ct-main">
+      <div class="ks-ct-topbar">
+        <div class="ks-ct-actions">
+          <button class="ks-ct-btn" type="button">+ Añadir Ingreso</button>
+          <button class="ks-ct-btn" type="button">+ Añadir Gasto</button>
+          <button class="ks-ct-btn" type="button">+ Añadir Venta</button>
+        </div>
+        <div class="ks-ct-tabs">
+          <button class="ks-ct-tab active" type="button">Resumen</button>
+          <button class="ks-ct-tab" type="button">Historial</button>
+          <button class="ks-ct-tab" type="button">Métricas</button>
+          <button class="ks-ct-tab" type="button">Gráficos</button>
+        </div>
+      </div>
+
+      <!-- Summary cards -->
+      <div class="ks-ct-cards">
+        <div class="ks-ct-card ks-ct-card-bank">
+          <div class="ks-ct-card-label">Saldo Banco</div>
+          <div class="ks-ct-card-value">3.480,22 €</div>
+          <div class="ks-ct-card-foot">Cobrado Amazon − gastos</div>
+        </div>
+        <div class="ks-ct-card ks-ct-card-pending">
+          <div class="ks-ct-card-label">Pendiente Amazon</div>
+          <div class="ks-ct-card-value">1.240,15 €</div>
+          <div class="ks-ct-card-foot">Próxima liquidación</div>
+        </div>
+        <div class="ks-ct-card ks-ct-card-total">
+          <div class="ks-ct-card-label">Saldo Total</div>
+          <div class="ks-ct-card-value">4.720,37 €</div>
+          <div class="ks-ct-card-foot">Banco + pendiente</div>
+        </div>
+      </div>
+
+      <!-- Mini P&L -->
+      <div class="ks-ct-grid">
+        <div class="ks-ct-panel">
+          <div class="ks-ct-panel-header">
+            <div class="ks-ct-panel-title">Mini P&amp;L de la liquidación</div>
+            <div class="ks-ct-panel-meta">Liq-2604 · 01 abr – 14 abr 2026</div>
+          </div>
+          <div class="ks-ct-pl">
+            <div class="ks-ct-pl-item">
+              <div class="ks-ct-pl-k">Ingresos</div>
+              <div class="ks-ct-pl-v" style="color:#16a34a">+4.820,42 €</div>
+            </div>
+            <div class="ks-ct-pl-item">
+              <div class="ks-ct-pl-k">Gastos</div>
+              <div class="ks-ct-pl-v" style="color:#dc2626">-1.340,20 €</div>
+            </div>
+            <div class="ks-ct-pl-item">
+              <div class="ks-ct-pl-k">Beneficio neto</div>
+              <div class="ks-ct-pl-v" style="color:#16a34a;font-size:1.1rem">+3.480,22 €</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction table -->
+      <div class="ks-ct-table-wrap" style="margin-top:0.9rem">
+        <table class="ks-ct-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Descripción</th>
+              <th>Canal</th>
+              <th>Liquidación</th>
+              <th class="ks-ct-th-right">Importe</th>
+              <th class="ks-ct-td-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="white-space:nowrap;color:#64748b;font-size:0.85rem">13/04/26</td>
+              <td>Venta Auriculares BT Pro X2 ×3</td>
+              <td><span style="background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700">FBA</span></td>
+              <td style="color:#64748b;font-size:0.85rem">Liq-2604</td>
+              <td class="ks-ct-td-amount" style="color:#16a34a">+86,97 €</td>
+              <td class="ks-ct-td-actions"><button class="ks-ct-iconbtn">✏</button> <button class="ks-ct-iconbtn">🗑</button></td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap;color:#64748b;font-size:0.85rem">12/04/26</td>
+              <td>Tarifa almacenamiento FBA — Q1</td>
+              <td><span style="background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700">FBA</span></td>
+              <td style="color:#64748b;font-size:0.85rem">—</td>
+              <td class="ks-ct-td-amount" style="color:#dc2626">-34,20 €</td>
+              <td class="ks-ct-td-actions"><button class="ks-ct-iconbtn">✏</button> <button class="ks-ct-iconbtn">🗑</button></td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap;color:#64748b;font-size:0.85rem">11/04/26</td>
+              <td>Venta Funda Silicona iPhone 15 ×12</td>
+              <td><span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700">FBM</span></td>
+              <td style="color:#64748b;font-size:0.85rem">Liq-2604</td>
+              <td class="ks-ct-td-amount" style="color:#16a34a">+131,88 €</td>
+              <td class="ks-ct-td-actions"><button class="ks-ct-iconbtn">✏</button> <button class="ks-ct-iconbtn">🗑</button></td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap;color:#64748b;font-size:0.85rem">10/04/26</td>
+              <td>Compra stock proveedor ImportPro</td>
+              <td><span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700">FBM</span></td>
+              <td style="color:#64748b;font-size:0.85rem">—</td>
+              <td class="ks-ct-td-amount" style="color:#dc2626">-276,00 €</td>
+              <td class="ks-ct-td-actions"><button class="ks-ct-iconbtn">✏</button> <button class="ks-ct-iconbtn">🗑</button></td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap;color:#64748b;font-size:0.85rem">09/04/26</td>
+              <td>Venta Soporte Móvil Coche ×8</td>
+              <td><span style="background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700">FBA</span></td>
+              <td style="color:#64748b;font-size:0.85rem">Liq-2604</td>
+              <td class="ks-ct-td-amount" style="color:#16a34a">+143,92 €</td>
+              <td class="ks-ct-td-actions"><button class="ks-ct-iconbtn">✏</button> <button class="ks-ct-iconbtn">🗑</button></td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap;color:#64748b;font-size:0.85rem">08/04/26</td>
+              <td>Venta Botella Térmica ×5</td>
+              <td><span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700">FBM</span></td>
+              <td style="color:#64748b;font-size:0.85rem">Liq-2604</td>
+              <td class="ks-ct-td-amount" style="color:#16a34a">+54,20 €</td>
+              <td class="ks-ct-td-actions"><button class="ks-ct-iconbtn">✏</button> <button class="ks-ct-iconbtn">🗑</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

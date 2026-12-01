@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-op.png">
+  <link rel="shortcut icon" href="/assets/logo-op.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-op.png">
+  <title>Precios del Software de Arbitrage Amazon — Open Profit desde 50€/mes</title>
+  <meta name="description" content="Planes de Open Profit desde 50€/mes: accede al scraper automático de productos rentables para Amazon, análisis FBA/FBM y contabilidad integrada. 20 días de prueba gratis.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://open-profit.com/precios.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://open-profit.com/precios.html">
+  <meta property="og:title" content="Precios del Software de Arbitrage Amazon — Open Profit desde 50€/mes">
+  <meta property="og:description" content="Planes de Open Profit desde 50€/mes: accede al scraper automático de productos rentables para Amazon, análisis FBA/FBM y contabilidad integrada. 20 días de prueba gratis.">
+  <meta property="og:image" content="https://open-profit.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es">
+  <meta property="og:site_name" content="Open Profit">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Precios del Software de Arbitrage Amazon — Open Profit desde 50€/mes">
+  <meta name="twitter:description" content="Planes de Open Profit desde 50€/mes: accede al scraper automático de productos rentables para Amazon, análisis FBA/FBM y contabilidad integrada. 20 días de prueba gratis.">
+  <meta name="twitter:image" content="https://open-profit.com/assets/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+  /* ── PRICING PAGE ─────────────────────────────────────── */
+  .pricing-hero {
+    padding: 140px 5% 60px;
+    background: linear-gradient(-45deg, #0d3d25, var(--green-dark), var(--green-main), #1e9955, var(--green-dark));
+    background-size: 500% 500%;
+    animation: bgShift 18s ease infinite;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridScroll 8s linear infinite;
+    pointer-events: none;
+  }
+  .pricing-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    animation: fadeUp 0.8s ease-out;
+  }
+  .pricing-hero .hero-badge { margin-bottom: 1.4rem; }
+  .pricing-hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+  .pricing-hero h1 .hero-shimmer { display: inline-block; }
+  .pricing-hero p {
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 2rem;
+  }
+
+  /* Billing toggle */
+  .billing-toggle {
+    display: inline-flex;
+    gap: 1rem;
+    padding: 0.55rem 1.4rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    backdrop-filter: blur(8px);
+  }
+  .billing-toggle .bt-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.3px;
+    transition: color 0.25s;
+    cursor: pointer;
+    user-select: none;
+  }
+  .billing-toggle .bt-label.active { color: var(--white); }
+  .billing-toggle .bt-switch {
+    position: relative;
+    width: 46px;
+    height: 24px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.25s;
+    flex-shrink: 0;
+  }
+  .billing-toggle .bt-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 18px; height: 18px;
+    background: var(--white);
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .billing-toggle.annual .bt-switch {
+    background: var(--green-light);
+  }
+  .billing-toggle.annual .bt-switch::after {
+    transform: translateX(22px);
+  }
+  .bt-save {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 50px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  /* Plans grid */
+  .plans-section {
+    padding: 70px 5% 40px;
+    background: var(--white);
+    margin-top: -40px;
+    position: relative;
+    z-index: 3;
+  }
+  .plans-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+  }
+  .plan-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    flex-direction: column;
+    box-shadow: 0 6px 24px rgba(26,112,67,0.06);
+    transition: transform 0.35s cubic-bezier(0.25,0.8,0.25,1),
+                box-shadow 0.35s, border-color 0.35s;
+    position: relative;
+  }
+  .plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 56px rgba(26,112,67,0.18);
+    border-color: rgba(26,112,67,0.3);
+  }
+  .plan-card.featured {
+    border-color: var(--green-main);
+    box-shadow: 0 18px 44px rgba(26,112,67,0.22);
+    transform: translateY(-12px);
+  }
+  .plan-card.featured:hover {
+    transform: translateY(-18px);
+  }
+  .plan-ribbon {
+    position: absolute;
+    top: 22px; right: -34px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 0.3rem 2.4rem;
+    transform: rotate(35deg);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .plan-head {
+    background: linear-gradient(135deg, var(--green-main) 0%, var(--green-dark) 100%);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+  }
+  .plan-head h3 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--white);
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .plan-body {
+    padding: 1.8rem 1.5rem 1.5rem;
+    flex-direction: column;
+    flex: 1;
+    text-align: center;
+  }
+  .plan-price {
+    align-items: baseline;
+    justify-content: center;
+    margin-bottom: 0.4rem;
+    min-height: 58px;
+    flex-wrap: wrap;
+  }
+  .plan-price-old {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #9ca3af;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+  .plan-price-from {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    align-self: center;
+  }
+  .plan-price-now {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--green-dark);
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+  .plan-price-unit {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .plan-discount {
+    background: var(--green-pale);
+    border: 1px dashed rgba(26,112,67,0.35);
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+    margin: 0.5rem 0 1rem;
+    font-size: 0.72rem;
+    color: var(--green-dark);
+    line-height: 1.4;
+  }
+  .plan-discount .pd-title {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--green-main);
+    font-size: 0.68rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .plan-billing {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+  .plan-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.4rem;
+    min-height: 76px;
+  }
+
+  .plan-cta {
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--green-main) 0%, var(--green-dark) 100%);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    width: 100%;
+  }
+  .plan-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(26,112,67,0.38);
+  }
+  .plan-cta.outline {
+    background: transparent;
+    border: 2px solid var(--green-main);
+    color: var(--green-main);
+  }
+  .plan-cta.outline:hover {
+    background: var(--green-pale);
+  }
+
+  .plan-trial {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--green-main);
+    letter-spacing: 0.5px;
+    margin-top: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  /* Compare table */
+  .compare-section {
+    padding: 80px 2% 110px;
+    background: var(--bg);
+  }
+  .compare-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 60px;
+  }
+  .compare-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: var(--green-dark);
+    margin: 0.75rem 0 1rem;
+  }
+  .compare-header p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .compare-table-wrap {
+    max-width: 1250px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(26,112,67,0.08);
+    border: 1px solid var(--border);
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .compare-table thead th {
+    width: 15%;
+    background: linear-gradient(135deg, var(--green-main) 0%, var(--green-dark) 100%);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 1.2rem 1rem;
+    text-transform: uppercase;
+    text-align: center;
+    position: sticky;
+    top: 0;
+  }
+  .compare-table thead th.feature-col {
+    width: 40%;
+    text-align: left;
+    background: var(--green-dark);
+    padding-left: 1.4rem;
+    letter-spacing: 0.5px;
+    font-size: 0.88rem;
+    text-transform: none;
+    font-weight: 700;
+  }
+  .compare-table tbody td {
+    padding: 1.2rem 1rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .compare-table tbody td.feature-name {
+    text-align: left;
+    padding-left: 1.4rem;
+    font-weight: 600;
+    color: var(--green-main);
+  }
+  .compare-table tbody tr:nth-child(even) td { background: #fafdfb; }
+  .compare-table tbody tr:hover td { background: var(--green-pale); transition: background 0.15s; }
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+
+  .feat-tooltip {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--green-pale);
+    color: var(--green-main);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: help;
+    border: 1px solid rgba(26,112,67,0.25);
+    flex-shrink: 0;
+  }
+
+  .check-icon {
+    display: inline-flex;
+    justify-content: center;
+    width: 40px; height: 40px; align-items: center;
+    border-radius: 50%;
+    background: var(--green-pale);
+    color: var(--green-main);
+  }
+  .check-icon svg { display: block; }
+  .dash-icon {
+    display: inline-block;
+    width: 26px; height: 4px;
+    background: #cbd5e1;
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+
+  .addon-tag {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: 50px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .scope-tag {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    background: var(--green-pale);
+    color: var(--green-dark);
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .scope-tag.all {
+    background: var(--green-main);
+    color: var(--white);
+  }
+  .users-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--green-main);
+  }
+
+  /* FAQ */
+  .faq-section {
+    padding: 80px 5%;
+    background: var(--green-pale);
+  }
+  .faq-inner {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .faq-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .faq-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: var(--green-dark);
+    margin: 0.75rem 0 0.5rem;
+  }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .faq-item.open {
+    border-color: var(--green-main);
+    box-shadow: 0 6px 20px rgba(26,112,67,0.1);
+  }
+  .faq-q {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem 1.4rem;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--green-dark);
+    user-select: none;
+  }
+  .faq-q::after {
+    content: '+';
+    font-size: 1.6rem;
+    color: var(--green-main);
+    font-weight: 400;
+    transition: transform 0.3s;
+    line-height: 1;
+  }
+  .faq-item.open .faq-q::after {
+    content: '−';
+    transform: rotate(0deg);
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    padding: 0 1.4rem;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-a {
+    max-height: 320px;
+    padding: 0 1.4rem 1.2rem;
+  }
+
+  /* CTA band */
+  .cta-band {
+    padding: 80px 5%;
+    background: linear-gradient(135deg, var(--green-main) 0%, var(--green-dark) 100%);
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .cta-band-inner {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cta-band h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+  .cta-band p {
+    font-size: 0.92rem;
+    opacity: 0.85;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .cta-band .btn-primary { color: var(--green-dark); }
+
+  /* Mobile */
+  @media (max-width: 1100px) {
+    .plans-grid { grid-template-columns: repeat(2, 1fr); }
+    .plan-card.featured { transform: none; }
+    .plan-card.featured:hover { transform: translateY(-8px); }
+  }
+  @media (max-width: 900px) {
+    .compare-table thead th { font-size: 0.82rem; padding: 0.8rem 0.4rem; letter-spacing: 0.5px; }
+    .compare-table tbody td { font-size: 0.95rem; padding: 0.9rem 0.5rem; }
+    .compare-table tbody td.feature-name { font-size: 0.90rem; padding-left: 0.9rem; }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table { min-width: 640px; }
+  }
+  @media (max-width: 620px) {
+    .plans-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .pricing-hero { padding-top: 110px; }
+  }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Open Profit",
+    "url": "https://open-profit.com/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "EUR",
+      "lowPrice": "50",
+      "highPrice": "186",
+      "offerCount": "3",
+      "offers": [
+        {"@type":"Offer","name":"Starter","price":"50","priceCurrency":"EUR"},
+        {"@type":"Offer","name":"Essential","price":"94","priceCurrency":"EUR"},
+        {"@type":"Offer","name":"Pro","price":"186","priceCurrency":"EUR"}
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Open Profit","item":"https://open-profit.com/"},
+      {"@type":"ListItem","position":2,"name":"Precios","item":"https://open-profit.com/precios.html"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="landing.html" class="nav-logo">
+    <span class="op-logo-pill"><img src="assets/logo-op.png" alt="Open Profit" width="28" height="28"></span>
+    Open Profit
+  </a>
+    <div class="nav-links" id="nav-links">
+    <a href="landing.html" class="nav-link">Inicio</a>
+    <a href="precios.html" class="nav-link nav-link-active">Precios</a>
+    <a href="calculadora-fba.html" class="nav-link">Calculadora FBA</a>
+    <a href="curso.html" class="nav-link">Curso</a>
+    <a href="extension.html" class="nav-link">Extensión</a>
+    <div class="nav-dropdown" id="dd-tools">
+      <button class="nav-dropdown-btn" onclick="toggleNavDD()">Herramientas <span class="nav-dd-arrow">▾</span></button>
+      <div class="nav-dropdown-menu">
+        <a href="feature-buscador.html" class="nav-dd-item">Buscador de Productos</a>
+        <a href="feature-rentabilidad.html" class="nav-dd-item">Inventario FBA y FBM</a>
+        <a href="feature-contabilidad.html" class="nav-dd-item">Contabilidad</a>
+        <a href="auto-repaso.html" class="nav-dd-item">Vigilancia</a>
+        <a href="feature-guardados.html" class="nav-dd-item">Guardados</a>
+      </div>
+    </div>
+  </div>
+  <a href="login.html" class="nav-cta">Acceder al Panel →</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── PRICING HERO ─────────────────────────────────────── -->
+<section class="pricing-hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="pricing-hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span>Planes y precios — Open Profit</div>
+    <h1>Elige el plan que<br><span class="hero-shimmer">impulsa tu negocio</span><br>en Amazon</h1>
+    <p>20 días de acceso completo a todas las funciones. Cambia o cancela cuando quieras, sin permanencia ni sorpresas.</p>
+
+    <div class="billing-toggle" id="billingToggle" role="group" aria-label="Periodo de facturación">
+      <span class="bt-label active" data-period="monthly">Mensual</span>
+      <div class="bt-switch" role="switch" aria-checked="false" tabindex="0"></div>
+      <span class="bt-label" data-period="annual">Anual <span class="bt-save">-20%</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ── PLAN CARDS ───────────────────────────────────────── -->
+<section class="plans-section">
+  <div class="plans-grid">
+
+    <!-- STARTER -->
+    <article class="plan-card reveal">
+      <div class="plan-head"><h3>Starter</h3></div>
+      <div class="plan-body">
+        <div class="plan-price">
+          <span class="plan-price-old" data-monthly="50 €" data-annual="50 €/mes">50 €</span>
+          <span class="plan-price-now" data-monthly="25" data-annual="40">25</span>
+          <span class="plan-price-unit" data-monthly="€/mes" data-annual="€/mes">€/mes</span>
+        </div>
+        <div class="plan-discount" data-monthly-html='<span class="pd-title">50% dto. primer mes</span> Primer mes <strong>€25</strong> — luego 50 €/mes.' data-annual-html='<span class="pd-title">Ahorra 20% anual</span> €40/mes facturado anualmente — <strong>€480/año</strong>.'>
+          <span class="pd-title">50% dto. primer mes</span>
+          Primer mes <strong>€25</strong> — luego 50 €/mes.
+        </div>
+        <div class="plan-billing" data-monthly="Factura mensual · primer mes 50% dto." data-annual="Factura anual — €480/año (−20%) · primer mes 50% dto.">Factura mensual · primer mes 50% dto.</div>
+        <p class="plan-desc">Encuentra oportunidades de productos rentables y empieza a construir tu negocio en Amazon.</p>
+        <button class="plan-cta">Pruébalo ahora</button>
+        <div class="plan-trial">Acceso completo durante 20 días</div>
+      </div>
+    </article>
+
+    <!-- ESSENTIAL -->
+    <article class="plan-card reveal">
+      <div class="plan-head"><h3>Essential</h3></div>
+      <div class="plan-body">
+        <div class="plan-price">
+          <span class="plan-price-old" data-monthly="94 €" data-annual="94 €/mes">94 €</span>
+          <span class="plan-price-now" data-monthly="47" data-annual="75">47</span>
+          <span class="plan-price-unit" data-monthly="€/mes" data-annual="€/mes">€/mes</span>
+        </div>
+        <div class="plan-discount" data-monthly-html='<span class="pd-title">50% dto. primer mes</span> Primer mes <strong>€47</strong> — luego 94 €/mes.' data-annual-html='<span class="pd-title">Ahorra 20% anual</span> €75/mes facturado anualmente — <strong>€902/año</strong>.'>
+          <span class="pd-title">50% dto. primer mes</span>
+          Primer mes <strong>€47</strong> — luego 94 €/mes.
+        </div>
+        <div class="plan-billing" data-monthly="Factura mensual · primer mes 50% dto." data-annual="Factura anual — €902/año (−20%) · primer mes 50% dto.">Factura mensual · primer mes 50% dto.</div>
+        <p class="plan-desc">Acelera tu crecimiento con filtros avanzados, catálogos mayoristas y acceso API para una búsqueda más inteligente.</p>
+        <button class="plan-cta">Pruébalo ahora</button>
+        <div class="plan-trial">Acceso completo durante 20 días</div>
+      </div>
+    </article>
+
+    <!-- PRO (featured) -->
+    <article class="plan-card featured reveal">
+      <span class="plan-ribbon">Más popular</span>
+      <div class="plan-head"><h3>Pro</h3></div>
+      <div class="plan-body">
+        <div class="plan-price">
+          <span class="plan-price-old" data-monthly="186 €" data-annual="186 €/mes">186 €</span>
+          <span class="plan-price-now" data-monthly="93" data-annual="149">93</span>
+          <span class="plan-price-unit" data-monthly="€/mes" data-annual="€/mes">€/mes</span>
+        </div>
+        <div class="plan-discount" data-monthly-html='<span class="pd-title">50% dto. primer mes</span> Primer mes <strong>€93</strong> — luego 186 €/mes.' data-annual-html='<span class="pd-title">Ahorra 20% anual</span> €149/mes facturado anualmente — <strong>€1.786/año</strong>.'>
+          <span class="pd-title">50% dto. primer mes</span>
+          Primer mes <strong>€93</strong> — luego 186 €/mes.
+        </div>
+        <div class="plan-billing" data-monthly="Factura mensual · primer mes 50% dto." data-annual="Factura anual — €1.786/año (−20%) · primer mes 50% dto.">Factura mensual · primer mes 50% dto.</div>
+        <p class="plan-desc">Accede a búsqueda inversa, escáner de tiendas y Amazon Flip para maximizar tu operación.</p>
+        <button class="plan-cta">Pruébalo ahora</button>
+        <div class="plan-trial">Acceso completo durante 20 días</div>
+      </div>
+    </article>
+
+    <!-- ENTERPRISE -->
+    <article class="plan-card reveal">
+      <div class="plan-head"><h3>Enterprise</h3></div>
+      <div class="plan-body">
+        <div class="plan-price" style="justify-content:center;text-align:center;">
+          <span class="plan-price-now" style="font-size:2rem;width:100%;text-align:center;">Contactar</span>
+        </div>
+        <div class="plan-discount" style="text-align:center;">
+          <span class="pd-title">Precio personalizado</span>
+          Adaptado al volumen y necesidades de tu equipo.
+        </div>
+        <div class="plan-billing" style="text-align:center;">Presupuesto personalizado</div>
+        <p class="plan-desc">5 usuarios, soporte prioritario y onboarding dedicado para operaciones al más alto nivel.</p>
+        <button class="plan-cta outline">Contáctanos</button>
+        <div class="plan-trial">Onboarding personalizado</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ── COMPARE TABLE ────────────────────────────────────── -->
+<section class="compare-section">
+  <div class="compare-header reveal">
+    <span class="section-tag">Comparativa</span>
+    <h2>Todas las funcionalidades, plan a plan</h2>
+    <p>Compara en detalle qué incluye cada plan y elige el que mejor se adapte a tu operativa.</p>
+  </div>
+
+  <div class="compare-table-wrap reveal">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th class="feature-col">Funcionalidad</th>
+          <th>Starter</th>
+          <th>Essential</th>
+          <th>Pro</th>
+          <th>Enterprise</th>
+        </tr>
+      </thead>
+      <tbody id="compareBody">
+        <!-- Filled by JS from data array -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── FAQ ──────────────────────────────────────────────── -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <span class="section-tag">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">¿Puedo probar Open Profit antes de pagar?</div>
+        <div class="faq-a">Sí. Todos los planes incluyen 20 días de acceso completo a todas las funciones del plan seleccionado. No necesitas introducir tu tarjeta para empezar.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Puedo cambiar de plan en cualquier momento?</div>
+        <div class="faq-a">Por supuesto. Puedes subir o bajar de plan desde tu panel de Ajustes. La facturación se prorratea automáticamente al periodo en curso.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Cómo funciona la facturación anual?</div>
+        <div class="faq-a">Al elegir facturación anual obtienes un 20% de descuento sobre el precio mensual equivalente. Se factura una sola vez por el año completo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Qué son los módulos adicionales?</div>
+        <div class="faq-a">Son funciones complementarias que puedes contratar por separado en los planes Starter, Essential y Pro (Amazon Flip y Carga de Archivos de Catálogos). En el plan Enterprise están incluidos por defecto.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Hay permanencia o cláusulas de cancelación?</div>
+        <div class="faq-a">No. Puedes cancelar tu suscripción cuando quieras desde tu panel. Seguirás teniendo acceso hasta el final del periodo ya facturado.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Qué pasa si necesito más usuarios?</div>
+        <div class="faq-a">Los planes Starter, Essential y Pro incluyen 1 usuario. Enterprise incluye 5 usuarios y ofrece expansión adicional a medida. Contáctanos para un presupuesto personalizado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BAND ─────────────────────────────────────────── -->
+<section class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Empieza hoy mismo con 20 días gratis</h2>
+    <p>Sin tarjeta, sin compromiso. Accede al plan completo y decide después qué plan encaja mejor con tu negocio.</p>
+    <a href="register.html" class="btn-primary">Crear mi cuenta ahora
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="op-logo-pill" style="width:28px;height:28px;border-radius:7px"><img src="assets/logo-op.png" alt="Open Profit" width="22" height="22"></span>
+      Open Profit
+    </div>
+    <p>© 2026 Open Profit — Herramienta profesional para vendedores Amazon</p>
+    <a href="landing.html" class="footer-cta">← Volver al inicio</a>
+  </div>
+</footer>
+
+<script>
+/* ── Compare table data ───────────────────────────────── */
+const CHECK = `<span class="check-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 8"/></svg></span>`;
+const DASH  = `<span class="dash-icon"></span>`;
+const ADDON = `<span class="addon-tag">Módulo adicional</span>`;
+
+const FEATURES = [
+  { name: 'Búsqueda ilimitada', tip: 'Sin límite diario en consultas al buscador',
+    cells: [CHECK, CHECK, CHECK, CHECK] },
+  { name: 'Revisiones diarias automáticas', tip: 'Límite de productos FBA/FBM comprobados al día',
+    cells: ['5 productos', '20 productos', '50 productos', 'A medida'] },
+  { name: 'Precios en tiempo real', tip: 'Datos actualizados al instante desde Amazon',
+    cells: [CHECK, CHECK, CHECK, CHECK] },
+  { name: 'Catálogos de proveedores', tip: 'Proveedores verificados disponibles en España',
+    cells: [CHECK, CHECK, CHECK, CHECK] },
+  { name: 'Solicitar nuevos proveedores', tip: 'Puedes pedirnos que integremos nuevos proveedores',
+    cells: [CHECK, CHECK, CHECK, CHECK] },
+  { name: 'Filtros de búsqueda Amazon', tip: 'Filtros avanzados: ROI, BSR, reviews, categoría...',
+    cells: [DASH, CHECK, CHECK, CHECK] },
+  { name: 'Catálogos Mayoristas', tip: 'Acceso a catálogos de proveedores mayoristas',
+    cells: [DASH, CHECK, CHECK, CHECK] },
+  { name: 'Búsqueda inversa / Escáner', tip: 'Desde un ASIN al proveedor; escanea tiendas de competidores',
+    cells: [DASH, DASH, CHECK, CHECK] },
+  { name: 'Amazon Flip', tip: 'Módulo de arbitraje en tiempo real',
+    cells: [DASH, DASH, CHECK, CHECK] },
+  { name: 'API de Datos', tip: 'Acceso programático a datos vía REST',
+    cells: [DASH, CHECK, CHECK, CHECK] },
+  { name: 'Usuarios / Soporte', tip: 'Usuarios incluidos y nivel de soporte',
+    cells: ['<span class="users-num">1</span>', '<span class="users-num">1</span>', '<span class="users-num">1</span>', '<span class="users-num">5</span> + soporte'] },
+];
+
+const tbody = document.getElementById('compareBody');
+FEATURES.forEach(f => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="feature-name"><div style="display: flex; align-items: center; gap: 0.4rem;"><span>${f.name}</span><span class="feat-tooltip" title="${f.tip}">?</span></div></td>
+    <td>${f.cells[0]}</td>
+    <td>${f.cells[1]}</td>
+    <td>${f.cells[2]}</td>
+    <td>${f.cells[3]}</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+/* ── Billing toggle ──────────────────────────────────── */
+const toggle = document.getElementById('billingToggle');
+const labels = toggle.querySelectorAll('.bt-label');
+const sw = toggle.querySelector('.bt-switch');
+
+function setPeriod(period) {
+  const isAnnual = period === 'annual';
+  toggle.classList.toggle('annual', isAnnual);
+  sw.setAttribute('aria-checked', String(isAnnual));
+  labels.forEach(l => l.classList.toggle('active', l.dataset.period === period));
+
+  document.querySelectorAll('[data-monthly][data-annual]').forEach(el => {
+    el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+  });
+  document.querySelectorAll('[data-monthly-html][data-annual-html]').forEach(el => {
+    el.innerHTML = isAnnual ? el.dataset.annualHtml : el.dataset.monthlyHtml;
+  });
+}
+
+labels.forEach(l => l.addEventListener('click', () => setPeriod(l.dataset.period)));
+sw.addEventListener('click', () => {
+  setPeriod(toggle.classList.contains('annual') ? 'monthly' : 'annual');
+});
+sw.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    setPeriod(toggle.classList.contains('annual') ? 'monthly' : 'annual');
+  }
+});
+
+/* ── FAQ ─────────────────────────────────────────────── */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+/* ── Plan CTAs ───────────────────────────────────────── */
+document.querySelectorAll('.plan-cta').forEach((btn, i) => {
+  btn.addEventListener('click', () => {
+    const plans = ['starter', 'essential', 'pro', 'enterprise'];
+    if (plans[i] === 'enterprise') {
+      window.location.href = 'landing.html#contact';
+    } else {
+      // Store chosen plan for the signup flow
+      try { localStorage.setItem('op_pending_plan', plans[i]); } catch(e){}
+      window.location.href = `register.html?plan=${plans[i]}`;
+    }
+  });
+});
+
+/* ── Scrolling nav shadow + reveal ──────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('nav-scrolled', window.scrollY > 20);
+});
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => e.isIntersecting && e.target.classList.add('active'));
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ── Mobile burger ── */
+const burger = document.getElementById('nav-burger');
+const navLinks = document.getElementById('nav-links');
+if (burger && navLinks) {
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+}
+</script>
+
+<script>
+function toggleNavDD(){var w=document.getElementById('dd-tools');if(w)w.classList.toggle('open');}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.nav-dropdown')){var w=document.getElementById('dd-tools');if(w)w.classList.remove('open');}});
+</script>
+</body>
+</html>

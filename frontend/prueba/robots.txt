@@ -1,0 +1,39 @@
+User-agent: *
+Disallow: /contabilidad.html
+Disallow: /guardados.html
+Disallow: /fba.html
+Disallow: /fbm.html
+Disallow: /settings.html
+Disallow: /account.html
+Disallow: /admin_settings.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /index.html
+Disallow: /api.html
+Disallow: /backend.html
+Disallow: /demo.html
+Disallow: /facturacion.html
+Disallow: /notas.html
+Disallow: /rentabilidad.html
+Disallow: /subscripcion.html
+Disallow: /sugerencias.html
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+Sitemap: https://open-profit.com/sitemap.xml

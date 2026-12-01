@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — API Pública</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10);--accent:#7c3aed;--accent-bg:#ede9fe}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+.page-hero{background:linear-gradient(135deg,var(--accent) 0%,#4c1d95 100%);color:#fff;padding:1.8rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;margin-bottom:.8rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:center;gap:1rem}
+.page-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.page-hero p{font-size:.85rem;color:rgba(255,255,255,.82);max-width:560px}
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.45rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.feat-row{display:flex;gap:.85rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid #f1f5f9}
+.feat-row:last-child{border-bottom:none}
+.feat-row-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:var(--accent-bg)}
+.feat-row-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.18rem}
+.feat-row-body span{font-size:.78rem;color:var(--tm)}
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.78rem;font-family:Consolas,monospace;line-height:1.7;overflow-x:auto;white-space:pre}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}.api-box .hl{color:#fde68a}
+.param-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:.5rem}
+.param-table th{background:#f8fafc;padding:.4rem .6rem;text-align:left;font-weight:700;color:var(--tm);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--bd)}
+.param-table td{padding:.38rem .6rem;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.param-table tr:last-child td{border-bottom:none}
+.param-table code{background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-size:.74rem}
+.badge{display:inline-block;padding:.12rem .45rem;border-radius:999px;font-size:.66rem;font-weight:700}
+.badge-purple{background:var(--accent-bg);color:var(--accent)}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-orange{background:#ffedd5;color:#c2410c}
+.info-strip{background:var(--accent-bg);border:1px solid #c4b5fd;border-radius:8px;padding:.7rem 1rem;display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;margin-top:.5rem}
+.info-strip-icon{font-size:1.1rem;flex-shrink:0}
+.steps{display:flex;flex-direction:column;gap:.7rem}
+.step{display:flex;gap:.8rem;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.step-body strong{display:block;font-size:.82rem;font-weight:700;margin-bottom:.15rem}
+.step-body span{font-size:.78rem;color:var(--tm)}
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.38rem .9rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none}
+.btn-purple{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-purple:hover{background:#6d28d9}
+.actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a>
+  </div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div><h1>API Pública</h1>
+      <p>Genera claves <code style="background:rgba(255,255,255,.2);padding:.1rem .35rem;border-radius:4px;font-family:monospace">pk_*</code> para consultar productos comparados desde herramientas externas.</p>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="two-col"><div> <div class="card"><h2>Gestión de API Keys</h2>
+        <div class="feat-row"><div class="feat-row-body"><strong>Crear clave</strong><span>Genera una clave con prefijo <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">pk_</code> desde el panel. Dale un nombre descriptivo para identificar su uso.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Listar y gestionar</strong><span>Ve todas tus claves activas, cuándo se crearon y desde cuándo no se usan. Revoca cualquier clave en un clic.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Revocar clave</strong><span>Elimina una clave al instante. Las peticiones con esa clave quedan rechazadas inmediatamente sin afectar al resto.</span></div>
+        </div>
+        <div class="info-strip" style="margin-top:.8rem">
+          <span>La API pública solo está disponible en <strong>plan premium o superior</strong>. Los usuarios del plan gratis no pueden generar claves.</span>
+        </div>
+      </div>
+
+      <div class="card"><h2>Parámetros del endpoint</h2>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><code>page</code></td><td>int</td><td>Página (default 1)</td></tr>
+            <tr><td><code>limit</code></td><td>int</td><td>Resultados por página (max 100)</td></tr>
+            <tr><td><code>mercado</code></td><td>string</td><td>ES, DE, FR, IT, UK…</td></tr>
+            <tr><td><code>min_roi</code></td><td>float</td><td>ROI mínimo FBM (%)</td></tr>
+            <tr><td><code>min_beneficio</code></td><td>float</td><td>Beneficio mínimo (€)</td></tr>
+            <tr><td><code>proveedor</code></td><td>string</td><td>Nombre del proveedor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Referencia de API</h2>
+        <div class="api-box"><span class="cm"># Autenticación por header</span>
+<span class="kw">GET</span> <span class="str">/api/v1/productos</span>
+<span class="hl">X-API-Key: pk_xxxxxxxxxxxxxxxx</span>
+
+<span class="cm"># Ejemplo con filtros</span>
+<span class="kw">GET</span> <span class="str">/api/v1/productos</span>?<span class="hl">mercado=DE&amp;min_roi=15&amp;limit=50</span>
+
+<span class="cm"># Respuesta</span>
+{
+  <span class="str">"total"</span>: 142,
+  <span class="str">"page"</span>: 1,
+  <span class="str">"items"</span>: [
+    {
+      <span class="str">"asin"</span>: <span class="str">"B08N5WRWNW"</span>,
+      <span class="str">"titulo"</span>: <span class="str">"Producto X"</span>,
+      <span class="str">"precio_proveedor"</span>: 12.50,
+      <span class="str">"precio_amazon"</span>: 24.99,
+      <span class="str">"roi_fbm"</span>: 38.2,
+      <span class="str">"beneficio_fbm"</span>: 4.78,
+      <span class="str">"mercado"</span>: <span class="str">"DE"</span>,
+      <span class="str">"ventas_mes"</span>: 85
+    }
+  ]
+}</div>
+      </div>
+
+      <div class="card"><h2>Cómo empezar</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Verifica tu plan</strong><span>Asegúrate de tener plan premium o pro activo en tu cuenta.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Genera una clave</strong><span>En el panel, ve a API Keys y pulsa «Nueva clave». Copia el valor — solo se muestra una vez.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Haz tu primera petición</strong><span>Añade el header <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px">X-API-Key: pk_xxx</code> a cualquier petición GET.</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Procesa los datos</strong><span>Integra los productos rentables en tu hoja de cálculo, ERP o herramienta de reposición preferida.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-purple">Ir a API Keys</a>
+        </div>
+      </div>
+
+      <div class="card"><h2>Info rápida</h2>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap"><span class="badge badge-purple">Router: api_keys.py</span>
+          <span class="badge badge-green">Plan premium+</span>
+          <span class="badge badge-orange">Prefijo pk_*</span>
+          <span class="badge badge-gray">REST JSON</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>API REST pública para integraciones externas</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

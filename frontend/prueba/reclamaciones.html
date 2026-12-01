@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Open Profit - Reclamaciones</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778202360">
+    <style>
+        .rec-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.2rem 1.5rem 4rem;
+        }
+
+        /* ── Hero ── */
+        .rec-hero {
+            background: linear-gradient(135deg, #1e3580 0%, #152660 100%);
+            border-radius: 12px;
+            padding: 2rem 2rem 1.8rem;
+            margin-bottom: 1.8rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .rec-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .rec-hero-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.5rem; }
+        .rec-hero-icon {
+            width: 36px; height: 36px; border-radius: 8px;
+            background: rgba(255,255,255,0.12);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .rec-hero-title { font-size: 1.55rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+        .rec-hero-sub { font-size: 0.93rem; opacity: 0.82; line-height: 1.6; margin: 0; max-width: 520px; }
+
+        /* ── Layout ── */
+        .rec-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.4rem;
+            align-items: start;
+        }
+        @media (max-width: 680px) { .rec-layout { grid-template-columns: 1fr; } }
+
+        /* ── Formulario ── */
+        .rec-card {
+            background: #fff;
+            border: 1px solid #cfd6e4;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(30,50,120,0.07);
+        }
+
+        .rec-chips-label {
+            font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em;
+            text-transform: uppercase; color: #3a4a70; margin-bottom: 0.6rem; display: block;
+        }
+        .rec-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+        .rec-chip {
+            background: #f0f3fa; border: 1px solid #b4bdd4; border-radius: 20px;
+            color: #2c3a60; font-size: 0.8rem; font-weight: 600;
+            padding: 0.28rem 0.75rem; cursor: pointer;
+            transition: background 0.13s, border-color 0.13s, color 0.13s;
+            font-family: inherit;
+        }
+        .rec-chip:hover { background: #dce5f5; border-color: #8a9fd0; }
+        .rec-chip.selected { background: #2c4a9e; border-color: #2c4a9e; color: #fff; }
+
+        .rec-label {
+            display: block; font-size: 0.8rem; font-weight: 700;
+            letter-spacing: 0.05em; text-transform: uppercase; color: #3a4a70; margin-bottom: 0.5rem;
+        }
+        .rec-textarea {
+            width: 100%; min-height: 130px; resize: vertical;
+            background: #f7f8fb; border: 1px solid #b4bdd4; border-radius: 7px;
+            color: #1a1f2e; font-size: 0.93rem; line-height: 1.6;
+            padding: 0.7rem 0.9rem; font-family: inherit; box-sizing: border-box;
+            transition: border-color 0.15s, box-shadow 0.15s; outline: none;
+        }
+        .rec-textarea:focus { border-color: #2c4a9e; box-shadow: 0 0 0 3px rgba(44,74,158,0.1); }
+        .rec-textarea::placeholder { color: #9aa3be; }
+
+        .rec-char-count { font-size: 0.76rem; color: #9aa3be; text-align: right; margin-top: 0.3rem; }
+        .rec-char-count.over { color: #c0392b; }
+
+        .rec-actions { display: flex; justify-content: flex-end; margin-top: 1rem; }
+        .rec-btn {
+            background: #2c4a9e; border: none; color: #fff;
+            font-family: inherit; font-size: 0.88rem; font-weight: 700;
+            padding: 0.55rem 1.5rem; border-radius: 7px; cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .rec-btn:hover:not(:disabled) { background: #1e3580; }
+        .rec-btn:active:not(:disabled) { transform: scale(0.98); }
+        .rec-btn:disabled { background: #a4b0d0; cursor: not-allowed; }
+
+        .rec-status { margin-top: 0.7rem; font-size: 0.875rem; min-height: 18px; text-align: center; }
+        .rec-status.error   { color: #c0392b; }
+        .rec-status.success { color: #1a7043; }
+        .rec-form-inner.hidden { display: none; }
+
+        /* ── Confirmación ── */
+        .rec-confirm {
+            display: none; flex-direction: column; align-items: center;
+            gap: 0.9rem; padding: 1.8rem 1rem; text-align: center;
+        }
+        .rec-confirm.visible { display: flex; }
+        .rec-confirm-icon {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #eaf0fb; border: 2px solid #a4b8e8;
+            display: flex; align-items: center; justify-content: center; color: #2c4a9e;
+        }
+        .rec-confirm-title { font-size: 1.05rem; font-weight: 700; color: #1a1f2e; margin: 0; }
+        .rec-confirm-body  { font-size: 0.88rem; color: #555; line-height: 1.65; margin: 0; max-width: 380px; }
+        .rec-confirm-back {
+            background: none; border: none; color: #2c4a9e; font-family: inherit;
+            font-size: 0.83rem; font-weight: 600; cursor: pointer;
+            text-decoration: underline; text-underline-offset: 3px; padding: 0;
+        }
+        .rec-confirm-back:hover { color: #1e3580; }
+
+        /* ── Sidebar ── */
+        .rec-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+        .rec-info-card {
+            background: #fff; border: 1px solid #cfd6e4;
+            border-radius: 10px; padding: 1.1rem 1.2rem;
+        }
+        .rec-info-title {
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+            text-transform: uppercase; color: #3a4a70; margin: 0 0 0.8rem;
+        }
+
+        /* FAQ */
+        .rec-faq { display: flex; flex-direction: column; gap: 0; }
+        .rec-faq-item { border-bottom: 1px solid #e8ecf5; }
+        .rec-faq-item:last-child { border-bottom: none; }
+        .rec-faq-q {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.82rem; font-weight: 600; color: #1a1f2e;
+            padding: 0.55rem 0; cursor: pointer; gap: 0.5rem;
+            background: none; border: none; width: 100%; text-align: left;
+            font-family: inherit;
+        }
+        .rec-faq-q:hover { color: #2c4a9e; }
+        .rec-faq-arrow { flex-shrink: 0; transition: transform 0.2s; color: #9aa3be; }
+        .rec-faq-item.open .rec-faq-arrow { transform: rotate(90deg); }
+        .rec-faq-a {
+            display: none; font-size: 0.8rem; color: #555; line-height: 1.55;
+            padding: 0 0 0.6rem;
+        }
+        .rec-faq-item.open .rec-faq-a { display: block; }
+
+        .rec-commitment {
+            display: flex; align-items: flex-start; gap: 0.75rem;
+            padding: 0.9rem 1rem; background: #f0f3fa; border: 1px solid #c5cfe8; border-radius: 8px;
+        }
+        .rec-commitment-icon {
+            flex-shrink: 0; width: 30px; height: 30px; border-radius: 6px;
+            background: #dce5f5; display: flex; align-items: center; justify-content: center; color: #2c4a9e;
+        }
+        .rec-commitment-text { font-size: 0.81rem; color: #3a4a6e; line-height: 1.55; }
+        .rec-commitment-text strong { color: #1a1f3e; font-weight: 700; }
+
+        /* Tiempos de respuesta */
+        .rec-sla { display: flex; flex-direction: column; gap: 0.5rem; }
+        .rec-sla-row {
+            display: flex; align-items: center; gap: 0.6rem;
+            font-size: 0.82rem; color: #333;
+        }
+        .rec-sla-dot {
+            width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+        }
+        .rec-sla-dot--fast   { background: #1a7043; }
+        .rec-sla-dot--medium { background: #d97706; }
+        .rec-sla-dot--slow   { background: #2c4a9e; }
+        .rec-sla-time { margin-left: auto; font-size: 0.76rem; color: #888; white-space: nowrap; }
+    </style>
+</head>
+<body class="page-reclamaciones">
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+        <a href="settings.html" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab ks-tab-rect" href="index.html">Buscador de productos</a>
+            <a class="ks-tab ks-tab-rect" href="fba.html">Productos FBA</a>
+            <a class="ks-tab ks-tab-rect" href="fbm.html">Productos FBM</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">Mi Contabilidad</a>
+            <a class="ks-tab ks-tab-square" href="api.html">API</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="18"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="main-content">
+        <div class="rec-page">
+
+            <div class="rec-hero">
+                <div class="rec-hero-row">
+                    <div class="rec-hero-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="rec-hero-title">Reclamaciones</div>
+                </div>
+                <p class="rec-hero-sub">Si has tenido algún problema con la plataforma, queremos saberlo. Tratamos cada incidencia con seriedad y diligencia, y usamos tus reclamaciones para mejorar el servicio.</p>
+            </div>
+
+            <div class="rec-layout">
+                <!-- Formulario -->
+                <div>
+                    <div class="rec-card">
+                        <div class="rec-form-inner" id="rec-form-inner">
+                            <span class="rec-chips-label">Tipo de incidencia</span>
+                            <div class="rec-chips" id="rec-chips">
+                                <button class="rec-chip" type="button" data-cat="Error en datos">Error en datos</button>
+                                <button class="rec-chip" type="button" data-cat="Problema de acceso">Problema de acceso</button>
+                                <button class="rec-chip" type="button" data-cat="Facturación / Pago">Facturación / Pago</button>
+                                <button class="rec-chip" type="button" data-cat="Pérdida de datos">Pérdida de datos</button>
+                                <button class="rec-chip" type="button" data-cat="Rendimiento">Rendimiento</button>
+                                <button class="rec-chip" type="button" data-cat="Otro">Otro</button>
+                            </div>
+
+                            <label class="rec-label" for="rec-texto">Describe la incidencia</label>
+                            <textarea
+                                class="rec-textarea"
+                                id="rec-texto"
+                                maxlength="2000"
+                                placeholder="Explica con detalle qué ha ocurrido, cuándo y qué resultado esperabas…"
+                                aria-label="Texto de la reclamación"
+                            ></textarea>
+                            <div class="rec-char-count" id="rec-char-count">0 / 2000</div>
+
+                            <div class="rec-actions">
+                                <button class="rec-btn" id="rec-submit" type="button" disabled>Enviar reclamación</button>
+                            </div>
+                            <div class="rec-status" id="rec-status" role="status" aria-live="polite"></div>
+                        </div>
+
+                        <div class="rec-confirm" id="rec-confirm" aria-live="polite">
+                            <div class="rec-confirm-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <p class="rec-confirm-title">Reclamación registrada. Gracias por comunicárnoslo.</p>
+                            <p class="rec-confirm-body">Nuestro equipo revisará tu caso y actuará con la mayor diligencia posible. Nos comprometemos a gestionar cada incidencia con la atención que merece.</p>
+                            <button class="rec-confirm-back" id="rec-back" type="button">Enviar otra reclamación</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="rec-sidebar">
+                    <div class="rec-info-card">
+                        <div class="rec-info-title">Tiempos de respuesta</div>
+                        <div class="rec-sla">
+                            <div class="rec-sla-row">
+                                <span class="rec-sla-dot rec-sla-dot--fast"></span>
+                                <span>Facturación / Acceso</span>
+                                <span class="rec-sla-time">24–48 h</span>
+                            </div>
+                            <div class="rec-sla-row">
+                                <span class="rec-sla-dot rec-sla-dot--medium"></span>
+                                <span>Error en datos</span>
+                                <span class="rec-sla-time">2–3 días</span>
+                            </div>
+                            <div class="rec-sla-row">
+                                <span class="rec-sla-dot rec-sla-dot--slow"></span>
+                                <span>Resto de incidencias</span>
+                                <span class="rec-sla-time">3–5 días</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rec-info-card">
+                        <div class="rec-info-title">Preguntas frecuentes</div>
+                        <div class="rec-faq">
+                            <div class="rec-faq-item">
+                                <button class="rec-faq-q" type="button">
+                                    No veo mis productos guardados
+                                    <svg class="rec-faq-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+                                <div class="rec-faq-a">Asegúrate de estar conectado con la misma cuenta. Los guardados están vinculados a tu usuario, no al dispositivo.</div>
+                            </div>
+                            <div class="rec-faq-item">
+                                <button class="rec-faq-q" type="button">
+                                    El análisis no devuelve resultados
+                                    <svg class="rec-faq-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+                                <div class="rec-faq-a">El scraper puede tardar varios minutos según la carga. Si pasado ese tiempo sigue sin resultados, usa el formulario de reclamación.</div>
+                            </div>
+                            <div class="rec-faq-item">
+                                <button class="rec-faq-q" type="button">
+                                    Mi suscripción no se refleja
+                                    <svg class="rec-faq-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+                                <div class="rec-faq-a">Los cambios de plan pueden tardar hasta 30 minutos en aplicarse. Si persiste, envíanos una reclamación con el tipo "Facturación / Pago".</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rec-commitment">
+                        <div class="rec-commitment-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <p class="rec-commitment-text">
+                            <strong>Cada reclamación queda registrada con tu cuenta.</strong> Nos ayudan a detectar problemas reales y a mejorar la plataforma para todos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="auth_gate.js"></script>
+    <script src="monitor.js"></script>
+    <script src="notas.js"></script>
+    <script src="calculadora.js"></script>
+    <script src="notifications_widget.js"></script>
+    <script src="account_widget.js"></script>
+    <script>
+    (() => {
+        const textarea  = document.getElementById('rec-texto');
+        const charCount = document.getElementById('rec-char-count');
+        const submitBtn = document.getElementById('rec-submit');
+        const statusEl  = document.getElementById('rec-status');
+        const formInner = document.getElementById('rec-form-inner');
+        const confirmEl = document.getElementById('rec-confirm');
+        const backBtn   = document.getElementById('rec-back');
+        const MAX = 2000;
+        let selectedCat = '';
+
+        document.querySelectorAll('.rec-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.rec-chip').forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                selectedCat = chip.dataset.cat;
+            });
+        });
+
+        document.querySelectorAll('.rec-faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.rec-faq-item');
+                const wasOpen = item.classList.contains('open');
+                document.querySelectorAll('.rec-faq-item').forEach(i => i.classList.remove('open'));
+                if (!wasOpen) item.classList.add('open');
+            });
+        });
+
+        function setStatus(msg, kind) {
+            statusEl.textContent = msg;
+            statusEl.className = 'rec-status' + (kind ? ' ' + kind : '');
+        }
+
+        textarea.addEventListener('input', () => {
+            const len = textarea.value.length;
+            charCount.textContent = `${len} / ${MAX}`;
+            charCount.className = 'rec-char-count' + (len >= MAX ? ' over' : '');
+            submitBtn.disabled = len === 0 || len > MAX;
+            setStatus('', '');
+        });
+
+        submitBtn.addEventListener('click', async () => {
+            const base = textarea.value.trim();
+            if (!base) return;
+            const texto = selectedCat ? `[${selectedCat}] ${base}` : base;
+
+            submitBtn.disabled = true;
+            setStatus('Enviando…', '');
+
+            try {
+                const api = window.KS_AUTH;
+                if (!api || typeof api.authFetch !== 'function') throw new Error('No se pudo verificar la sesión. Recarga la página.');
+
+                const res = await api.authFetch(`${BACKEND_URL}/reclamaciones/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ texto }),
+                });
+
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    throw new Error(data?.detail || `Error ${res.status}`);
+                }
+
+                formInner.classList.add('hidden');
+                confirmEl.classList.add('visible');
+
+            } catch (err) {
+                setStatus(err.message || 'Error al enviar. Inténtalo de nuevo.', 'error');
+                submitBtn.disabled = false;
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            textarea.value = '';
+            charCount.textContent = `0 / ${MAX}`;
+            charCount.className = 'rec-char-count';
+            submitBtn.disabled = true;
+            selectedCat = '';
+            document.querySelectorAll('.rec-chip').forEach(c => c.classList.remove('selected'));
+            setStatus('', '');
+            confirmEl.classList.remove('visible');
+            formInner.classList.remove('hidden');
+        });
+    })();
+    </script>
+</body>
+</html>

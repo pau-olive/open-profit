@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Profit</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      background: #f0f4f8;
+      color: #0f172a;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1a7043 0%, #16a34a 100%);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-icon {
+      width: 30px; height: 30px;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800; color: #fff; flex-shrink: 0;
+      font-family: 'DM Sans', sans-serif; letter-spacing: -.03em;
+    }
+    .header-brand { font-family: 'Outfit', 'DM Sans', sans-serif; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+    .header-tag {
+      margin-left: auto; font-size: 9px; font-weight: 700;
+      color: rgba(255,255,255,.75); background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+      padding: 2px 8px; text-transform: uppercase; letter-spacing: .06em;
+    }
+
+    /* CONTENT */
+    .content { padding: 14px 15px; }
+
+    /* LOGIN */
+    #view-login { display: none; }
+    #view-login.active { display: block; }
+
+    .field-label {
+      display: block; font-size: 11px; font-weight: 700; color: #64748b;
+      text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px;
+    }
+
+    input[type="email"], input[type="password"] {
+      width: 100%; padding: 8px 11px;
+      background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 8px;
+      color: #0f172a; font-family: 'DM Sans', sans-serif; font-size: 13px;
+      outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
+      margin-bottom: 10px;
+    }
+    input[type="email"]:focus, input[type="password"]:focus {
+      border-color: #1a7043; background: #fff;
+      box-shadow: 0 0 0 3px rgba(26,112,67,.12);
+    }
+    input::placeholder { color: #9ca3af; }
+
+    .btn-connect {
+      display: block; width: 100%; padding: 10px; margin-top: 4px;
+      background: linear-gradient(135deg, #1a7043 0%, #16a34a 100%);
+      border: none; border-radius: 8px; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+      cursor: pointer; letter-spacing: -.01em; transition: opacity .15s, transform .15s;
+      box-shadow: 0 4px 14px rgba(26,112,67,.25);
+    }
+    .btn-connect:hover { opacity: .92; transform: translateY(-1px); }
+    .btn-connect:disabled { opacity: .45; cursor: default; }
+
+    .error-msg {
+      margin-top: 9px; font-size: 11px; color: #dc2626;
+      background: #fef2f2; border: 1px solid #fecaca;
+      border-radius: 7px; padding: 6px 10px; text-align: center;
+    }
+    .error-msg:empty { display: none; }
+
+    /* USER VIEW */
+    #view-user { display: none; }
+    #view-user.active { display: block; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; color: #16a34a;
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 999px; padding: 4px 10px; margin-bottom: 12px;
+    }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #16a34a;
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .user-card {
+      background: #fff; border: 1.5px solid #e0e7ef;
+      border-radius: 10px; padding: 12px 13px; margin-bottom: 11px;
+      position: relative; overflow: hidden;
+    }
+    .user-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, #16a34a, #22c55e);
+    }
+    .user-name { font-family: 'Outfit', 'DM Sans', sans-serif; font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: -.02em; margin-bottom: 4px; }
+    .user-plan {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      color: #16a34a; background: #dcfce7; border-radius: 999px;
+      padding: 2px 9px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px;
+    }
+    .user-email { font-size: 11px; color: #78909c; }
+
+    .btn-logout {
+      width: 100%; padding: 8px; background: #fff;
+      border: 1.5px solid #e0e7ef; border-radius: 8px;
+      color: #78909c; font-family: 'DM Sans', sans-serif;
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s;
+    }
+    .btn-logout:hover { border-color: #ef5350; color: #c62828; background: #fff5f5; }
+
+    /* FOOTER */
+    .footer {
+      padding: 8px 15px; border-top: 1px solid #e8edf2; background: #fff;
+      text-align: center; font-size: 10px; color: #b0bec5;
+      font-weight: 600; letter-spacing: .03em;
+    }
+    .footer strong { color: #16a34a; font-weight: 800; }
+    #op-version { color: #cbd5e1; }
+
+    /* Aviso de actualización (oculto por defecto) */
+    #op-update {
+      display: none; margin-top: 12px; text-align: center;
+      font-size: 11px; font-weight: 700; color: #b45309;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+      padding: 8px 10px; text-decoration: none;
+    }
+    #op-update.show { display: block; }
+    #op-update:hover { background: #fef3c7; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-icon">OP</div>
+    <span class="header-brand">Open Profit</span>
+    <span class="header-tag">Beta</span>
+  </div>
+
+  <div class="content">
+
+    <!-- LOGIN -->
+    <div id="view-login">
+      <label class="field-label" for="login-email">Correo electrónico</label>
+      <input type="email" id="login-email" placeholder="tu@correo.com" autocomplete="email">
+      <label class="field-label" for="login-pass">Contraseña</label>
+      <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+      <button class="btn-connect" id="btn-login">Iniciar sesión</button>
+      <div class="error-msg" id="login-error"></div>
+    </div>
+
+    <!-- CONECTADO -->
+    <div id="view-user">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Extensión activa
+      </div>
+      <div class="user-card">
+        <div class="user-name" id="u-name">—</div>
+        <div class="user-plan" id="u-plan">—</div>
+        <div class="user-email" id="u-email">—</div>
+      </div>
+      <button class="btn-logout" id="btn-logout">Cerrar sesión</button>
+    </div>
+
+    <a id="op-update" href="https://open-profit.com/extension.html" target="_blank">Nueva versión disponible — actualizar</a>
+
+  </div>
+
+  <div class="footer"><strong>Open Profit</strong> · open-profit.com <span id="op-version"></span></div>
+  <script src="popup.js"></script>
+</body>
+</html>

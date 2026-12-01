@@ -1,0 +1,10 @@
+{
+  "nivel_exigencia": 1,
+  "umbral_base": 0.6,
+  "umbral_codigo": 0.5,
+  "umbral_memoria": 0.58,
+  "umbral_modelo": 0.6,
+  "prefiltro": 0.3,
+  "prefiltro_nivel": 1,
+  "fuzzy_minimo": 35
+}

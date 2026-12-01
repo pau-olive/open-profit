@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Buscador</title>
+  <link rel="stylesheet" href="../styles.css?v=20260414_3">
+  <style>
+    body { overflow: hidden; }
+    .footer { display: none; }
+    img.producto-imagen { display: none; }
+    .comparacion-imagen { background: #f1f5f9 !important; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+  </style>
+</head>
+<body class="page-rentables">
+  <header class="header">
+    <span class="header-brand">Open Profit</span>
+    <a class="settings-btn" title="Ajustes">
+      <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </a>
+    <nav class="ks-nav-tabs">
+      <a class="ks-tab active" href="#">Buscador</a>
+      <a class="ks-tab" href="#">FBA</a>
+      <a class="ks-tab" href="#">FBM</a>
+      <a class="ks-tab ks-tab-square" href="#">CONTABILIDAD</a>
+      <a class="ks-tab ks-tab-icon" href="#">
+        <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2h12v20l-6-4-6 4V2z"></path></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+      <div class="productos-header">
+        <h1>Buscador</h1>
+        <div class="posicion-indicador"><span>3 de 284</span></div>
+      </div>
+
+      <div class="producto-contenedor">
+        <div class="producto-card">
+          <div class="producto-layout">
+            <!-- Proveedor -->
+            <div class="comparacion-grid">
+              <section class="comparacion-col">
+                <div class="comparacion-header">
+                  <h2>Proveedor</h2>
+                  <span style="background:#ff6b35;color:white;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:bold">TechParts SL</span>
+                </div>
+                <div class="comparacion-body-vertical">
+                  <div class="comparacion-imagen">🎧</div>
+                  <h3 class="producto-nombre">Auriculares Bluetooth Pro X2 Inalámbricos con Cancelación Ruido</h3>
+                  <a href="#" class="producto-link">Ver en proveedor ↗</a>
+                  <div class="precio-item precio-item-grande">
+                    <span class="precio-label">Precio:</span>
+                    <span class="precio-valor" style="color:#1a7043;font-size:1.5rem;font-weight:900">12,50 €</span>
+                  </div>
+                  <div class="precio-item">
+                    <span class="precio-label">Disponibilidad:</span>
+                    <span class="precio-valor" style="color:#16a34a">En stock</span>
+                  </div>
+                  <div class="precio-actualizar-container" style="width:100%;max-width:220px;text-align:left">
+                    <label style="font-size:0.85rem;font-weight:600;color:#2c3e50">Actualizar precio:</label>
+                    <div class="input-grupo" style="display:flex;align-items:center;gap:0.3rem;margin-top:0.3rem">
+                      <span class="simbolo-euro" style="font-weight:700;color:#2c3e50">€</span>
+                      <input type="number" value="12.50" class="precio-input" style="width:100%;padding:0.4rem;border-radius:8px;border:1px solid #ccc;font-size:0.95rem">
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Amazon -->
+              <section class="comparacion-col">
+                <div class="comparacion-header">
+                  <h2>Amazon</h2>
+                  <span class="asin-badge">ASIN: B08XCVF2MN</span>
+                </div>
+                <div class="comparacion-body-vertical">
+                  <div class="comparacion-imagen">🎧</div>
+                  <h3 class="producto-nombre">Auriculares Bluetooth Pro X2 con Cancelación de Ruido Activa</h3>
+                  <a href="#" class="producto-link">Ver en Amazon ↗</a>
+                  <div class="precio-item precio-item-grande">
+                    <span class="precio-label">Precio:</span>
+                    <span class="precio-valor" style="color:#1a7043;font-size:1.5rem;font-weight:900">28,99 €</span>
+                  </div>
+                  <div class="precio-item">
+                    <span class="precio-label">Disponibilidad:</span>
+                    <span class="precio-valor" style="color:#16a34a">Disponible</span>
+                  </div>
+                  <div class="precio-actualizar-container" style="width:100%;max-width:220px;text-align:left">
+                    <label style="font-size:0.85rem;font-weight:600;color:#2c3e50">Actualizar precio:</label>
+                    <div class="input-grupo" style="display:flex;align-items:center;gap:0.3rem;margin-top:0.3rem">
+                      <span class="simbolo-euro" style="font-weight:700;color:#2c3e50">€</span>
+                      <input type="number" value="28.99" class="precio-input" style="width:100%;padding:0.4rem;border-radius:8px;border:1px solid #ccc;font-size:0.95rem">
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Rentabilidad panel -->
+            <aside class="panel-derecho">
+              <div class="panel-acciones-row">
+                <div class="rentabilidad-display">
+                  <!-- FBA -->
+                  <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:0.85rem 1rem;margin-bottom:0.75rem">
+                    <h3 style="color:#1a7043;font-size:0.9rem;margin-bottom:0.5rem;font-weight:700">FBA — Fulfilled by Amazon</h3>
+                    <div class="rentabilidad-detalles">
+                      <div class="detalle-item"><span class="label">Precio Amazon</span><span class="valor positivo">28,99 €</span></div>
+                      <div class="detalle-item"><span class="label">Coste producto</span><span class="valor negativo">-12,50 €</span></div>
+                      <div class="detalle-item"><span class="label">Tarifa referencia (15%)</span><span class="valor negativo">-4,35 €</span></div>
+                      <div class="detalle-item"><span class="label">Tarifa FBA</span><span class="valor negativo">-2,77 €</span></div>
+                      <div class="detalle-item" style="background:#f0fdf4;border-color:#86efac"><span class="label" style="font-weight:700;color:#1a7043">Profit neto</span><span class="valor" style="color:#16a34a;font-size:1.1rem;font-weight:900">+9,37 €</span></div>
+                      <div class="detalle-item"><span class="label">ROI</span><span class="valor" style="color:#16a34a;font-weight:700">74%</span></div>
+                    </div>
+                  </div>
+                  <!-- FBM -->
+                  <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:0.85rem 1rem">
+                    <h3 style="color:#1a7043;font-size:0.9rem;margin-bottom:0.5rem;font-weight:700">FBM — Fulfilled by Merchant</h3>
+                    <div class="rentabilidad-detalles">
+                      <div class="detalle-item"><span class="label">Precio Amazon</span><span class="valor positivo">28,99 €</span></div>
+                      <div class="detalle-item"><span class="label">Coste producto</span><span class="valor negativo">-12,50 €</span></div>
+                      <div class="detalle-item"><span class="label">Tarifa referencia (15%)</span><span class="valor negativo">-4,35 €</span></div>
+                      <div class="detalle-item" style="background:#f0fdf4;border-color:#86efac"><span class="label" style="font-weight:700;color:#1a7043">Profit neto</span><span class="valor" style="color:#16a34a;font-size:1.1rem;font-weight:900">+12,14 €</span></div>
+                      <div class="detalle-item"><span class="label">ROI</span><span class="valor" style="color:#16a34a;font-weight:700">97%</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="botones-contenedor" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem">
+                  <button class="btn btn-fbm" style="background:#6c757d;color:white;border:none;padding:0.4rem 0.8rem;border-radius:8px;font-weight:700;cursor:pointer">FBM</button>
+                  <button class="btn btn-fba" style="background:#1a7043;color:white;border:none;padding:0.4rem 0.8rem;border-radius:8px;font-weight:700;cursor:pointer">FBA</button>
+                  <button class="btn btn-nav">Verificar</button>
+                  <button class="btn btn-nav" style="display:flex;align-items:center;gap:0.3rem">
+                    <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2h12v20l-6-4-6 4V2z"></path></svg> Guardar
+                  </button>
+                </div>
+              </div>
+              <div class="navegacion-contenedor" style="display:flex;gap:0.5rem;margin-top:1rem">
+                <button class="btn btn-nav">← Anterior</button>
+                <button class="btn btn-nav">Siguiente →</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script>
+(function(){
+  // Make the nav tabs post to the parent iframe
+  const tabMap = {
+    'Buscador': 'buscador',
+    'FBA': 'fba',
+    'FBM': 'fbm',
+    'CONTABILIDAD': 'cont'
+  };
+  document.querySelectorAll('.ks-tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.preventDefault();
+      const txt = (tab.textContent || '').trim();
+      let view = tabMap[txt];
+      // guardados has svg, text is empty
+      if (!view && tab.querySelector('svg') && !txt) view = 'guardados';
+      if (view && window.parent !== window) {
+        window.parent.postMessage({ type: 'op-preview-tab', view }, '*');
+      }
+    });
+  });
+  // Mark current tab as active based on view
+  const current = "buscador";
+  document.querySelectorAll('.ks-tab').forEach(tab => tab.classList.remove('active'));
+  document.querySelectorAll('.ks-tab').forEach(tab => {
+    const txt = (tab.textContent || '').trim();
+    let v;
+    if (txt === 'Buscador') v = 'buscador';
+    else if (txt === 'FBA') v = 'fba';
+    else if (txt === 'FBM') v = 'fbm';
+    else if (txt === 'CONTABILIDAD') v = 'cont';
+    else if (tab.querySelector('svg') && !txt) v = 'guardados';
+    if (v === current) tab.classList.add('active');
+  });
+  // Settings button → post to parent
+  const sb = document.querySelector('.settings-btn');
+  if (sb) sb.addEventListener('click', e => {
+    e.preventDefault();
+    if (window.parent !== window) window.parent.postMessage({ type: 'op-preview-settings' }, '*');
+  });
+})();
+</script>
+</body>
+</html>

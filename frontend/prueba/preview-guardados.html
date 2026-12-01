@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Guardados</title>
+  <link rel="stylesheet" href="styles.css?v=1778202360">
+  <style>
+    body { overflow: hidden; }
+    .footer { display: none; }
+  </style>
+</head>
+<body class="page-lista" data-lista="guardados">
+  <header class="header">
+    <span class="header-brand">Open Profit</span>
+    <a class="settings-btn" title="Ajustes">
+      <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </a>
+    <nav class="ks-nav-tabs">
+      <a class="ks-tab" href="#">Buscador</a>
+      <a class="ks-tab" href="#">FBA</a>
+      <a class="ks-tab" href="#">FBM</a>
+      <a class="ks-tab ks-tab-square" href="#">CONTABILIDAD</a>
+      <a class="ks-tab ks-tab-icon active" href="#" title="Guardados">
+        <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2h12v20l-6-4-6 4V2z"></path></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+      <div class="productos-header">
+        <h1>
+          <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2h12v20l-6-4-6 4V2z"></path></svg>
+          Guardados
+        </h1>
+        <div class="ks-lista-actions">
+          <button class="btn btn-nav" type="button">Recargar</button>
+          <div class="posicion-indicador"><span>12 guardados</span></div>
+        </div>
+      </div>
+
+      <div class="ks-filtros">
+        <div class="ks-filtros-row">
+          <label class="ks-field">
+            <span class="ks-field-label">Buscar</span>
+            <input class="ks-input" type="search" placeholder="Nombre / ASIN / proveedor…" />
+          </label>
+          <label class="ks-field">
+            <span class="ks-field-label">ASIN</span>
+            <input class="ks-input" type="search" placeholder="B0..." />
+          </label>
+          <label class="ks-field">
+            <span class="ks-field-label">Proveedor</span>
+            <select class="ks-select"><option>Todos</option><option>TechParts SL</option><option>ImportPro</option></select>
+          </label>
+          <label class="ks-field">
+            <span class="ks-field-label">Profit (€)</span>
+            <div class="ks-range">
+              <input class="ks-input" placeholder="min" /><span class="ks-range-sep">—</span><input class="ks-input" placeholder="max" />
+            </div>
+          </label>
+          <button class="btn btn-nav" type="button">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="ks-table-wrap">
+        <table class="ks-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>ASIN</th>
+              <th>Proveedor</th>
+              <th>Precios</th>
+              <th>Mi Precio</th>
+              <th>Profit</th>
+              <th>ROI</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="ks-prod"><div class="ks-prod-name">Auriculares BT Pro X2</div><div class="ks-prod-links"><a href="#">Amazon ↗</a><a href="#">Proveedor ↗</a></div></div></td>
+              <td><code style="font-size:0.8rem;color:#64748b">B08XCVF2MN</code></td>
+              <td>TechParts SL</td>
+              <td><div class="ks-kv"><span class="ks-k">P:</span>12,50 €</div><div class="ks-kv"><span class="ks-k">A:</span>28,99 €</div></td>
+              <td>28,99 €</td>
+              <td><strong style="color:#16a34a">+9,87 €</strong></td>
+              <td><strong style="color:#16a34a">78%</strong></td>
+              <td><button class="btn btn-nav" style="font-size:0.78rem">Editar</button> <button class="btn btn-rechazar" style="font-size:0.78rem">🗑</button></td>
+            </tr>
+            <tr style="background:#fafafa">
+              <td><div class="ks-prod"><div class="ks-prod-name">Funda Silicona iPhone 15</div><div class="ks-prod-links"><a href="#">Amazon ↗</a><a href="#">Proveedor ↗</a></div></div></td>
+              <td><code style="font-size:0.8rem;color:#64748b">B09KL3MN4P</code></td>
+              <td>ImportPro</td>
+              <td><div class="ks-kv"><span class="ks-k">P:</span>2,30 €</div><div class="ks-kv"><span class="ks-k">A:</span>10,99 €</div></td>
+              <td>10,99 €</td>
+              <td><strong style="color:#16a34a">+5,42 €</strong></td>
+              <td><strong style="color:#16a34a">235%</strong></td>
+              <td><button class="btn btn-nav" style="font-size:0.78rem">Editar</button> <button class="btn btn-rechazar" style="font-size:0.78rem">🗑</button></td>
+            </tr>
+            <tr>
+              <td><div class="ks-prod"><div class="ks-prod-name">Organizador Cajón Bambú</div><div class="ks-prod-links"><a href="#">Amazon ↗</a><a href="#">Proveedor ↗</a></div></div></td>
+              <td><code style="font-size:0.8rem;color:#64748b">B0BNNQ2PX1</code></td>
+              <td>NaturalGoods</td>
+              <td><div class="ks-kv"><span class="ks-k">P:</span>3,20 €</div><div class="ks-kv"><span class="ks-k">A:</span>14,99 €</div></td>
+              <td>14,99 €</td>
+              <td><strong style="color:#16a34a">+7,56 €</strong></td>
+              <td><strong style="color:#16a34a">236%</strong></td>
+              <td><button class="btn btn-nav" style="font-size:0.78rem">Editar</button> <button class="btn btn-rechazar" style="font-size:0.78rem">🗑</button></td>
+            </tr>
+            <tr style="background:#fafafa">
+              <td><div class="ks-prod"><div class="ks-prod-name">Soporte Móvil Coche Mag</div><div class="ks-prod-links"><a href="#">Amazon ↗</a><a href="#">Proveedor ↗</a></div></div></td>
+              <td><code style="font-size:0.8rem;color:#64748b">B0C3TQKL9N</code></td>
+              <td>TechParts SL</td>
+              <td><div class="ks-kv"><span class="ks-k">P:</span>4,10 €</div><div class="ks-kv"><span class="ks-k">A:</span>17,99 €</div></td>
+              <td>17,99 €</td>
+              <td><strong style="color:#16a34a">+9,22 €</strong></td>
+              <td><strong style="color:#16a34a">224%</strong></td>
+              <td><button class="btn btn-nav" style="font-size:0.78rem">Editar</button> <button class="btn btn-rechazar" style="font-size:0.78rem">🗑</button></td>
+            </tr>
+            <tr>
+              <td><div class="ks-prod"><div class="ks-prod-name">Botella Térmica 500ml</div><div class="ks-prod-links"><a href="#">Amazon ↗</a><a href="#">Proveedor ↗</a></div></div></td>
+              <td><code style="font-size:0.8rem;color:#64748b">B09X2PMLQR</code></td>
+              <td>EcoStore</td>
+              <td><div class="ks-kv"><span class="ks-k">P:</span>5,60 €</div><div class="ks-kv"><span class="ks-k">A:</span>21,99 €</div></td>
+              <td>21,99 €</td>
+              <td><strong style="color:#16a34a">+10,84 €</strong></td>
+              <td><strong style="color:#16a34a">193%</strong></td>
+              <td><button class="btn btn-nav" style="font-size:0.78rem">Editar</button> <button class="btn btn-rechazar" style="font-size:0.78rem">🗑</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

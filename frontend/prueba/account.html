@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Mi cuenta - Open Profit</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778202360">
+    <style>
+        /* ════════ ANIMACIONES ════════ */
+        @keyframes acc-fadeUp {
+            from { opacity:0; transform:translateY(16px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        @keyframes acc-pulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(26,112,67,0.4); }
+            50%      { box-shadow: 0 0 0 8px rgba(26,112,67,0); }
+        }
+        @keyframes acc-shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position:  200% center; }
+        }
+        @keyframes acc-bgShift {
+            0%,100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+
+        /* ════════ LAYOUT ════════ */
+        .ks-acc-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            animation: acc-fadeUp 0.5s ease-out both;
+        }
+
+        /* ════════ SECCIÓN CARD ════════ */
+        .ks-acc-card {
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid rgba(26,112,67,0.1);
+            box-shadow: 0 4px 20px rgba(26,112,67,0.07), 0 1px 4px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .ks-acc-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.4rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e8f8ef 100%);
+            border-bottom: 1px solid rgba(26,112,67,0.1);
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #1a7043;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .ks-acc-card-header svg { opacity: 0.75; flex-shrink: 0; }
+        .ks-acc-card-body {
+            padding: 1.4rem;
+        }
+
+        /* ════════ HERO DE PERFIL ════════ */
+        .ks-acc-hero {
+            background: linear-gradient(-45deg, #0d3d25, #1a7043, #1e9955, #166534);
+            background-size: 400% 400%;
+            animation: acc-bgShift 14s ease infinite;
+            padding: 2rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .ks-acc-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+        .ks-acc-avatar {
+            position: relative;
+            z-index: 1;
+            width: 68px; height: 68px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: 2.5px solid rgba(255,255,255,0.35);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            animation: acc-pulse 3s ease-in-out infinite;
+        }
+        .ks-acc-hero-info {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-width: 0;
+        }
+        .ks-acc-hero-name {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: linear-gradient(90deg, #fff 20%, #a7f3d0 60%, #fff 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: acc-shimmer 4s linear infinite;
+        }
+        .ks-acc-hero-email {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 0.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ks-acc-hero-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.55rem;
+            flex-wrap: wrap;
+        }
+        .ks-acc-plan-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            backdrop-filter: blur(4px);
+        }
+        .ks-acc-plan-pill::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: #4ade80;
+            border-radius: 50%;
+        }
+        .ks-acc-trial-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            background: rgba(251,191,36,0.2);
+            border: 1px solid rgba(251,191,36,0.45);
+            color: #fde68a;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* ════════ FORMULARIO ════════ */
+        .ks-acc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .ks-acc-field:last-of-type { margin-bottom: 0; }
+        .ks-acc-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #374151;
+        }
+        .ks-acc-hint {
+            font-size: 0.72rem;
+            color: #9ca3af;
+            margin-top: -0.1rem;
+        }
+        .ks-acc-kv {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.88rem;
+            gap: 1rem;
+        }
+        .ks-acc-kv:last-of-type { border-bottom: none; }
+        .ks-acc-kv-k { color: #6b7280; font-weight: 600; font-size: 0.82rem; }
+        .ks-acc-kv-v { color: #111; font-weight: 500; }
+        .ks-acc-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1.1rem;
+            flex-wrap: wrap;
+        }
+        .ks-acc-btn {
+            padding: 0.65rem 1.3rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+        }
+        .ks-acc-btn:hover { transform: translateY(-1px); }
+        .ks-acc-btn-primary {
+            background: linear-gradient(135deg, #1a7043, #0f5c34);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(26,112,67,0.28);
+        }
+        .ks-acc-btn-primary:hover { box-shadow: 0 6px 20px rgba(26,112,67,0.4); }
+        .ks-acc-btn-ghost {
+            background: transparent;
+            color: #6b7280;
+            border: 1.5px solid #e5e7eb;
+        }
+        .ks-acc-btn-ghost:hover { background: #f9fafb; border-color: #d1d5db; }
+
+        /* ════════ SUSCRIPCIÓN ════════ */
+        .ks-acc-sub-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0.9rem 1.1rem;
+            background: #f0fdf4;
+            border-radius: 12px;
+            border: 1px solid #bbf7d0;
+            margin-bottom: 1.25rem;
+        }
+        .ks-acc-sub-plan-name {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #1a7043;
+        }
+        .ks-acc-sub-manage {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #1a7043;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-decoration: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            border: 1.5px solid rgba(26,112,67,0.4);
+            transition: background 0.15s;
+        }
+        .ks-acc-sub-manage:hover { background: rgba(26,112,67,0.08); }
+
+        /* ════════ CANCEL ZONE ════════ */
+        .ks-acc-cancel-zone {
+            border: 1.5px solid #fca5a5;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fff5f5, #fff);
+            padding: 1.3rem 1.4rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .ks-acc-cancel-icon {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .ks-acc-cancel-body { flex: 1; }
+        .ks-acc-cancel-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #991b1b;
+            margin-bottom: 0.25rem;
+        }
+        .ks-acc-cancel-desc {
+            font-size: 0.8rem;
+            color: #6b7280;
+            line-height: 1.55;
+            margin-bottom: 0.85rem;
+        }
+        .ks-acc-cancel-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+        .ks-acc-btn-danger {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(220,38,38,0.25);
+            padding: 0.55rem 1.2rem;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            border: none;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.18s;
+        }
+        .ks-acc-btn-danger:hover { box-shadow: 0 6px 20px rgba(220,38,38,0.38); transform: translateY(-1px); }
+        .ks-acc-btn-danger:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+        /* ════════ DANGER ZONE ════════ */
+        .ks-acc-danger-card {
+            border-color: #fca5a5 !important;
+            box-shadow: 0 4px 18px rgba(220,38,38,0.06) !important;
+        }
+        .ks-acc-danger-card .ks-acc-card-header {
+            background: linear-gradient(135deg, #fff5f5, #fff);
+            color: #991b1b;
+            border-bottom-color: #fecaca;
+        }
+
+        /* ════════ STATUS ════════ */
+        .ks-acc-status {
+            margin-top: 0.85rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            animation: acc-fadeUp 0.25s ease-out;
+            display: none;
+        }
+        .ks-acc-status.ok  { display:block; background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+        .ks-acc-status.err { display:block; background:#fef2f2; color:#dc2626; border:1px solid #fecaca; }
+
+        /* ════════ DIVISOR ════════ */
+        .ks-acc-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(26,112,67,0.12), transparent);
+            margin: 1.1rem 0;
+        }
+
+        /* ════════ MOBILE ════════ */
+        @media (max-width: 768px) {
+            .ks-acc-wrapper { gap: 0.85rem; }
+            .ks-acc-card { border-radius: 12px; }
+            .ks-acc-card-body { padding: 1rem; }
+            .ks-acc-card-header { padding: 0.7rem 1rem; }
+            .ks-acc-hero { padding: 1.25rem 1rem; gap: 1rem; }
+            .ks-acc-avatar { width: 52px; height: 52px; font-size: 1.4rem; }
+            .ks-acc-hero-name { font-size: 1rem; }
+            .ks-acc-cancel-zone { flex-direction: column; gap: 0.75rem; }
+            .ks-acc-sub-info { flex-direction: column; align-items: flex-start; }
+            .ks-acc-actions { flex-direction: column; }
+            .ks-acc-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body class="page-account">
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+
+        <a href="settings.html" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab" href="index.html">Buscador</a>
+            <a class="ks-tab" href="fba.html" data-move="fba">FBA</a>
+            <a class="ks-tab" href="fbm.html" data-move="fbm">FBM</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">CONTABILIDAD</a>
+            <a class="ks-tab active" href="account.html">Mi cuenta</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="18"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            <h1>Mi cuenta</h1>
+            <div class="settings-container">
+                <div id="ks-account-root"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span class="footer-brand">Open Profit</span>
+        <p>&copy; 2026 Open Profit.</p>
+    </footer>
+
+    <script src="auth.js?v=1777604300"></script>
+    <script src="auth_gate.js?v=1777604300"></script>
+    <script src="notifications_widget.js?v=1777604300"></script>
+    <script src="account_widget.js?v=1777604300"></script>
+    <script src="account_settings.js?v=1777604300"></script>
+    <script src="notas.js?v=1777604300"></script>
+    <script src="calculadora.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Open Profit - Contabilidad</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778330002">
+</head>
+<body class="page-contabilidad">
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+
+        <a href="settings.html?v=1777235574" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab ks-tab-rect" href="index.html">Buscador de productos</a>
+            <a class="ks-tab ks-tab-rect" href="fba.html">Productos FBA</a>
+            <a class="ks-tab ks-tab-rect" href="fbm.html">Productos FBM</a>
+            <a class="ks-tab ks-tab-square active" href="contabilidad.html">Mi Contabilidad</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <a href="api.html" class="ks-tab ks-tab-icon" title="API" aria-label="API" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:0.7rem;font-weight:800;letter-spacing:0.02em;padding:0;text-decoration:none;">API</a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="18"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="ks-ct-layout" aria-label="Contabilidad" id="ks-ct-layout">
+        <aside class="ks-ct-sidebar" aria-label="Liquidaciones">
+            <div class="ks-ct-sidebar-header">
+                <h1 class="ks-ct-title">Mi Contabilidad</h1>
+                <div class="ks-ct-subtitle" id="ks-ct-subtitle">Liquidaciones Amazon</div>
+                <div class="ks-ct-sidebar-actions">
+                    <button id="ks-ct-liquidar" class="ks-ct-btn ks-ct-btn-primary" type="button">Liquidar Amazon</button>
+                    <button id="ks-ct-create-liquidation" class="ks-ct-btn" type="button">+ Crear liquidación</button>
+                </div>
+            </div>
+
+            <div id="ks-ct-periods" class="ks-ct-periods" role="list"></div>
+        </aside>
+
+        <section class="ks-ct-main" aria-label="Panel principal">
+            <div id="ks-ct-invoice-panel" class="ks-ct-invoice-panel" hidden>
+                <div class="ks-ct-invoice-panel-header">
+                    <span class="ks-ct-invoice-panel-title">Factura</span>
+                    <div class="ks-ct-invoice-panel-actions">
+                        <button id="ks-ct-invoice-edit" class="ks-ct-btn" type="button">Editar</button>
+                        <button id="ks-ct-invoice-pdf" class="ks-ct-btn ks-ct-btn-primary" type="button">Descargar PDF</button>
+                        <button id="ks-ct-invoice-close" class="ks-ct-btn" type="button">Cerrar</button>
+                    </div>
+                </div>
+                <div id="ks-ct-invoice-content" class="ks-ct-invoice-content"></div>
+            </div>
+
+            <div class="ks-ct-topbar">
+                <div class="ks-ct-actions" aria-label="Acciones">
+                    <button id="ks-ct-add-income" class="ks-ct-btn" type="button">+ Añadir Ingreso</button>
+                    <button id="ks-ct-add-expense" class="ks-ct-btn" type="button">+ Añadir Gasto</button>
+                    <button id="ks-ct-add-sale" class="ks-ct-btn" type="button">+ Añadir Venta</button>
+                </div>
+
+                <div id="ks-ct-mkt-selector" class="ks-ct-mkt-selector" role="tablist" aria-label="Marketplace">
+                    <button class="ks-ct-mkt-btn active" type="button" data-mkt="all">🌍 <span>Todos</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.es">🇪🇸 <span>ES</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.fr">🇫🇷 <span>FR</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.de">🇩🇪 <span>DE</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.it">🇮🇹 <span>IT</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.co.uk">🇬🇧 <span>UK</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.nl">🇳🇱 <span>NL</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.pl">🇵🇱 <span>PL</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.se">🇸🇪 <span>SE</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.com.be">🇧🇪 <span>BE</span></button>
+                    <button class="ks-ct-mkt-btn" type="button" data-mkt="amazon.com.tr">🇹🇷 <span>TR</span></button>
+                </div>
+
+                <div class="ks-ct-tabs" role="tablist" aria-label="Secciones">
+                    <button class="ks-ct-tab active" type="button" role="tab" aria-selected="true" data-tab="resumen">Resumen</button>
+                    <button class="ks-ct-tab" type="button" role="tab" aria-selected="false" data-tab="historial">Historial</button>
+                    <button class="ks-ct-tab" type="button" role="tab" aria-selected="false" data-tab="metricas">Métricas</button>
+                    <button class="ks-ct-tab" type="button" role="tab" aria-selected="false" data-tab="graficos">Gráficos</button>
+                </div>
+            </div>
+
+            <div class="ks-ct-panel" id="ks-ct-snapshot-panel" aria-label="Backups diarios">
+                <div class="ks-ct-panel-header ks-ct-collapsible-header" id="ks-ct-snapshot-toggle" role="button" aria-expanded="false" aria-controls="ks-ct-snapshot-body" tabindex="0">
+                    <div class="ks-ct-panel-title">Backups</div>
+                    <div id="ks-ct-snapshot-mode" class="ks-ct-panel-meta"></div>
+                    <span class="ks-ct-chevron" aria-hidden="true">&#9660;</span>
+                </div>
+                <div id="ks-ct-snapshot-body" class="ks-ct-collapsible-body" hidden>
+                    <div class="ks-ct-actions">
+                        <label class="ks-ct-field" style="min-width: 220px;">
+                            Día
+                            <select id="ks-ct-snapshot-select"></select>
+                        </label>
+                        <button id="ks-ct-view-snapshot" class="ks-ct-btn" type="button">Ver como estaba</button>
+                        <button id="ks-ct-back-live" class="ks-ct-btn" type="button">Volver a actual</button>
+                        <button id="ks-ct-restore-snapshot" class="ks-ct-btn" type="button">Restaurar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ks-ct-form" class="ks-ct-form" hidden aria-label="Formulario"></div>
+
+            <div id="ks-ct-tab-resumen" class="ks-ct-tabpanel" role="tabpanel" aria-label="Resumen">
+                <div class="ks-ct-cards" aria-label="Saldos">
+                    <div class="ks-ct-card ks-ct-card-bank">
+                        <div class="ks-ct-card-label">Saldo Disponible</div>
+                        <div id="ks-ct-saldo-banco" class="ks-ct-card-value">0,00 €</div>
+                        <div class="ks-ct-card-foot">Cobrado Amazon − gastos</div>
+                    </div>
+
+                    <div class="ks-ct-card ks-ct-card-pending">
+                        <div class="ks-ct-card-label">Pendiente Amazon</div>
+                        <div id="ks-ct-pendiente" class="ks-ct-card-value">0,00 €</div>
+                        <div id="ks-ct-pendiente-meta" class="ks-ct-card-foot">—</div>
+                    </div>
+
+                    <div class="ks-ct-card ks-ct-card-total">
+                        <div class="ks-ct-card-label">Saldo Total</div>
+                        <div id="ks-ct-saldo-total" class="ks-ct-card-value">0,00 €</div>
+                        <div class="ks-ct-card-foot">Banco + pendiente</div>
+                    </div>
+                </div>
+
+                <div class="ks-ct-panel">
+                    <div class="ks-ct-panel-header">
+                        <div class="ks-ct-panel-title">Balance de la Liquidación (Ingresos vs Gastos)</div>
+                        <div id="ks-ct-period-label" class="ks-ct-panel-meta">—</div>
+                    </div>
+
+                    <div class="ks-ct-pl">
+                        <div class="ks-ct-pl-item">
+                            <div class="ks-ct-pl-k">Ingresos</div>
+                            <div id="ks-ct-pl-ingresos" class="ks-ct-pl-v">0,00 €</div>
+                        </div>
+                        <div class="ks-ct-pl-item">
+                            <div class="ks-ct-pl-k">Gastos</div>
+                            <div id="ks-ct-pl-gastos" class="ks-ct-pl-v">0,00 €</div>
+                        </div>
+                        <div class="ks-ct-pl-item">
+                            <div class="ks-ct-pl-k">Neto</div>
+                            <div id="ks-ct-pl-neto" class="ks-ct-pl-v">0,00 €</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ks-ct-panel">
+                    <div class="ks-ct-panel-header">
+                        <div class="ks-ct-panel-title">Movimientos de la liquidación</div>
+                    </div>
+
+                    <div class="ks-ct-table-wrap">
+                        <table class="ks-ct-table" aria-label="Movimientos de la liquidación">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Descripción</th>
+                                    <th>Categoría</th>
+                                    <th>Canal</th>
+                                    <th class="ks-ct-th-right">Importe</th>
+                                    <th class="ks-ct-th-right">&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ks-ct-period-movs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ks-ct-tab-historial" class="ks-ct-tabpanel" role="tabpanel" aria-label="Historial" hidden>
+                <div class="ks-ct-panel">
+                    <div class="ks-ct-panel-header">
+                        <div class="ks-ct-panel-title">Historial de movimientos</div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+                            <select id="ks-ct-hist-filter-liq" class="ks-ct-hist-filter" title="Filtrar por liquidación" style="font-size:0.78rem;padding:0.2rem 0.4rem;border:1px solid #d1d5db;border-radius:5px;background:#fff">
+                                <option value="">Todas las liquidaciones</option>
+                            </select>
+                            <button id="ks-ct-export-csv" class="ks-ct-btn" type="button" style="font-size:0.78rem">⬇ Exportar CSV</button>
+                        </div>
+                    </div>
+
+                    <div class="ks-ct-table-wrap">
+                        <table class="ks-ct-table" aria-label="Historial">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Descripción</th>
+                                    <th>Categoría</th>
+                                    <th>Canal</th>
+                                    <th>Liquidación</th>
+                                    <th class="ks-ct-th-right">Importe</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ks-ct-all-movs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ks-ct-tab-metricas" class="ks-ct-tabpanel" role="tabpanel" aria-label="Métricas" hidden>
+                <div class="ks-ct-kpis" aria-label="KPIs globales">
+                    <div class="ks-ct-kpi">
+                        <div class="ks-ct-kpi-k">Ingresos totales</div>
+                        <div id="ks-ct-kpi-ingresos" class="ks-ct-kpi-v">0,00 €</div>
+                    </div>
+                    <div class="ks-ct-kpi">
+                        <div class="ks-ct-kpi-k">Gastos totales</div>
+                        <div id="ks-ct-kpi-gastos" class="ks-ct-kpi-v">0,00 €</div>
+                    </div>
+                    <div class="ks-ct-kpi">
+                        <div class="ks-ct-kpi-k">Beneficio neto</div>
+                        <div id="ks-ct-kpi-neto" class="ks-ct-kpi-v">0,00 €</div>
+                    </div>
+                    <div class="ks-ct-kpi">
+                        <div class="ks-ct-kpi-k">Margen %</div>
+                        <div id="ks-ct-kpi-margen" class="ks-ct-kpi-v">0,00%</div>
+                    </div>
+                </div>
+
+                <div class="ks-ct-grid">
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Flujo de caja</div>
+                        </div>
+
+                        <div class="ks-ct-cashflow" id="ks-ct-cashflow"></div>
+                    </div>
+
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Gastos por categoría</div>
+                        </div>
+
+                        <div id="ks-ct-expenses-by-cat" class="ks-ct-bars"></div>
+                    </div>
+                </div>
+
+                <div class="ks-ct-panel">
+                    <div class="ks-ct-panel-header">
+                        <div class="ks-ct-panel-title">Resultado por liquidación</div>
+                    </div>
+                    <div id="ks-ct-period-results" class="ks-ct-period-results"></div>
+                </div>
+            </div>
+
+            <div id="ks-ct-tab-graficos" class="ks-ct-tabpanel" role="tabpanel" aria-label="Gráficos" hidden>
+                <div class="ks-ct-panel">
+                    <div class="ks-ct-panel-header">
+                        <div class="ks-ct-panel-title">Rango</div>
+                    </div>
+
+                    <div class="ks-ct-actions">
+                        <label class="ks-ct-field" style="min-width: 180px;">
+                            Desde
+                            <input id="ks-ct-chart-from" type="date">
+                        </label>
+                        <label class="ks-ct-field" style="min-width: 180px;">
+                            Hasta
+                            <input id="ks-ct-chart-to" type="date">
+                        </label>
+                        <button id="ks-ct-chart-apply" class="ks-ct-btn ks-ct-btn-primary" type="button">Aplicar</button>
+                    </div>
+
+                    <div class="ks-ct-actions" style="margin-top: 0.6rem;">
+                        <label class="ks-ct-check"><input id="ks-ct-chart-inc-amz" type="checkbox" checked> Incluir liquidación Amazon</label>
+                        <label class="ks-ct-check"><input id="ks-ct-chart-inc-bank" type="checkbox" checked> Incluir cuenta banco (sin liquidación)</label>
+                        <label class="ks-ct-check"><input id="ks-ct-chart-inc-exp" type="checkbox" checked> Incluir gastos</label>
+                    </div>
+                </div>
+
+                <div class="ks-ct-grid">
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Ingresos vs Gastos</div>
+                            <div class="ks-ct-panel-meta">Por día (según movimientos)</div>
+                        </div>
+                        <div class="ks-ct-chart-wrap"><canvas id="ks-ct-chart-income-expense"></canvas></div>
+                    </div>
+
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Saldo disponible / Pendiente / Total</div>
+                            <div class="ks-ct-panel-meta">Evolución estimada</div>
+                        </div>
+                        <div class="ks-ct-chart-wrap"><canvas id="ks-ct-chart-balance"></canvas></div>
+                    </div>
+
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Neto por liquidación</div>
+                            <div class="ks-ct-panel-meta">Ranking</div>
+                        </div>
+                        <div class="ks-ct-chart-wrap"><canvas id="ks-ct-chart-pl-by-period"></canvas></div>
+                    </div>
+
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Gastos por categoría</div>
+                            <div class="ks-ct-panel-meta">Suma en el rango</div>
+                        </div>
+                        <div class="ks-ct-chart-wrap"><canvas id="ks-ct-chart-expenses-by-cat"></canvas></div>
+                    </div>
+
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Ventas</div>
+                            <div class="ks-ct-panel-meta">Unidades y ticket medio</div>
+                        </div>
+                        <div class="ks-ct-chart-wrap"><canvas id="ks-ct-chart-sales"></canvas></div>
+                    </div>
+
+                    <div class="ks-ct-panel">
+                        <div class="ks-ct-panel-header">
+                            <div class="ks-ct-panel-title">Top productos más rentables</div>
+                            <div class="ks-ct-panel-meta">Beneficio estimado (ASIN)</div>
+                        </div>
+                        <div class="ks-ct-chart-wrap"><canvas id="ks-ct-chart-top-products"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span class="footer-brand">Open Profit</span>
+        <p>&copy; 2026 Open Profit.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="auth.js?v=1777235574"></script>
+    <script src="auth_gate.js?v=1777235574"></script>
+    <script src="api-nav.js"></script>
+        <script src="contabilidad.js?v=1778340001"></script>
+    <script src="notifications_widget.js?v=1777235574"></script>
+    <script src="account_widget.js?v=1777235574"></script>
+    <script src="notas.js?v=1777235574"></script>
+    <script src="calculadora.js"></script>
+</body>
+</html>

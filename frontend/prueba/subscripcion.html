@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Suscripción - Open Profit</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778202360">
+    <style>
+        /* ════════════════════════════════════════════
+           ANIMACIONES GLOBALES
+        ════════════════════════════════════════════ */
+        @keyframes ks-spin   { to { transform: rotate(360deg); } }
+        @keyframes ks-fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes ks-pulse-ring {
+            0%   { transform: scale(0.92); opacity: 0.6; }
+            70%  { transform: scale(1.08); opacity: 0; }
+            100% { transform: scale(0.92); opacity: 0; }
+        }
+        @keyframes ks-shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes ks-bgShift {
+            0%,100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        @keyframes ks-float {
+            0%,100% { transform: translateY(0px); }
+            50%      { transform: translateY(-6px); }
+        }
+        @keyframes ks-cardIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0)   scale(1); }
+        }
+        @keyframes ks-orb1 {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(20px,-15px) scale(1.08); }
+        }
+        @keyframes ks-orb2 {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(-15px,12px) scale(1.06); }
+        }
+
+        /* ════════════════════════════════════════════
+           HERO
+        ════════════════════════════════════════════ */
+        .ks-sub-hero {
+            background: linear-gradient(-45deg, #0d3d25, #1a7043, #1e9955, #166534, #0d3d25);
+            background-size: 400% 400%;
+            animation: ks-bgShift 14s ease infinite;
+            padding: 2.8rem 2rem 2.4rem;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 12px 48px rgba(26,112,67,0.32), 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Grid overlay */
+        .ks-sub-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+        }
+        /* Orb 1 */
+        .ks-sub-orb1 {
+            position: absolute;
+            top: -60px; right: -40px;
+            width: 240px; height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 70%);
+            animation: ks-orb1 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        /* Orb 2 */
+        .ks-sub-orb2 {
+            position: absolute;
+            bottom: -50px; left: -30px;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 70%);
+            animation: ks-orb2 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .ks-sub-hero-inner {
+            position: relative;
+            z-index: 2;
+            animation: ks-fadeUp 0.7s ease-out both;
+        }
+        .ks-sub-hero-plan-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.13);
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 50px;
+            padding: 0.3rem 1rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(6px);
+        }
+        .ks-sub-hero-plan-label::before {
+            content: '';
+            display: inline-block;
+            width: 7px; height: 7px;
+            background: #4ade80;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(74,222,128,0.6);
+            animation: ks-pulse-ring 2s ease-out infinite;
+        }
+        .ks-sub-hero h2 {
+            margin: 0 0 0.45rem;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff 20%, #a7f3d0 50%, #fff 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: ks-shimmer 3.5s linear infinite;
+        }
+        .ks-sub-hero p {
+            margin: 0 auto;
+            color: rgba(255,255,255,0.88) !important;
+            font-size: 0.92rem;
+            max-width: 420px;
+            line-height: 1.65;
+        }
+        .ks-sub-hero-trial {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 1rem;
+            background: rgba(251,191,36,0.18);
+            border: 1px solid rgba(251,191,36,0.48);
+            color: #fde68a;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ════════════════════════════════════════════
+           SECCIÓN PLANS HEADER
+        ════════════════════════════════════════════ */
+        .ks-plans-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .ks-plans-section-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #1a7043;
+            letter-spacing: -0.2px;
+        }
+        .ks-plans-section-sub {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 0.15rem;
+        }
+
+        /* ════════════════════════════════════════════
+           BILLING TOGGLE
+        ════════════════════════════════════════════ */
+        .ks-billing-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.5rem 1.2rem;
+            background: #fff;
+            border: 1px solid rgba(26,112,67,0.15);
+            border-radius: 50px;
+            box-shadow: 0 2px 12px rgba(26,112,67,0.08);
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: center;
+        }
+        .ks-billing-toggle span {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: color 0.2s;
+            user-select: none;
+        }
+        .ks-billing-toggle span.active { color: #1a7043; }
+        .ks-billing-switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: #d1d5db;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.28s;
+            flex-shrink: 0;
+        }
+        .ks-billing-switch::after {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px;
+            width: 18px; height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            transition: transform 0.32s cubic-bezier(.4,0,.2,1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+        }
+        .ks-billing-switch.annual { background: #1a7043; }
+        .ks-billing-switch.annual::after { transform: translateX(22px); }
+        .ks-save-badge {
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            vertical-align: middle;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* ════════════════════════════════════════════
+           PLANS GRID
+        ════════════════════════════════════════════ */
+        .ks-plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .ks-plan-card {
+            border: 1.5px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.28s, border-color 0.28s, transform 0.28s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            animation: ks-cardIn 0.5s ease-out both;
+        }
+        .ks-plan-card:nth-child(1) { animation-delay: 0.05s; }
+        .ks-plan-card:nth-child(2) { animation-delay: 0.12s; }
+        .ks-plan-card:nth-child(3) { animation-delay: 0.19s; }
+        .ks-plan-card:nth-child(4) { animation-delay: 0.26s; }
+        .ks-plan-card:hover {
+            box-shadow: 0 14px 40px rgba(26,112,67,0.15);
+            transform: translateY(-4px);
+            border-color: rgba(26,112,67,0.25);
+        }
+        .ks-plan-card.current {
+            border-color: #1a7043;
+            border-width: 2px;
+            box-shadow: 0 0 0 4px rgba(26,112,67,0.1), 0 10px 32px rgba(26,112,67,0.16);
+            animation: ks-float 4s ease-in-out infinite, ks-cardIn 0.5s ease-out both;
+        }
+        .ks-plan-card.featured {
+            border-color: rgba(26,112,67,0.45);
+        }
+        .ks-plan-head {
+            background: linear-gradient(135deg, #1a7043 0%, #155c36 60%, #0d3d25 100%);
+            padding: 1.15rem 1.2rem 1rem;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Shimmer line on head */
+        .ks-plan-head::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -60%;
+            width: 40%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transform: skewX(-20deg);
+            animation: ks-shimmer 3s linear infinite;
+            pointer-events: none;
+        }
+        .ks-plan-card.current .ks-plan-head {
+            background: linear-gradient(135deg, #166534 0%, #1a7043 50%, #0f6637 100%);
+        }
+        .ks-plan-head h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+        .ks-plan-current-ribbon {
+            position: absolute;
+            top: 10px; right: -22px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            color: #78350f;
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 0.22rem 1.8rem 0.22rem 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transform: rotate(35deg);
+            transform-origin: left center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+            z-index: 2;
+        }
+        .ks-plan-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .ks-plan-current-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: linear-gradient(90deg, #dcfce7, #bbf7d0);
+            color: #166534;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 0.22rem 0.75rem;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border: 1px solid #86efac;
+        }
+        .ks-plan-current-badge::before {
+            content: '✓';
+            font-size: 0.72rem;
+        }
+        .ks-plan-price {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #1a7043;
+            line-height: 1;
+            margin: 0.2rem 0 0.1rem;
+        }
+        .ks-plan-price-old {
+            font-size: 0.9rem;
+            color: #d1d5db;
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+            margin-right: 4px;
+            font-weight: 500;
+        }
+        .ks-plan-price-note {
+            font-size: 0.71rem;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .ks-plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.1rem;
+            font-size: 0.8rem;
+            color: #4b5563;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .ks-plan-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+        .ks-plan-features li::before {
+            content: '';
+            display: inline-block;
+            width: 17px; height: 17px;
+            min-width: 17px;
+            background: #dcfce7;
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%231a7043' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 10px;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+        .ks-plan-cta {
+            display: block;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s, background 0.2s;
+            box-sizing: border-box;
+            letter-spacing: 0.3px;
+        }
+        .ks-plan-cta.upgrade {
+            background: linear-gradient(135deg, #1a7043 0%, #0f5c34 100%);
+            color: #fff;
+            box-shadow: 0 5px 18px rgba(26,112,67,0.32);
+        }
+        .ks-plan-cta.upgrade:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 26px rgba(26,112,67,0.44);
+        }
+        .ks-plan-cta.current-btn {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            color: #1a7043;
+            border: 1.5px solid #86efac;
+            cursor: default;
+            pointer-events: none;
+            font-weight: 800;
+        }
+        .ks-plan-cta.downgrade {
+            background: transparent;
+            color: #6b7280;
+            border: 1.5px solid #e5e7eb;
+        }
+        .ks-plan-cta.downgrade:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            transform: translateY(-1px);
+        }
+        .ks-plan-cta.contact {
+            background: transparent;
+            color: #1a7043;
+            border: 1.5px solid rgba(26,112,67,0.5);
+        }
+        .ks-plan-cta.contact:hover {
+            background: #f0fdf4;
+            transform: translateY(-2px);
+        }
+
+        /* ════════════════════════════════════════════
+           STATUS
+        ════════════════════════════════════════════ */
+        #ks-sub-status {
+            margin-bottom: 1.2rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.7rem 1.1rem;
+            border-radius: 12px;
+            animation: ks-fadeUp 0.3s ease-out;
+        }
+        #ks-sub-status.ok  { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        #ks-sub-status.err { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+        /* ════════════════════════════════════════════
+           CANCEL SECTION
+        ════════════════════════════════════════════ */
+        .ks-cancel-section {
+            padding: 1.6rem 1.8rem;
+            border: 1.5px solid #fca5a5;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.55rem;
+            box-shadow: 0 4px 18px rgba(220,38,38,0.06);
+        }
+        .ks-cancel-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+        .ks-cancel-section h3 {
+            color: #991b1b;
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+        .ks-cancel-section p {
+            color: #6b7280;
+            font-size: 0.84rem;
+            margin: 0;
+            max-width: 380px;
+            line-height: 1.6;
+        }
+        .ks-cancel-section-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        .btn-cancel-sub {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #fff;
+            border: none;
+            padding: 0.62rem 1.5rem;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+            box-shadow: 0 4px 14px rgba(220,38,38,0.25);
+        }
+        .btn-cancel-sub:hover {
+            box-shadow: 0 6px 20px rgba(220,38,38,0.38);
+            transform: translateY(-1px);
+        }
+        .btn-cancel-sub:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        .btn-cancel-abort {
+            background: transparent;
+            color: #6b7280;
+            border: 1.5px solid #e5e7eb;
+            padding: 0.62rem 1.1rem;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn-cancel-abort:hover { background: #f3f4f6; border-color: #d1d5db; }
+
+        /* ════════════════════════════════════════════
+           LOADING
+        ════════════════════════════════════════════ */
+        #ks-sub-loading {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        .ks-sub-spinner {
+            display: inline-block;
+            width: 32px; height: 32px;
+            border: 3px solid rgba(26,112,67,0.15);
+            border-top-color: #1a7043;
+            border-radius: 50%;
+            animation: ks-spin 0.75s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        /* ════════════════════════════════════════════
+           BACK LINK
+        ════════════════════════════════════════════ */
+        .ks-sub-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #1a7043;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            margin-bottom: 1.4rem;
+            padding: 0.35rem 0.75rem 0.35rem 0.5rem;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+        .ks-sub-back:hover { background: rgba(26,112,67,0.07); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+
+        <a href="settings.html" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab" href="index.html">Buscador</a>
+            <a class="ks-tab" href="fba.html">FBA</a>
+            <a class="ks-tab" href="fbm.html">FBM</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">CONTABILIDAD</a>
+        </nav>
+        <a class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            <a href="account.html" class="ks-sub-back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Volver a Mi cuenta
+            </a>
+
+            <div id="ks-sub-loading">
+                <div class="ks-sub-spinner"></div>
+                <div>Cargando tu plan…</div>
+            </div>
+
+            <div id="ks-sub-content" style="display:none;">
+                <!-- Hero -->
+                <div class="ks-sub-hero" id="ks-sub-hero">
+                    <div class="ks-sub-orb1"></div>
+                    <div class="ks-sub-orb2"></div>
+                    <div class="ks-sub-hero-inner">
+                        <div class="ks-sub-hero-plan-label" id="ks-sub-hero-label">Tu plan actual</div>
+                        <h2 id="ks-sub-hero-title">-</h2>
+                        <p id="ks-sub-hero-desc">-</p>
+                        <div id="ks-sub-hero-trial" class="ks-sub-hero-trial" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- Billing toggle -->
+                <div class="ks-billing-toggle">
+                    <span id="ks-bt-monthly" class="active">Mensual</span>
+                    <div class="ks-billing-switch" id="ks-billing-switch" role="switch" aria-checked="false" tabindex="0"></div>
+                    <span id="ks-bt-annual">Anual <span class="ks-save-badge">-20%</span></span>
+                </div>
+
+                <!-- Status -->
+                <div id="ks-sub-status" style="display:none;"></div>
+
+                <!-- Plans -->
+                <div class="ks-plans-section-header">
+                    <div>
+                        <div class="ks-plans-section-title">Elige tu plan</div>
+                        <div class="ks-plans-section-sub">Cambia de plan cuando quieras, sin permanencia.</div>
+                    </div>
+                </div>
+                <div class="ks-plans-grid" id="ks-plans-grid"></div>
+
+                <!-- Cancel subscription moved to account.html -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span class="footer-brand">Open Profit</span>
+        <p>&copy; 2026 Open Profit.</p>
+    </footer>
+
+    <script src="auth.js?v=1777235574"></script>
+    <script src="auth_gate.js?v=1777235574"></script>
+    <script src="notifications_widget.js?v=1777235574"></script>
+    <script src="account_widget.js?v=1777235574"></script>
+    <script>
+    (() => {
+        const PLANS = [
+            {
+                key: 'starter',
+                label: 'Starter',
+                mo: 50, first_mo: 25, an: 40,
+                desc: 'Para empezar a encontrar productos rentables en Amazon.',
+                features: ['5 revisiones diarias automáticas', 'Búsqueda ilimitada de productos', 'Precios en tiempo real', 'Catálogos de proveedores', 'Solicitar nuevos proveedores']
+            },
+            {
+                key: 'essential',
+                label: 'Essential',
+                mo: 94, first_mo: 47, an: 75,
+                desc: 'Acelera tu búsqueda con filtros y catálogos mayoristas.',
+                features: ['20 revisiones diarias automáticas', 'Todo lo de Starter', 'Filtros avanzados de Amazon', 'Catálogos mayoristas', 'Acceso a API de datos']
+            },
+            {
+                key: 'pro',
+                label: 'Pro',
+                mo: 186, first_mo: 93, an: 149,
+                desc: 'Máximo rendimiento con búsqueda inversa y Amazon Flip.',
+                features: ['50 revisiones diarias automáticas', 'Todo lo de Essential', 'Filtros ROI y Profit mínimo', 'Búsqueda inversa / Escáner', 'Amazon Flip (arbitraje)'],
+                featured: true
+            },
+            {
+                key: 'enterprise',
+                label: 'Enterprise',
+                mo: null, first_mo: null, an: null,
+                desc: 'Solución personalizada para equipos y alto volumen.',
+                features: ['5 usuarios incluidos', 'Soporte prioritario 24/7', 'Onboarding dedicado', 'Precio adaptado a tu volumen']
+            }
+        ];
+
+        const PLAN_ORDER = ['gratis', 'starter', 'essential', 'pro', 'enterprise'];
+
+        let currentPlan = 'gratis';
+        let isAnnual = false;
+
+        function getPlanLabel(plan) {
+            const map = { starter: 'Starter', essential: 'Essential', pro: 'Pro', enterprise: 'Enterprise', gratis: 'Gratis', premium: 'Pro' };
+            return map[plan] || (plan || 'Gratis');
+        }
+
+        function setStatus(msg, ok) {
+            const el = document.getElementById('ks-sub-status');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = ok ? 'ok' : 'err';
+            el.style.display = msg ? '' : 'none';
+        }
+
+        function renderPlans() {
+            const grid = document.getElementById('ks-plans-grid');
+            if (!grid) return;
+            const normalizedPlan = currentPlan === 'premium' ? 'pro' : currentPlan;
+
+            grid.innerHTML = PLANS.map(p => {
+                const isCurrent = normalizedPlan === p.key || (currentPlan === 'premium' && p.key === 'pro');
+                const currentOrderIdx = PLAN_ORDER.indexOf(normalizedPlan);
+                const planOrderIdx = PLAN_ORDER.indexOf(p.key);
+                const isLower = planOrderIdx < currentOrderIdx;
+                const isHigher = planOrderIdx > currentOrderIdx;
+
+                let priceHtml;
+                if (p.mo) {
+                    if (isCurrent) {
+                        // Plan activo: siempre muestra precio mensual real, sin importar el toggle
+                        priceHtml = `
+                            <div class="ks-plan-price">€${p.mo}<small style="font-size:0.45em;font-weight:600;color:#6b7280;">/mes</small></div>
+                            <div class="ks-plan-price-note">Tu tarifa mensual actual</div>`;
+                    } else if (isAnnual) {
+                        priceHtml = `
+                            <div class="ks-plan-price">€${p.an}<small style="font-size:0.45em;font-weight:600;color:#6b7280;">/mes</small></div>
+                            <div class="ks-plan-price-note">€${p.an * 12}/año · ahorra un 20%</div>`;
+                    } else {
+                        priceHtml = `
+                            <div class="ks-plan-price"><span class="ks-plan-price-old">€${p.mo}</span>€${p.first_mo}<small style="font-size:0.45em;font-weight:600;color:#6b7280;">/mes</small></div>
+                            <div class="ks-plan-price-note">50% dto. primer mes · luego €${p.mo}/mes</div>`;
+                    }
+                } else {
+                    priceHtml = `<div class="ks-plan-price" style="font-size:1.15rem;color:#374151;">A medida</div><div class="ks-plan-price-note">Presupuesto personalizado</div>`;
+                }
+
+                let ctaHtml;
+                if (isCurrent) {
+                    ctaHtml = `<button class="ks-plan-cta current-btn" disabled>Tu plan actual</button>`;
+                } else if (p.key === 'enterprise') {
+                    ctaHtml = `<a href="landing.html#contact" class="ks-plan-cta contact">Contactar</a>`;
+                } else if (isHigher) {
+                    ctaHtml = `<a href="register.html?plan=${p.key}" class="ks-plan-cta upgrade">Subir a ${p.label} →</a>`;
+                } else {
+                    ctaHtml = `<a href="register.html?plan=${p.key}" class="ks-plan-cta downgrade">Cambiar a ${p.label}</a>`;
+                }
+
+                const ribbonHtml = isCurrent ? `<div class="ks-plan-current-ribbon">Activo</div>` : '';
+
+                return `<div class="ks-plan-card${isCurrent ? ' current' : ''}${p.featured && !isCurrent ? ' featured' : ''}">
+                    <div class="ks-plan-head">
+                        ${ribbonHtml}
+                        <h3>${p.label}</h3>
+                    </div>
+                    <div class="ks-plan-body">
+                        ${isCurrent ? '<span class="ks-plan-current-badge">Tu plan actual</span>' : ''}
+                        ${priceHtml}
+                        <p style="font-size:0.78rem;color:#6b7280;margin:0 0 0.8rem;line-height:1.5;">${p.desc}</p>
+                        <ul class="ks-plan-features">
+                            ${p.features.map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                        ${ctaHtml}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateHero(me) {
+            const label = document.getElementById('ks-sub-hero-label');
+            const title = document.getElementById('ks-sub-hero-title');
+            const desc = document.getElementById('ks-sub-hero-desc');
+            const trialEl = document.getElementById('ks-sub-hero-trial');
+            const planLabel = getPlanLabel(currentPlan);
+
+            if (label) label.textContent = 'Plan actual';
+            if (title) title.textContent = planLabel;
+
+            const trialDays = me?.trial_days_left;
+            const planState = me?.plan_state || '';
+
+            if (desc) {
+                if (currentPlan === 'gratis') {
+                    desc.textContent = 'Sin suscripción activa. Activa un plan para acceder a todas las funcionalidades.';
+                } else {
+                    desc.textContent = `Tienes acceso completo a todas las funcionalidades ${planLabel}.`;
+                }
+            }
+
+            if (trialEl) {
+                if (planState === 'trial' && trialDays != null) {
+                    trialEl.textContent = `⏱ Periodo de prueba — quedan ${trialDays} días`;
+                    trialEl.style.display = '';
+                } else {
+                    trialEl.style.display = 'none';
+                }
+            }
+        }
+
+        async function init() {
+            const api = window.KS_AUTH;
+            if (!api) { window.location.href = 'account.html'; return; }
+
+            const me = await api.me();
+            if (!me) { window.location.href = 'account.html'; return; }
+
+            currentPlan = String(me.plan || 'gratis').toLowerCase();
+
+            document.getElementById('ks-sub-loading').style.display = 'none';
+            document.getElementById('ks-sub-content').style.display = '';
+
+            updateHero(me);
+            renderPlans();
+
+            // Billing toggle
+            const switchEl = document.getElementById('ks-billing-switch');
+            const monthlyLabel = document.getElementById('ks-bt-monthly');
+            const annualLabel = document.getElementById('ks-bt-annual');
+
+            function updateToggle() {
+                if (isAnnual) {
+                    switchEl.classList.add('annual');
+                    switchEl.setAttribute('aria-checked', 'true');
+                    monthlyLabel.classList.remove('active');
+                    annualLabel.classList.add('active');
+                } else {
+                    switchEl.classList.remove('annual');
+                    switchEl.setAttribute('aria-checked', 'false');
+                    monthlyLabel.classList.add('active');
+                    annualLabel.classList.remove('active');
+                }
+                renderPlans();
+            }
+
+            switchEl?.addEventListener('click', () => { isAnnual = !isAnnual; updateToggle(); });
+            switchEl?.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); isAnnual = !isAnnual; updateToggle(); } });
+            monthlyLabel?.addEventListener('click', () => { isAnnual = false; updateToggle(); });
+            annualLabel?.addEventListener('click', () => { isAnnual = true; updateToggle(); });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const check = setInterval(() => {
+                if (window.KS_AUTH) { clearInterval(check); init(); }
+            }, 50);
+            setTimeout(() => clearInterval(check), 5000);
+        });
+    })();
+    </script>
+</body>
+</html>

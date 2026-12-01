@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Backend</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:8px;--sh:0 1px 4px rgba(21,101,192,.10)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+/* ── MAIN APP ── */
+#app{flex-direction:column;min-height:100vh}
+/* token input popup */
+#token-popup{position:fixed;top:55px;right:.75rem;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:500;min-width:280px;display:none}
+#token-popup h4{color:var(--p);margin-bottom:.55rem;font-size:.84rem}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-user{margin-left:auto;font-size:.78rem;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:.7rem}
+.logout-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:.22rem .6rem;font-size:.75rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.logout-btn:hover{background:rgba(255,255,255,.25)}
+.tabs-sticky{position:sticky;top:46px;z-index:150;background:#fff;border-bottom:1px solid var(--bd);box-shadow:0 2px 6px rgba(21,101,192,.08);overflow-x:auto;scrollbar-width:none}
+.tabs-sticky::-webkit-scrollbar{display:none}
+.tabs-nav{display:flex;padding:.28rem .6rem;min-width:max-content;gap:.2rem}
+.tab-btn{background:none;border:none;cursor:pointer;font-family:inherit;font-size:.76rem;font-weight:600;color:var(--tm);padding:.38rem .7rem;border-radius:6px;transition:all .12s;white-space:nowrap}
+.tab-btn:hover{background:var(--pt);color:var(--p)}
+.tab-btn.active{background:var(--p);color:#fff}
+.main-content{flex:1;padding:1rem .75rem 2rem;max-width:1500px;margin:0 auto;width:100%}
+.tab-content{display:none;animation:fadeIn .15s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+/* ── COMPONENTS ── */
+.ks-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--sh)}
+.ks-card h2{color:var(--p);margin-bottom:.6rem;font-size:1rem}
+.ks-card h3{color:var(--p);margin-bottom:.55rem;font-size:.9rem}
+.section-title{color:var(--p);font-size:1.05rem;font-weight:700;margin-bottom:.75rem}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.6rem;margin-bottom:.9rem}
+.metric-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem;box-shadow:var(--sh)}
+.metric-header{font-size:.75rem;font-weight:700;color:var(--p);margin-bottom:.5rem}
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:.2rem 0;font-size:.78rem}
+.metric-row.total{border-top:1px solid var(--bd);margin-top:.28rem;padding-top:.35rem;font-weight:700}
+.metric-row.last-hit{color:var(--s);font-size:.74rem}
+.highlight-card{border-color:var(--pl);background:linear-gradient(135deg,#fff 80%,var(--pt))}
+.connection-status{display:flex;align-items:center;gap:.5rem;padding:.42rem .7rem;background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:.65rem;font-size:.78rem}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#9ca3af;flex-shrink:0}
+.status-dot.connected{background:var(--s);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.last-update{margin-left:auto;color:var(--tm);font-size:.72rem}
+.progress-bar{position:relative;background:#e2e8f0;border-radius:999px;height:8px;flex:1;overflow:hidden;min-width:60px}
+.progress-fill{height:100%;background:var(--p);border-radius:999px;transition:width .4s}
+.progress-fill.warn{background:var(--w)}
+.progress-fill.crit{background:var(--d)}
+.progress-text{position:absolute;right:3px;top:50%;transform:translateY(-50%);font-size:.56rem;font-weight:700;color:#fff;pointer-events:none}
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.35rem .8rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f1f5f9}
+.btn-primary{background:var(--p);color:#fff;border-color:var(--p)}.btn-primary:hover{background:var(--pd)}
+.btn-success{background:#15803d;color:#fff;border-color:#15803d}.btn-success:hover{background:#166534}
+.btn-danger{background:var(--d);color:#fff;border-color:var(--d)}.btn-danger:hover{background:#b91c1c}
+.btn-warning{background:var(--w);color:#fff;border-color:var(--w)}.btn-warning:hover{background:#b45309}
+.btn-xs{padding:.15rem .45rem;font-size:.7rem}
+.btn-nav{background:#f1f5f9;color:var(--tx);border-color:var(--bd)}.btn-nav:hover{background:#e2e8f0}
+.btn-sm{padding:.2rem .52rem;font-size:.7rem}
+.ks-input,.ks-select{width:100%;padding:.4rem .6rem;border:1px solid var(--bd);border-radius:6px;font-family:inherit;font-size:.78rem;color:var(--tx);background:#fff;transition:border-color .15s}
+.ks-input:focus,.ks-select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(25,118,210,.12)}
+.ks-form-row{margin-bottom:.65rem}
+.ks-form-row>label{display:block;font-size:.76rem;font-weight:600;margin-bottom:.26rem}
+.ks-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.65rem}
+.ks-muted{font-size:.76rem;color:var(--tm)}
+.ks-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.ks-status{font-size:.78rem;margin-top:.4rem;padding:.28rem .55rem;border-radius:6px}
+.ks-status:empty{display:none}
+.ks-status-ok{background:#dcfce7;color:#166534}
+.ks-status-err{background:#fee2e2;color:#b91c1c}
+.ks-table-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+.ks-table{width:100%;border-collapse:collapse;font-size:.76rem}
+.ks-table th{background:#f8fafc;padding:.48rem .65rem;text-align:left;font-weight:700;color:var(--tm);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--bd);white-space:nowrap}
+.ks-table td{padding:.42rem .65rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.ks-table tr:last-child td{border-bottom:none}
+.ks-table tr:hover td{background:#f8fafc}
+.badge{display:inline-block;padding:.13rem .45rem;border-radius:999px;font-size:.66rem;font-weight:700}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-red{background:#fee2e2;color:#b91c1c}
+.badge-yellow{background:#fef3c7;color:#92400e}
+.badge-blue{background:var(--pt);color:var(--p)}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-info{background:#dbeafe;color:#1d4ed8}
+.badge-warn{background:#fef3c7;color:#92400e}
+.ks-plan-badge{display:inline-block;padding:.13rem .45rem;border-radius:999px;font-size:.66rem;font-weight:700}
+.ks-plan-starter{background:#f1f5f9;color:#475569}
+.ks-plan-essential{background:#dbeafe;color:#1d4ed8}
+.ks-plan-pro{background:#ede9fe;color:#6d28d9}
+.ks-plan-enterprise{background:#fef3c7;color:#92400e}
+.toggle{display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.78rem}
+.toggle input{display:none}
+.toggle-ui{width:30px;height:16px;background:#cbd5e1;border-radius:999px;position:relative;transition:background .2s;flex-shrink:0}
+.toggle-ui::after{content:'';position:absolute;width:12px;height:12px;background:#fff;border-radius:50%;top:2px;left:2px;transition:transform .2s}
+.toggle input:checked+.toggle-ui{background:var(--p)}
+.toggle input:checked+.toggle-ui::after{transform:translateX(14px)}
+.ks-filter-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.65rem}
+/* LOGS */
+.ks-logs-toolbar{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.65rem .85rem;margin-bottom:.65rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.ks-logs-group{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.ks-logs-label{font-size:.68rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
+.ks-logs-chips{display:flex;gap:.22rem;flex-wrap:wrap}
+.ks-chip{background:#f1f5f9;border:1px solid var(--bd);border-radius:999px;padding:.18rem .55rem;font-size:.7rem;font-weight:600;color:var(--tm);cursor:pointer;transition:all .12s;font-family:inherit}
+.ks-chip.active{background:var(--p);color:#fff;border-color:var(--p)}
+.ks-logs-dates{display:flex;gap:.3rem}
+.ks-logs-dates input{width:155px;padding:.35rem .5rem;border:1px solid var(--bd);border-radius:6px;font-size:.76rem}
+.ks-logs-actions{display:flex;align-items:center;gap:.4rem;margin-left:auto}
+.ks-logs-list{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.6rem;min-height:180px;max-height:520px;overflow-y:auto}
+.ks-logs-output{background:#1e293b;color:#e2e8f0;border-radius:var(--r);padding:.85rem;font-size:.72rem;line-height:1.6;max-height:520px;overflow-y:auto;white-space:pre-wrap}
+.ks-log-item{padding:.35rem .42rem;border-bottom:1px solid #f1f5f9;font-size:.74rem;display:flex;gap:.5rem;align-items:baseline}
+.ks-log-time{color:var(--tm);font-size:.68rem;flex-shrink:0}
+/* URL MONITOR */
+.url-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.55rem;margin-bottom:.85rem}
+.url-stat-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.75rem;text-align:center}
+.url-stat-card .stat-val{font-size:1.45rem;font-weight:800;color:var(--p)}
+.url-stat-card .stat-lbl{font-size:.7rem;color:var(--tm);margin-top:.15rem}
+.worker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.55rem;margin-top:.6rem}
+.worker-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.75rem;position:relative;overflow:hidden}
+.worker-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.worker-card.active::before{background:var(--s)}
+.worker-card.idle::before{background:var(--w)}
+.worker-card.error::before{background:var(--d)}
+.worker-id{font-size:.68rem;font-weight:700;color:var(--tm);text-transform:uppercase}
+.worker-url{font-size:.71rem;color:var(--p);margin:.2rem 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.worker-meta{display:flex;gap:.55rem;font-size:.69rem;color:var(--tm);flex-wrap:wrap}
+/* RESOURCES */
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.65rem;margin-bottom:.85rem}
+.resource-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.resource-card-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tm);margin-bottom:.3rem}
+.ring-container{position:relative;width:60px;height:60px;margin:0 auto .35rem}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#e2e8f0;stroke-width:6}
+.ring-fill{fill:none;stroke:var(--p);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-fill.warn{stroke:var(--w)}
+.ring-fill.crit{stroke:var(--d)}
+.ring-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.75rem;font-weight:800;color:var(--p)}
+.resource-card-value{font-size:1.5rem;font-weight:800;color:var(--p);line-height:1}
+.resource-card-sub{font-size:.7rem;color:var(--tm);margin-top:.18rem}
+/* CEO */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.65rem;margin-bottom:1rem}
+.kpi-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem}
+.kpi-label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tm)}
+.kpi-value{font-size:1.75rem;font-weight:800;color:var(--p);line-height:1.1;margin:.25rem 0 .15rem}
+.kpi-trend{font-size:.71rem;font-weight:600}
+.kpi-trend.up{color:var(--s)}.kpi-trend.down{color:var(--d)}
+.funnel-section,.traffic-section{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem 1rem;margin-bottom:.85rem}
+.funnel-section h3,.traffic-section h3{color:var(--p);margin-bottom:.75rem;font-size:.88rem}
+.funnel-step{margin-bottom:.55rem;display:flex;align-items:center;gap:.65rem}
+.funnel-step-label{font-size:.76rem;font-weight:600;width:120px;flex-shrink:0}
+.funnel-bar-wrap{flex:1;background:#e2e8f0;border-radius:999px;height:20px;position:relative;overflow:hidden}
+.funnel-bar{height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.funnel-bar-text{font-size:.68rem;font-weight:700;color:#fff}
+.funnel-step-pct{width:44px;text-align:right;font-size:.76rem;font-weight:700;color:var(--tm);flex-shrink:0}
+.traffic-item{display:flex;align-items:center;gap:.5rem;margin-bottom:.48rem}
+.traffic-label{font-size:.76rem;width:120px;flex-shrink:0}
+.traffic-bar-wrap{flex:1;background:#e2e8f0;border-radius:999px;height:9px}
+.traffic-bar{height:100%;border-radius:999px;background:var(--p);transition:width .6s}
+.traffic-pct{width:36px;text-align:right;font-size:.74rem;font-weight:700;color:var(--tm)}
+.range-btns{display:flex;gap:.32rem;flex-wrap:wrap;margin-bottom:.9rem}
+.range-btn{background:#f1f5f9;border:1px solid var(--bd);border-radius:6px;padding:.28rem .6rem;font-size:.74rem;font-weight:600;cursor:pointer;color:var(--tm);font-family:inherit;transition:all .12s}
+.range-btn.active,.range-btn:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.conv-timeline{display:flex;flex-direction:column;gap:.38rem}
+.conv-item{display:flex;gap:.65rem;align-items:center;padding:.4rem .55rem;background:#f8fafc;border-radius:6px;font-size:.74rem}
+.conv-time{color:var(--tm);font-size:.68rem;flex-shrink:0;width:115px}
+.waitlist-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-bottom:.85rem}
+.wl-stat{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem;text-align:center}
+.wl-stat .val{font-size:1.6rem;font-weight:800;color:var(--p)}
+.wl-stat .lbl{font-size:.7rem;color:var(--tm);margin-top:.15rem}
+.inline-extend-form{background:#f0f4f8;border-radius:6px;padding:.48rem .65rem;margin-top:.3rem;display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+/* PANEL AJUSTABLE */
+.advanced-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.85rem;flex-wrap:wrap;gap:.4rem}
+.advanced-grid{display:grid;grid-template-columns:160px 1fr;gap:.85rem}
+.advanced-nav{display:flex;flex-direction:column;gap:.18rem}
+.advanced-nav-btn{background:none;border:none;cursor:pointer;font-family:inherit;font-size:.76rem;font-weight:600;color:var(--tm);padding:.35rem .6rem;border-radius:6px;text-align:left;transition:all .12s}
+.advanced-nav-btn:hover{background:var(--pt);color:var(--p)}
+.advanced-nav-btn.active{background:var(--p);color:#fff}
+.advanced-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1.1rem;margin-bottom:.85rem;box-shadow:var(--sh)}
+.advanced-card h3{color:var(--p);margin-bottom:.65rem;font-size:.88rem}
+.advanced-row{margin-bottom:.8rem}
+.advanced-row>label:first-child{display:block;font-size:.78rem;font-weight:600;margin-bottom:.28rem}
+.advanced-control{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.advanced-hint{font-size:.7rem;color:var(--tm);display:block;margin-top:.2rem;width:100%}
+.inline-hint{font-size:.7rem;color:var(--tm)}
+.value-pill{background:#f1f5f9;border-radius:999px;padding:.13rem .45rem;font-size:.7rem;font-weight:600}
+.advanced-split{display:flex;gap:.6rem;flex-wrap:wrap}
+.advanced-mini{min-width:105px}
+.mini-label{font-size:.7rem;font-weight:600;color:var(--tm);margin-bottom:.2rem}
+.mini-value{font-size:.68rem;color:var(--tm);margin-top:.15rem}
+input[type=range]{width:100%;accent-color:var(--p)}
+.prov-tabs{display:flex;gap:.32rem;margin-bottom:.85rem;flex-wrap:wrap}
+.prov-tab{background:#f1f5f9;border:1px solid var(--bd);border-radius:6px;padding:.3rem .65rem;font-size:.76rem;font-weight:600;cursor:pointer;color:var(--tm);font-family:inherit;transition:all .12s}
+.prov-tab--active,.prov-tab:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.prov-section{margin-bottom:1rem}
+.prov-section-header{display:flex;gap:.55rem;align-items:flex-start;margin-bottom:.7rem}
+.prov-section-icon{font-size:1.1rem;flex-shrink:0}
+.prov-section-title{font-size:.85rem;font-weight:700;margin-bottom:.1rem}
+.prov-section-desc{font-size:.74rem;color:var(--tm)}
+.prov-field{margin-bottom:.55rem}
+.prov-field label{display:block;font-size:.76rem;font-weight:600;margin-bottom:.24rem}
+.prov-input{width:100%;padding:.38rem .55rem;border:1px solid var(--bd);border-radius:6px;font-family:inherit;font-size:.78rem}
+.prov-input--code{font-family:Consolas,monospace;font-size:.76rem}
+.prov-hint{font-size:.7rem;color:var(--tm);display:block;margin-top:.2rem}
+.prov-badge{background:#e0e7ef;color:#475569;border-radius:4px;font-size:.64rem;padding:.06rem .32rem;font-weight:700}
+.prov-fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.prov-fields-grid--3{grid-template-columns:1fr 1fr 1fr}
+.prov-subgroup{margin-bottom:.85rem}
+.prov-subgroup-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tm);margin-bottom:.42rem;padding-bottom:.2rem;border-bottom:1px solid var(--bd)}
+.prov-field--highlight{background:var(--pt);padding:.45rem;border-radius:6px;border-left:3px solid var(--p)}
+.prov-actions{display:flex;gap:.4rem;margin-top:.85rem}
+.execution-status{background:var(--pt);border:1px solid var(--pl);border-radius:6px;padding:.55rem .8rem}
+.execution-status.hidden{display:none}
+.status-message{font-size:.78rem;color:var(--p)}
+.scrapers-control{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem 1rem;margin-bottom:.85rem}
+.scrapers-control h3{color:var(--p);margin-bottom:.32rem;font-size:.88rem}
+.control-info{font-size:.77rem;color:var(--tm);margin-bottom:.45rem}
+.control-section{margin-bottom:.75rem}
+.control-section label{font-size:.78rem;font-weight:600;display:block;margin-bottom:.32rem}
+.scraper-controls{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.control-hint{font-size:.7rem;color:var(--tm);display:block;margin-top:.22rem}
+.history-section{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem 1rem}
+.history-section h3{color:var(--p);font-size:.88rem;margin-bottom:.5rem}
+.ks-monitor-metrics-box{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.65rem .85rem;margin-bottom:.65rem}
+.ks-monitor-device-box{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-bottom:.65rem;padding-bottom:.55rem;border-bottom:1px solid var(--bd)}
+.ks-monitor-device-label{font-size:.76rem;font-weight:700;color:var(--tm)}
+.ks-icon-btn{background:none;border:1px solid var(--bd);border-radius:6px;padding:.2rem .35rem;cursor:pointer;display:flex;align-items:center;font-size:.8rem}
+.ks-icon-btn:hover{background:var(--pt)}
+.ks-icon-btn-danger:hover{background:#fee2e2;color:var(--d)}
+.ks-icon{width:12px;height:12px}
+.ks-monitor-inline-field-right{display:flex;align-items:center;gap:.35rem;margin-left:auto}
+.url-truncated{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:110px;display:inline-block;vertical-align:middle}
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+.hidden{display:none!important}
+@media(max-width:750px){.advanced-grid,.ks-grid-2,.two-col,.prov-fields-grid,.prov-fields-grid--3,.waitlist-stats{grid-template-columns:1fr}.advanced-nav{flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="login-screen" style="display:none;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d47a1 0%,#1565c0 60%,#1976d2 100%)">
+  <div style="background:#fff;border-radius:14px;padding:2.2rem 2.4rem;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+    <div style="text-align:center;margin-bottom:1.8rem">
+      <div style="font-size:1.6rem;font-weight:800;color:#1565c0;letter-spacing:-.03em">Open Profit</div>
+      <div style="font-size:.78rem;color:#64748b;margin-top:.25rem;font-weight:500">Panel de administración</div>
+    </div>
+    <div id="login-error" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#dc2626;border-radius:7px;padding:.55rem .8rem;font-size:.8rem;margin-bottom:1rem;text-align:center"></div>
+    <form id="login-form" onsubmit="return false">
+      <div style="margin-bottom:.9rem">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#1e2a3a;margin-bottom:.3rem">Email</label>
+        <input id="login-email" type="email" autocomplete="username" placeholder="tu@email.com"
+          style="width:100%;padding:.55rem .75rem;border:1.5px solid #e0e7ef;border-radius:7px;font-size:.88rem;font-family:inherit;outline:none;transition:border .15s"
+          onfocus="this.style.borderColor='#1565c0'" onblur="this.style.borderColor='#e0e7ef'">
+      </div>
+      <div style="margin-bottom:1.3rem">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#1e2a3a;margin-bottom:.3rem">Contraseña</label>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••••••"
+          style="width:100%;padding:.55rem .75rem;border:1.5px solid #e0e7ef;border-radius:7px;font-size:.88rem;font-family:inherit;outline:none;transition:border .15s"
+          onfocus="this.style.borderColor='#1565c0'" onblur="this.style.borderColor='#e0e7ef'">
+      </div>
+      <button id="login-btn" onclick="doLogin()"
+        style="width:100%;padding:.65rem;background:#1565c0;color:#fff;border:none;border-radius:7px;font-size:.9rem;font-weight:700;font-family:inherit;cursor:pointer;transition:background .15s"
+        onmouseover="this.style.background='#0d47a1'" onmouseout="this.style.background='#1565c0'">
+        Entrar
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════ APP ══════════════ -->
+<div id="app" style="display:none">
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Backend</span>
+  <div class="header-user">
+    <span id="auth-status" style="font-size:.73rem;color:rgba(255,255,255,.7)"></span>
+    <a href="features.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:.76rem;font-weight:600;padding:.2rem .55rem;border-radius:6px;border:1px solid rgba(255,255,255,.25);transition:background .15s" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='transparent'">Herramientas</a>
+    <button class="logout-btn" onclick="toggleTokenPopup()">Token</button>
+  </div>
+</header>
+
+<!-- Token popup (para pegar JWT si hace falta) -->
+<div id="token-popup">
+  <h4>Token de acceso</h4>
+  <p class="ks-muted" style="font-size:.74rem;margin-bottom:.5rem">Pega tu Bearer token para autenticarte con la API.</p>
+  <input id="token-input" class="ks-input" type="text" placeholder="eyJ..." style="font-size:.73rem;margin-bottom:.5rem">
+  <div style="display:flex;gap:.35rem">
+    <button class="btn btn-primary btn-sm" onclick="applyToken()">Guardar</button>
+    <button class="btn btn-nav btn-sm" onclick="clearToken()">Borrar</button>
+    <button class="btn btn-nav btn-sm" style="margin-left:auto" onclick="toggleTokenPopup()">✕</button>
+  </div>
+</div>
+<div class="tabs-sticky">
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="monitor">Monitor</button>
+    <button class="tab-btn" data-tab="webs">Webs</button>
+    <button class="tab-btn" data-tab="urls">URLs</button>
+    <button class="tab-btn" data-tab="users">Usuarios</button>
+    <button class="tab-btn" data-tab="waitlist">⏳ Lista Espera</button>
+    <button class="tab-btn" data-tab="panel">Panel</button>
+    <button class="tab-btn" data-tab="backup">Backup</button>
+    <button class="tab-btn" data-tab="logs">Logs</button>
+    <button class="tab-btn" data-tab="planes">Planes</button>
+    <button class="tab-btn" data-tab="roles">Roles</button>
+    <button class="tab-btn" data-tab="cupones">Cupones</button>
+    <button class="tab-btn" data-tab="correo">Correo</button>
+    <button class="tab-btn" data-tab="recursos">Recursos</button>
+    <button class="tab-btn" data-tab="ceo">CEO</button>
+    <button class="tab-btn" data-tab="manual-amazon">Manual Amazon</button>
+  </div>
+</div>
+<main class="main-content">
+<!-- MONITOR -->
+<div id="monitor-tab" class="tab-content active">
+  <div class="connection-status">
+    <span id="status-indicator" class="status-dot"></span>
+    <span id="status-text">Conectando...</span>
+    <span id="last-update" class="last-update"></span>
+  </div>
+  <div id="ks-demand-coverage"></div>
+  <div id="ks-worker-allocation"></div>
+  <div class="ks-monitor-metrics-box">
+    <div class="ks-monitor-device-box">
+      <div class="ks-monitor-device-label">Dispositivo:</div>
+      <select id="ks-monitor-device" class="ks-input" style="width:auto;min-width:110px;padding:.26rem .5rem;font-size:.76rem"></select>
+      <div style="display:flex;gap:.25rem">
+        <button id="ks-monitor-device-add" class="ks-icon-btn" type="button" title="Añadir">
+          <svg class="ks-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button id="ks-monitor-device-rename" class="ks-icon-btn" type="button">✎</button>
+        <button id="ks-monitor-device-del" class="ks-icon-btn ks-icon-btn-danger" type="button">
+          <svg class="ks-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </button>
+      </div>
+      <div class="ks-monitor-inline-field-right" style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <div class="ks-monitor-device-label">Scraping:</div>
+        <select id="ks-monitor-mode" class="ks-input" style="width:auto;min-width:85px;padding:.26rem .5rem;font-size:.76rem" onchange="onMonitorModeChange(this.value)">
+          <option value="off">Apagado</option><option value="normal">Normal</option><option value="amazon">Amazon</option><option value="both">Ambos</option>
+        </select>
+        <div class="ks-monitor-device-label">Auto:</div>
+        <select id="ks-monitor-intensity" class="ks-input" style="width:auto;min-width:90px;padding:.26rem .5rem;font-size:.76rem" onchange="onMonitorIntensityChange(this.value)">
+          <option value="apagado">Apagado</option><option value="manual">Manual</option><option value="ligero">Ligero</option><option value="medio">Medio</option><option value="alto">Alto</option><option value="extremo">Extremo</option>
+        </select>
+      </div>
+      <div class="ks-monitor-device-label" style="margin-left:.3rem">Orden URLs:</div>
+      <select id="ks-monitor-url-order" class="ks-input" style="width:auto;min-width:100px;padding:.26rem .5rem;font-size:.76rem" onchange="onMonitorUrlOrderChange(this.value)">
+        <option value="mixto">Mixto</option>
+        <option value="proveedor">Proveedor</option>
+        <option value="personalizado">Personalizado</option>
+      </select>
+      <select id="ks-monitor-url-provider" class="ks-input" style="display:none;min-width:120px;padding:.26rem .5rem;font-size:.76rem" onchange="onMonitorUrlOrderChange('proveedor:'+this.value)"></select>
+    </div>
+    <div id="ks-monitor-worker-inputs" style="display:none;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem .1rem .1rem;font-size:.76rem;border-top:1px solid var(--bd);margin-top:.2rem"></div>
+    <div id="ks-monitor-custom-order" style="display:none;padding:.45rem .1rem .1rem;border-top:1px solid var(--bd);margin-top:.2rem"></div>
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-header">Scrapers Activos</div><div class="metric-row"><span>Generales:</span><strong id="scrapers-general">0</strong></div><div class="metric-row"><span>Amazon:</span><strong id="scrapers-amazon">0</strong></div><div class="metric-row total"><span>Total:</span><strong id="scrapers-total">0</strong></div></div>
+      <div class="metric-card highlight-card"><div class="metric-header">Productos Rentables</div><div class="metric-row"><span>Total:</span><strong id="products-approved">0</strong></div><div class="metric-row"><span>Últimos 15m:</span><strong id="products-approved-15m">0</strong></div><div class="metric-row"><span>Cada:</span><strong id="time-between-hits">N/A</strong> min</div><div class="metric-row last-hit"><span>Último acierto:</span><strong id="last-hit-time">N/A</strong></div></div>
+      <div class="metric-card"><div class="metric-header">Tasa de Éxito</div><div class="metric-row"><span>Comparación:</span><strong id="success-comparison">0</strong>%</div><div class="metric-row"><span>Aprobación:</span><strong id="success-approval">0</strong>%</div><div class="metric-row"><span>Scraping:</span><strong id="success-scraping">0</strong>%</div></div>
+      <div class="metric-card"><div class="metric-header">Progreso URLs</div><div class="metric-row"><span>Progreso:</span><strong id="urls-progress">0/0</strong></div><div class="metric-row"><span>Vueltas:</span><strong id="urls-vueltas">0</strong></div><div class="metric-row"><span>Última URL:</span><span id="urls-last-text" class="url-truncated">-</span></div><div class="metric-row"><span>Estado:</span><strong id="urls-last-status">-</strong></div></div>
+      <div class="metric-card"><div class="metric-header">Velocidad</div><div class="metric-row"><span>Actividad:</span><strong id="speed-scraping">0</strong>/min</div><div class="metric-row"><span>Comparaciones (15m):</span><strong id="comparisons-15m">0</strong></div><div class="metric-row"><span>Rentables:</span><strong id="rentables-15m">0</strong> en 15m</div></div>
+      <div class="metric-card"><div class="metric-header">CPU y RAM</div><div class="metric-row"><span>CPU:</span><div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width:0%"></div><span class="progress-text" id="cpu-percent">0%</span></div></div><div class="metric-row" style="margin-top:.35rem"><span>RAM:</span><div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width:0%"></div><span class="progress-text" id="ram-percent">0%</span></div></div></div>
+      <div class="metric-card"><div class="metric-header">Productos</div><div class="metric-row"><span>Scrapeados:</span><strong id="products-scraped">0</strong></div><div class="metric-row"><span>Comparados:</span><strong id="products-compared">0</strong></div><div class="metric-row"><span>Eliminados:</span><strong id="products-failed" style="color:var(--d)">0</strong></div></div>
+    </div>
+  </div>
+  <div class="scrapers-control">
+    <h3>Control de Scrapers</h3>
+    <p class="control-info">Ejecutar o detener scrapers según la carga actual del sistema</p>
+    <p class="control-info">Eliminados total: <strong id="deleted-count">0</strong></p>
+    <div class="control-section">
+      <label>Scrapers Generales:</label>
+      <div class="scraper-controls">
+        <input type="number" id="scraper-count" min="1" max="500" value="1" style="width:72px;padding:.35rem .48rem;border:1px solid var(--bd);border-radius:6px;font-size:.78rem">
+        <button id="btn-ejecutar-scrapers" class="btn btn-success btn-sm" onclick="executeScrapers()">Añadir a TODOS</button>
+        <button id="btn-detener-scrapers" class="btn btn-danger btn-sm" onclick="stopScrapers()">⏹️ Detener TODOS</button>
+      </div>
+    </div>
+    <div class="control-section">
+      <label>Comparadores Amazon:</label>
+      <div class="scraper-controls">
+        <input type="number" id="amazon-scraper-count" min="1" max="500" value="1" style="width:72px;padding:.35rem .48rem;border:1px solid var(--bd);border-radius:6px;font-size:.78rem">
+        <button id="btn-ejecutar-amazon" class="btn btn-success btn-sm" onclick="executeAmazonScrapers()">Añadir a TODOS</button>
+        <button id="btn-detener-amazon" class="btn btn-danger btn-sm" onclick="stopAmazonScrapers()">⏹️ Detener TODOS</button>
+      </div>
+    </div>
+    <div id="execution-status" class="execution-status hidden"><div class="status-message" id="status-message"></div></div>
+    <div class="control-section" style="margin-top:.5rem">
+      <label>Mapa de precios / ventas:</label>
+      <div class="scraper-controls" style="align-items:center;gap:.5rem">
+        <button id="btn-backfill-prices" class="btn btn-warning btn-sm" onclick="runBackfillPriceChecks()">Rellenar sin datos</button>
+        <span id="backfill-status" style="font-size:.73rem;color:var(--tm)"></span>
+      </div>
+    </div>
+    <!-- PROGRAMAR ANÁLISIS -->
+    <div class="control-section" style="margin-top:.5rem">
+      <label>Programar análisis:</label>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-bottom:.35rem">
+        <label style="display:flex;align-items:center;gap:.25rem;font-size:.8rem;cursor:pointer">
+          <input type="checkbox" id="aq-task-price" checked> Price check + BSR + mapa
+        </label>
+        <label style="display:flex;align-items:center;gap:.25rem;font-size:.8rem;cursor:pointer">
+          <input type="checkbox" id="aq-task-ventas"> Recalcular ventas (solo si ya tiene BSR)
+        </label>
+      </div>
+      <div class="scraper-controls" style="align-items:center;gap:.5rem">
+        <button id="btn-aq-start" class="btn btn-success btn-sm" onclick="aqStart()">▶ Iniciar cola</button>
+        <button id="btn-aq-stop"  class="btn btn-danger  btn-sm" onclick="aqStop()" style="display:none">⏹ Parar</button>
+        <span id="aq-status" style="font-size:.73rem;color:var(--tm)"></span>
+      </div>
+      <div id="aq-progress-wrap" style="display:none;margin-top:.35rem">
+        <div style="background:var(--bd);border-radius:4px;height:6px;overflow:hidden">
+          <div id="aq-progress-bar" style="height:100%;background:var(--s);width:0%;transition:width .4s"></div>
+        </div>
+        <div id="aq-progress-txt" style="font-size:.7rem;color:var(--tm);margin-top:.2rem"></div>
+      </div>
+    </div>
+  </div>
+  <div class="history-section">
+    <h3>Histórico de Aciertos</h3>
+    <p style="font-size:.78rem">Últimas 24h: <strong id="daily-approved">0</strong> productos aprobados &nbsp;·&nbsp; Promedio: <strong id="hourly-average">0</strong>/hora</p>
+  </div>
+</div>
+
+<!-- WEBS -->
+<div id="webs-tab" class="tab-content">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem">
+    <h2 style="color:var(--p);font-size:1.05rem">Productos por Web</h2>
+    <button class="btn btn-nav btn-sm" onclick="window.loadWebs()">↻ Actualizar</button>
+  </div>
+  <!-- Totales -->
+  <div id="webs-totals" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem;margin-bottom:.9rem"></div>
+  <!-- Tabla por proveedor -->
+  <div class="ks-card" style="padding:0;overflow:hidden">
+    <table class="ks-table" style="width:100%">
+      <thead>
+        <tr>
+          <th>Web</th>
+          <th style="text-align:right">Total</th>
+          <th style="text-align:right">Últ. 24h</th>
+          <th style="text-align:right">Últ. 7d</th>
+          <th style="text-align:right">Últ. 30d</th>
+          <th style="text-align:right">Comparados</th>
+          <th style="text-align:right">Rentables</th>
+          <th style="text-align:right">% Rent.</th>
+          <th style="text-align:right">Precio medio</th>
+          <th style="text-align:right">Min</th>
+          <th style="text-align:right">Max</th>
+          <th>Último scraping</th>
+        </tr>
+      </thead>
+      <tbody id="webs-tbody"><tr><td colspan="12" style="text-align:center;padding:1rem;color:#78909c">Cargando…</td></tr></tbody>
+    </table>
+  </div>
+  <!-- Barras de progreso por proveedor -->
+  <div id="webs-bars" style="margin-top:.85rem"></div>
+  <!-- Detalle expandido -->
+  <div id="webs-detail" style="margin-top:.7rem"></div>
+</div>
+<!-- URLs -->
+<div id="urls-tab" class="tab-content">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem;flex-wrap:wrap;gap:.4rem">
+    <h2 class="section-title" style="margin:0">Monitorización de URLs</h2>
+    <div style="display:flex;align-items:center;gap:.5rem">
+      <label class="toggle"><input type="checkbox" id="url-autorefresh" checked><span class="toggle-ui"></span><span>Auto (5s)</span></label>
+      <button class="btn btn-nav btn-sm" onclick="loadUrlStats()">↻ Actualizar</button>
+    </div>
+  </div>
+  <div class="url-stats-grid">
+    <div class="url-stat-card"><div class="stat-val" id="url-total">—</div><div class="stat-lbl">Total URLs</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-completed-today">—</div><div class="stat-lbl">Completadas hoy</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-workers-active">—</div><div class="stat-lbl">Workers activos</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-vueltas">—</div><div class="stat-lbl">Vueltas</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-min-global">—</div><div class="stat-lbl">URLs/min global</div></div>
+    <div class="url-stat-card"><div class="stat-val" id="url-errors-global">—</div><div class="stat-lbl">Errores globales</div></div>
+  </div>
+  <!-- Descubrimiento de productos y vistos por usuarios -->
+  <div class="ks-card" style="margin-bottom:.75rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem;flex-wrap:wrap;gap:.4rem">
+      <h3 style="margin:0">Descubrimiento de productos</h3>
+      <div id="discovery-kpis" style="display:flex;gap:1.2rem;font-size:.78rem;color:var(--tm)"></div>
+    </div>
+    <div id="discovery-bars">
+      <div class="ks-muted" style="font-size:.82rem">Cargando...</div>
+    </div>
+  </div>
+
+  <!-- Barras de progreso por proveedor -->
+  <div class="ks-card" style="margin-bottom:.75rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem">
+      <h3 style="margin:0">Progreso de URLs por proveedor</h3>
+      <span id="url-bars-total" style="font-size:.78rem;color:var(--tm)"></span>
+    </div>
+    <div id="url-provider-bars">
+      <div class="ks-muted" style="font-size:.82rem">Cargando barras...</div>
+    </div>
+  </div>
+
+  <div class="ks-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+      <h3 style="margin:0">Por proveedor</h3>
+      <button class="btn btn-nav btn-sm" onclick="openAddUrlsModal()">Añadir URLs al proveedor</button>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Proveedor</th><th>Total</th><th>Procesadas</th><th>Pendientes</th><th>Errores</th><th style="min-width:120px">Progreso</th><th>Workers</th><th>T.medio/URL</th><th>URLs/min</th><th>Última URL</th></tr></thead>
+        <tbody id="url-providers-tbody"><tr><td colspan="10" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal: Añadir URLs al proveedor -->
+  <div id="add-urls-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center">
+    <div style="background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;width:min(540px,95vw);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.4)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+        <h3 style="margin:0">Añadir URLs al proveedor</h3>
+        <button class="ks-icon-btn" onclick="closeAddUrlsModal()" title="Cerrar">✕</button>
+      </div>
+      <p style="font-size:.8rem;color:var(--tm);margin-bottom:.8rem">Pega las URLs de producto descubiertas por KingStarDiscover. Una URL por línea.</p>
+      <div style="margin-bottom:.6rem">
+        <label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:.3rem">Dominio del proveedor</label>
+        <input id="add-urls-domain" class="ks-input" placeholder="carrefour.es" style="width:100%;box-sizing:border-box">
+      </div>
+      <div style="margin-bottom:.8rem">
+        <label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:.3rem">URLs (una por línea)</label>
+        <textarea id="add-urls-textarea" class="ks-input" rows="10" placeholder="https://www.carrefour.es/supermercado/lacteos&#10;https://www.carrefour.es/electrodomesticos/televisores&#10;..." style="width:100%;box-sizing:border-box;font-family:monospace;font-size:.75rem;resize:vertical"></textarea>
+      </div>
+      <div id="add-urls-result" style="font-size:.8rem;margin-bottom:.6rem;min-height:1.2rem"></div>
+      <div style="display:flex;gap:.5rem;justify-content:flex-end">
+        <button class="btn btn-nav btn-sm" onclick="closeAddUrlsModal()">Cancelar</button>
+        <button class="btn btn-primary btn-sm" onclick="submitAddUrls()">Añadir URLs</button>
+      </div>
+    </div>
+  </div>
+  <div class="ks-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+      <h3 style="margin:0">Scraping en vivo</h3>
+      <span id="live-scraping-status" style="font-size:.73rem;color:var(--tm)"></span>
+    </div>
+    <div id="live-scraping-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:.5rem">
+      <div class="ks-muted">Cargando…</div>
+    </div>
+  </div>
+  <div class="ks-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+      <h3 style="margin:0">Workers en tiempo real</h3>
+      <div style="display:flex;align-items:center;gap:.5rem">
+        <span id="url-workers-count" style="font-size:.73rem;color:var(--tm)"></span>
+        <button class="btn btn-sm btn-nav" onclick="openCreateDeviceModal()" title="Crear nuevo worker">+ Nuevo Worker</button>
+      </div>
+    </div>
+    <div class="worker-grid" id="url-workers-grid"><div class="ks-muted">Sin datos de workers</div></div>
+  </div>
+
+  <!-- Modal crear device / descargar portable -->
+  <div id="modal-create-device" class="modal-overlay" style="display:none">
+    <div class="modal-box" style="max-width:460px;width:95%">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <h3 style="margin:0">Nuevo Worker</h3>
+        <button class="btn btn-nav btn-sm" onclick="closeModal('modal-create-device')">✕</button>
+      </div>
+      <div id="create-device-step-form">
+        <label style="display:block;margin-bottom:.8rem">
+          <span style="font-size:.82rem;font-weight:600;color:var(--tm)">Nombre del worker</span>
+          <input id="create-device-name" type="text" class="ks-input" placeholder="ej: PC-Oficina" style="width:100%;margin-top:.35rem">
+        </label>
+        <div style="display:flex;gap:.6rem;justify-content:flex-end">
+          <button class="btn btn-nav" onclick="closeModal('modal-create-device')">Cancelar</button>
+          <button class="btn btn-primary" onclick="submitCreateDevice()">Crear Worker</button>
+        </div>
+      </div>
+      <div id="create-device-step-key" style="display:none">
+        <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:.85rem;margin-bottom:.9rem">
+          <p style="margin:0 0 .4rem;font-size:.82rem;font-weight:600;color:#15803d">Worker creado correctamente</p>
+          <p style="margin:0 0 .6rem;font-size:.78rem;color:#166534">Clave de acceso (visible solo ahora, expira en 15 min para descarga):</p>
+          <div style="display:flex;align-items:center;gap:.4rem">
+            <code id="create-device-key-display" style="flex:1;font-size:.75rem;background:#dcfce7;padding:.35rem .6rem;border-radius:5px;word-break:break-all;border:1px solid #86efac"></code>
+            <button class="btn btn-xs btn-nav" onclick="copyDeviceKey()" title="Copiar clave">📋</button>
+          </div>
+        </div>
+        <div id="create-device-portable-section">
+          <p style="font-size:.8rem;margin:.1rem 0 .7rem;color:var(--tm)">Descarga el worker portable para Windows. Doble clic en <strong>INICIAR.bat</strong> y empieza a trabajar en modo normal automáticamente.</p>
+          <button id="btn-download-portable-new" class="btn btn-primary" style="width:100%;margin-bottom:.5rem" onclick="downloadPortableNew()">
+            ⬇ Descargar Worker Portable Windows (.zip ~240MB)
+          </button>
+          <p style="font-size:.72rem;color:var(--tm);margin:0">Python + Chrome incluidos &nbsp;·&nbsp; Clave ya inyectada &nbsp;·&nbsp; Sin instalar nada</p>
+        </div>
+        <div id="create-device-no-portable" style="display:none">
+          <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:.7rem;font-size:.78rem;color:#9a3412">
+            ZIP base no generado. Ejecuta <code>scripts/build_worker_win_portable.sh</code> en el servidor para habilitar esta función.
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:.8rem">
+          <button class="btn btn-nav" onclick="closeModal('modal-create-device');loadDevices()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal detalle worker -->
+  <div id="modal-worker-detail" class="modal-overlay" style="display:none">
+    <div class="modal-box" style="max-width:720px;width:96%">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+        <h3 style="margin:0">🖥️ <span id="wd-title">Worker</span></h3>
+        <button class="btn btn-nav btn-sm" onclick="closeModal('modal-worker-detail')">✕</button>
+      </div>
+      <!-- Estado en tiempo real -->
+      <div id="wd-status-bar" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"></div>
+      <!-- Scrapers activos -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.7rem">
+        <div class="ks-card" style="margin:0;padding:.6rem">
+          <h4 style="font-size:.78rem;color:var(--p);margin:0 0 .4rem">Scrapers generales</h4>
+          <div id="wd-scrapers-list"><span class="ks-muted">Sin datos</span></div>
+        </div>
+        <div class="ks-card" style="margin:0;padding:.6rem">
+          <h4 style="font-size:.78rem;color:var(--p);margin:0 0 .4rem">Comparadores Amazon</h4>
+          <div id="wd-amazon-list"><span class="ks-muted">Sin datos</span></div>
+        </div>
+      </div>
+      <!-- Configuración actual -->
+      <div class="ks-card" style="margin:0;padding:.6rem;margin-bottom:.7rem">
+        <h4 style="font-size:.78rem;color:var(--p);margin:0 0 .4rem">Configuración actual</h4>
+        <div id="wd-config"></div>
+      </div>
+      <!-- URLs recientes del worker -->
+      <div class="ks-card" style="margin:0;padding:.6rem">
+        <h4 style="font-size:.78rem;color:var(--p);margin:0 0 .4rem">Últimas URLs procesadas</h4>
+        <div id="wd-recent-urls"><span class="ks-muted">Sin datos</span></div>
+      </div>
+      <div style="margin-top:.6rem;text-align:right">
+        <span id="wd-updated" style="font-size:.72rem;color:var(--tm)"></span>
+        <button class="btn btn-nav btn-sm" style="margin-left:.5rem" onclick="refreshWorkerDetail()">↻ Actualizar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- USUARIOS -->
+<div id="users-tab" class="tab-content">
+  <div id="ks-users-root"></div>
+  <div class="ks-card" style="margin-top:.85rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem">
+      <h3 style="margin:0">Gestión avanzada</h3>
+      <div style="display:flex;gap:.35rem;align-items:center">
+        <select id="users-tracking-days" class="ks-select" style="min-width:90px" onchange="loadAdvUsers()">
+          <option value="7">7 días</option>
+          <option value="30" selected>30 días</option>
+          <option value="90">90 días</option>
+        </select>
+        <button class="btn btn-nav btn-sm" onclick="loadAdvUsers()">↻</button>
+      </div>
+    </div>
+    <div class="ks-filter-bar">
+      <input id="adv-users-search" class="ks-input" type="text" placeholder="Buscar usuario..." style="flex:1;min-width:150px" oninput="advUsersFilter()">
+      <select id="adv-users-status" class="ks-select" style="min-width:115px" onchange="advUsersFilter()">
+        <option value="">Todos</option><option value="active">Activo</option><option value="blocked">Bloqueado</option><option value="trial">Trial</option><option value="expired">Expirado</option>
+      </select>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Usuario</th><th>Email</th><th>Plan</th><th>Estado</th><th>Última actividad</th><th>Tab favorito</th><th>Tiempo panel</th><th>Productos vistos</th><th>Pendientes</th><th>Acciones</th></tr></thead>
+        <tbody id="adv-users-tbody"><tr><td colspan="10" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+    <div id="adv-users-status" class="ks-status"></div>
+  </div>
+  <!-- Modal detalle tracking de usuario -->
+  <div id="modal-user-tracking" class="modal-overlay" style="display:none">
+    <div class="modal-box" style="max-width:680px;width:95%">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+        <h3 style="margin:0">Tracking — <span id="ut-username"></span></h3>
+        <button class="btn btn-nav btn-sm" onclick="closeModal('modal-user-tracking')">✕</button>
+      </div>
+      <div id="ut-body"><span class="ks-muted">Cargando...</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LISTA ESPERA -->
+<div id="waitlist-tab" class="tab-content">
+  <h2 class="section-title">⏳ Lista de Espera</h2>
+  <div class="waitlist-stats">
+    <div class="wl-stat"><div class="val" id="wl-total">—</div><div class="lbl">Total en espera</div></div>
+    <div class="wl-stat"><div class="val" id="wl-week">—</div><div class="lbl">Esta semana</div></div>
+    <div class="wl-stat"><div class="val" id="wl-invited">—</div><div class="lbl">Invitados</div></div>
+  </div>
+  <div class="ks-card">
+    <div class="ks-filter-bar">
+      <input id="wl-search" class="ks-input" type="text" placeholder="Buscar..." style="flex:1;min-width:150px" oninput="wlFilter()">
+      <select id="wl-status-filter" class="ks-select" style="min-width:125px" onchange="wlFilter()">
+        <option value="">Todos</option><option value="pendiente">Pendiente</option><option value="invitado">Invitado</option>
+      </select>
+      <button class="btn btn-nav btn-sm" onclick="loadWaitlist()">↻</button>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Fecha</th><th>Notas</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="wl-tbody"><tr><td colspan="7" class="ks-muted">Cargando...</td></tr></tbody>
+      </table>
+    </div>
+    <div id="wl-status" class="ks-status"></div>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div id="panel-tab" class="tab-content">
+  <div class="advanced-header">
+    <div><h2 style="color:var(--p)">Panel Ajustable</h2><p class="ks-muted">Ajustes del monitor y controles</p></div>
+    <div style="display:flex;gap:.35rem">
+      <button class="btn" id="ks-btn-export">Exportar</button>
+      <button class="btn" id="ks-btn-import">Importar</button>
+      <button class="btn btn-danger" id="ks-btn-reset">Reset</button>
+    </div>
+  </div>
+  <div class="advanced-grid">
+    <nav class="advanced-nav">
+      <button class="advanced-nav-btn active" data-section="monitoring">Monitorización</button>
+      <button class="advanced-nav-btn" data-section="review">Revisión</button>
+      <button class="advanced-nav-btn" data-section="controls">Controles</button>
+      <button class="advanced-nav-btn" data-section="ia">IA</button>
+      <button class="advanced-nav-btn" data-section="ui">Interfaz</button>
+      <button class="advanced-nav-btn" data-section="links">Links</button>
+      <button class="advanced-nav-btn" data-section="providers">Proveedores</button>
+      <button class="advanced-nav-btn" data-section="billing">Facturación</button>
+      <button class="advanced-nav-btn" data-section="portable">Worker Win</button>
+      <button class="advanced-nav-btn" data-section="debug">Debug</button>
+    </nav>
+    <section id="panel-content">
+      <div class="advanced-card" data-section="monitoring">
+        <h3>Monitorización</h3>
+        <div class="advanced-row"><label>Intervalo de refresco</label><div class="advanced-control"><input id="ks-refresh-sec" type="range" min="1" max="30" step="1" value="5"><span class="value-pill"><span id="ks-refresh-sec-val">5</span>s</span></div></div>
+        <div class="advanced-row"><label class="toggle"><input id="ks-auto-refresh" type="checkbox" checked><span class="toggle-ui"></span><span>Auto refresco</span></label></div>
+        <div class="advanced-row"><label>Alertas CPU/RAM</label><div class="advanced-split">
+          <div class="advanced-mini"><div class="mini-label">CPU warn</div><input id="ks-cpu-warn" type="range" min="50" max="95" step="1" value="75"><div class="mini-value"><span id="ks-cpu-warn-val">75</span>%</div></div>
+          <div class="advanced-mini"><div class="mini-label">CPU crit</div><input id="ks-cpu-crit" type="range" min="60" max="99" step="1" value="90"><div class="mini-value"><span id="ks-cpu-crit-val">90</span>%</div></div>
+          <div class="advanced-mini"><div class="mini-label">RAM warn</div><input id="ks-ram-warn" type="range" min="50" max="95" step="1" value="75"><div class="mini-value"><span id="ks-ram-warn-val">75</span>%</div></div>
+          <div class="advanced-mini"><div class="mini-label">RAM crit</div><input id="ks-ram-crit" type="range" min="60" max="99" step="1" value="90"><div class="mini-value"><span id="ks-ram-crit-val">90</span>%</div></div>
+        </div></div>
+      </div>
+      <div class="advanced-card" data-section="review" style="display:none">
+        <h3>Revisión</h3>
+        <div class="advanced-row"><label>Hora de revisión</label><div class="advanced-control"><input id="ks-review-time" type="time" value="05:30"></div><small class="advanced-hint">Verificación automática diaria.</small></div>
+      </div>
+      <div class="advanced-card" data-section="controls" style="display:none">
+        <h3>Controles</h3>
+        <div class="advanced-row"><label>Scrapers generales por defecto</label><div class="advanced-control"><input id="ks-default-general" type="number" min="1" max="10" value="1" style="width:75px"></div></div>
+        <div class="advanced-row"><label>Scrapers Amazon por defecto</label><div class="advanced-control"><input id="ks-default-amazon" type="number" min="1" max="5" value="1" style="width:75px"></div></div>
+        <div class="advanced-row"><label>Fuente de scraping<br><small id="ks-fuente-info" style="opacity:.7"></small></label><div class="advanced-control">
+          <select id="ks-fuente" style="min-width:230px">
+            <option value="auto">Automática — script del dominio y, si no hay, plan</option>
+            <option value="script">Solo scripts por dominio</option>
+            <option value="plan">Solo planes estáticos (antiguo)</option>
+          </select>
+        </div></div>
+        <div class="advanced-row"><label>Forzar fuente en un dominio<br><small style="opacity:.7">Ej.: carrefour.es → plan. Vacío = usa la global</small></label><div class="advanced-control advanced-split">
+          <input id="ks-fuente-dom" type="text" placeholder="dominio" style="width:170px">
+          <select id="ks-fuente-dom-val" style="width:120px"><option value="auto">auto</option><option value="script">script</option><option value="plan">plan</option></select>
+          <button class="btn-sm" onclick="addFuenteDominio()">Añadir</button>
+        </div></div>
+        <div class="advanced-row"><label>Excepciones por dominio</label><div class="advanced-control"><div id="ks-fuente-lista" style="font-size:12px;opacity:.85">—</div></div></div>
+        <div class="advanced-row"><label>Tiempo máximo por script</label><div class="advanced-control"><input id="ks-fuente-timeout" type="number" min="15" max="600" value="120" style="width:80px"><span class="value-pill">s</span>
+          <button class="btn-sm" onclick="saveFuente()">Guardar</button></div></div>
+      </div>
+      <div class="advanced-card" data-section="ia" style="display:none">
+        <h3>IA</h3>
+        <div class="advanced-row"><label>Nivel de exigencia</label><div class="advanced-control"><select id="ks-ia-level"><option value="1">1 - Muy Fácil</option><option value="2">2 - Fácil</option><option value="3" selected>3 - Normal</option><option value="4">4 - Estricto</option><option value="5">5 - Muy Estricto</option></select><span class="value-pill">umbral: <span id="ks-ia-umbral">-</span></span></div></div>
+        <div class="advanced-row"><label>Prefiltro</label><div class="advanced-control"><select id="ks-prefiltro-level"><option value="1">1 - Muy permisivo</option><option value="2">2 - Permisivo</option><option value="3" selected>3 - Normal</option><option value="4">4 - Estricto</option><option value="5">5 - Muy estricto</option></select><span class="value-pill">umbral: <span id="ks-prefiltro-umbral">-</span></span></div></div>
+        <div class="advanced-row"><label>Métricas 15m</label><div class="advanced-control"><span class="value-pill">Intentadas: <span id="ks-ia-attempted-15m">-</span></span><span class="value-pill">Guardadas: <span id="ks-ia-saved-15m">-</span></span><span class="value-pill">Rentables: <span id="ks-ia-rentables-15m">-</span></span></div></div>
+        <div class="advanced-row"><label>Estado</label><div class="advanced-control"><span id="ks-ia-status" class="inline-hint">Cargando...</span></div></div>
+      </div>
+      <div class="advanced-card" data-section="ui" style="display:none">
+        <h3>Interfaz</h3>
+        <div class="advanced-row"><label class="toggle"><input id="ks-compact" type="checkbox"><span class="toggle-ui"></span><span>Modo compacto</span></label></div>
+        <div class="advanced-row"><label class="toggle"><input id="ks-show-toasts" type="checkbox" checked><span class="toggle-ui"></span><span>Mostrar toasts</span></label></div>
+      </div>
+      <div class="advanced-card" data-section="links" style="display:none">
+        <h3>Crear Links</h3>
+        <div class="prov-tabs">
+          <button class="prov-tab prov-tab--active" id="ks-tab-usar-proveedor" onclick="ksShowTab('usar-proveedor')">Usar Proveedor</button>
+          <button class="prov-tab" id="ks-tab-crear-proveedor" onclick="ksShowTab('crear-proveedor')">Crear Nuevo</button>
+          <button class="prov-tab" id="ks-tab-descubrir-proveedor" onclick="ksShowTab('descubrir-proveedor')">Importar</button>
+        </div>
+        <div id="ks-tab-usar-proveedor-content">
+          <div class="advanced-row"><label>Proveedor:</label><div class="advanced-control"><select id="ks-links-proveedor" class="ks-input" style="width:100%"><option value="">Selecciona...</option></select></div></div>
+          <div class="advanced-row"><label>URL Base:</label><div class="advanced-control"><input id="ks-links-url" type="text" class="ks-input" placeholder="https://www.ejemplo.es/categoria/..."></div></div>
+          <div class="advanced-row"><label>Número de Páginas:</label><div class="advanced-control"><input id="ks-links-paginas" type="number" min="1" max="100" value="5" class="ks-input" style="width:90px"></div></div>
+          <div class="advanced-row"><label>Descripción:</label><div class="advanced-control"><input id="ks-links-descripcion" type="text" value="Extrae todos los productos" class="ks-input"></div></div>
+          <div class="advanced-row"><button class="btn btn-primary" onclick="ksPreviewLinks()">Preview</button></div>
+          <div id="ks-links-preview" style="display:none"><div id="ks-links-preview-list" style="max-height:200px;overflow-y:auto;border:1px solid var(--bd);padding:9px;border-radius:6px;background:#f9f9f9;margin:.5rem 0"></div><small id="ks-links-preview-count" style="color:var(--tm);font-size:.73rem;display:block"></small><div style="margin-top:8px"><button class="btn btn-success" onclick="ksCreateLinks()">Guardar</button><button class="btn" onclick="document.getElementById('ks-links-preview').style.display='none'" style="margin-left:6px">Cancelar</button></div></div>
+          <div id="ks-links-status" class="execution-status hidden"><div class="status-message" id="ks-links-status-message"></div></div>
+        </div>
+        <div id="ks-tab-crear-proveedor-content" style="display:none">
+          <div class="prov-field"><label>Dominio</label><input id="ks-crear-proveedor-dominio" type="text" placeholder="ejemplo.es" class="prov-input"></div>
+          <div class="prov-field"><label>Nombre</label><input id="ks-crear-proveedor-nombre" type="text" placeholder="Carrefour" class="prov-input"></div>
+          <div class="prov-field"><label>Logo</label><input id="ks-crear-proveedor-logo" type="file" accept="image/*" class="prov-input" style="padding:4px"></div>
+          <div class="prov-fields-grid">
+            <div class="prov-field"><label>Paginador</label><select id="ks-crear-proveedor-paginador" class="prov-input"><option value="offset">Offset</option><option value="path_num">Path Numérico</option><option value="query_param">Query Param</option></select></div>
+            <div class="prov-field"><label>Incremento</label><input id="ks-crear-proveedor-incremento" type="number" min="1" value="20" class="prov-input"></div>
+          </div>
+          <div class="prov-field"><label>Formato paginador</label><input id="ks-crear-proveedor-formato" type="text" placeholder="?offset={OFFSET}&limit=20" class="prov-input"></div>
+          <div class="prov-subgroup"><div class="prov-subgroup-label">Selectores CSS</div>
+            <div class="prov-fields-grid">
+              <div class="prov-field"><label>Precio listado</label><input id="ks-crear-proveedor-sel-precio" type="text" placeholder=".product-price" class="prov-input prov-input--code"></div>
+              <div class="prov-field prov-field--highlight"><label>Precio ficha <span class="prov-badge">Verificador</span></label><input id="ks-crear-proveedor-sel-precio-ficha" type="text" placeholder=".buybox__price" class="prov-input prov-input--code"></div>
+              <div class="prov-field"><label>Nombre</label><input id="ks-crear-proveedor-sel-nombre" type="text" placeholder=".product-title" class="prov-input prov-input--code"></div>
+              <div class="prov-field"><label>Contenedor</label><input id="ks-crear-proveedor-apartados" type="text" placeholder=".product-card" class="prov-input prov-input--code"></div>
+            </div>
+          </div>
+          <div class="prov-field"><label>scrape_script <span class="prov-badge">Opcional</span></label><textarea id="ks-crear-proveedor-scrape-script" rows="6" class="prov-input" style="font-family:Consolas,monospace;font-size:11px" placeholder="Vacío = scraper por defecto"></textarea></div>
+          <div class="prov-actions"><button type="button" class="btn btn-success" onclick="ksCrearNuevoProveedor()">Crear Proveedor</button></div>
+          <div id="ks-crear-proveedor-status" class="execution-status hidden"><div class="status-message" id="ks-crear-proveedor-status-message"></div></div>
+        </div>
+        <div id="ks-tab-descubrir-proveedor-content" style="display:none">
+          <div style="background:var(--pt);border-left:4px solid var(--p);padding:12px;border-radius:8px;margin-bottom:12px"><p style="color:var(--p);font-weight:700;margin-bottom:4px">Importar desde KingStar Discover</p><p class="ks-muted">Selecciona el .json exportado y se crearán los proveedores y URLs automáticamente.</p></div>
+          <div class="prov-field"><label>Archivo JSON</label><input id="ks-discover-import-file" type="file" accept=".json" class="prov-input" style="padding:8px" onchange="ksPreviewImportFile(this)"></div>
+          <div id="ks-discover-metadata" style="display:none;margin-top:1rem">
+            <div class="prov-field"><label>Nombre Público</label><input id="ks-discover-nombre" type="text" placeholder="PcComponentes" class="prov-input"></div>
+          </div>
+          <div class="prov-field"><label>Script Python <span class="prov-badge">Opcional</span></label><textarea id="ks-discover-scrape-script" rows="8" class="prov-input" style="font-family:Consolas,monospace;font-size:11px" placeholder="Vacío = scraper Playwright"></textarea></div>
+          <div class="prov-actions"><button type="button" class="btn btn-primary" id="ks-discover-import-btn" onclick="ksImportDiscovery()" disabled>Importar</button></div>
+          <div id="ks-discover-status" style="display:none;margin-top:12px;padding:12px;background:#fff;border:1px solid var(--bd);border-radius:8px">
+            <div style="font-weight:bold;margin-bottom:6px" id="ks-discover-status-title">Importando...</div>
+            <div id="ks-discover-status-text" class="ks-muted"></div>
+            <progress id="ks-discover-progress" style="width:100%;margin-top:6px" value="0" max="100"></progress>
+          </div>
+        </div>
+      </div>
+      <div class="advanced-card" data-section="providers" style="display:none">
+        <h3>Gestión de Proveedores</h3>
+        <div class="advanced-row"><label>Seleccionar:</label><div class="advanced-control"><select id="ks-manage-prov-select" class="ks-input" style="width:100%" onchange="ksOnManageProveedorSelect(this)"><option value="">Selecciona...</option></select></div></div>
+        <div id="ks-manage-prov-panel" style="display:none;background:#f9fafb;padding:13px;border-radius:8px;margin-top:11px;border:1px solid var(--bd)">
+          <div class="prov-field"><label style="font-size:.82em;font-weight:600">Nombre Público</label><input id="ks-manage-prov-nombre" type="text" class="prov-input"></div>
+          <div class="prov-field"><label style="font-size:.82em;font-weight:600">Logo</label><input id="ks-manage-prov-logo" type="file" accept="image/*" class="prov-input" style="padding:4px"></div>
+          <button type="button" class="btn btn-primary" onclick="ksGuardarEdicionProveedor()">Guardar</button>
+          <span id="ks-manage-prov-msg" style="margin-left:9px;font-size:.86em;font-weight:500"></span>
+        </div>
+      </div>
+      <div class="advanced-card" data-section="billing" style="display:none">
+        <h3>Datos de Facturación</h3>
+        <div class="advanced-row"><label>Razón Social</label><div class="advanced-control"><input id="ks-billing-company" class="ks-input" type="text" placeholder="Open Profit S.L."></div></div>
+        <div class="advanced-row"><label>NIF / CIF</label><div class="advanced-control"><input id="ks-billing-nif" class="ks-input" type="text" placeholder="B12345678"></div></div>
+        <div class="advanced-row"><label>Dirección</label><div class="advanced-control"><input id="ks-billing-address" class="ks-input" type="text" placeholder="Calle Principal 1"></div></div>
+        <div class="advanced-row"><label>C.P. y Ciudad</label><div class="advanced-control" style="display:flex;gap:.45rem"><input id="ks-billing-zip" class="ks-input" type="text" placeholder="08001" style="width:30%"><input id="ks-billing-city" class="ks-input" type="text" placeholder="Barcelona" style="width:70%"></div></div>
+        <div class="advanced-row"><label>Email Contacto</label><div class="advanced-control"><input id="ks-billing-contact" class="ks-input" type="email" placeholder="contacto@openprofit.es"></div></div>
+      </div>
+      <div class="advanced-card" data-section="portable" style="display:none">
+        <h3>Worker Portable Windows</h3>
+        <div class="advanced-row">
+          <label>Estado del ZIP base</label>
+          <div class="advanced-control" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+            <span id="portable-status-badge" style="font-size:.78rem;color:var(--tm)">Comprobando…</span>
+            <button class="btn btn-sm btn-nav" onclick="checkPortableStatus()">↻ Actualizar</button>
+          </div>
+        </div>
+        <div class="advanced-row">
+          <label>Actualizar código del worker</label>
+          <div class="advanced-control">
+            <button id="btn-portable-update-code" class="btn btn-sm btn-primary" onclick="updatePortableCode()">
+              ⬆ Subir código actual al ZIP
+            </button>
+            <p style="font-size:.74rem;color:var(--tm);margin:.4rem 0 0">Reemplaza <code>app/</code> en el ZIP con el código actual del servidor. Tarda ~2 segundos. No toca Python ni Chrome.</p>
+          </div>
+        </div>
+        <div id="portable-update-log" style="display:none;margin-top:.5rem;background:#f0fdf4;border:1px solid #86efac;border-radius:6px;padding:.6rem .8rem;font-size:.78rem;color:#166534"></div>
+      </div>
+
+      <div class="advanced-card" data-section="debug" style="display:none">
+        <h3>Debug</h3>
+        <div class="advanced-row"><label class="toggle"><input id="ks-debug" type="checkbox" checked><span class="toggle-ui"></span><span>Logs en consola</span></label></div>
+        <div class="advanced-row"><label>Puertos Docker</label><div class="advanced-split">
+          <div class="advanced-mini"><div class="mini-label">Backend</div><input id="ks-docker-backend-port" type="number" value="8000"><div class="mini-value">KS_BACKEND_PORT</div></div>
+          <div class="advanced-mini"><div class="mini-label">Postgres</div><input id="ks-docker-postgres-port" type="number" value="5432"><div class="mini-value">KS_POSTGRES_PORT</div></div>
+          <div class="advanced-mini"><div class="mini-label">pgAdmin</div><input id="ks-docker-pgadmin-port" type="number" value="5050"><div class="mini-value">KS_PGADMIN_PORT</div></div>
+        </div></div>
+        <div class="advanced-row"><label>Backend URL</label><div class="advanced-control"><input id="ks-backend-url" type="text" class="ks-input" placeholder="http://mi-servidor.local:8000"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- BACKUP -->
+<div id="backup-tab" class="tab-content">
+  <div class="ks-card">
+    <h2>Backup</h2>
+    <p class="ks-muted" style="margin-bottom:.75rem">Copia de seguridad completa de base de datos y ficheros clave.</p>
+    <div class="ks-form-row"><label>Carpeta destino (servidor)</label><input id="ks-backup-dest" class="ks-input" type="text" placeholder="/app/logs/backups"></div>
+    <div class="ks-form-row"><label>Programación</label><select id="ks-backup-schedule-mode" class="ks-input"><option value="daily">Diario</option><option value="weekly">Semanal</option></select></div>
+    <div class="ks-form-row"><label>Hora</label><input id="ks-backup-time" class="ks-input" type="time" value="03:00"></div>
+    <div class="ks-form-row"><label class="toggle"><input id="ks-backup-include-logs" type="checkbox" checked><span class="toggle-ui"></span><span>Incluir logs</span></label></div>
+    <div class="ks-form-row"><label>Permitir descargar a</label><select id="ks-backup-allow-role" class="ks-input"><option value="admin">Solo administradores</option><option value="usuario">Usuarios y admin</option></select></div>
+    <div class="ks-actions">
+      <button id="ks-backup-save" class="btn" type="button">Guardar programación</button>
+      <button id="ks-backup-run" class="btn btn-primary" type="button">Generar en servidor</button>
+      <button id="ks-backup-download" class="btn btn-success" type="button">Descargar a este PC</button>
+    </div>
+    <div class="advanced-row" style="margin-top:.65rem"><div class="advanced-control"><div class="progress-bar"><div id="ks-op-progress-fill" class="progress-fill" style="width:0%"></div><div id="ks-op-progress-text" class="progress-text">0%</div></div></div><small id="ks-op-progress-msg" class="advanced-hint">—</small></div>
+    <p class="ks-muted" style="margin-top:.55rem">Último: <strong id="ks-backup-last">—</strong> &nbsp;·&nbsp; Siguiente: <strong id="ks-backup-next">—</strong></p>
+    <div id="ks-backup-status" class="ks-status"></div>
+  </div>
+  <div class="ks-card">
+    <h2>Restaurar sistema</h2>
+    <p class="ks-muted" style="margin-bottom:.75rem">Reemplaza toda la base de datos. Usar solo si sabes lo que haces.</p>
+    <div class="ks-form-row"><label>Ruta en el servidor</label><input id="ks-restore-server-path" class="ks-input" type="text" list="ks-restore-server-files" placeholder="/app/logs/backups/backup.zip"><datalist id="ks-restore-server-files"></datalist></div>
+    <div class="ks-form-row"><label>O subir desde tu PC</label><input id="ks-restore-upload" class="ks-input" type="file" accept=".zip"></div>
+    <div class="ks-actions">
+      <button id="ks-restore-refresh-files" class="btn" type="button">Ver backups del servidor</button>
+      <button id="ks-restore-run" class="btn btn-danger" type="button">Restaurar ahora</button>
+    </div>
+    <div id="ks-restore-status" class="ks-status"></div>
+  </div>
+</div>
+
+<!-- LOGS -->
+<div id="logs-tab" class="tab-content">
+  <div class="ks-logs-toolbar">
+    <div class="ks-logs-group"><div class="ks-logs-label">Vista</div><div id="ks-logs-mode" class="ks-logs-chips"><button class="ks-chip active" type="button" data-mode="simple">Simple</button><button class="ks-chip" type="button" data-mode="pro">Profesional</button></div></div>
+    <div class="ks-logs-group"><div class="ks-logs-label">Categoría</div><div id="ks-logs-cats" class="ks-logs-chips">
+      <button class="ks-chip active" type="button" data-category="todo">Todo</button>
+      <button class="ks-chip" type="button" data-category="navegaciones">Navegaciones</button>
+      <button class="ks-chip" type="button" data-category="comparaciones">Comparaciones</button>
+      <button class="ks-chip" type="button" data-category="revision">Revisión</button>
+      <button class="ks-chip" type="button" data-category="scraper_script">Scraper script</button>
+      <button class="ks-chip" type="button" data-category="eliminados_productos">Eliminados</button>
+      <button class="ks-chip" type="button" data-category="productos_guardados">Guardados</button>
+      <button class="ks-chip" type="button" data-category="productos_fbm">FBM</button>
+      <button class="ks-chip" type="button" data-category="productos_fba">FBA</button>
+      <button class="ks-chip" type="button" data-category="fallos_web">Fallos web</button>
+    </div></div>
+    <div class="ks-logs-group"><div class="ks-logs-label">Últimos</div><div id="ks-logs-limit" class="ks-logs-chips"><button class="ks-chip" type="button" data-limit="50">50</button><button class="ks-chip active" type="button" data-limit="100">100</button><button class="ks-chip" type="button" data-limit="300">300</button></div></div>
+    <div class="ks-logs-group"><div class="ks-logs-label">Fecha</div><div class="ks-logs-dates"><input id="ks-logs-from" class="ks-input" type="datetime-local" step="1"><input id="ks-logs-to" class="ks-input" type="datetime-local" step="1"></div></div>
+    <div class="ks-logs-actions"><button class="btn" id="ks-logs-refresh" type="button">Refrescar</button><div id="ks-logs-status" class="ks-logs-status">—</div></div>
+  </div>
+  <div id="ks-logs-simple" class="ks-logs-list">Selecciona una categoría para ver los logs…</div>
+  <pre id="ks-logs-pro" class="ks-logs-output hidden"></pre>
+</div>
+
+<!-- PLANES -->
+<div id="planes-tab" class="tab-content">
+  <div class="ks-card">
+    <h2>Planes de Suscripción</h2>
+    <h3 style="margin-top:.5rem">Crear usuario de pago</h3>
+    <div class="ks-grid-2">
+      <div class="ks-form-row"><label>Username</label><input id="ks-planes-username" class="ks-input" type="text" placeholder="usuario"></div>
+      <div class="ks-form-row"><label>Email</label><input id="ks-planes-email" class="ks-input" type="email" placeholder="usuario@dominio.com"></div>
+      <div class="ks-form-row"><label>Contraseña</label><input id="ks-planes-pass" class="ks-input" type="password" placeholder="mín. 12"></div>
+      <div class="ks-form-row"><label>Plan</label><select id="ks-planes-plan" class="ks-select"><option value="starter">Starter — €40/mes</option><option value="essential">Essential — €75/mes</option><option value="pro" selected>Pro — €149/mes</option><option value="enterprise">Enterprise — €299/mes</option></select></div>
+      <div class="ks-form-row" style="grid-column:1/-1"><label>Notas de pago</label><input id="ks-planes-notas" class="ks-input" type="text" placeholder="Fecha, referencia..."></div>
+    </div>
+    <div class="ks-actions"><button id="ks-btn-planes-create" class="btn btn-success" type="button">Crear usuario</button></div>
+    <div id="ks-planes-status" class="ks-status"></div>
+  </div>
+  <div class="ks-card">
+    <h3>Usuarios con plan</h3>
+    <div class="ks-filter-bar">
+      <input id="ks-planes-filter-q" class="ks-input" type="text" placeholder="Buscar..." style="flex:1;min-width:130px">
+      <select id="ks-planes-filter-plan" class="ks-select" style="min-width:115px"><option value="">Todos los planes</option><option value="starter">Starter</option><option value="essential">Essential</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select>
+      <select id="ks-planes-filter-estado" class="ks-select" style="min-width:105px"><option value="">Todo estado</option><option value="active">Activo</option><option value="trial">Trial</option><option value="expired">Expirado</option></select>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Usuario</th><th>Email</th><th>Plan</th><th>Estado</th><th>Inicio</th><th>Cambiar plan</th></tr></thead>
+        <tbody id="ks-planes-tbody"><tr><td colspan="6" class="ks-muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ROLES -->
+<div id="roles-tab" class="tab-content">
+  <div class="ks-card">
+    <h2>Roles y Capacidades</h2>
+    <div class="ks-table-wrap" style="margin-bottom:1.1rem">
+      <table class="ks-table">
+        <thead><tr><th>Capacidad</th><th><span class="ks-plan-badge ks-plan-starter">Starter</span></th><th><span class="ks-plan-badge ks-plan-essential">Essential</span></th><th><span class="ks-plan-badge ks-plan-pro">Pro</span></th><th><span class="ks-plan-badge ks-plan-enterprise">Enterprise</span></th></tr></thead>
+        <tbody>
+          <tr style="background:#f8fafc"><td colspan="5" style="font-size:.68em;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding:5px 9px">Búsqueda</td></tr>
+          <tr><td>Búsqueda ilimitada</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Todos los Marketplaces Amazon</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Precios en tiempo real</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Ungating automático</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Filtros Amazon</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Búsqueda inversa</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Escáner escaparate</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr style="background:#f8fafc"><td colspan="5" style="font-size:.68em;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding:5px 9px">Proveedores</td></tr>
+          <tr><td>Catálogos</td><td>1 país</td><td>1 país</td><td>Todos</td><td>Todos</td></tr>
+          <tr><td>Catálogos Mayoristas</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Proveedores exclusivos</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr style="background:#f8fafc"><td colspan="5" style="font-size:.68em;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding:5px 9px">Cuenta</td></tr>
+          <tr><td>Usuarios</td><td>1</td><td>1</td><td>1</td><td>5</td></tr>
+          <tr><td>Soporte prioritario</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Asignación rápida de rol</h3>
+    <div class="ks-filter-bar">
+      <input id="ks-roles-filter-q" class="ks-input" type="text" placeholder="Buscar..." style="flex:1;min-width:150px">
+      <select id="ks-roles-filter-rol" class="ks-select" style="min-width:115px"><option value="">Todos los roles</option><option value="admin">Admin</option><option value="usuario">Usuario</option></select>
+    </div>
+    <div class="ks-table-wrap">
+      <table class="ks-table">
+        <thead><tr><th>Usuario</th><th>Email</th><th>Plan</th><th>Rol actual</th><th>Cambiar rol</th></tr></thead>
+        <tbody id="ks-roles-tbody"><tr><td colspan="5" class="ks-muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+    <div id="ks-roles-status" class="ks-status"></div>
+  </div>
+</div>
+
+<!-- CUPONES -->
+<div id="cupones-tab" class="tab-content">
+  <h2 class="section-title">Códigos de descuento</h2>
+  <div class="advanced-card" style="margin-bottom:1.1rem">
+    <h3 style="font-size:.92rem;margin-bottom:.85rem">Crear nuevo código</h3>
+    <div class="ks-grid-2">
+      <div class="ks-form-row"><label>Código</label><div style="display:flex;gap:5px"><input id="ks-coupon-new-code" class="ks-input" type="text" placeholder="PROMO20" maxlength="50" style="text-transform:uppercase;flex:1"><button id="ks-coupon-gen" class="btn btn-sm" type="button">🎲</button></div></div>
+      <div class="ks-form-row"><label>Tipo</label><select id="ks-coupon-type" class="ks-select"><option value="percent">Porcentaje (%)</option><option value="fixed">Importe fijo (€)</option></select></div>
+      <div class="ks-form-row"><label>Valor</label><input id="ks-coupon-value" class="ks-input" type="number" min="0.01" step="0.01" placeholder="20"></div>
+      <div class="ks-form-row"><label>Expiración (opcional)</label><input id="ks-coupon-expires" class="ks-input" type="datetime-local"></div>
+      <div class="ks-form-row"><label>Usos máximos (vacío=∞)</label><input id="ks-coupon-maxuses" class="ks-input" type="number" min="1" placeholder="100"></div>
+      <div class="ks-form-row"><label>Plan requerido</label><select id="ks-coupon-plan" class="ks-select"><option value="">Todos</option><option value="starter">Starter</option><option value="essential">Essential</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select></div>
+    </div>
+    <div id="ks-coupon-create-status" class="ks-status" style="margin-top:.55rem"></div>
+    <div class="ks-actions"><button id="ks-coupon-create-btn" class="btn btn-success" type="button">Crear código</button></div>
+  </div>
+  <div class="advanced-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem"><h3 style="font-size:.92rem;margin:0">Códigos existentes</h3><button id="ks-coupon-refresh" class="btn btn-nav btn-sm">Recargar</button></div>
+    <div class="ks-table-wrap">
+      <table class="ks-table" style="min-width:680px">
+        <thead><tr><th>Código</th><th>Descuento</th><th>Plan</th><th>Expira</th><th>Usos</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="ks-coupon-tbody"><tr><td colspan="7" class="ks-muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- CORREO (8/11/2026) -->
+<div id="correo-tab" class="tab-content">
+  <h2 class="section-title">Correo comercial</h2>
+  <p class="ks-muted" style="margin:-.3rem 0 1rem;font-size:.78rem">Servidores SMTP, contactos y campañas. Nada se envía solo: una campaña empieza cuando pulsas <b>Enviar</b>. Cada correo lleva enlace de baja y quien se da de baja no vuelve a recibir nada.</p>
+
+  <div class="advanced-card" style="margin-bottom:1.1rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem"><h3 style="font-size:.92rem;margin:0">Servidores de correo (SMTP)</h3><button class="btn btn-nav btn-sm" type="button" onclick="mailLoadServers()">Recargar</button></div>
+    <div class="ks-table-wrap"><table class="ks-table" style="min-width:720px">
+      <thead><tr><th>Nombre</th><th>Servidor</th><th>Remitente</th><th>Máx/hora</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody id="mail-srv-tbody"><tr><td colspan="6" class="ks-muted">Cargando…</td></tr></tbody>
+    </table></div>
+    <h4 style="font-size:.84rem;margin:1rem 0 .6rem" id="mail-srv-form-title">Añadir servidor</h4>
+    <input type="hidden" id="mail-srv-id">
+    <div class="ks-grid-2">
+      <div class="ks-form-row"><label>Nombre</label><input id="mail-srv-nombre" class="ks-input" placeholder="IONOS, Brevo, Gmail…"></div>
+      <div class="ks-form-row"><label>Host SMTP</label><input id="mail-srv-host" class="ks-input" placeholder="smtp.ionos.es"></div>
+      <div class="ks-form-row"><label>Puerto</label><input id="mail-srv-port" class="ks-input" type="number" value="587"></div>
+      <div class="ks-form-row"><label>Seguridad</label><select id="mail-srv-seg" class="ks-select"><option value="starttls">STARTTLS (587)</option><option value="ssl">SSL/TLS (465)</option><option value="none">Ninguna</option></select></div>
+      <div class="ks-form-row"><label>Usuario</label><input id="mail-srv-user" class="ks-input" autocomplete="off"></div>
+      <div class="ks-form-row"><label>Contraseña <span class="ks-muted">(vacío = no cambiar)</span></label><input id="mail-srv-pass" class="ks-input" type="password" autocomplete="new-password"></div>
+      <div class="ks-form-row"><label>Email remitente</label><input id="mail-srv-from" class="ks-input" placeholder="hola@open-profit.com"></div>
+      <div class="ks-form-row"><label>Nombre remitente</label><input id="mail-srv-fromname" class="ks-input" value="Open Profit"></div>
+      <div class="ks-form-row"><label>Responder a (opcional)</label><input id="mail-srv-reply" class="ks-input"></div>
+      <div class="ks-form-row"><label>Máximo de correos por hora</label><input id="mail-srv-max" class="ks-input" type="number" min="1" value="100"></div>
+    </div>
+    <label class="toggle" style="margin-top:.4rem"><input type="checkbox" id="mail-srv-activo" checked><span class="toggle-ui"></span><span>Activo</span></label>
+    <div id="mail-srv-status" class="ks-status" style="margin-top:.55rem"></div>
+    <div class="ks-actions"><button class="btn btn-success" type="button" onclick="mailSaveServer()">Guardar servidor</button><button class="btn btn-sm" type="button" onclick="mailResetServerForm()">Limpiar</button></div>
+  </div>
+
+  <div class="advanced-card" style="margin-bottom:1.1rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem"><h3 style="font-size:.92rem;margin:0">Contactos</h3><div style="display:flex;gap:.4rem"><input id="mail-ct-q" class="ks-input" placeholder="Buscar…" style="width:160px"><select id="mail-ct-cat" class="ks-select" style="width:160px"><option value="">Todas las categorías</option></select><button class="btn btn-nav btn-sm" type="button" onclick="mailLoadContacts()">Buscar</button></div></div>
+    <div id="mail-ct-cats" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem"></div>
+    <div class="ks-grid-2">
+      <div class="ks-form-row" style="grid-column:1/-1"><label>Importar (una línea por contacto: <code>email, nombre, empresa</code>)</label><textarea id="mail-ct-texto" class="ks-input" rows="5" placeholder="info@gestoria-ejemplo.es, Ana, Gestoría Ejemplo"></textarea></div>
+      <div class="ks-form-row"><label>Categoría</label><input id="mail-ct-newcat" class="ks-input" value="servicios"></div>
+      <div class="ks-form-row"><label>Origen (de dónde salen)</label><input id="mail-ct-origen" class="ks-input" placeholder="web pública, feria…"></div>
+    </div>
+    <div id="mail-ct-status" class="ks-status" style="margin-top:.55rem"></div>
+    <div class="ks-actions"><button class="btn btn-success" type="button" onclick="mailImportContacts()">Importar contactos</button></div>
+    <div class="ks-table-wrap" style="margin-top:.8rem"><table class="ks-table" style="min-width:680px">
+      <thead><tr><th>Email</th><th>Nombre</th><th>Empresa</th><th>Categoría</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="mail-ct-tbody"><tr><td colspan="6" class="ks-muted">Cargando…</td></tr></tbody>
+    </table></div>
+  </div>
+
+  <div class="advanced-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem"><h3 style="font-size:.92rem;margin:0">Campañas</h3><button class="btn btn-nav btn-sm" type="button" onclick="mailLoadCampaigns()">Recargar</button></div>
+    <div class="ks-table-wrap"><table class="ks-table" style="min-width:760px">
+      <thead><tr><th>Campaña</th><th>Categoría</th><th>Estado</th><th>Progreso</th><th>Último error</th><th>Acciones</th></tr></thead>
+      <tbody id="mail-cp-tbody"><tr><td colspan="6" class="ks-muted">Cargando…</td></tr></tbody>
+    </table></div>
+    <h4 style="font-size:.84rem;margin:1rem 0 .6rem" id="mail-cp-form-title">Nueva campaña</h4>
+    <input type="hidden" id="mail-cp-id">
+    <div class="ks-grid-2">
+      <div class="ks-form-row"><label>Nombre interno</label><input id="mail-cp-nombre" class="ks-input" placeholder="Servicios – noviembre"></div>
+      <div class="ks-form-row"><label>Asunto</label><input id="mail-cp-asunto" class="ks-input" placeholder="{{empresa}}, encuentra productos rentables en Amazon"></div>
+      <div class="ks-form-row"><label>Servidor</label><select id="mail-cp-srv" class="ks-select"></select></div>
+      <div class="ks-form-row"><label>Categoría de contactos (<code>*</code> = todas)</label><input id="mail-cp-cat" class="ks-input" value="servicios"></div>
+      <div class="ks-form-row" style="grid-column:1/-1"><label>Cuerpo HTML — variables: <code>{{nombre}}</code> <code>{{empresa}}</code> <code>{{email}}</code> <code>{{baja_url}}</code> (si no pones el enlace de baja se añade un pie automáticamente)</label><textarea id="mail-cp-html" class="ks-input" rows="10" style="font-family:monospace;font-size:.74rem"></textarea></div>
+    </div>
+    <div id="mail-cp-status" class="ks-status" style="margin-top:.55rem"></div>
+    <div class="ks-actions"><button class="btn btn-success" type="button" onclick="mailSaveCampaign()">Guardar campaña</button><button class="btn btn-sm" type="button" onclick="mailResetCampaignForm()">Limpiar</button></div>
+  </div>
+</div>
+
+<!-- RECURSOS -->
+<div id="recursos-tab" class="tab-content">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem;flex-wrap:wrap;gap:.4rem">
+    <h2 class="section-title" style="margin:0">Recursos del Servidor</h2>
+    <div style="display:flex;align-items:center;gap:.5rem">
+      <span id="res-uptime" class="ks-muted"></span>
+      <span id="res-clock" style="font-size:.78rem;font-weight:700;color:var(--p);min-width:65px;text-align:right"></span>
+      <label class="toggle"><input type="checkbox" id="res-autorefresh" checked><span class="toggle-ui"></span><span>Auto (3s)</span></label>
+      <button class="btn btn-nav btn-sm" onclick="loadResources()">↻</button>
+    </div>
+  </div>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-card-title">CPU</div>
+      <div class="ring-container"><svg class="ring-svg" width="60" height="60" viewBox="0 0 60 60"><circle class="ring-bg" cx="30" cy="30" r="24"/><circle class="ring-fill" id="res-cpu-ring" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg><div class="ring-pct" id="res-cpu-pct">0%</div></div>
+      <div class="resource-card-value" id="res-cpu-val">—</div>
+      <div class="resource-card-sub" id="res-cpu-sub">— cores</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-title">RAM</div>
+      <div class="ring-container"><svg class="ring-svg" width="60" height="60" viewBox="0 0 60 60"><circle class="ring-bg" cx="30" cy="30" r="24"/><circle class="ring-fill" id="res-ram-ring" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg><div class="ring-pct" id="res-ram-pct">0%</div></div>
+      <div class="resource-card-value" id="res-ram-val">—</div>
+      <div class="resource-card-sub" id="res-ram-sub">— / — GB</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-title">SWAP</div>
+      <div class="ring-container"><svg class="ring-svg" width="60" height="60" viewBox="0 0 60 60"><circle class="ring-bg" cx="30" cy="30" r="24"/><circle class="ring-fill" id="res-swap-ring" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg><div class="ring-pct" id="res-swap-pct">0%</div></div>
+      <div class="resource-card-value" id="res-swap-val">—</div>
+      <div class="resource-card-sub" id="res-swap-sub">— / — GB</div>
+    </div>
+    <div class="resource-card" style="align-items:flex-start;text-align:left">
+      <div class="resource-card-title">RED</div>
+      <div style="font-size:.72rem;color:var(--tm);margin-top:.5rem">↓ Entrada: <strong id="res-net-in">—</strong></div>
+      <div style="font-size:.72rem;color:var(--tm);margin-top:.25rem">↑ Salida: <strong id="res-net-out">—</strong></div>
+      <div style="font-size:.72rem;color:var(--tm);margin-top:.25rem">Velocidad: <strong id="res-net-speed">—</strong></div>
+    </div>
+  </div>
+  <div class="ks-card"><h3>Discos</h3><div id="res-disks-list"><span class="ks-muted">Cargando...</span></div></div>
+  <div class="ks-card"><h3>Contenedores Docker</h3><div class="ks-table-wrap"><table class="ks-table"><thead><tr><th>Nombre</th><th>Estado</th><th>CPU%</th><th>RAM</th><th>Uptime</th><th>Puertos</th></tr></thead><tbody id="res-docker-tbody"><tr><td colspan="6" class="ks-muted">Cargando...</td></tr></tbody></table></div></div>
+  <div class="ks-card"><h3>Top Procesos</h3><div class="ks-table-wrap"><table class="ks-table"><thead><tr><th>PID</th><th>Proceso</th><th>CPU%</th><th>RAM%</th><th>Usuario</th></tr></thead><tbody id="res-proc-tbody"><tr><td colspan="5" class="ks-muted">Cargando...</td></tr></tbody></table></div></div>
+</div>
+
+<!-- CEO -->
+<div id="ceo-tab" class="tab-content">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:.45rem">
+    <h2 class="section-title" style="margin:0">CEO Dashboard</h2>
+    <div class="range-btns" id="ceo-range-btns">
+      <button class="range-btn" data-range="today">Hoy</button>
+      <button class="range-btn" data-range="yesterday">Ayer</button>
+      <button class="range-btn active" data-range="7d">7 días</button>
+      <button class="range-btn" data-range="30d">30 días</button>
+      <button class="btn btn-nav btn-sm" onclick="loadCeo()">↻</button>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Usuarios activos (periodo)</div><div class="kpi-value" id="ceo-visitors">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Visitas a tabs (periodo)</div><div class="kpi-value" id="ceo-pageviews">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Tiempo medio/sesión</div><div class="kpi-value" id="ceo-duration">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Conv. pago</div><div class="kpi-value" id="ceo-conv-pay">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Activos (total)</div><div class="kpi-value" id="ceo-active-now" style="color:var(--s)">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Productos descubiertos</div><div class="kpi-value" id="ceo-products-seen">—</div></div>
+  </div>
+  <div class="funnel-section">
+    <h3>Embudo de conversión</h3>
+    <div class="funnel-step"><span class="funnel-step-label">Visitantes</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-1" style="width:100%;background:var(--pm)"><span class="funnel-bar-text" id="fn-1-n">—</span></div></div><span class="funnel-step-pct" id="fn-1-pct">100%</span></div>
+    <div class="funnel-step"><span class="funnel-step-label">Registros</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-2" style="width:60%;background:var(--pl)"><span class="funnel-bar-text" id="fn-2-n">—</span></div></div><span class="funnel-step-pct" id="fn-2-pct">—%</span></div>
+    <div class="funnel-step"><span class="funnel-step-label">Prueba gratuita</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-3" style="width:35%;background:#64b5f6"><span class="funnel-bar-text" id="fn-3-n">—</span></div></div><span class="funnel-step-pct" id="fn-3-pct">—%</span></div>
+    <div class="funnel-step"><span class="funnel-step-label">Plan activo</span><div class="funnel-bar-wrap"><div class="funnel-bar" id="fn-4" style="width:15%;background:#42a5f5"><span class="funnel-bar-text" id="fn-4-n">—</span></div></div><span class="funnel-step-pct" id="fn-4-pct">—%</span></div>
+  </div>
+  <div class="two-col">
+    <div class="ks-card">
+      <h3>Retención</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-bottom:.85rem">
+        <div style="text-align:center;padding:.65rem;background:var(--pt);border-radius:var(--r)"><div style="font-size:1.35rem;font-weight:800;color:var(--p)" id="ceo-ret-day">—</div><div class="ks-muted" style="margin-top:.15rem">Día siguiente</div></div>
+        <div style="text-align:center;padding:.65rem;background:var(--pt);border-radius:var(--r)"><div style="font-size:1.35rem;font-weight:800;color:var(--p)" id="ceo-ret-week">—</div><div class="ks-muted" style="margin-top:.15rem">Semana</div></div>
+        <div style="text-align:center;padding:.65rem;background:var(--pt);border-radius:var(--r)"><div style="font-size:1.35rem;font-weight:800;color:var(--p)" id="ceo-ret-month">—</div><div class="ks-muted" style="margin-top:.15rem">Mes</div></div>
+      </div>
+      <h4 style="font-size:.78rem;color:var(--p);margin-bottom:.55rem">Distribución de planes</h4>
+      <div id="ceo-plan-dist"><span class="ks-muted">Cargando...</span></div>
+    </div>
+    <div class="traffic-section" style="margin-bottom:0">
+      <h3>Fuentes de tráfico</h3>
+      <div id="ceo-traffic-list"><span class="ks-muted">Cargando...</span></div>
+    </div>
+  </div>
+  <div class="two-col" style="margin-top:.85rem">
+    <div class="ks-card" style="margin:0">
+      <h3>Tabs más visitadas (periodo)</h3>
+      <div class="ks-table-wrap">
+        <table class="ks-table">
+          <thead><tr><th>Tab</th><th>Visitas</th><th>Tiempo medio</th></tr></thead>
+          <tbody id="ceo-pages-tbody"><tr><td colspan="3" class="ks-muted">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ks-card" style="margin:0">
+      <h3>Usuarios más activos</h3>
+      <div id="ceo-top-users"><span class="ks-muted">Cargando...</span></div>
+    </div>
+  </div>
+  <div class="two-col" style="margin-top:.85rem">
+    <div class="ks-card" style="margin:0">
+      <h3>Productos por proveedor (global)</h3>
+      <div id="ceo-products-provider"><span class="ks-muted">Cargando...</span></div>
+    </div>
+    <div class="ks-card" style="margin:0">
+      <h3>Acciones críticas (periodo)</h3>
+      <div id="ceo-top-actions"><span class="ks-muted">Cargando...</span></div>
+    </div>
+  </div>
+  <div class="ks-card" style="margin-top:.85rem">
+    <h3>Últimas conversiones</h3>
+    <div class="conv-timeline" id="ceo-conversions"><span class="ks-muted">Cargando...</span></div>
+  </div>
+</div>
+
+<!-- MANUAL AMAZON -->
+<div id="manual-amazon-tab" class="tab-content">
+<style>
+/* ── Manual Amazon Styles ── */
+.amz-hero{background:linear-gradient(135deg,#FF9900 0%,#FF6B00 40%,#1a1a2e 100%);border-radius:12px;padding:2.5rem 2rem;margin-bottom:1.5rem;position:relative;overflow:hidden;color:#fff}
+.amz-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%}
+.amz-hero::after{content:'';position:absolute;bottom:-60px;right:60px;width:140px;height:140px;background:rgba(255,153,0,.15);border-radius:50%}
+.amz-hero-badge{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.22rem .65rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.8rem}
+.amz-hero h1{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:.5rem;position:relative}
+.amz-hero h1 span{color:#FFD700}
+.amz-hero p{font-size:.88rem;opacity:.85;max-width:600px;line-height:1.6;position:relative}
+.amz-hero-stats{display:flex;gap:1.5rem;margin-top:1.2rem;flex-wrap:wrap}
+.amz-hero-stat{text-align:center}
+.amz-hero-stat .n{font-size:1.5rem;font-weight:800;color:#FFD700}
+.amz-hero-stat .l{font-size:.7rem;opacity:.75;text-transform:uppercase;letter-spacing:.05em}
+.amz-toc{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.2rem}
+.amz-toc h3{font-size:.82rem;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem}
+.amz-toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.3rem}
+.amz-toc-item{display:flex;align-items:center;gap:.45rem;padding:.4rem .6rem;border-radius:7px;cursor:pointer;transition:background .12s;font-size:.78rem;color:var(--tx);text-decoration:none;font-weight:500}
+.amz-toc-item:hover{background:var(--pt);color:var(--p)}
+.amz-toc-item .toc-num{width:20px;height:20px;background:var(--p);color:#fff;border-radius:50%;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.amz-section{margin-bottom:1.5rem}
+.amz-section-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;padding-bottom:.55rem;border-bottom:2px solid var(--bd)}
+.amz-section-num{width:32px;height:32px;background:linear-gradient(135deg,var(--p),var(--pm));color:#fff;border-radius:8px;font-size:.82rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.amz-section-header h2{font-size:1rem;font-weight:800;color:var(--tx);margin:0}
+.amz-section-header .amz-tag{background:#FFF3E0;color:#E65100;border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;margin-left:.3rem;text-transform:uppercase;letter-spacing:.05em}
+.amz-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.65rem;margin-bottom:.8rem}
+.amz-card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:1rem;position:relative;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.amz-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(21,101,192,.1)}
+.amz-card.accent-orange{border-top:3px solid #FF9900}
+.amz-card.accent-blue{border-top:3px solid var(--p)}
+.amz-card.accent-green{border-top:3px solid #16a34a}
+.amz-card.accent-red{border-top:3px solid #dc2626}
+.amz-card.accent-purple{border-top:3px solid #7c3aed}
+.amz-card h4{font-size:.82rem;font-weight:800;margin-bottom:.45rem;color:var(--tx)}
+.amz-card p{font-size:.75rem;color:var(--tm);line-height:1.55}
+.amz-card .amz-card-icon{font-size:1.4rem;margin-bottom:.45rem;display:block}
+.amz-steps{counter-reset:step;list-style:none;padding:0;margin:0}
+.amz-step{counter-increment:step;display:flex;gap:.75rem;padding:.75rem;background:#fff;border:1px solid var(--bd);border-radius:8px;margin-bottom:.45rem;align-items:flex-start;transition:border-color .15s}
+.amz-step:hover{border-color:var(--pl)}
+.amz-step::before{content:counter(step);width:26px;height:26px;background:var(--p);color:#fff;border-radius:50%;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.05rem}
+.amz-step-title{font-size:.8rem;font-weight:700;color:var(--tx);margin-bottom:.2rem}
+.amz-step-desc{font-size:.73rem;color:var(--tm);line-height:1.5}
+.amz-alert{display:flex;gap:.6rem;padding:.7rem .9rem;border-radius:8px;margin-bottom:.8rem;align-items:flex-start;font-size:.76rem;line-height:1.5}
+.amz-alert-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.amz-alert.tip{background:#E8F5E9;border-left:3px solid #16a34a;color:#1B5E20}
+.amz-alert.warn{background:#FFF8E1;border-left:3px solid #F9A825;color:#5D4037}
+.amz-alert.info{background:#E3F2FD;border-left:3px solid var(--p);color:#0D47A1}
+.amz-alert.danger{background:#FFEBEE;border-left:3px solid #dc2626;color:#B71C1C}
+.amz-table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--bd);margin-bottom:.8rem}
+.amz-table{width:100%;border-collapse:collapse;font-size:.75rem}
+.amz-table th{background:#F8FAFC;padding:.5rem .75rem;text-align:left;font-weight:700;color:var(--tm);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--bd)}
+.amz-table td{padding:.45rem .75rem;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+.amz-table tr:last-child td{border-bottom:none}
+.amz-table tr:hover td{background:#FAFBFD}
+.amz-table .amz-green{color:#16a34a;font-weight:700}
+.amz-table .amz-red{color:#dc2626;font-weight:700}
+.amz-checklist{list-style:none;padding:0;margin:0}
+.amz-checklist li{display:flex;align-items:flex-start;gap:.5rem;padding:.38rem 0;font-size:.77rem;color:var(--tx);line-height:1.5}
+.amz-checklist li::before{content:'✓';color:#16a34a;font-weight:800;font-size:.8rem;flex-shrink:0;margin-top:.05rem}
+.amz-checklist li.x::before{content:'✗';color:#dc2626}
+.amz-two-col{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.8rem}
+.amz-progress-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
+.amz-legend-item{display:flex;align-items:center;gap:.3rem;font-size:.72rem;color:var(--tm)}
+.amz-legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.amz-formula{background:linear-gradient(135deg,#F0F4FF,#EDE9FE);border:1px solid #C7D2FE;border-radius:8px;padding:.9rem 1rem;margin-bottom:.8rem;font-family:monospace;font-size:.8rem;color:#3730A3}
+.amz-formula strong{display:block;margin-bottom:.25rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#7C3AED;font-family:'DM Sans',sans-serif}
+.amz-kpi-row{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.9rem}
+.amz-kpi{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:.65rem .85rem;flex:1;min-width:100px;text-align:center}
+.amz-kpi .v{font-size:1.25rem;font-weight:800;color:var(--p)}
+.amz-kpi .l{font-size:.67rem;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;margin-top:.15rem}
+.amz-divider{height:1px;background:linear-gradient(to right,transparent,var(--bd),transparent);margin:1.5rem 0}
+.amz-badge{display:inline-block;padding:.12rem .42rem;border-radius:4px;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.amz-badge-fba{background:#FFF3E0;color:#E65100}
+.amz-badge-fbm{background:#E3F2FD;color:#1565C0}
+.amz-badge-kw{background:#F3E5F5;color:#6A1B9A}
+.amz-badge-ppc{background:#FCE4EC;color:#880E4F}
+.amz-search-bar{display:flex;gap:.5rem;margin-bottom:1rem}
+.amz-search-bar input{flex:1;padding:.45rem .75rem;border:1px solid var(--bd);border-radius:7px;font-family:inherit;font-size:.78rem;color:var(--tx)}
+.amz-search-bar input:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(25,118,210,.1)}
+.amz-progress-bar-wrap{display:flex;align-items:center;gap:.5rem;font-size:.72rem}
+.amz-progress-bar-bg{flex:1;background:#E2E8F0;border-radius:999px;height:7px;overflow:hidden}
+.amz-progress-bar-fill{height:100%;border-radius:999px}
+@media(max-width:600px){.amz-two-col{grid-template-columns:1fr}.amz-hero h1{font-size:1.3rem}.amz-kpi-row{gap:.35rem}}
+</style>
+
+<!-- HERO -->
+<div class="amz-hero">
+  <div class="amz-hero-badge">Guía Completa</div>
+  <h1>Cómo vender en <span>Amazon</span><br>paso a paso</h1>
+  <p>Desde crear tu cuenta de vendedor hasta escalar con FBA, PPC y análisis de rentabilidad. Todo lo que necesitas saber en un solo lugar.</p>
+  <div class="amz-hero-stats">
+    <div class="amz-hero-stat"><div class="n">9</div><div class="l">Capítulos</div></div>
+    <div class="amz-hero-stat"><div class="n">+50</div><div class="l">Consejos</div></div>
+    <div class="amz-hero-stat"><div class="n">2026</div><div class="l">Actualizado</div></div>
+    <div class="amz-hero-stat"><div class="n">FBA</div><div class="l">Cubierto</div></div>
+  </div>
+</div>
+
+<!-- ÍNDICE -->
+<div class="amz-toc">
+  <h3>Índice de contenido</h3>
+  <div class="amz-toc-grid">
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s1').scrollIntoView({behavior:'smooth'})"><span class="toc-num">1</span>Tipos de cuenta de vendedor</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s2').scrollIntoView({behavior:'smooth'})"><span class="toc-num">2</span>Registrar tu cuenta</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s3').scrollIntoView({behavior:'smooth'})"><span class="toc-num">3</span>FBA vs FBM</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s4').scrollIntoView({behavior:'smooth'})"><span class="toc-num">4</span>Investigación de producto</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s5').scrollIntoView({behavior:'smooth'})"><span class="toc-num">5</span>Listing optimizado</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s6').scrollIntoView({behavior:'smooth'})"><span class="toc-num">6</span>Precio y rentabilidad</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s7').scrollIntoView({behavior:'smooth'})"><span class="toc-num">7</span>PPC y publicidad</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s8').scrollIntoView({behavior:'smooth'})"><span class="toc-num">8</span>Gestión de reseñas</a>
+    <a class="amz-toc-item" onclick="document.getElementById('amz-s9').scrollIntoView({behavior:'smooth'})"><span class="toc-num">9</span>Errores comunes</a>
+  </div>
+</div>
+
+<!-- S1: Tipos de cuenta -->
+<div class="amz-section" id="amz-s1">
+  <div class="amz-section-header">
+    <div class="amz-section-num">1</div>
+    <h2>Tipos de cuenta de vendedor</h2>
+  </div>
+  <div class="amz-cards-grid">
+    <div class="amz-card accent-orange">
+      <span class="amz-card-icon">🆓</span>
+      <h4>Cuenta Individual</h4>
+      <p>Sin cuota mensual. Pagas <strong>0,99 € por artículo</strong> vendido. Ideal para probar Amazon con pocos productos antes de escalar. Máximo 40 unidades/mes.</p>
+    </div>
+    <div class="amz-card accent-blue">
+      <span class="amz-card-icon">🏢</span>
+      <h4>Cuenta Profesional</h4>
+      <p>Cuota fija de <strong>39 €/mes</strong> sin límite de ventas. Incluye acceso a publicidad, APIs, categorías restringidas y herramientas de análisis avanzadas.</p>
+    </div>
+    <div class="amz-card accent-green">
+      <span class="amz-card-icon">📊</span>
+      <h4>¿Cuándo cambiar?</h4>
+      <p>Pasa a Profesional si vendes más de 40 unidades/mes. La cuota se amortiza en el primer mes con un volumen mínimo de ventas.</p>
+    </div>
+  </div>
+  <div class="amz-alert info"><span class="amz-alert-icon">ℹ️</span><span>Amazon Seller Central es tu panel de control principal. Disponible en <strong>sellercentral.amazon.es</strong> para España y en dominios regionales para otros mercados.</span></div>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S2: Registro -->
+<div class="amz-section" id="amz-s2">
+  <div class="amz-section-header">
+    <div class="amz-section-num">2</div>
+    <h2>Registrar tu cuenta paso a paso</h2>
+  </div>
+  <ol class="amz-steps">
+    <li class="amz-step"><div><div class="amz-step-title">Accede a Seller Central y elige tu tipo de cuenta</div><div class="amz-step-desc">Ve a sell.amazon.es y pulsa "Empieza a vender". Elige Individual o Profesional según tu volumen esperado.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Introduce tu email y contraseña</div><div class="amz-step-desc">Usa un email corporativo dedicado a Amazon. Activa la verificación en dos pasos (2FA) desde el primer momento — Amazon puede suspender cuentas sin esta protección.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Datos de empresa o autónomo</div><div class="amz-step-desc">Nombre legal, NIF/CIF, dirección fiscal y número de teléfono. Si eres autónomo usa tu nombre completo y DNI. Amazon verifica la identidad con documentos reales.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Verificación de identidad</div><div class="amz-step-desc">Sube DNI/pasaporte por ambas caras y un extracto bancario reciente. El proceso suele tardar 1-3 días laborables. Asegúrate de que los documentos sean legibles y no estén caducados.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Datos bancarios</div><div class="amz-step-desc">Cuenta bancaria donde Amazon te transferirá las ventas. Debe estar a tu nombre o el de tu empresa. Amazon también solicita tarjeta de crédito para cargos de cuota.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Información fiscal</div><div class="amz-step-desc">Completa el cuestionario fiscal W-8BEN (para no residentes en USA) o el equivalente europeo. Necesario para las transferencias internacionales de pagos.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Configuración inicial del perfil</div><div class="amz-step-desc">Añade el nombre de tu tienda (visible para clientes), logo, política de devoluciones y categorías en las que venderás.</div></div></li>
+  </ol>
+  <div class="amz-alert warn"><span class="amz-alert-icon">⚠️</span><span>No uses VPN durante el registro. Amazon detecta IPs inconsistentes y puede bloquear la cuenta. Regístrate siempre desde tu red habitual.</span></div>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S3: FBA vs FBM -->
+<div class="amz-section" id="amz-s3">
+  <div class="amz-section-header">
+    <div class="amz-section-num">3</div>
+    <h2>FBA vs FBM: ¿Cómo quieres enviar?</h2>
+  </div>
+  <div class="amz-two-col">
+    <div class="amz-card accent-orange">
+      <span class="amz-card-icon">🏭</span>
+      <h4>FBA — Fulfillment by Amazon <span class="amz-badge amz-badge-fba">FBA</span></h4>
+      <p style="font-size:.75rem;color:var(--tm);line-height:1.55;margin-bottom:.65rem">Envías tu stock a los almacenes de Amazon. Ellos almacenan, preparan y envían los pedidos. Gestionan también las devoluciones y atención al cliente logística.</p>
+      <ul class="amz-checklist">
+        <li>Badge Prime automático → más conversión</li>
+        <li>Sin gestión de envíos ni embalaje</li>
+        <li>Devoluciones gestionadas por Amazon</li>
+        <li class="x">Tarifa de almacenamiento mensual</li>
+        <li class="x">Tarifa de gestión por unidad</li>
+        <li class="x">Menos control sobre stock dañado</li>
+      </ul>
+    </div>
+    <div class="amz-card accent-blue">
+      <span class="amz-card-icon">🚚</span>
+      <h4>FBM — Fulfillment by Merchant <span class="amz-badge amz-badge-fbm">FBM</span></h4>
+      <p style="font-size:.75rem;color:var(--tm);line-height:1.55;margin-bottom:.65rem">Tú almacenas y envías los pedidos directamente al cliente. Tienes control total sobre el proceso pero debes gestionar la logística.</p>
+      <ul class="amz-checklist">
+        <li>Sin tarifas de almacenamiento FBA</li>
+        <li>Control total del packaging</li>
+        <li>Mejor para productos grandes o lentos</li>
+        <li class="x">Sin badge Prime estándar</li>
+        <li class="x">Más tiempo de gestión operativa</li>
+        <li class="x">Menor visibilidad en búsquedas</li>
+      </ul>
+    </div>
+  </div>
+  <div class="amz-alert tip"><span class="amz-alert-icon">💡</span><span><strong>Recomendación:</strong> Empieza con FBM para validar producto sin coste de almacén. Cuando tengas ventas consistentes, migra a FBA para escalar con Prime y mayor posicionamiento.</span></div>
+  <div class="amz-table-wrap">
+    <table class="amz-table">
+      <thead><tr><th>Criterio</th><th>FBA</th><th>FBM</th></tr></thead>
+      <tbody>
+        <tr><td>Badge Prime</td><td class="amz-green">Automático</td><td style="color:var(--tm)">Seller Fulfilled Prime (difícil)</td></tr>
+        <tr><td>Coste logístico</td><td style="color:var(--tm)">Tarifa por unidad + almacén</td><td class="amz-green">Solo envío propio</td></tr>
+        <tr><td>Velocidad de entrega</td><td class="amz-green">1-2 días</td><td style="color:var(--tm)">Depende de ti</td></tr>
+        <tr><td>Devoluciones</td><td class="amz-green">Amazon las gestiona</td><td style="color:var(--tm)">Las gestionas tú</td></tr>
+        <tr><td>Productos grandes</td><td class="amz-red">Tarifas elevadas</td><td class="amz-green">Sin penalización</td></tr>
+        <tr><td>Stock peligroso/alimentación</td><td style="color:var(--tm)">Requiere aprobación</td><td class="amz-green">Más flexible</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S4: Investigación de producto -->
+<div class="amz-section" id="amz-s4">
+  <div class="amz-section-header">
+    <div class="amz-section-num">4</div>
+    <h2>Investigación de producto <span class="amz-tag">Clave</span></h2>
+  </div>
+  <div class="amz-alert info"><span class="amz-alert-icon">🎯</span><span>El 80% del éxito en Amazon se decide antes de listar. Un buen producto en un nicho competitivo supera siempre a un mal producto en un nicho vacío.</span></div>
+  <div class="amz-cards-grid">
+    <div class="amz-card accent-orange">
+      <span class="amz-card-icon">🔍</span>
+      <h4>Criterios de un buen producto</h4>
+      <p>BSR &lt; 10.000 en categoría principal, precio entre 15-60€, menos de 300 reviews en top 3, margen &gt;30%, peso &lt;2kg, sin estacionalidad fuerte.</p>
+    </div>
+    <div class="amz-card accent-green">
+      <span class="amz-card-icon">📈</span>
+      <h4>Herramientas de investigación</h4>
+      <p>Helium 10, Jungle Scout, AMZScout. Usa la extensión del navegador para ver estimaciones de ventas, historial de precio y tendencia de keywords directamente en Amazon.</p>
+    </div>
+    <div class="amz-card accent-purple">
+      <span class="amz-card-icon">🏷️</span>
+      <h4>Busca oportunidades en BSR</h4>
+      <p>El Best Seller Rank indica demanda. Categorías como Hogar, Deportes o Oficina suelen tener menor competencia que Electrónica. Analiza el top 10 antes de entrar.</p>
+    </div>
+    <div class="amz-card accent-red">
+      <span class="amz-card-icon">🚫</span>
+      <h4>Productos que debes evitar</h4>
+      <p>Marcas registradas sin licencia, electrónica con certificaciones complejas, artículos frágiles sin packaging reforzado, productos con &gt;1000 reviews en top 3.</p>
+    </div>
+  </div>
+  <div class="amz-formula">
+    <strong>Fórmula de validación rápida</strong>
+    Demanda mensual estimada > 300 unidades AND Competidores top con &lt;300 reseñas AND Precio medio > 20€ AND Margen neto > 25% → NICHO VIABLE
+  </div>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S5: Listing optimizado -->
+<div class="amz-section" id="amz-s5">
+  <div class="amz-section-header">
+    <div class="amz-section-num">5</div>
+    <h2>Crear un listing optimizado</h2>
+  </div>
+  <div class="amz-two-col">
+    <div>
+      <div class="amz-card accent-blue" style="margin-bottom:.65rem">
+        <span class="amz-card-icon">📝</span>
+        <h4>Título perfecto</h4>
+        <p>Keyword principal + beneficio clave + característica diferencial + marca/modelo. Máximo 200 caracteres. Incluye keyword exacta en los primeros 80 caracteres (visible en móvil).</p>
+      </div>
+      <div class="amz-card accent-green">
+        <span class="amz-card-icon">📋</span>
+        <h4>Bullet points (5 puntos)</h4>
+        <p>Beneficio 1 (principal), beneficio 2, característica técnica, compatibilidad/tamaño, garantía o diferencial de marca. Empieza siempre con mayúsculas. Máx. 1000 chars total.</p>
+      </div>
+    </div>
+    <div>
+      <div class="amz-card accent-orange" style="margin-bottom:.65rem">
+        <span class="amz-card-icon">📸</span>
+        <h4>Imágenes (7 imágenes ideales)</h4>
+        <p>Foto principal en fondo blanco puro, 2+ infografías con medidas y beneficios, foto de uso/lifestyle, comparativa con competidor, detalle del material, packaging.</p>
+      </div>
+      <div class="amz-card accent-purple">
+        <span class="amz-card-icon">🔑</span>
+        <h4>Backend Keywords</h4>
+        <p>250 bytes de keywords que no aparecen en el listing visible pero Amazon las indexa. Añade sinónimos, errores ortográficos frecuentes, keywords en otros idiomas relevantes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="amz-alert tip"><span class="amz-alert-icon">💡</span><span><strong>Truco de indexación:</strong> Usa la herramienta "Search Query Performance" en Seller Central para ver qué términos generan impresiones reales. Optimiza con datos, no intuición.</span></div>
+  <ol class="amz-steps">
+    <li class="amz-step"><div><div class="amz-step-title">Investiga keywords con Helium 10 Cerebro o Magnet</div><div class="amz-step-desc">Extrae las keywords de los 3 competidores con más ventas. Ordena por volumen de búsqueda y relevancia.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Escribe el título con la keyword exacta primero</div><div class="amz-step-desc">Amazon da más peso al inicio del título. Incluye la keyword principal exactamente como la buscan los clientes.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Redacta bullets orientados a beneficios, no características</div><div class="amz-step-desc">"Ahorra 30 minutos al día" es mejor que "Incluye temporizador automático". El cliente compra resultados.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Añade A+ Content (Enhanced Brand Content)</div><div class="amz-step-desc">Si tienes marca registrada en Brand Registry, añade módulos visuales que aumentan conversión un 10-15%.</div></div></li>
+  </ol>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S6: Precio y rentabilidad -->
+<div class="amz-section" id="amz-s6">
+  <div class="amz-section-header">
+    <div class="amz-section-num">6</div>
+    <h2>Precio y cálculo de rentabilidad</h2>
+  </div>
+  <div class="amz-kpi-row">
+    <div class="amz-kpi"><div class="v">~15%</div><div class="l">Comisión Amazon media</div></div>
+    <div class="amz-kpi"><div class="v">~3€</div><div class="l">Tarifa FBA media (500g)</div></div>
+    <div class="amz-kpi"><div class="v">&gt;30%</div><div class="l">Margen neto objetivo</div></div>
+    <div class="amz-kpi"><div class="v">3-5x</div><div class="l">Precio vs coste ideal</div></div>
+  </div>
+  <div class="amz-formula">
+    <strong>Cálculo de margen neto</strong>
+    Precio venta - Coste producto - Tarifa referencia Amazon (%) - Tarifa FBA - Coste publicidad (PPC) - Coste envío a almacén = Margen neto
+  </div>
+  <div class="amz-table-wrap">
+    <table class="amz-table">
+      <thead><tr><th>Categoría</th><th>Tarifa referencia</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>Electrónica</td><td>8%</td><td>Tarifa mínima 0,30€</td></tr>
+        <tr><td>Hogar y cocina</td><td>15%</td><td>Categoría más común</td></tr>
+        <tr><td>Deportes</td><td>15%</td><td>Alta rotación</td></tr>
+        <tr><td>Ropa y moda</td><td>17%</td><td>+ 0,30€ por unidad &lt;15€</td></tr>
+        <tr><td>Alimentación</td><td>8–15%</td><td>Requiere aprobación</td></tr>
+        <tr><td>Libros</td><td>15%</td><td>+ tarifa cierre 1,80€</td></tr>
+        <tr><td>Joyería</td><td>20%</td><td>5% en precio &gt;250€</td></tr>
+        <tr><td>Juguetes</td><td>15%</td><td>Picos estacionales</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="amz-alert warn"><span class="amz-alert-icon">⚠️</span><span>Usa siempre la <strong>Amazon FBA Calculator</strong> oficial antes de fijar precio. Introduce el ASIN de un competidor y Amazon te muestra las tarifas exactas para ese producto.</span></div>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S7: PPC -->
+<div class="amz-section" id="amz-s7">
+  <div class="amz-section-header">
+    <div class="amz-section-num">7</div>
+    <h2>PPC y publicidad en Amazon <span class="amz-badge amz-badge-ppc">ADS</span></h2>
+  </div>
+  <div class="amz-cards-grid">
+    <div class="amz-card accent-orange">
+      <span class="amz-card-icon">🎯</span>
+      <h4>Sponsored Products</h4>
+      <p>El formato más usado. Aparece en resultados de búsqueda y páginas de producto. CPC (coste por clic). Empieza con campañas automáticas para descubrir keywords rentables.</p>
+    </div>
+    <div class="amz-card accent-blue">
+      <span class="amz-card-icon">🏪</span>
+      <h4>Sponsored Brands</h4>
+      <p>Banner en cabecera de resultados con tu logo y hasta 3 productos. Requiere Brand Registry. Ideal para construir reconocimiento de marca y capturar clientes de nicho.</p>
+    </div>
+    <div class="amz-card accent-purple">
+      <span class="amz-card-icon">📍</span>
+      <h4>Sponsored Display</h4>
+      <p>Aparece en páginas de producto de la competencia. Ideal para retargeting de clientes que vieron tu producto pero no compraron. También funciona fuera de Amazon.</p>
+    </div>
+  </div>
+  <div class="amz-formula">
+    <strong>Métrica clave: ACoS (Advertising Cost of Sale)</strong>
+    ACoS = (Gasto publicitario / Ventas publicitadas) × 100 → Objetivo: ACoS &lt; margen bruto → Ejemplo: Si margen es 40%, ACoS objetivo &lt; 40%
+  </div>
+  <ol class="amz-steps">
+    <li class="amz-step"><div><div class="amz-step-title">Empieza con campaña automática (2 semanas)</div><div class="amz-step-desc">Presupuesto diario de 10-20€. Amazon prueba diferentes keywords automáticamente. Recopila datos sin opinión previa.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Analiza los términos de búsqueda que convirtieron</div><div class="amz-step-desc">En el informe de términos de búsqueda, filtra los que tuvieron al menos 1 venta. Estos son tu oro.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Crea campañas manuales con esas keywords</div><div class="amz-step-desc">Separa por tipo: Exact (más control), Phrase (intermedio), Broad (descubrimiento). Ajusta bids según ACoS.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Añade negative keywords a la automática</div><div class="amz-step-desc">Excluye los términos sin conversión de la campaña automática para reducir gasto innecesario.</div></div></li>
+    <li class="amz-step"><div><div class="amz-step-title">Optimiza semanalmente</div><div class="amz-step-desc">Sube bids en keywords con ACoS bajo, baja en las que superan el objetivo. No hagas cambios diarios — los datos necesitan tiempo.</div></div></li>
+  </ol>
+  <div class="amz-alert tip"><span class="amz-alert-icon">💡</span><span><strong>Truco lanzamiento:</strong> Durante las primeras 2-4 semanas, acepta un ACoS alto (incluso 70-80%) para generar historial de ventas y subir en el ranking orgánico. A largo plazo reduces el ACoS.</span></div>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S8: Reseñas -->
+<div class="amz-section" id="amz-s8">
+  <div class="amz-section-header">
+    <div class="amz-section-num">8</div>
+    <h2>Gestión de reseñas y reputación</h2>
+  </div>
+  <div class="amz-two-col">
+    <div>
+      <div class="amz-card accent-green" style="margin-bottom:.65rem">
+        <span class="amz-card-icon">⭐</span>
+        <h4>Cómo conseguir reseñas</h4>
+        <p>Usa el botón "Solicitar reseña" en Seller Central (envío automático). Incluye una tarjeta en el packaging con instrucciones. Responde siempre a reseñas negativas con profesionalidad.</p>
+      </div>
+      <div class="amz-card accent-blue">
+        <span class="amz-card-icon">📧</span>
+        <h4>Follow-up de email</h4>
+        <p>Con herramientas como Jungle Scout o Helium 10 Follow-Up puedes enviar emails automatizados post-compra. Úsalos para confirmar la entrega y solicitar opinión amablemente.</p>
+      </div>
+    </div>
+    <div>
+      <div class="amz-card accent-red" style="margin-bottom:.65rem">
+        <span class="amz-card-icon">🚫</span>
+        <h4>Lo que NO debes hacer</h4>
+        <p>Nunca pidas reseñas positivas directamente. No ofrezcas descuentos a cambio. No uses servicios de reseñas falsas. Amazon suspende cuentas permanentemente por esto.</p>
+      </div>
+      <div class="amz-card accent-orange">
+        <span class="amz-card-icon">🛡️</span>
+        <h4>Responde a reseñas negativas</h4>
+        <p>Responde en menos de 24h. Disculpa, ofrece solución, pide contacto directo. Una respuesta profesional a 1 estrella convierte más que 10 reseñas positivas ignoradas.</p>
+      </div>
+    </div>
+  </div>
+  <div class="amz-alert info"><span class="amz-alert-icon">ℹ️</span><span>El programa <strong>Amazon Vine</strong> permite enviar hasta 30 unidades gratuitas a revisores certificados de Amazon. Disponible para marcas en Brand Registry. Coste: ~200€ por ASIN.</span></div>
+</div>
+
+<div class="amz-divider"></div>
+
+<!-- S9: Errores comunes -->
+<div class="amz-section" id="amz-s9">
+  <div class="amz-section-header">
+    <div class="amz-section-num">9</div>
+    <h2>Errores comunes y cómo evitarlos</h2>
+  </div>
+  <div class="amz-alert danger"><span class="amz-alert-icon">🚨</span><span><strong>Error #1 — No calcular el margen real:</strong> Muchos vendedores olvidan incluir PPC, devoluciones (~5-8%), almacenamiento de larga duración y cambio de divisa. Usa la calculadora FBA ANTES de pedir stock.</span></div>
+  <div class="amz-alert danger"><span class="amz-alert-icon">🚨</span><span><strong>Error #2 — Infringir propiedad intelectual:</strong> Copiar imágenes, descripciones o vender productos de marca sin autorización lleva a suspensión y posibles demandas. Usa siempre material propio.</span></div>
+  <div class="amz-alert danger"><span class="amz-alert-icon">🚨</span><span><strong>Error #3 — Stock insuficiente en lanzamiento:</strong> Si te quedas sin stock perdes el ranking ganado. Calcula para 60-90 días de venta y ten plan de reposición con el proveedor.</span></div>
+  <div class="amz-alert warn"><span class="amz-alert-icon">⚠️</span><span><strong>Error #4 — Ignorar los KPIs semanalmente:</strong> Conversion Rate, CTR, ACoS, IPI (Inventory Performance Index). Un IPI &lt;400 limita tu capacidad de almacenamiento FBA.</span></div>
+  <div class="amz-alert warn"><span class="amz-alert-icon">⚠️</span><span><strong>Error #5 — No registrar la marca:</strong> Sin Amazon Brand Registry cualquiera puede vender en tu listing. El registro protege tu contenido, da acceso a A+ y herramientas anti-hijacker.</span></div>
+  <div class="amz-alert tip"><span class="amz-alert-icon">✅</span><span><strong>Checklist de lanzamiento:</strong> Listing completo con 7 imágenes → Backend keywords llenos → Precio competitivo con margen &gt;25% → Stock para 60 días → Campaña PPC automática activa → Solicitud de reseña configurada</span></div>
+</div>
+
+</div><!-- /manual-amazon-tab -->
+
+</main>
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <p>&copy; 2026 Open Profit — Panel Backend Administrativo</p>
+</footer>
+</div><!-- #app -->
+
+<!-- MODAL: Edit User -->
+<div id="modal-edit-user" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:12px;padding:1.5rem;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <h3 style="color:var(--p);margin-bottom:1rem">Editar usuario</h3>
+    <form id="edit-user-form" onsubmit="saveEditUser(event)">
+      <input type="hidden" id="eu-id">
+      <div class="ks-form-row"><label>Username</label><input id="eu-username" class="ks-input" type="text"></div>
+      <div class="ks-form-row"><label>Rol</label><select id="eu-role" class="ks-select"><option value="usuario">Usuario</option><option value="admin">Admin</option></select></div>
+      <div class="ks-form-row"><label>Plan</label><select id="eu-plan" class="ks-select"><option value="gratis">Gratis</option><option value="starter">Starter</option><option value="essential">Essential</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select></div>
+      <div class="ks-actions" style="justify-content:flex-end">
+        <button type="button" class="btn btn-nav" onclick="closeModal('modal-edit-user')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: Change Password -->
+<div id="modal-change-pass" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:12px;padding:1.5rem;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <h3 style="color:var(--p);margin-bottom:.5rem">Cambiar contraseña</h3>
+    <p class="ks-muted" style="margin-bottom:1rem;font-size:.78rem">Usuario: <strong id="cp-label"></strong></p>
+    <form id="change-pass-form" onsubmit="saveChangePass(event)">
+      <input type="hidden" id="cp-id">
+      <div class="ks-form-row"><label>Nueva contraseña (mín. 12 chars)</label><input id="cp-pass" class="ks-input" type="password" minlength="12" required placeholder="mínimo 12 caracteres"></div>
+      <div class="ks-actions" style="justify-content:flex-end">
+        <button type="button" class="btn btn-nav" onclick="closeModal('modal-change-pass')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Cambiar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

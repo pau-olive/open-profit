@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Herramientas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-nav a.active{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);color:#fff}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* ── TOOLBAR ── */
+.toolbar{background:#fff;border-bottom:2px solid var(--bd);padding:.55rem 1.2rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;box-shadow:0 2px 6px rgba(21,101,192,.06)}
+.toolbar-label{font-size:.68rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;flex-shrink:0;margin-right:.2rem}
+.tool-pill{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .7rem;border-radius:999px;border:1px solid var(--bd);background:#f8fafc;color:var(--tx);font-size:.76rem;font-weight:600;cursor:pointer;transition:all .15s;text-decoration:none;white-space:nowrap}
+.tool-pill:hover,.tool-pill.active{background:var(--p);color:#fff;border-color:var(--p)}
+.tool-pill .pill-icon{font-size:.9rem;line-height:1}
+.toolbar-sep{width:1px;height:20px;background:var(--bd);flex-shrink:0;margin:0 .15rem}
+/* ── DROPDOWN ── */
+.tool-dropdown-wrap{position:relative}
+.tool-dropdown-btn{background:none;border:none;font-family:inherit}
+.dd-arrow{font-size:.6rem;transition:transform .15s;display:inline-block}
+.tool-dropdown-wrap.open .dd-arrow{transform:rotate(180deg)}
+.tool-dropdown-menu{display:none;position:absolute;top:calc(100% + 7px);left:0;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:.35rem;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.13);z-index:300}
+.tool-dropdown-wrap.open .tool-dropdown-menu{display:block;animation:fadeIn .12s ease}
+.dd-item{display:block;padding:.44rem .8rem;border-radius:6px;font-size:.78rem;font-weight:600;color:var(--tx);text-decoration:none;transition:background .12s}
+.dd-item:hover{background:var(--pt);color:var(--p)}
+.dd-sep{height:1px;background:var(--bd);margin:.25rem 0}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--p) 0%,#1a237e 100%);color:#fff;padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.7rem;font-weight:700;padding:.2rem .7rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.8rem}
+.hero h1{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem;line-height:1.2}
+.hero p{font-size:.95rem;color:rgba(255,255,255,.82);max-width:560px;margin:0 auto 1.4rem}
+.hero-stats{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-val{font-size:1.6rem;font-weight:800;line-height:1}
+.hero-stat-lbl{font-size:.7rem;color:rgba(255,255,255,.7);margin-top:.15rem}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1400px;margin:0 auto;width:100%}
+.section-header{margin-bottom:1.2rem}
+.section-header h2{font-size:1.1rem;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:.5rem}
+.section-header p{font-size:.82rem;color:var(--tm);margin-top:.25rem}
+.section-divider{height:1px;background:var(--bd);margin:2rem 0}
+
+/* ── FEATURE GRID ── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-bottom:1.5rem}
+.feat-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.25rem 1.3rem;box-shadow:var(--sh);transition:all .2s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.7rem}
+.feat-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(21,101,192,.14);border-color:var(--pl)}
+.feat-card-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.feat-card-accent.blue{background:linear-gradient(90deg,var(--p),var(--pl))}
+.feat-card-accent.green{background:linear-gradient(90deg,#15803d,#22c55e)}
+.feat-card-accent.orange{background:linear-gradient(90deg,#ea580c,#fb923c)}
+.feat-card-accent.purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.feat-card-accent.teal{background:linear-gradient(90deg,#0d9488,#2dd4bf)}
+.feat-card-accent.rose{background:linear-gradient(90deg,#be123c,#fb7185)}
+.feat-card-accent.amber{background:linear-gradient(90deg,var(--w),#fbbf24)}
+.feat-card-accent.indigo{background:linear-gradient(90deg,#4338ca,#818cf8)}
+
+.feat-icon-wrap{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.feat-icon-wrap.blue{background:var(--pt)}
+.feat-icon-wrap.green{background:#dcfce7}
+.feat-icon-wrap.orange{background:#ffedd5}
+.feat-icon-wrap.purple{background:#ede9fe}
+.feat-icon-wrap.teal{background:#ccfbf1}
+.feat-icon-wrap.rose{background:#ffe4e6}
+.feat-icon-wrap.amber{background:#fef3c7}
+.feat-icon-wrap.indigo{background:#e0e7ff}
+
+.feat-card-head{display:flex;align-items:flex-start;gap:.75rem}
+.feat-card-title{font-size:.92rem;font-weight:800;color:var(--tx)}
+.feat-card-subtitle{font-size:.74rem;color:var(--tm);margin-top:.1rem}
+.feat-card-body{font-size:.8rem;color:var(--tm);line-height:1.65}
+.feat-tag-list{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.1rem}
+.feat-tag{background:#f1f5f9;border:1px solid var(--bd);border-radius:999px;padding:.12rem .45rem;font-size:.66rem;font-weight:600;color:var(--tm)}
+.feat-tag.green{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.feat-tag.blue{background:var(--pt);color:var(--p);border-color:#bfdbfe}
+.feat-tag.orange{background:#ffedd5;color:#c2410c;border-color:#fed7aa}
+.feat-tag.purple{background:#ede9fe;color:#6d28d9;border-color:#ddd6fe}
+.feat-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.6rem;border-top:1px solid #f1f5f9}
+.feat-status{display:flex;align-items:center;gap:.3rem;font-size:.7rem;font-weight:600}
+.feat-status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.feat-status-dot.active{background:var(--s);animation:pulse 2s infinite}
+.feat-status-dot.soon{background:var(--w)}
+.feat-status-dot.beta{background:var(--pl)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.feat-link{font-size:.74rem;font-weight:700;color:var(--p);text-decoration:none;display:flex;align-items:center;gap:.22rem;transition:gap .15s}
+.feat-link:hover{gap:.4rem}
+
+/* ── HIGHLIGHT STRIP ── */
+.highlight-strip{background:linear-gradient(135deg,var(--pt) 0%,#dbeafe 100%);border:1px solid var(--pl);border-radius:var(--r);padding:1.1rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.highlight-strip-icon{font-size:2rem;flex-shrink:0}
+.highlight-strip-body h3{font-size:.95rem;font-weight:800;color:var(--p);margin-bottom:.2rem}
+.highlight-strip-body p{font-size:.8rem;color:var(--tm)}
+.highlight-strip-actions{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.35rem .8rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f1f5f9}
+.btn-primary{background:var(--p);color:#fff;border-color:var(--p)}.btn-primary:hover{background:var(--pd)}
+.btn-outline{background:transparent;color:var(--p);border-color:var(--p)}.btn-outline:hover{background:var(--pt)}
+
+/* ── FLOW DIAGRAM ── */
+.flow-section{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1.5rem;box-shadow:var(--sh)}
+.flow-section h3{font-size:.92rem;font-weight:800;color:var(--tx);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem}
+.flow-steps{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.flow-step{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:.55rem .8rem;display:flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600}
+.flow-step-icon{font-size:1rem}
+.flow-arrow{color:var(--pl);font-size:1rem;font-weight:700;flex-shrink:0}
+.flow-step.highlight{background:var(--pt);border-color:var(--pl);color:var(--p)}
+
+/* ── STATS ROW ── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.7rem;margin-bottom:1.5rem}
+.stat-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1rem;text-align:center;box-shadow:var(--sh)}
+.stat-val{font-size:1.7rem;font-weight:800;color:var(--p);line-height:1}
+.stat-lbl{font-size:.7rem;color:var(--tm);margin-top:.2rem}
+
+/* ── FOOTER ── */
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+
+/* ── EXTENSION SECTION ── */
+.ext-section{background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 60%,#bbf7d0 100%);border:1px solid #86efac;border-radius:20px;padding:3.5rem 4rem;margin-bottom:1.5rem;display:grid;grid-template-columns:1fr 340px;gap:5rem;align-items:center}
+.ext-label{display:inline-block;background:#fff;border:1px solid #86efac;border-radius:999px;font-size:.65rem;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.08em;padding:.24rem .8rem;margin-bottom:1rem}
+.ext-copy-title{font-size:1.75rem;font-weight:800;color:#1e2a3a;letter-spacing:-.04em;line-height:1.15;margin-bottom:.8rem}
+.ext-copy-desc{font-size:.9rem;color:#475569;line-height:1.7;margin-bottom:1.4rem}
+.ext-feat-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.6rem}
+.ext-feat-item{display:flex;align-items:center;gap:.6rem;font-size:.84rem;font-weight:600;color:#1e2a3a}
+.ext-feat-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0}
+.ext-cta-row{display:flex;gap:.65rem;flex-wrap:wrap}
+.btn-green{background:#16a34a;color:#fff;border-color:#16a34a}.btn-green:hover{background:#15803d}
+.btn-green-outline{background:#fff;color:#16a34a;border-color:#16a34a}.btn-green-outline:hover{background:#f0fdf4}
+/* Mockup */
+.ext-mockup-wrap{display:flex;justify-content:center;align-items:center}
+.ext-device{width:100%;max-width:340px;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.22),0 10px 28px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.07)}
+.ext-device-bar{background:#dde3ec;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.ext-device-dot{width:11px;height:11px;border-radius:50%}
+.ext-device-url{flex:1;background:#fff;border-radius:5px;padding:5px 11px;font-size:11px;color:#94a3b8;margin:0 10px;font-family:'DM Sans',sans-serif}
+.ext-popup-header{background:linear-gradient(135deg,#1565c0 0%,#0d47a1 100%);padding:16px 18px;display:flex;align-items:center;gap:10px}
+.ext-popup-icon{width:33px;height:33px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.ext-popup-brand{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.02em;font-family:'DM Sans',sans-serif}
+.ext-popup-tag{margin-left:auto;font-size:9.5px;font-weight:700;color:rgba(255,255,255,.85);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:3px 9px;text-transform:uppercase;letter-spacing:.06em;font-family:'DM Sans',sans-serif}
+.ext-popup-body{padding:16px 17px;background:#f0f4f8}
+.ext-popup-status{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#16a34a;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:5px 12px;margin-bottom:13px;font-family:'DM Sans',sans-serif}
+.ext-popup-status-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:pulse 2s infinite}
+.ext-popup-card{background:#fff;border:1.5px solid #e0e7ef;border-radius:11px;padding:13px 14px;margin-bottom:12px;position:relative;overflow:hidden}
+.ext-popup-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1565c0,#42a5f5)}
+.ext-popup-uname{font-size:15px;font-weight:800;color:#1e2a3a;letter-spacing:-.02em;margin-bottom:4px;font-family:'DM Sans',sans-serif}
+.ext-popup-plan{display:inline-block;font-size:10px;font-weight:700;color:#1565c0;background:#e3f2fd;border-radius:999px;padding:2px 9px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}
+.ext-popup-email{font-size:11px;color:#78909c;margin-bottom:11px;font-family:'DM Sans',sans-serif}
+.ext-popup-bar-label{display:flex;justify-content:space-between;font-size:10px;color:#90a4ae;font-weight:600;margin-bottom:4px;font-family:'DM Sans',sans-serif}
+.ext-popup-track{height:5px;background:#e8edf2;border-radius:3px;overflow:hidden}
+.ext-popup-fill{height:100%;width:68%;background:linear-gradient(90deg,#1565c0,#42a5f5);border-radius:3px}
+.ext-popup-logout{display:block;width:100%;padding:9px;background:#fff;border:1.5px solid #e0e7ef;border-radius:8px;text-align:center;font-size:12px;font-weight:600;color:#78909c;font-family:'DM Sans',sans-serif}
+.ext-popup-footer{padding:9px 17px;border-top:1px solid #e8edf2;background:#fff;text-align:center;font-size:10px;color:#b0bec5;font-weight:600;letter-spacing:.03em;font-family:'DM Sans',sans-serif}
+.ext-popup-footer strong{color:#1565c0;font-weight:800}
+
+@media(max-width:960px){.ext-section{grid-template-columns:1fr;padding:2.2rem 1.6rem;gap:2.5rem}.ext-mockup-wrap{order:-1}.ext-device{max-width:320px;margin:0 auto}}
+@media(max-width:700px){.feat-grid{grid-template-columns:1fr}.hero h1{font-size:1.4rem}.hero-stats{gap:1rem}.flow-steps{flex-direction:column}.highlight-strip{flex-direction:column;text-align:center}.highlight-strip-actions{margin-left:0}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html" class="active">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Acceder al panel →</a>
+  </div>
+
+</header>
+
+<!-- ══════════ TOOLBAR ══════════ -->
+<div class="toolbar"><span class="toolbar-label">Módulos</span>
+  <a href="#contabilidad" class="tool-pill">Contabilidad</a>
+  <a href="#comparador" class="tool-pill">Comparador</a>
+  <a href="#scrapping" class="tool-pill">Scrapping</a>
+  <div class="tool-dropdown-wrap" id="dd-tools"><button class="tool-pill tool-dropdown-btn" onclick="toggleDD('dd-tools')">Utilidades <span class="dd-arrow">▾</span></button>
+    <div class="tool-dropdown-menu"><a href="tool-buscador.html" class="dd-item">Buscador de Productos</a>
+      <a href="tool-rentabilidad.html" class="dd-item">FBA & FBM — Rentabilidad</a>
+      <a href="tool-contabilidad.html" class="dd-item">Contabilidad</a>
+      <a href="tool-guardados.html" class="dd-item">Guardados</a>
+      <div class="dd-sep"></div>
+      <a href="tool-notas.html" class="dd-item">Notas con Canvas</a>
+      <a href="tool-alertas.html" class="dd-item">Alertas de precio</a>
+      <div class="dd-sep"></div>
+      <a href="tool-api.html" class="dd-item">API Pública</a>
+      <a href="tool-backups.html" class="dd-item">Backups</a>
+      <a href="tool-logs.html" class="dd-item">Logs profesionales</a>
+      <a href="tool-cupones.html" class="dd-item">Cupones de descuento</a>
+    </div>
+  </div>
+  <a href="#amazon" class="tool-pill">Amazon</a>
+  <a href="#workers" class="tool-pill">Workers</a>
+  <a href="#extension" class="tool-pill">Extensión</a>
+  <div class="toolbar-sep"></div>
+  <span class="toolbar-label">Estado</span>
+  <span class="tool-pill" style="cursor:default;background:#dcfce7;border-color:#bbf7d0;color:#166534"><span style="width:7px;height:7px;background:#16a34a;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span> Sistema activo</span>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero"><div class="hero-tag">Open Profit</div>
+  <h1>Panel de arbitraje Amazon</h1>
+  <p>Scrapping de proveedores, comparación en 10 mercados EU, cálculo FBM/FBA y contabilidad. Todo en un panel.</p>
+  <div class="hero-stats"><div class="hero-stat"><div class="hero-stat-val">10</div><div class="hero-stat-lbl">Mercados EU</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">12</div><div class="hero-stat-lbl">Workers paralelos</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">24/7</div><div class="hero-stat-lbl">Scrapping automático</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">FBM+FBA</div><div class="hero-stat-lbl">Cálculo rentabilidad</div></div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="main">
+
+  <!-- FLUJO GENERAL -->
+  <div class="flow-section"><h3>Flujo de trabajo automatizado</h3>
+    <div class="flow-steps"><div class="flow-step highlight">Scrapping proveedor</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">Búsqueda en Amazon</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step highlight">Validación IA</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">Cálculo ROI</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step highlight">BSR → ventas/mes</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">Producto aprobado</div>
+    </div>
+  </div>
+
+  <!-- HIGHLIGHT -->
+  <div class="highlight-strip">
+    <div class="highlight-strip-body"><h3>Scrapping masivo + comparación multi-mercado</h3>
+      <p>El sistema extrae catálogos de proveedores, los cruza contra Amazon en 10 mercados y filtra los que pasan el umbral de ROI. Solo ves lo que ya tiene margen.</p>
+    </div>
+    <div class="highlight-strip-actions"><a href="index.html" class="btn btn-primary">Abrir panel admin</a>
+      <a href="index.html#monitor" class="btn btn-outline">Ver monitor</a>
+    </div>
+  </div>
+
+  <!-- ── COMPARADOR ── -->
+  <div id="comparador" class="section-header" style="scroll-margin-top:90px"><h2>Comparador de productos</h2>
+    <p>Cruza productos de proveedor contra Amazon en los 10 mercados EU y calcula ROI para FBM y FBA</p>
+  </div>
+  <div class="feat-grid"><div class="feat-card"> <div class="feat-card-accent blue"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Comparador multi-mercado</div>
+          <div class="feat-card-subtitle">10 marketplaces EU simultáneos</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Busca el mismo producto en ES, DE, FR, IT, UK, NL, PL, SE, BE y TR para encontrar el mejor mercado de destino. Usa sentence-transformers + SequenceMatcher para validar que el producto es el mismo.</div>
+      <div class="feat-tag-list"><span class="feat-tag blue">ES · DE · FR · IT</span>
+        <span class="feat-tag blue">UK · NL · PL · SE</span>
+        <span class="feat-tag green">IA validación</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver en panel →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent green"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Calculadora de rentabilidad</div>
+          <div class="feat-card-subtitle">FBM y FBA con márgenes reales</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Calcula automáticamente el ROI para envío propio (FBM) y por Amazon (FBA). Solo muestra productos con ROI mínimo del 10% y beneficio mínimo de 1€. Incluye comisiones, logística y costes de referencia.</div>
+      <div class="feat-tag-list"><span class="feat-tag green">ROI mín 10%</span>
+        <span class="feat-tag green">Beneficio mín 1€</span>
+        <span class="feat-tag">FBM + FBA</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver cálculos →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent amber"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Estimación de ventas BSR</div>
+          <div class="feat-card-subtitle">Conversión BSR → unidades/mes</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Convierte el Best Seller Rank de Amazon en ventas mensuales estimadas mediante tablas de lookup calibradas por mercado. Cada mercado tiene su multiplicador (DE×1.83, SE×0.50…) para máxima precisión.</div>
+      <div class="feat-tag-list"><span class="feat-tag orange">BSR lookup</span>
+        <span class="feat-tag orange">Por mercado</span>
+        <span class="feat-tag">Calibración propia</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver datos →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent teal"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Price Checker continuo</div>
+          <div class="feat-card-subtitle">Historial de precios en 9 mercados</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Monitoriza en background el precio actual del producto en 9 mercados EU de forma paralela, comparándolo también con el proveedor. Guarda historial completo para detectar tendencias y oportunidades de arbitraje.</div>
+      <div class="feat-tag-list"><span class="feat-tag">9 mercados</span>
+        <span class="feat-tag">Historial completo</span>
+        <span class="feat-tag green">Background automático</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver precios →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ── SCRAPPING ── -->
+  <div id="scrapping" class="section-header" style="scroll-margin-top:90px"><h2>Scrapping de proveedores</h2>
+    <p>Workers Playwright distribuidos que extraen stock, precio y URL de proveedores configurados</p>
+  </div>
+  <div class="feat-grid"><div class="feat-card"> <div class="feat-card-accent purple"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Scrapper de proveedores</div>
+          <div class="feat-card-subtitle">Hasta 12 workers paralelos</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Extrae productos (nombre, URL, precio, stock) de Carrefour, MediaMarkt, PC Componentes y cualquier proveedor configurado. Playwright con perfiles de navegador reales para evitar detección. Soporte Cloudflare vía FlareSolverr.</div>
+      <div class="feat-tag-list"><span class="feat-tag purple">Playwright</span>
+        <span class="feat-tag purple">Anti-bot</span>
+        <span class="feat-tag green">FlareSolverr</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Controlar scrapers →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent indigo"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">KingStarDiscover</div>
+          <div class="feat-card-subtitle">Descubrimiento masivo de productos</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Sistema externo que corre en Windows para descubrir nuevas URLs de productos automáticamente. Se integra con el panel vía importación JSON. Los perfiles de browser se mantienen activos 24/7 en el PC Windows dedicado.</div>
+      <div class="feat-tag-list"><span class="feat-tag">Windows</span>
+        <span class="feat-tag purple">Multi-perfil</span>
+        <span class="feat-tag">Import JSON</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Externo activo</span>
+        <a href="index.html" class="feat-link">Importar URLs →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent blue"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Workers distribuidos</div>
+          <div class="feat-card-subtitle">Scrapping desde múltiples IPs</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Despliega workers remotos Docker o Windows que reciben comandos del servidor principal. Cada worker tiene heartbeat, cola local (spool) si pierde conexión y reconexión automática. Control de modo: off / normal / amazon / ambos.</div>
+      <div class="feat-tag-list"><span class="feat-tag blue">Docker + Windows</span>
+        <span class="feat-tag green">Heartbeat</span>
+        <span class="feat-tag">SSH reverso</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver workers →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent rose"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Control en tiempo real</div>
+          <div class="feat-card-subtitle">Monitor con refresco cada 2s</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Panel de control con actualización cada 2 segundos. Ve el progreso por URL y proveedor, workers activos con su URL actual, velocidad de scrapping, tasa de éxito y productos encontrados en las últimas horas.</div>
+      <div class="feat-tag-list"><span class="feat-tag orange">Refresco 2s</span>
+        <span class="feat-tag">Live progress</span>
+        <span class="feat-tag green">Métricas 24h</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver monitor →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ── CONTABILIDAD ── -->
+  <div id="contabilidad" class="section-header" style="scroll-margin-top:90px"><h2>Contabilidad</h2>
+    <p>Liquidaciones Amazon, movimientos, snapshots y facturas con IVA/IRPF</p>
+  </div>
+  <div class="feat-grid"><div class="feat-card"> <div class="feat-card-accent green"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Liquidaciones Amazon</div>
+          <div class="feat-card-subtitle">Control de cobros y pagos</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Registra y gestiona todas tus liquidaciones de Amazon Seller. Lleva un historial de movimientos detallado con snapshots periódicos del estado contable. Diferencia entre ventas FBM y FBA.</div>
+      <div class="feat-tag-list"><span class="feat-tag green">Liquidaciones</span>
+        <span class="feat-tag green">Movimientos</span>
+        <span class="feat-tag">Snapshots</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver contabilidad →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent blue"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Facturación con IVA/IRPF</div>
+          <div class="feat-card-subtitle">Facturas completas con datos fiscales</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Genera facturas con cálculo automático de IVA e IRPF. Configura tus datos fiscales (NIF, dirección, tipo impositivo) una sola vez. Exporta facturas en formato listo para contabilidad o para enviar a clientes.</div>
+      <div class="feat-tag-list"><span class="feat-tag blue">IVA automático</span>
+        <span class="feat-tag blue">IRPF</span>
+        <span class="feat-tag">NIF / datos fiscales</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver facturas →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent amber"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Dashboard CEO</div>
+          <div class="feat-card-subtitle">KPIs y análisis de negocio</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Vista ejecutiva con KPIs clave: conversión, retención, distribución de planes, últimas conversiones y embudo completo. Todo calculado en tiempo real desde los datos de usuarios. Filtros por rango de fechas.</div>
+      <div class="feat-tag-list"><span class="feat-tag orange">KPIs</span>
+        <span class="feat-tag orange">Embudo conversión</span>
+        <span class="feat-tag">Retención</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver CEO →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ── HERRAMIENTAS REUTILIZABLES ── -->
+  <div id="herramientas" class="section-header" style="scroll-margin-top:90px"><h2>Utilidades</h2>
+    <p>Notas, alertas de precio, API, backups, logs y cupones</p>
+  </div>
+  <div class="feat-grid"><div class="feat-card"> <div class="feat-card-accent teal"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Notas con Canvas</div>
+          <div class="feat-card-subtitle">Texto libre + dibujo a mano</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Crea notas privadas de texto enriquecido o con canvas de dibujo integrado. Perfectas para anotar ideas, procesos de análisis o simplemente organizar información sin salir del panel.</div>
+      <div class="feat-tag-list"><span class="feat-tag">Texto libre</span>
+        <span class="feat-tag">Canvas dibujo</span>
+        <span class="feat-tag green">Privadas por usuario</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="tool-notas.html" class="feat-link">Abrir notas →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent rose"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Alertas de precio</div>
+          <div class="feat-card-subtitle">Notificaciones automáticas</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Configura alertas para recibir notificaciones cuando un producto baje de precio o recupere disponibilidad. El sistema monitoriza continuamente y te avisa en el panel para que no pierdas ninguna oportunidad.</div>
+      <div class="feat-tag-list"><span class="feat-tag orange">Cambio precio</span>
+        <span class="feat-tag orange">Disponibilidad</span>
+        <span class="feat-tag green">Tiempo real</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="tool-alertas.html" class="feat-link">Ver alertas →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent purple"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">API Pública</div>
+          <div class="feat-card-subtitle">Integra con tus propias herramientas</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Genera claves API (formato pk_*) para acceder a tus productos comparados desde cualquier herramienta externa. Disponible en plan premium. Endpoint GET /api/v1/productos con filtros completos.</div>
+      <div class="feat-tag-list"><span class="feat-tag purple">pk_* keys</span>
+        <span class="feat-tag purple">REST API</span>
+        <span class="feat-tag">Plan premium</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="tool-api.html" class="feat-link">Crear API key →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent indigo"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Backups automáticos</div>
+          <div class="feat-card-subtitle">Daily / Weekly con restauración</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Programa copias de seguridad de toda la base de datos con frecuencia diaria o semanal. Descarga el backup en un clic o restáuralo directamente desde el panel. Almacenado en ./data/backups.</div>
+      <div class="feat-tag-list"><span class="feat-tag">Daily / Weekly</span>
+        <span class="feat-tag green">Restauración directa</span>
+        <span class="feat-tag">WD Storage</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="tool-backups.html" class="feat-link">Gestionar backups →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent blue"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Logs profesionales</div>
+          <div class="feat-card-subtitle">JSONL estructurado con filtros</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Accede a todos los logs del sistema en modo simple o profesional. Filtra por categoría (comparaciones, scraping, revisión, eliminados, FBM/FBA, fallos) y por rango de fechas. Límites de 50/100/300 entradas.</div>
+      <div class="feat-tag-list"><span class="feat-tag blue">JSONL</span>
+        <span class="feat-tag">8+ categorías</span>
+        <span class="feat-tag">Filtro fechas</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="tool-logs.html" class="feat-link">Ver logs →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent amber"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Cupones de descuento</div>
+          <div class="feat-card-subtitle">Códigos % o € con expiración</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Crea códigos de descuento aleatorios o personalizados. Define tipo (porcentaje o importe fijo), fecha de expiración, número máximo de usos y plan requerido para canjear. Gestión completa desde el panel.</div>
+      <div class="feat-tag-list"><span class="feat-tag orange">% o € fijo</span>
+        <span class="feat-tag">Expiración</span>
+        <span class="feat-tag">Usos máximos</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="tool-cupones.html" class="feat-link">Crear cupón →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ── AMAZON ── -->
+  <div id="amazon" class="section-header" style="scroll-margin-top:90px"><h2>Módulos Amazon</h2>
+    <p>Gestión de URLs de scraping, config por dominio y ajuste del modelo de validación</p>
+  </div>
+  <div class="feat-grid"><div class="feat-card"> <div class="feat-card-accent orange"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Gestión de URLs</div>
+          <div class="feat-card-subtitle">Control de planes de scraping</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Añade, organiza y gestiona las URLs de proveedores que el sistema debe scrapear. Define planes estáticos por proveedor (static_scraping_plans.json). Controla qué categorías y páginas se monitorizan de forma continua.</div>
+      <div class="feat-tag-list"><span class="feat-tag">Por proveedor</span>
+        <span class="feat-tag orange">JSON plans</span>
+        <span class="feat-tag green">Adición dinámica</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Gestionar URLs →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent teal"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Config por dominio</div>
+          <div class="feat-card-subtitle">Scripts JS personalizados por web</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Define scripts de scraping personalizados y reglas de normalización para cada dominio de proveedor. Permite adaptar el extractor a cualquier estructura HTML sin tocar el código principal del sistema.</div>
+      <div class="feat-tag-list"><span class="feat-tag">Script JS</span>
+        <span class="feat-tag">Normalización</span>
+        <span class="feat-tag green">Sin código</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Configurar dominios →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent rose"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">IA de validación</div>
+          <div class="feat-card-subtitle">Filtrado inteligente de coincidencias</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Configura el nivel de exigencia del modelo IA para validar si un producto de proveedor coincide realmente con el de Amazon. Ajusta el umbral base (por defecto 0.8) y el prefiltro (0.5) según la precisión que necesites.</div>
+      <div class="feat-tag-list"><span class="feat-tag purple">Sentence transformers</span>
+        <span class="feat-tag">Umbral ajustable</span>
+        <span class="feat-tag green">Prefiltro rápido</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Config IA →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ── WORKERS ── -->
+  <div id="workers" class="section-header" style="scroll-margin-top:90px"><h2>Infraestructura</h2>
+    <p>Workers, recursos del servidor, autenticación y planes de usuario</p>
+  </div>
+  <div class="stats-row"><div class="stat-card"><div class="stat-val">12</div><div class="stat-lbl">Workers máx paralelo</div></div>
+    <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">Amazon workers máx</div></div>
+    <div class="stat-card"><div class="stat-val">20</div><div class="stat-lbl">Pool conexiones BD</div></div>
+    <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">Mercados Amazon EU</div></div>
+    <div class="stat-card"><div class="stat-val">15min</div><div class="stat-lbl">Intervalo métricas</div></div>
+    <div class="stat-card"><div class="stat-val">2GB</div><div class="stat-lbl">Límite logs total</div></div>
+  </div>
+  <div class="feat-grid"><div class="feat-card"> <div class="feat-card-accent blue"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Monitor de recursos</div>
+          <div class="feat-card-subtitle">CPU · RAM · SWAP · Red</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Visualización en tiempo real de CPU, RAM, SWAP y uso de red mediante anillos SVG animados. Reloj en vivo. Alertas automáticas si CPU supera 75% (warning) o 90% (crítico). Refresco cada 5 segundos.</div>
+      <div class="feat-tag-list"><span class="feat-tag blue">SVG rings</span>
+        <span class="feat-tag orange">Alertas CPU</span>
+        <span class="feat-tag">Refresco 5s</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Ver recursos →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent green"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Seguridad y autenticación</div>
+          <div class="feat-card-subtitle">JWT 10 años · Rate limiting · HTTPS</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Auth con fastapi-users, JWT de larga duración y cookie segura. Rate limiting de login (5 intentos / 15 min). Headers de seguridad en todas las respuestas. TLS automático vía acme.sh en open-profit.com.</div>
+      <div class="feat-tag-list"><span class="feat-tag green">JWT + Cookie</span>
+        <span class="feat-tag green">Rate limiting</span>
+        <span class="feat-tag">TLS automático</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Gestionar usuarios →</a>
+      </div>
+    </div>
+
+    <div class="feat-card"><div class="feat-card-accent purple"></div>
+      <div class="feat-card-head"><div><div class="feat-card-title">Planes y roles</div>
+          <div class="feat-card-subtitle">gratis · premium · pro</div>
+        </div>
+      </div>
+      <div class="feat-card-body">Sistema de planes con capacidades diferenciadas. Roles admin/vendedor. Lista de espera para nuevos registros. Gestión completa de usuarios: editar, bloquear, cambiar contraseña, asignar plan o rol.</div>
+      <div class="feat-tag-list"><span class="feat-tag">Gratis</span>
+        <span class="feat-tag purple">Premium</span>
+        <span class="feat-tag purple">Pro</span>
+      </div>
+      <div class="feat-card-footer"><span class="feat-status"><span class="feat-status-dot active"></span>Activo</span>
+        <a href="index.html" class="feat-link">Gestionar planes →</a>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="section-divider"></div>
+
+  <!-- ── EXTENSIÓN CHROME ── -->
+  <div id="extension" class="section-header" style="scroll-margin-top:90px"><h2>Extensión Chrome</h2>
+    <p>Calcula FBA y FBM de un producto Amazon sin abrir el panel. Requiere API Key Pro.</p>
+  </div>
+
+  <div class="ext-section"><div class="ext-copy"> <div class="ext-label">Disponible para Chrome</div>
+      <h2 class="ext-copy-title">FBA y FBM directo<br>en la página de Amazon</h2>
+      <p class="ext-copy-desc">Instala la extensión, vincula tu API Key Pro y el cálculo de rentabilidad aparece en la propia página del producto. Sin copiar ASINs ni cambiar de pestaña.</p>
+      <div class="ext-feat-list"><div class="ext-feat-item"><span class="ext-feat-dot"></span>Cálculo FBA y FBM en tiempo real</div>
+        <div class="ext-feat-item"><span class="ext-feat-dot"></span>Precio del proveedor más competitivo</div>
+        <div class="ext-feat-item"><span class="ext-feat-dot"></span>BSR → estimación de ventas/mes</div>
+        <div class="ext-feat-item"><span class="ext-feat-dot"></span>10 mercados EU comparados</div>
+        <div class="ext-feat-item"><span class="ext-feat-dot"></span>Autenticación con tu API Key Pro</div>
+      </div>
+      <div class="ext-cta-row"><a href="index.html" class="btn btn-green">Abrir panel y obtener API Key</a>
+        <a href="tool-api.html" class="btn btn-green-outline">Ver API Key →</a>
+      </div>
+    </div>
+    <div class="ext-mockup-wrap"><div class="ext-device"> <div class="ext-device-bar"><span class="ext-device-dot" style="background:#ef4444"></span>
+          <span class="ext-device-dot" style="background:#f59e0b"></span>
+          <span class="ext-device-dot" style="background:#22c55e"></span>
+          <div class="ext-device-url">open-profit.com</div>
+        </div>
+        <div class="ext-popup"><div class="ext-popup-header"> <div class="ext-popup-icon">OP</div>
+            <span class="ext-popup-brand">Open Profit</span>
+            <span class="ext-popup-tag">Pro</span>
+          </div>
+          <div class="ext-popup-body"><div class="ext-popup-status"> <span class="ext-popup-status-dot"></span>
+              Extensión activa
+            </div>
+            <div class="ext-popup-card"><div class="ext-popup-uname">demo</div>
+              <div class="ext-popup-plan">Plan Pro</div>
+              <div class="ext-popup-email">demo@open-profit.com</div>
+              <div class="ext-popup-bar-label"><span>Usos API</span>
+                <span>680 / 1000</span>
+              </div>
+              <div class="ext-popup-track"><div class="ext-popup-fill"></div>
+              </div>
+            </div>
+            <div class="ext-popup-logout">Cerrar sesión</div>
+          </div>
+          <div class="ext-popup-footer"><strong>Open Profit</strong> · Solo plan Pro / Enterprise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>Sistema automatizado de arbitraje Amazon · open-profit.com</span>
+  <a href="index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">Panel admin →</a>
+</footer>
+
+<script>
+// Dropdown de Utilidades
+function toggleDD(id) {
+  const wrap = document.getElementById(id);
+  const isOpen = wrap.classList.contains('open');
+  document.querySelectorAll('.tool-dropdown-wrap.open').forEach(w => w.classList.remove('open'));
+  if (!isOpen) wrap.classList.add('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.tool-dropdown-wrap')) {
+    document.querySelectorAll('.tool-dropdown-wrap.open').forEach(w => w.classList.remove('open'));
+  }
+});
+
+// Scroll suave para los anchor links de la toolbar
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+// Highlight activo en toolbar al scrollear
+const sections = document.querySelectorAll('[id]');
+const pills = document.querySelectorAll('.tool-pill[href^="#"]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      pills.forEach(p => { p.classList.toggle('active', p.getAttribute('href') === '#' + en.target.id); });
+    }
+  });
+}, {rootMargin:'-30% 0px -60% 0px'});
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

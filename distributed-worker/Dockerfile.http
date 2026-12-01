@@ -1,0 +1,51 @@
+# Worker remoto HTTP-only (ligero)
+# - No copia el backend completo
+# - No instala dependencias ML/DB
+# - Solo Playwright + httpx
+
+FROM mcr.microsoft.com/playwright/python:v1.53.0-jammy
+
+WORKDIR /app
+
+# Dependencias mínimas
+COPY distributed-worker/requirements.worker.txt /tmp/requirements.worker.txt
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        openssh-client \
+        xvfb \
+        wget \
+        gnupg \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Google Chrome estable (necesario para undetected-chromedriver con pccomponentes)
+RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - \
+    && sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list' \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends google-chrome-stable \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r /tmp/requirements.worker.txt
+
+# Crear paquete app con solo lo necesario
+RUN mkdir -p /app/app /app/worker_pypackages
+COPY distributed-worker/app/__init__.py /app/app/__init__.py
+COPY distributed-worker/app/remote_worker.py /app/app/remote_worker.py
+COPY distributed-worker/app/worker_browser.py /app/app/worker_browser.py
+COPY distributed-worker/app/worker_normal_playwright.py /app/app/worker_normal_playwright.py
+COPY distributed-worker/app/worker_runtime_manifest.py /app/app/worker_runtime_manifest.py
+COPY distributed-worker/app/worker_supervisor.py /app/app/worker_supervisor.py
+COPY distributed-worker/validator/web_scraper.py /validator/web_scraper.py
+COPY distributed-worker/validator/manual_capture_runtime.py /validator/manual_capture_runtime.py
+
+# Entrypoint
+COPY distributed-worker/entrypoint.sh /entrypoint.sh
+COPY distributed-worker/cleanup-worker.sh /app/distributed-worker/cleanup-worker.sh
+RUN chmod +x /entrypoint.sh
+RUN chmod +x /app/distributed-worker/cleanup-worker.sh
+
+ENV PYTHONPATH=/app:/app/worker_pypackages
+
+ENTRYPOINT ["/entrypoint.sh"]

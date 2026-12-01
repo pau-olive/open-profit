@@ -1,0 +1,46 @@
+# Reduce build context size (Windows repo has huge folders)
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime data
+pgdata/
+logs_scraper.txt
+logs/
+spool/
+venv/
+host_metrics.json
+.env
+.env.*
+
+# HF cache and large model artifacts
+hf_cache/
+backend/models/
+models/
+
+# Datasets / experiments
+modelo_matching/checkpoints/
+modelo_matching/product-matcher-mpnet/
+
+# Node artifacts (if any)
+node_modules/
+
+# Git
+.git/
+.gitignore
+
+# Generated archives and scratch files
+*.zip
+*_error.txt
+*_stdout.txt
+*_stderr.txt
+*_diag.txt
+worker_start*.txt
+worker_launch*.txt
+status_code.txt
+rw_check.txt
+_last_discover_cmd.txt
+nada.tst
+

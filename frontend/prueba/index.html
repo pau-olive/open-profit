@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Open Profit - Buscador</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1778202360">
+    <style>
+/* layout Keepa + ventas lado a lado */
+.ks-ventas-keepa-row{display:flex!important;gap:8px;align-items:flex-start;width:100%;flex:0 0 100%}
+.ks-keepa-mini{flex:1!important;min-width:0;display:flex!important;flex-direction:column;background:#fff;border:1px solid #e4e8ef;border-radius:8px;overflow:hidden}
+.ks-keepa-mini.ks-keepa-hidden{display:none!important}
+.ks-keepa-mini__head{display:flex;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid #f0f0f5;flex-shrink:0}
+.ks-keepa-mini__body{flex:1;padding:0;display:flex;align-items:stretch;overflow:hidden;min-height:0}
+.ks-keepa-mini__body .ks-keepa__img-wrap{width:100%;line-height:0;display:flex;flex-direction:column;flex:1}
+.ks-keepa-mini__body .ks-keepa__img{width:100%;flex:1;object-fit:fill;display:block;cursor:zoom-in;border-radius:0;min-height:0}
+.ks-keepa__open-link{position:absolute;top:4px;right:5px;background:rgba(255,255,255,.85);color:#374151;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;text-decoration:none;border:1px solid rgba(0,0,0,.08)}
+.ks-keepa-mini__body .ks-keepa__img-wrap{position:relative}
+.ks-keepa__no-data{padding:10px;text-align:center;color:#a1a1aa;font-size:10px;font-style:italic}
+/* ventas tabla: mismo flex que Keepa */
+.ks-ventas-europa-row--mini{flex:0 0 auto!important;min-width:0;width:auto!important}
+.ks-ventas-europa-row--mini.ks-ve-expanded{flex:1 1 0%!important;width:100%!important;min-width:0}
+.ks-ve-expanded .ks-ve__rows{grid-template-columns:repeat(5,1fr)!important}
+.ks-ve-expanded .ks-ve__rows .ks-ve__row{border-right:1px solid #f5f6f8}
+.ks-ve-expanded .ks-ve__rows .ks-ve__row:nth-child(5n){border-right:none}
+.ks-ve-expanded .ks-ve__rows .ks-ve__row:nth-last-child(-n+5){border-bottom:none}
+/* ventas europa */
+.ks-ventas-europa-row{background:#fff;border:1px solid #e4e8ef;border-radius:8px;overflow:hidden;flex:0 0 100%}
+.ks-ventas-europa-row .ks-ve__header{display:flex;align-items:baseline;justify-content:space-between;padding:4px 8px 3px;border-bottom:1px solid #f0f0f5}
+.ks-ventas-europa-row .ks-ve__title{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8}
+.ks-ventas-europa-row .ks-ve__body{padding:2px 0 4px}
+.ks-ve__empty-state{padding:16px 12px;text-align:center;color:#c5ced9;font-size:11px;line-height:1.6}
+.ks-ve__empty-state strong{color:#7e8fa4;font-weight:600}
+.ks-ve__rows{display:grid;grid-template-columns:1fr 1fr}
+.ks-ve__row{display:flex;align-items:center;gap:7px;padding:5px 8px;border-bottom:1px solid #f5f6f8;animation:ksr-in .35s ease both}
+.ks-ve__row:last-child{border-bottom:none}
+.ks-ve__row:nth-child(odd){border-right:1px solid #f5f6f8}
+.ks-ve__rows .ks-ve__row:nth-child(1){animation-delay:.04s}
+.ks-ve__rows .ks-ve__row:nth-child(2){animation-delay:.09s}
+.ks-ve__rows .ks-ve__row:nth-child(3){animation-delay:.14s}
+.ks-ve__rows .ks-ve__row:nth-child(4){animation-delay:.19s}
+.ks-ve__rows .ks-ve__row:nth-child(5){animation-delay:.24s}
+@keyframes ksr-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ks-ve__row-flag{font-size:13px;line-height:1;width:16px;text-align:center;flex-shrink:0}
+.ks-ve__row-label{display:flex;align-items:center;font-size:11px;color:#6b7280;font-weight:500;width:62px;flex-shrink:0;white-space:nowrap;cursor:pointer}
+.ks-ve-chk{margin-right:4px;cursor:pointer;accent-color:#1a5c3a;flex-shrink:0}
+.ks-market-select{font-size:11px;border:1px solid #d1d5db;border-radius:4px;padding:2px 4px;background:#f9fafb;cursor:pointer;margin-left:6px;vertical-align:middle;color:#374151}
+.ks-mkt-flags{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:middle}
+.ks-mkt-flag-btn{width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#f0f0f0;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;transition:border-color .15s,transform .12s;flex-shrink:0}
+.ks-mkt-flag-btn:hover{transform:scale(1.15)}
+.ks-mkt-flag-btn.active{border-color:#1a5c3a;box-shadow:0 0 0 1px #1a5c3a}
+.ks-ve__row-num{font-size:11px;font-weight:700;color:#fff;text-align:center;flex-shrink:0;font-variant-numeric:tabular-nums;border-radius:20px;padding:1px 6px;white-space:nowrap}
+.ks-ve__row-num--dim{background:#e2e8f0!important;color:#94a3b8!important}
+.ks-ve__row[data-mkt="amazon.es"] .ks-ve__row-num{background:#e8a5a5;color:#6b2020}
+.ks-ve__row[data-mkt="amazon.de"] .ks-ve__row-num{background:#e8d98a;color:#5a4a10}
+.ks-ve__row[data-mkt="amazon.fr"] .ks-ve__row-num{background:#a3b8e0;color:#1e3a6e}
+.ks-ve__row[data-mkt="amazon.it"] .ks-ve__row-num{background:#a3d4b0;color:#1a5c30}
+.ks-ve__row[data-mkt="amazon.co.uk"] .ks-ve__row-num{background:#9fb3d8;color:#1a2e6e}
+.ks-ve__row[data-mkt="amazon.nl"] .ks-ve__row-num{background:#f0c490;color:#6b3a0a}
+.ks-ve__row[data-mkt="amazon.pl"] .ks-ve__row-num{background:#c4b8d8;color:#3a2a5c}
+.ks-ve__row[data-mkt="amazon.se"] .ks-ve__row-num{background:#f0e0a0;color:#4a3a10}
+.ks-ve__row[data-mkt="amazon.com.be"] .ks-ve__row-num{background:#b0b8c4;color:#2a3040}
+.ks-ve__row[data-mkt="amazon.com.tr"] .ks-ve__row-num{background:#a8d4cc;color:#1a4a44}
+.ks-ve__row-num--dim{color:#c5cdd9;font-weight:500;font-size:10px}
+.ks-ve__info-icon{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;border:1px solid #94a3b8;color:#94a3b8;font-size:8px;font-weight:700;cursor:default;margin-left:4px;position:relative;vertical-align:middle;line-height:1}
+.ks-ve__info-icon:hover::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:#1e293b;color:#f8fafc;font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;border-radius:6px;padding:6px 9px;white-space:normal;width:210px;pointer-events:none;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.2);line-height:1.4}
+.ks-ve__info-icon:hover::before{content:'';position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);border:4px solid transparent;border-bottom-color:#1e293b;pointer-events:none;z-index:11}
+.ks-ve__banderas{display:flex;gap:3px;align-items:center;flex-wrap:nowrap}
+.ks-ve__bandera-btn{width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#f0f0f0;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;transition:border-color .15s,transform .12s;flex-shrink:0}
+.ks-ve__bandera-btn:hover{transform:scale(1.15)}
+.ks-ve__bandera-btn.active{border-color:#1a5c3a;box-shadow:0 0 0 1px #1a5c3a}
+@media(max-width:900px){.ks-ventas-keepa-row{flex-direction:column}.ks-ve-expanded .ks-ve__rows{grid-template-columns:1fr 1fr}}
+/* Filtro "Venta en" */
+.ks-ventaen-wrap{position:relative}
+.ks-ventaen-btn{display:flex;align-items:center;gap:0.4rem;height:36px;padding:0 0.75rem;border-radius:10px;border:1px solid rgba(44,62,80,0.18);background:#fff;color:var(--text-color);font-size:0.85rem;font-weight:600;cursor:pointer;white-space:nowrap;min-width:155px;justify-content:space-between}
+.ks-ventaen-btn:hover{border-color:rgba(26,112,67,0.4);background:#f9fffe}
+.ks-ventaen-btn.active{border-color:#1a7043;background:#f0fdf4;color:#1a7043}
+.ks-ventaen-dropdown{background:#fff;border:1px solid rgba(26,112,67,0.18);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,0.12);padding:0.45rem 0.5rem;min-width:190px}
+.ks-ventaen-list{display:flex;flex-direction:column;gap:0.1rem}
+.ks-ventaen-flags{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
+.ks-ventaen-flags img{width:18px;height:13px;border-radius:2px;object-fit:cover;display:block}
+    </style>
+</head>
+<body class="page-rentables">
+    <!-- Header -->
+    <header class="header">
+        <span class="header-brand">Open Profit</span>
+
+        <a href="settings.html?v=1777598243" class="settings-btn" title="Ajustes">
+            <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </a>
+
+        <nav class="ks-nav-tabs" aria-label="Secciones">
+            <a class="ks-tab ks-tab-rect active" href="index.html">Buscador de productos</a>
+            <a class="ks-tab ks-tab-rect" href="fba.html">Productos FBA</a>
+            <a class="ks-tab ks-tab-rect" href="fbm.html">Productos FBM</a>
+            <a class="ks-tab ks-tab-square" href="contabilidad.html">Mi Contabilidad</a>
+        </nav>
+        <a style="margin-left:auto" class="ks-tab ks-tab-icon" href="guardados.html" title="Guardados" aria-label="Guardados">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+            </svg>
+        </a>
+        <a href="api.html" class="ks-tab ks-tab-icon" title="API" aria-label="API" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:0.7rem;font-weight:800;letter-spacing:0.02em;padding:0;text-decoration:none;">API</a>
+        <button class="ks-tab ks-tab-icon" id="btn-calculadora" title="Calculadora" aria-label="Calculadora">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" fill="none"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="10" y2="10"></line>
+                <line x1="14" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="10" y2="14"></line>
+                <line x1="14" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="10" y2="18"></line>
+                <line x1="14" y1="18" x2="16" y2="18"></line>
+            </svg>
+        </button>
+        <button class="ks-tab ks-tab-icon" id="btn-notas" title="Mis notas" aria-label="Notas">
+            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-wrapper">
+            <div class="productos-header">
+                <h1>Buscador de productos</h1>
+            </div>
+
+            <!-- ── Filtros del Buscador ── -->
+            <details class="ks-filtros" id="ks-filter-panel" open aria-label="Filtros buscador">
+                <summary class="ks-filtros-header">
+                    <span class="ks-filtros-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Filtros
+                    </span>
+                </summary>
+
+                <!-- Fila 1: Región · Proveedor · Nombre · ASIN · ISBN · Precio · Venta en -->
+                <div class="ks-filtros-row" style="padding:0.55rem 0.75rem 0.4rem;">
+                    <!-- Región: Pro+ -->
+                    <label class="ks-field" id="ks-pais-field">
+                        <span class="ks-field-label">
+                            Región
+                            <span id="ks-pais-lock-badge" class="ks-filter-lock-badge" style="display:none">Pro</span>
+                        </span>
+                        <select id="ks-buscador-pais" class="ks-select">
+                            <option value="todos" selected>Todos</option>
+                            <option value="es">España</option>
+                            <option value="de">Alemania</option>
+                            <option value="fr">Francia</option>
+                            <option value="it">Italia</option>
+                            <option value="uk">Reino Unido</option>
+                            <option value="pt">Portugal</option>
+                            <option value="nl">Países Bajos</option>
+                            <option value="be">Bélgica</option>
+                            <option value="pl">Polonia</option>
+                            <option value="se">Suecia</option>
+                        </select>
+                    </label>
+                    <!-- Proveedor -->
+                    <label class="ks-field">
+                        <span class="ks-field-label">Proveedor</span>
+                        <select id="ks-buscador-prov" class="ks-select">
+                            <option value="" disabled selected>— Selecciona —</option>
+                        </select>
+                    </label>
+                    <!-- Nombre -->
+                    <label class="ks-field">
+                        <span class="ks-field-label">Nombre del producto</span>
+                        <input id="ks-buscador-nombre" class="ks-input" type="text" placeholder="Buscar por nombre…" autocomplete="off">
+                    </label>
+                    <!-- Excluir mercado (botón; dropdown vive en body para escapar overflow) -->
+                    <div class="ks-field" id="ks-ventaen-field">
+                        <span class="ks-field-label">Excluir mercado</span>
+                        <button type="button" id="ks-ventaen-btn" class="ks-ventaen-btn">
+                            <span id="ks-ventaen-label">Sin exclusiones</span>
+                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="flex-shrink:0"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <!-- ASIN -->
+                    <label class="ks-field">
+                        <span class="ks-field-label">ASIN</span>
+                        <input id="ks-buscador-asin" class="ks-input" type="text" placeholder="B0XXXXXXXXXX" maxlength="10" style="text-transform:uppercase" autocomplete="off">
+                    </label>
+                    <!-- ISBN -->
+                    <label class="ks-field">
+                        <span class="ks-field-label">ISBN</span>
+                        <input id="ks-buscador-isbn" class="ks-input" type="text" placeholder="8413583780" maxlength="13" autocomplete="off">
+                    </label>
+                    <!-- Precio proveedor -->
+                    <label class="ks-field">
+                        <span class="ks-field-label">Precio proveedor (€)</span>
+                        <div class="ks-range">
+                            <input id="ks-precio-min" class="ks-input" type="number" placeholder="Mín" min="0" step="0.01">
+                            <span class="ks-range-sep">–</span>
+                            <input id="ks-precio-max" class="ks-input" type="number" placeholder="Máx" min="0" step="0.01">
+                        </div>
+                    </label>
+                </div>
+                <!-- Fila 2: ROI · Profit · Ventas/mes (Essential+) -->
+                <div class="ks-filtros-row" style="padding:0 0.75rem 0.6rem;">
+                    <!-- ROI: Essential+ -->
+                    <label class="ks-field" id="ks-roi-field">
+                        <span class="ks-field-label">
+                            ROI (%)
+                            <span id="ks-roi-lock-badge" class="ks-filter-lock-badge" style="display:none">Essential</span>
+                        </span>
+                        <div class="ks-range">
+                            <input id="ks-buscador-roi" class="ks-input" type="number" placeholder="min" min="0" step="1">
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-buscador-roi-max" class="ks-input" type="number" placeholder="max" min="0" step="1">
+                        </div>
+                    </label>
+                    <!-- Profit: Essential+ -->
+                    <label class="ks-field" id="ks-profit-field">
+                        <span class="ks-field-label">
+                            Profit (€)
+                            <span id="ks-profit-lock-badge" class="ks-filter-lock-badge" style="display:none">Essential</span>
+                        </span>
+                        <div class="ks-range">
+                            <input id="ks-buscador-profit" class="ks-input" type="number" placeholder="min" min="0" step="0.01">
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-buscador-profit-max" class="ks-input" type="number" placeholder="max" min="0" step="0.01">
+                        </div>
+                    </label>
+                    <!-- Ventas/mes: Essential+ -->
+                    <label class="ks-field" id="ks-ventas-field">
+                        <span class="ks-field-label">
+                            Ventas/mes
+                            <span id="ks-ventas-lock-badge" class="ks-filter-lock-badge" style="display:none">Essential</span>
+                        </span>
+                        <div class="ks-range">
+                            <input id="ks-buscador-ventas" class="ks-input" type="number" placeholder="min" min="0" step="1">
+                            <span class="ks-range-sep">—</span>
+                            <input id="ks-buscador-ventas-max" class="ks-input" type="number" placeholder="max" min="0" step="1">
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Botón Buscar -->
+                <div class="ks-filtros-row" style="justify-content:flex-end;">
+                    <button id="ks-btn-buscar" class="btn btn-primary" type="button" style="min-width:120px;">Buscar</button>
+                </div>
+            </details>
+
+            <!-- Contenedor de producto -->
+            <div class="producto-contenedor">
+                <div id="ks-mensaje-inicial" class="mensaje-vacio" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:3rem 2rem; background:white; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.06); text-align:center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1a7043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <h2 style="margin:0; font-size:1.2rem; color:#1f2937; font-weight:700;">Aplica filtros y pulsa Buscar</h2>
+                    <p style="margin:0; color:#6b7280; font-size:0.9rem; max-width:340px;">Selecciona un proveedor, ajusta los filtros que necesites y haz clic en el botón <strong>Buscar</strong> para ver los productos rentables.</p>
+                </div>
+                <div id="ks-mensaje-vacio" class="mensaje-vacio" style="display:none; padding: 2rem; text-align: center; background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <h2>No hay productos rentables</h2>
+                    <p style="color: #666; margin-top: 0.5rem;">No se encontraron productos con estos filtros o no quedan más por procesar.</p>
+                </div>
+                <!-- Producto actual -->
+                <div id="ks-producto-card" class="producto-card">
+                    <div class="producto-layout">
+                        <!-- IZQUIERDA: Comparación Proveedor vs Amazon -->
+                        <div class="comparacion-grid">
+                            <!-- Proveedor -->
+                            <section class="comparacion-col">
+                                <div class="comparacion-header">
+                                    <h2>Proveedor</h2>
+                                    <div style="position: relative; display: inline-block;">
+                                        <span id="proveedor-badge" class="proveedor-badge">-</span>
+                                        <div id="competencia-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 100; min-width: 250px; max-height: 300px; overflow-y: auto; margin-top: 5px;"></div>
+                                    </div>
+                                </div>
+                                <div class="comparacion-body-vertical">
+                                    <div class="comparacion-imagen">
+                                        <img id="proveedor-imagen" src="placeholder.png" alt="Imagen proveedor" class="producto-imagen">
+                                    </div>
+                                    <h3 id="proveedor-nombre" class="producto-nombre">-</h3>
+                                    <a id="proveedor-url" href="#" target="_blank" class="producto-link">Ver en proveedor</a>
+                                    <div class="precio-item precio-item-grande">
+                                        <span class="precio-label">Precio:</span>
+                                        <span id="precio-proveedor-display" class="precio-valor">€0.00</span>
+                                    </div>
+                                    <div class="precio-item">
+                                        <span class="precio-label">Disponibilidad:</span>
+                                        <span id="proveedor-disponibilidad" class="precio-valor">-</span>
+                                    </div>
+                                    <div class="precio-actualizar-container">
+                                        <label for="precio-proveedor-actualizado">Actualizar precio:</label>
+                                        <div class="input-grupo">
+                                            <span class="simbolo-euro">€</span>
+                                            <input type="number" id="precio-proveedor-actualizado" placeholder="Ej: 15.99" step="0.01" min="0" class="precio-input">
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Amazon -->
+                            <section class="comparacion-col">
+                                <div class="comparacion-header">
+                                    <h2>Amazon</h2>
+                                    <span id="ks-mkt-flags" class="ks-mkt-flags"></span>
+                                    <span id="producto-asin" class="asin-badge">ASIN: -</span>
+                                </div>
+                                <div class="comparacion-body-vertical">
+                                    <div class="comparacion-imagen">
+                                        <img id="amazon-imagen" src="placeholder.png" alt="Imagen Amazon" class="producto-imagen">
+                                    </div>
+                                    <h3 id="amazon-nombre" class="producto-nombre">-</h3>
+                                    <a id="amazon-link" href="#" target="_blank" class="producto-link">Ver en Amazon</a>
+                                    <div class="precio-item precio-item-grande">
+                                        <span class="precio-label">Precio:</span>
+                                        <span id="precio-amazon-display" class="precio-valor">€0.00</span>
+                                    </div>
+                                    <div class="precio-item">
+                                        <span class="precio-label">Disponibilidad:</span>
+                                        <span id="amazon-disponibilidad" class="precio-valor">-</span>
+                                    </div>
+                                    <div class="precio-actualizar-container">
+                                        <label for="precio-amazon-actualizado">Actualizar precio:</label>
+                                        <div class="input-grupo">
+                                            <span class="simbolo-euro">€</span>
+                                            <input type="number" id="precio-amazon-actualizado" placeholder="Ej: 19.99" step="0.01" min="0" class="precio-input">
+                                        </div>
+                                    </div>
+                                    <div id="hz-icono-amazon" class="hz-icono-amazon-wrap"></div>
+                                </div>
+                            </section>
+
+                            <!-- Tabla ventas (izq) + Gráfico Keepa (dcha) — mismo ancho -->
+                            <div class="ks-ventas-keepa-row">
+                                <!-- Ventas por mercado a la izquierda -->
+                                <div id="ks-ventas-europa" class="ks-ventas-europa-row ks-ventas-europa-row--mini" style="min-width:0;">
+                                    <div class="ks-ve__header">
+                                        <span class="ks-ve__title">Ventas estimadas<span class="ks-ve__info-icon" data-tip="Solo es una estimación basada en el BSR y otros indicadores. No garantiza ventas reales.">?</span></span>
+                                    </div>
+                                    <div id="ks-ventas-europa-body" class="ks-ve__body">
+                                        <div class="ks-ve__empty-state">Sin datos</div>
+                                    </div>
+                                </div>
+
+                                <!-- Keepa a la derecha -->
+                                <div id="ks-keepa-block-idx" class="ks-keepa-mini">
+                                    <div class="ks-keepa-mini__head">
+                                        <span class="ks-keepa__badge">Keepa</span>
+                                        <select id="ks-keepa-days-idx" class="ks-keepa__select" title="Período">
+                                            <option value="90">3m</option>
+                                            <option value="180" selected>6m</option>
+                                            <option value="365">1a</option>
+                                            <option value="730">2a</option>
+                                        </select>
+                                    </div>
+                                    <div id="ks-keepa-body-idx" class="ks-keepa-mini__body">
+                                        <div class="ks-keepa__placeholder">Sin datos</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INFERIOR: Rentabilidad + acciones -->
+                        <aside class="panel-derecho">
+                            <div class="panel-acciones-row">
+                                <div id="rentabilidad-display" class="rentabilidad-display" data-tipo="dual">
+                                    <!-- Se rellena dinámicamente -->
+                                </div>
+
+                                <div class="botones-contenedor">
+                                    <button id="btn-agregar-fbm" class="btn btn-fbm">
+                                        <span class="btn-icono"></span>
+                                        <span class="btn-texto">FBM</span>
+                                    </button>
+                                    <button id="btn-agregar-fba" class="btn btn-fba">
+                                        <span class="btn-icono"></span>
+                                        <span class="btn-texto">FBA</span>
+                                    </button>
+                                    <button id="btn-verificar" class="btn btn-nav" title="Analizar precio y disponibilidad">
+                                        <span class="btn-icono">V</span>
+                                        <span class="btn-texto">Analizar</span>
+                                    </button>
+                                    <button id="btn-comprobador-venta" class="btn btn-nav" title="Abrir en Seller Central para comprobar disponibilidad">
+                                        <span class="btn-icono">$</span>
+                                        <span class="btn-texto">Disponibilidad</span>
+                                    </button>
+                                    <button id="btn-guardar" class="btn btn-nav" title="Guardar / Quitar de guardados">
+                                        <span class="btn-icono">
+                                            <svg class="ks-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M6 2h12v20l-6-4-6 4V2z"></path>
+                                            </svg>
+                                        </span>
+                                        <span class="btn-texto">Guardar</span>
+                                    </button>
+                                    <button id="btn-eliminar" class="btn btn-rechazar" title="Eliminar producto">
+                                        <span class="btn-icono">X</span>
+                                        <span class="btn-texto">Eliminar</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Navegación al final -->
+                            <div class="navegacion-contenedor">
+                                <button id="btn-anterior" class="btn btn-nav" title="Producto anterior">
+                                    ← Anterior
+                                </button>
+                                <button id="btn-siguiente" class="btn btn-nav" title="Siguiente producto">
+                                    Siguiente →
+                                </button>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historial de precios -->
+            <div id="ks-price-history" class="ks-price-history" style="display:none; margin-top:1.5rem;">
+                <h3 style="margin-bottom:0.6rem;">Historial de precios</h3>
+                <table id="ks-history-table" class="ks-history-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>🇪🇸</th>
+                            <th>🇩🇪</th>
+                            <th>🇫🇷</th>
+                            <th>🇮🇹</th>
+                            <th>🇬🇧</th>
+                            <th>🇳🇱</th>
+                            <th>🇵🇱</th>
+                            <th>🇸🇪</th>
+                            <th>🇧🇪</th>
+                            <th>🇹🇷</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ks-history-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span class="footer-brand">Open Profit</span>
+        <p>&copy; 2026 Open Profit.</p>
+    </footer>
+
+    <!-- Lightbox Keepa -->
+    <div id="ks-keepa-lightbox-idx" class="ks-keepa-lightbox" style="display:none" role="dialog" aria-modal="true" aria-label="Gráfico Keepa ampliado">
+        <div class="ks-keepa-lightbox__backdrop"></div>
+        <div class="ks-keepa-lightbox__content">
+            <button class="ks-keepa-lightbox__close" title="Cerrar (Esc)">✕</button>
+            <a id="ks-keepa-lightbox-link-idx" href="#" target="_blank" rel="noopener" class="ks-keepa-lightbox__link" title="Ver en Keepa">
+                <img id="ks-keepa-lightbox-img-idx" src="" alt="Historial de precios Keepa ampliado" class="ks-keepa-lightbox__img">
+            </a>
+            <p class="ks-keepa-lightbox__caption">Haz clic en el gráfico para ver el historial completo en Keepa</p>
+        </div>
+    </div>
+
+    <!-- Dropdown "Excluir mercado" fuera de cualquier overflow:hidden -->
+    <div id="ks-ventaen-dropdown" class="ks-ventaen-dropdown" style="display:none;position:fixed;z-index:9999;">
+        <div class="ks-ventaen-list">
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.es"><img src="https://flagcdn.com/w40/es.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> España</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.de"><img src="https://flagcdn.com/w40/de.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Alemania</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.fr"><img src="https://flagcdn.com/w40/fr.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Francia</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.it"><img src="https://flagcdn.com/w40/it.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Italia</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.co.uk"><img src="https://flagcdn.com/w40/gb.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Reino Unido</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.nl"><img src="https://flagcdn.com/w40/nl.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Países Bajos</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.pl"><img src="https://flagcdn.com/w40/pl.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Polonia</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.se"><img src="https://flagcdn.com/w40/se.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Suecia</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.com.be"><img src="https://flagcdn.com/w40/be.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Bélgica</label>
+            <label class="ks-mkt-chk-label"><input type="checkbox" name="ventaen" value="amazon.com.tr"><img src="https://flagcdn.com/w40/tr.png" width="20" height="14" style="border-radius:2px;object-fit:cover;vertical-align:middle"> Turquía</label>
+        </div>
+    </div>
+
+    <script src="auth.js?v=1777598243"></script>
+    <script src="auth_gate.js?v=1777598243"></script>
+    <script src="api-nav.js"></script>
+    <script src="notifications_widget.js?v=1777598243"></script>
+    <script src="account_widget.js?v=1777598243"></script>
+    <script src="guardados_store.js?v=1777598243"></script>
+    <script src="hazmat.js"></script>
+    <script src="products.js?v=1778300001"></script>
+    <script src="listas.js?v=1777598243"></script>
+    <script src="notas.js?v=1777598243"></script>
+    <script src="calculadora.js"></script>
+    <script>
+    function ksAjustarKeepaAltura() {
+        const ventas = document.getElementById('ks-ventas-europa');
+        const keepa  = document.getElementById('ks-keepa-block-idx');
+        if (!ventas || !keepa) return;
+        const h = ventas.offsetHeight;
+        if (h > 0) keepa.style.height = h + 'px';
+    }
+    const _ksObs = new MutationObserver(ksAjustarKeepaAltura);
+    document.addEventListener('DOMContentLoaded', () => {
+        const body = document.getElementById('ks-ventas-europa-body');
+        if (body) _ksObs.observe(body, { childList: true, subtree: true });
+        window.addEventListener('resize', ksAjustarKeepaAltura);
+    });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,34 @@
+{
+  "_comment": "Config en vivo de la extensión Open Profit. Editar este fichero y guardarlo cambia la extensión de TODOS los usuarios en su siguiente carga de página (cache 10 min). Servido en https://open-profit.com/ext/config.json con Cache-Control no-cache.",
+
+  "enabled": true,
+  "min_version": "1.2.0",
+  "update_url": "https://open-profit.com/extension.html",
+
+  "notice": "",
+  "notice_level": "info",
+
+  "theme": {
+    "headerFrom": "#1a7043",
+    "headerTo": "#16a34a",
+    "accent": "#16a34a",
+    "accentDark": "#15803d",
+    "accentSoft": "#f0fdf4",
+    "border": "#bbf7d0",
+    "bg": "#ffffff",
+    "text": "#0f172a",
+    "textMuted": "#475569",
+    "textSoft": "#94a3b8",
+    "surface": "#f8fafc",
+    "surfaceBorder": "#e5e7eb",
+    "radius": "14px"
+  },
+
+  "labels": {
+    "brand": "Open Profit",
+    "providers": "Proveedores",
+    "viewAmazon": "Ver en Amazon →",
+    "notFound": "Producto no encontrado en Open Profit",
+    "loading": "Buscando en base de datos..."
+  }
+}

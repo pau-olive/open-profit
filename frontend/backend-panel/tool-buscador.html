@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Open Profit — Buscador de Productos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1565c0;--pd:#0d47a1;--pm:#1976d2;--pl:#42a5f5;--pt:#e3f2fd;--s:#16a34a;--d:#dc2626;--w:#d97706;--tx:#1e2a3a;--tm:#64748b;--bd:#e0e7ef;--bg:#f0f4f8;--cb:#fff;--r:10px;--sh:0 2px 8px rgba(21,101,192,.10);--acc:#1565c0;--acc-light:#e3f2fd}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;font-size:14px}
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.4rem 1rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.5rem}
+.header-brand{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.65rem;font-weight:700;padding:.1rem .45rem;text-transform:uppercase;letter-spacing:.05em}
+.header-nav{display:flex;gap:.3rem;margin-left:.8rem}
+.header-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;transition:all .15s;border:1px solid transparent}
+.header-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.header-right{margin-left:auto}
+.header-right a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;font-weight:600;padding:.24rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);transition:all .15s}
+.header-right a:hover{background:rgba(255,255,255,.15);color:#fff}
+
+.page-hero{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:1.8rem 1.5rem 1.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+.page-hero-back{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:.8rem;transition:color .15s}
+.page-hero-back:hover{color:#fff}
+.page-hero-head{display:flex;align-items:center;gap:1rem}
+.page-hero-icon{width:52px;height:52px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.page-hero h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.page-hero p{font-size:.85rem;color:rgba(255,255,255,.82);max-width:560px}
+
+.main{flex:1;padding:1.5rem 1rem 3rem;max-width:1100px;margin:0 auto;width:100%}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.card h2{font-size:.95rem;font-weight:800;color:var(--tx);margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem}
+.card h3{font-size:.84rem;font-weight:700;color:var(--p);margin-bottom:.5rem}
+
+/* Search bar mock */
+.search-mock{background:var(--bg);border-radius:var(--r);padding:1rem;margin-bottom:.9rem}
+.search-bar{display:flex;gap:.5rem;margin-bottom:.7rem}
+.search-input-mock{flex:1;background:#fff;border:2px solid var(--p);border-radius:8px;padding:.55rem .85rem;font-size:.85rem;font-weight:600;color:var(--tm);display:flex;align-items:center;gap:.4rem}
+.search-input-mock span{color:#adb5bd}
+.search-btn-mock{background:var(--p);color:#fff;border-radius:8px;padding:.55rem 1rem;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.3rem;flex-shrink:0}
+.filter-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.filter-chip{background:#fff;border:1px solid var(--bd);border-radius:999px;padding:.2rem .6rem;font-size:.7rem;font-weight:600;color:var(--tm)}
+.filter-chip.on{background:var(--pt);border-color:var(--pl);color:var(--p)}
+
+/* Result row */
+.result-list{display:flex;flex-direction:column;gap:.5rem}
+.result-row{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:.65rem .85rem;display:flex;align-items:center;gap:.85rem}
+.result-row:hover{border-color:var(--pl);box-shadow:0 2px 8px rgba(21,101,192,.1)}
+.result-img{width:40px;height:40px;background:var(--bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.result-body{flex:1;min-width:0}
+.result-name{font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result-meta{font-size:.72rem;color:var(--tm);margin-top:.1rem}
+.result-badges{display:flex;gap:.25rem;margin-top:.22rem;flex-wrap:wrap}
+.result-price{text-align:right;flex-shrink:0}
+.result-price-val{font-size:.95rem;font-weight:800;color:var(--p)}
+.result-price-sub{font-size:.68rem;color:var(--s);font-weight:700}
+
+/* Features */
+.feat-row{display:flex;gap:.8rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid #f1f5f9}
+.feat-row:last-child{border-bottom:none}
+.feat-row-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--acc-light)}
+.feat-row-body strong{display:block;font-size:.81rem;font-weight:700;margin-bottom:.15rem}
+.feat-row-body span{font-size:.77rem;color:var(--tm)}
+
+/* Steps */
+.steps{display:flex;flex-direction:column;gap:.65rem}
+.step{display:flex;gap:.75rem;align-items:flex-start}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--p);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.12rem}
+.step-body strong{display:block;font-size:.81rem;font-weight:700;margin-bottom:.12rem}
+.step-body span{font-size:.76rem;color:var(--tm)}
+
+.badge{display:inline-block;padding:.1rem .42rem;border-radius:999px;font-size:.65rem;font-weight:700}
+.badge-blue{background:var(--pt);color:var(--p)}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-gray{background:#f1f5f9;color:#64748b}
+.badge-orange{background:#ffedd5;color:#c2410c}
+
+.api-box{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:.85rem 1rem;font-size:.76rem;font-family:Consolas,monospace;line-height:1.7;overflow-x:auto;white-space:pre}
+.api-box .kw{color:#7dd3fc}.api-box .str{color:#86efac}.api-box .cm{color:#64748b}
+
+.btn{display:inline-flex;align-items:center;gap:.28rem;padding:.36rem .85rem;border-radius:6px;border:1px solid var(--bd);background:var(--cb);color:var(--tx);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .12s;text-decoration:none}
+.btn-primary{background:var(--p);color:#fff;border-color:var(--p)}.btn-primary:hover{background:var(--pd)}
+.actions{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+
+.footer{background:var(--pd);color:rgba(255,255,255,.7);padding:.55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
+.footer-brand{font-weight:800;color:#fff}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="header-brand">Open Profit</span>
+  <span class="header-badge">Herramientas</span>
+  <nav class="header-nav">
+    <a href="features.html">Herramientas</a>
+    <a href="index.html">Panel Admin</a>
+  </nav>
+  <div class="header-right"><a href="index.html">Panel →</a></div>
+</header>
+
+<div class="page-hero"><a href="features.html" class="page-hero-back">← Volver a herramientas</a>
+  <div class="page-hero-head"><div><h1>Buscador de Productos</h1>
+      <p>Busca en productos comparados por nombre, ASIN, proveedor, ROI, mercado o estado.</p>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- MOCK UI -->
+  <div class="card" style="margin-bottom:1rem"><h2>Vista previa del buscador</h2>
+    <div class="search-mock"><div class="search-bar"> <div class="search-input-mock"><span></span> Buscar producto, ASIN, proveedor…</div>
+        <div class="search-btn-mock">Buscar</div>
+      </div>
+      <div class="filter-row"><span class="filter-chip on">Todos los mercados</span>
+        <span class="filter-chip on">ROI &gt;10%</span>
+        <span class="filter-chip">Solo FBA</span>
+        <span class="filter-chip">Carrefour</span>
+        <span class="filter-chip">MediaMarkt</span>
+        <span class="filter-chip on">Precio &lt;50€</span>
+        <span class="filter-chip">Stock disponible</span>
+      </div>
+    </div>
+    <div class="result-list"><div class="result-row"> <div class="result-img"></div>
+        <div class="result-body"><div class="result-name">Auriculares Bluetooth Sony WH-1000XM5</div>
+          <div class="result-meta">Proveedor: MediaMarkt · ASIN: B09XS7JWHH · DE</div>
+          <div class="result-badges"><span class="badge badge-green">ROI 42%</span>
+            <span class="badge badge-blue">FBM + FBA</span>
+            <span class="badge badge-gray">BSR #1,240</span>
+          </div>
+        </div>
+        <div class="result-price"><div class="result-price-val">€24.99</div><div class="result-price-sub">+€9.60 benef.</div></div>
+      </div>
+      <div class="result-row"><div class="result-img"></div>
+        <div class="result-body"><div class="result-name">Monitor LG 27" 4K IPS Nano</div>
+          <div class="result-meta">Proveedor: PC Componentes · ASIN: B0BJZM8ZLR · ES</div>
+          <div class="result-badges"><span class="badge badge-green">ROI 28%</span>
+            <span class="badge badge-blue">FBM</span>
+            <span class="badge badge-orange">BSR #3,891</span>
+          </div>
+        </div>
+        <div class="result-price"><div class="result-price-val">€189.00</div><div class="result-price-sub">+€52.80 benef.</div></div>
+      </div>
+      <div class="result-row"><div class="result-img">⌨</div>
+        <div class="result-body"><div class="result-name">Teclado Mecánico Logitech G915 TKL</div>
+          <div class="result-meta">Proveedor: Carrefour · ASIN: B085RLZ1C4 · FR</div>
+          <div class="result-badges"><span class="badge badge-green">ROI 19%</span>
+            <span class="badge badge-blue">FBA</span>
+            <span class="badge badge-gray">BSR #2,105</span>
+          </div>
+        </div>
+        <div class="result-price"><div class="result-price-val">€78.50</div><div class="result-price-sub">+€14.90 benef.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col"><div> <div class="card"><h2>Filtros disponibles</h2>
+        <div class="feat-row"><div class="feat-row-body"><strong>Mercado Amazon</strong><span>Filtra por ES, DE, FR, IT, UK, NL, PL, SE, BE o TR. Puedes combinar varios a la vez.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Rango ROI / Beneficio</strong><span>Define el ROI mínimo y el beneficio mínimo en euros para afinar la búsqueda a tus objetivos.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Proveedor</strong><span>Muestra solo productos de Carrefour, MediaMarkt, PC Componentes u otro proveedor configurado.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Método de envío</strong><span>Filtra por FBM (gestionado por ti), FBA (Amazon), o ambos. Cada uno tiene su cálculo de rentabilidad propio.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>BSR y ventas/mes</strong><span>Ordena y filtra por Best Seller Rank o por estimación de ventas mensuales calculada automáticamente.</span></div>
+        </div>
+        <div class="feat-row"><div class="feat-row-body"><strong>Estado del producto</strong><span>Activo, en proceso, aprobado o eliminado. Ideal para revisar el pipeline de validación.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="card"> <h2>Endpoint API</h2>
+        <div class="api-box"><span class="cm"># Búsqueda con filtros</span>
+<span class="kw">GET</span> <span class="str">/api/v1/productos</span>
+  ?<span class="str">q</span>=<span class="str">sony</span>
+  &<span class="str">mercado</span>=<span class="str">DE</span>
+  &<span class="str">min_roi</span>=<span class="str">15</span>
+  &<span class="str">min_beneficio</span>=<span class="str">5</span>
+  &<span class="str">proveedor</span>=<span class="str">mediamarkt</span>
+  &<span class="str">metodo</span>=<span class="str">fba</span>
+  &<span class="str">page</span>=<span class="str">1</span>
+  &<span class="str">limit</span>=<span class="str">50</span>
+
+<span class="cm"># Respuesta</span>
+{
+  <span class="str">"total"</span>: 38,
+  <span class="str">"page"</span>: 1,
+  <span class="str">"items"</span>: [ ... ]
+}</div>
+      </div>
+
+      <div class="card"><h2>Cómo usar el buscador</h2>
+        <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-body"><strong>Escribe en la caja de búsqueda</strong><span>Nombre del producto, ASIN, URL del proveedor o cualquier término relacionado.</span></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Aplica los filtros</strong><span>Selecciona mercado, ROI mínimo, proveedor y método de envío para afinar los resultados.</span></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Revisa y actúa</strong><span>Desde cada resultado puedes ver el detalle completo, guardarlo en tu lista o enviarlo a comparación.</span></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Exporta o integra</strong><span>Usa la API pública (pk_*) para conectar los resultados con tu herramienta de reposición.</span></div></div>
+        </div>
+        <div class="actions"><a href="index.html" class="btn btn-primary">Abrir buscador en panel</a>
+        </div>
+      </div>
+
+      <div class="card"><h2>Info rápida</h2>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap"><span class="badge badge-blue">Router: api_keys.py</span>
+          <span class="badge badge-green">10 mercados EU</span>
+          <span class="badge badge-orange">FBM + FBA</span>
+          <span class="badge badge-gray">Tiempo real</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Open Profit</span>
+  <span>Buscador avanzado de productos comparados</span>
+  <a href="features.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600">← Herramientas</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,553 @@
+jsonl
+{"text1":"iPhone 16 Pro 128GB Negro Espacial","text2":"Apple iPhone 16 Pro 128 GB Black","label":1}
+{"text1":"iPhone 16 Pro 128GB","text2":"iPhone 15 Pro 128GB","label":0}
+{"text1":"Samsung Galaxy S24 Ultra 512GB Titanio Gris","text2":"Galaxy S24 Ultra 512 GB Titanium Gray","label":1}
+{"text1":"Galaxy S24 Ultra","text2":"Galaxy S23 Ultra","label":0}
+{"text1":"AirPods Pro 2 con estuche MagSafe USB-C","text2":"Auriculares Apple AirPods Pro 2da gen USB-C","label":1}
+{"text1":"AirPods Pro 2","text2":"AirPods 3","label":0}
+{"text1":"Nutella Ferrero 1 kg tarro","text2":"Nutella original 1000g","label":1}
+{"text1":"Nutella 1kg","text2":"Nutella & Go! pack","label":0}
+{"text1":"Coca-Cola Zero 24 latas 33cl","text2":"Coca Cola sin azúcar 24x33 cl","label":1}
+{"text1":"Coca-Cola Zero","text2":"Coca-Cola Zero Zero","label":0}
+{"text1":"Estrella Galicia 0,0 24 botellas 33cl","text2":"Estrella Galicia sin alcohol 24x33","label":1}
+{"text1":"Estrella Galicia 0.0","text2":"Estrella Damm Daura 0.0","label":0}
+{"text1":"Lays Classic 12 bolsas 45g","text2":"Patatas fritas Lay's clásicas 12x45 gr","label":1}
+{"text1":"Lay's clásicas","text2":"Lay's campesinas","label":0}
+{"text1":"Sony WH-1000XM5 Negro","text2":"Auriculares Sony WH1000XM5 cancelación ruido","label":1}
+{"text1":"WH-1000XM5","text2":"WH-1000XM4","label":0}
+{"text1":"RTX 4080 SUPER 16GB Gaming X","text2":"NVIDIA GeForce RTX 4080 Super 16 GB","label":1}
+{"text1":"RTX 4080 Super","text2":"RTX 4070 Ti Super","label":0}
+{"text1":"PlayStation 5 Slim Digital Edition","text2":"PS5 Slim sin lector discos","label":1}
+{"text1":"PS5 Slim Digital","text2":"PS5 Slim con lector","label":0}
+{"text1":"Kindle Paperwhite 2024 16GB","text2":"Amazon Kindle Paperwhite 16 GB 2024","label":1}
+{"text1":"Kindle Paperwhite","text2":"Kindle Oasis","label":0}
+{"text1":"Bosch Serie 4 Lavavajillas 14 servicios","text2":"Lavavajillas Bosch SMS4HVI01E Serie 4","label":1}
+{"text1":"Lavavajillas Bosch Serie 4","text2":"Lavavajillas Balay Serie 4","label":0}
+{"text1":"Nike Air Force 1 '07 Blanco","text2":"Zapatillas Nike Air Force 1 blancas 2023","label":1}
+{"text1":"Air Force 1 blancas","text2":"Air Force 1 Shadow","label":0}
+{"text1":"Adidas Originals Samba OG","text2":"Adidas Samba clásicas","label":1}
+{"text1":"Adidas Samba","text2":"Adidas Gazelle","label":0}
+{"text1":"Monster Energy Ultra Zero 24 latas","text2":"Monster Ultra blanco 24x50 cl","label":1}
+{"text1":"Monster Ultra","text2":"Monster Mango Loco","label":0}
+{"text1":"Red Bull Sugarfree 24 latas 25cl","text2":"Red Bull sin azúcar 24x250 ml","label":1}
+{"text1":"Red Bull sin azúcar","text2":"Red Bull Editions","label":0}
+{"text1":"IKEA POÄNG Sillón blanco","text2":"Sillón IKEA POANG blanco","label":1}
+{"text1":"POÄNG blanco","text2":"POÄNG negro","label":0}
+{"text1":"IKEA LACK Mesa auxiliar negra 55x55","text2":"Mesa Lack 55x55 cm negra","label":1}
+{"text1":"Lack negra","text2":"Lack blanca 90x55","label":0}
+{"text1":"HP Envy x360 15 2024 Ryzen 7 16GB 1TB","text2":"HP Envy x360 15 pulgadas Ryzen7 16GB","label":1}
+{"text1":"HP Envy x360 Ryzen","text2":"HP Pavilion x360 Intel","label":0}
+{"text1":"MacBook Air M3 13 pulgadas 16GB 256GB","text2":"Apple MacBook Air M3 13'' 16/256","label":1}
+{"text1":"MacBook Air M3","text2":"MacBook Air M2","label":0}
+{"text1":"Leche entera Hacendado 6x1L","text2":"Leche Hacendado entera pack 6 briks","label":1}
+{"text1":"Hacendado entera","text2":"Kaiku entera","label":0}
+{"text1":"Danone Natural sin azúcar 8x125g","text2":"Yogur natural Danone pack 8","label":1}
+{"text1":"Danone natural","text2":"Danone 0%","label":0}
+{"text1":"Galletas Oreo 8 paquetes 246g","text2":"Oreo original pack 8","label":1}
+{"text1":"Oreo pack","text2":"Príncipe chocolate","label":0}
+{"text1":"Jabón Lagarto blanco 3 kg","text2":"Lagarto jabón tradicional 3 kilos","label":1}
+{"text1":"Lagarto 3kg","text2":"Lagarto color","label":0}
+{"text1":"Ariel Pods Todo en 1 90 lavados","text2":"Ariel cápsulas 90 dosis","label":1}
+{"text1":"Ariel Pods","text2":"Persil Pods","label":0}
+{"text1":"Colgate Max White Expert 75ml","text2":"Pasta dental Colgate blanqueante Max White","label":1}
+{"text1":"Colgate Max White","text2":"Sensodyne Repair","label":0}
+{"text1":"Gillette Fusion5 12 cartuchos","text2":"Recambios Gillette Fusion 5 12 uds","label":1}
+{"text1":"Fusion5 recambios","text2":"Mach3 recambios","label":0}
+{"text1":"Zara Man Eau de Toilette 100ml","text2":"Perfume Zara Man 100 ml","label":1}
+{"text1":"Zara Man edt","text2":"Zara Vibrant Leather","label":0}
+{"text1":"Pañuelos Kleenex 10 cajas 80 uds","text2":"Kleenex caja 80 pañuelos pack 10","label":1}
+{"text1":"Kleenex 80","text2":"Colhogar pañuelos","label":0}
+{"text1":"Pilas AAA Duracell 20 unidades","text2":"Duracell AAA pack 20","label":1}
+{"text1":"Duracell AAA","text2":"Energizer AAA","label":0}
+{"text1":"Amazon Basics Pilas AA 48 unidades","text2":"Pilas alcalinas Amazon Basics AA 48 pack","label":1}
+{"text1":"Amazon Basics AA","text2":"Varta AA","label":0}
+{"text1":"WD Black SN850X 2TB NVMe","text2":"Western Digital WD Black 2TB SN850X","label":1}
+{"text1":"SN850X 2TB","text2":"SN770 2TB","label":0}
+{"text1":"Logitech G Pro X Superlight 2 Negro","text2":"Ratón Logitech G Pro X Superlight 2","label":1}
+{"text1":"G Pro X Superlight 2","text2":"G Pro Wireless","label":0}
+{"text1":"Corsair K70 RGB Pro Mini","text2":"Teclado Corsair K70 Pro Mini RGB","label":1}
+{"text1":"K70 Pro Mini","text2":"K65 RGB Mini","label":0}
+{"text1":"L'Or Espresso Colombia 10 cápsulas","text2":"Café L'Or Colombia compatible Nespresso 10 ud","label":1}
+{"text1":"L'Or Colombia","text2":"L'Or Espresso Lungo","label":0}
+{"text1":"Nescafé Dolce Gusto Cortado 16 cápsulas","text2":"Café cortado Dolce Gusto 16 uds","label":1}
+{"text1":"Dolce Gusto Cortado","text2":"Dolce Gusto Café con Leche","label":0}
+{"text1":"Turrón Suchard 250g","text2":"Turrón chocolate Suchard Tableta 250 gr","label":1}
+{"text1":"Suchard 250g","text2":"Turrón blando 300g","label":0}
+{"text1":"Pollo entero fresco Coren 1.8kg aprox","text2":"Pollo fresco entero Coren ~1.8 kg","label":1}
+{"text1":"Pollo Coren entero","text2":"Pechuga Coren","label":0}
+{"text1":"Merluza del pincho fresca 500g","text2":"Merluza fresca porciones 500 gramos","label":1}
+{"text1":"Merluza pincho","text2":"Merluza congelada","label":0}
+{"text1":"Doritos Tex Mex 12 bolsas 170g","text2":"Nachos Doritos Tex-Mex 12x170","label":1}
+{"text1":"Doritos Tex Mex","text2":"Doritos Sweet Chili","label":0}
+{"text1":"Pringles Original 5 pack 95g","text2":"Pringles clásicas 5 tubos","label":1}
+{"text1":"Pringles Original","text2":"Pringles Paprika","label":0}
+{"text1":"Calvin Klein Eternity 100ml hombre","text2":"CK Eternity for Men 100 ml eau de toilette","label":1}
+{"text1":"Eternity hombre","text2":"Eternity mujer","label":0}
+{"text1":"Hugo Boss Bottled 100ml","text2":"Boss Bottled Hugo Boss edt 100 ml","label":1}
+{"text1":"Boss Bottled","text2":"Boss The Scent","label":0}
+{"text1":"Samsung Galaxy Watch 7 44mm Plata","text2":"Galaxy Watch7 44 mm silver","label":1}
+{"text1":"Galaxy Watch 7","text2":"Galaxy Watch 6","label":0}
+{"text1":"Google Pixel 9 Pro XL 512GB Obsidiana","text2":"Pixel 9 Pro XL 512 GB Obsidian","label":1}
+{"text1":"Pixel 9 Pro XL","text2":"Pixel 8 Pro","label":0}
+{"text1":"JBL Flip 6 Azul","text2":"Altavoz portátil JBL Flip6 azul","label":1}
+{"text1":"JBL Flip 6","text2":"JBL Flip 5","label":0}
+{"text1":"Anker PowerCore 20000 mAh Negro","text2":"Powerbank Anker 20000mAh power core","label":1}
+{"text1":"Anker 20000","text2":"Xiaomi 20000mAh","label":0}
+{"text1":"Café Fortaleza natural 1kg","text2":"Café Fortaleza grano natural 1000g","label":1}
+{"text1":"Fortaleza natural","text2":"Fortaleza descafeinado","label":0}
+{"text1":"Arroz bomba D.O. Valencia 1kg","text2":"Arroz bomba valenciano 1 kilo","label":1}
+{"text1":"Arroz bomba","text2":"Arroz redondo","label":0}
+{"text1":"Atún claro en aceite Ortiz 3 latas 112g","text2":"Atún Ortiz al natural pack 3","label":1}
+{"text1":"Ortiz atún aceite","text2":"Calvo atún","label":0}
+{"text1":"Jabón de manos Dove líquido 500ml","text2":"Dove jabón manos crema hidratante 500 ml","label":1}
+{"text1":"Dove manos","text2":"Nivea manos","label":0}
+{"text1":"Garnier Fructis Shampoo 400ml","text2":"Champú Garnier Fructis fortalecedor 400 ml","label":1}
+{"text1":"Garnier Fructis","text2":"Pantene Pro-V","label":0}
+{"text1":"Nivea Creme bote azul 400ml","text2":"Crema Nivea clásica 400 gramos","label":1}
+{"text1":"Nivea Creme 400","text2":"Nivea Soft","label":0}
+{"text1":"Bic Cristal negro 10 unidades","text2":"Bolígrafos Bic Cristal negro pack 10","label":1}
+{"text1":"Bic Cristal negro","text2":"Pilot G2","label":0}
+{"text1":"Fairy Platinum 100 lavados cápsulas","text2":"Fairy All in One 100 dosis","label":1}
+{"text1":"Fairy Platinum","text2":"Finish Quantum","label":0}
+{"text1":"M&M's Peanut 1kg bolsa","text2":"M&M cacahuete chocolate 1000g","label":1}
+{"text1":"M&M Peanut","text2":"M&M's Crispy","label":0}
+{"text1":"KitKat 4 dedos pack 24 unidades","text2":"Kit Kat chocolate con leche 24 barritas","label":1}
+{"text1":"KitKat 4 dedos","text2":"KitKat Chunky","label":0}
+{"text1":"Mahou Clásica 24 botellas 33cl","text2":"Cerveza Mahou original 24x33","label":1}
+{"text1":"Mahou Clásica","text2":"Mahou 0,0","label":0}
+{"text1":"San Miguel Especial 24 latas 33cl","text2":"San Miguel 24x33 cl","label":1}
+{"text1":"San Miguel","text2":"Estrella Levante","label":0}
+{"text1":"Heineken 0.0 24 botellas 33cl","text2":"Heineken sin alcohol 24x0.33","label":1}
+{"text1":"Heineken 0.0","text2":"Cruzcampo 0.0","label":0}
+{"text1":"Aquarius limón 1.5L pack 6","text2":"Aquarius sabor limón 6 botellas 1.5 litros","label":1}
+{"text1":"Aquarius limón","text2":"Gatorade limón","label":0}
+{"text1":"Nestea limón 1.5L pack 6","text2":"Té frío Nestea limón 6x1.5","label":1}
+{"text1":"Nestea limón","text2":"Fuzetea melocotón","label":0}
+{"text1":"Sprite Zero 24 latas 33cl","text2":"Sprite sin azúcar 24x33 cl","label":1}
+{"text1":"Sprite Zero","text2":"Fanta Zero","label":0}
+{"text1":"Powerade Mountain Blast 1.5L","text2":"Powerade azul 1.5 litros","label":1}
+{"text1":"Powerade Mountain","text2":"Powerade naranja","label":0}
+{"text1":"Balay 3TS973BE Lavadora 9kg 1400rpm","text2":"Lavadora Balay 9 kilos 1400 vueltas","label":1}
+{"text1":"Balay 9kg","text2":"Bosch 8kg","label":0}
+{"text1":"Cecotec Conga 9990 AI Spin Revolution","text2":"Robot Cecotec Conga 9990 con mop","label":1}
+{"text1":"Conga 9990","text2":"Conga 5490","label":0}
+{"text1":"Rowenta Silence Force Cyclonic RO7691","text2":"Aspiradora Rowenta sin bolsa Silence Force","label":1}
+{"text1":"Rowenta RO7691","text2":"Rowenta RO2933","label":0}
+{"text1":"Philips Serie 5000 Airfryer 6.2L","text2":"Freidora sin aceite Philips 6.2 litros","label":1}
+{"text1":"Philips Airfryer 6.2","text2":"Cosori 5.5L","label":0}
+{"text1":"Tefal ActiFry Genius 1.7kg","text2":"Freidora Tefal Actifry 1.7 kg","label":1}
+{"text1":"ActiFry Genius","text2":"ActiFry Classic","label":0}
+{"text1":"Zara Home Vela vainilla 500g","text2":"Vela aromática Zara Home vainilla grande","label":1}
+{"text1":"Zara Home vainilla","text2":"Yankee Candle","label":0}
+{"text1":"H&M Home Cojín decorativo 40x40","text2":"Cojín H&M Home 40x40 cm","label":1}
+{"text1":"H&M cojín","text2":"Zara cojín","label":0}
+{"text1":"Adidas Terrex Swift R3 GTX","text2":"Zapatillas trekking Adidas Terrex Gore-Tex","label":1}
+{"text1":"Terrex Swift R3","text2":"Terrex Agravic","label":0}
+{"text1":"New Balance 574 Core","text2":"NB 574 clásicas","label":1}
+{"text1":"NB 574","text2":"NB 327","label":0}
+{"text1":"Puma Suede Classic XXI","text2":"Zapatillas Puma Suede clásicas","label":1}
+{"text1":"Puma Suede","text2":"Puma RS-X","label":0}
+{"text1":"Levi's 501 Original Fit Jeans","text2":"Vaqueros Levi's 501 clásicos","label":1}
+{"text1":"Levi's 501","text2":"Levi's 511","label":0}
+{"text1":"Mango Abrigo trench beige","text2":"Trench coat Mango mujer beige","label":1}
+{"text1":"Mango trench","text2":"Zara trench","label":0}
+{"text1":"Massimo Dutti Jersey lana merino","text2":"Jersey Massimo Dutti merino","label":1}
+{"text1":"Massimo merino","text2":"Massimo algodón","label":0}
+{"text1":"Decathlon Quechua MH500 30L","text2":"Mochila senderismo Quechua 30 litros","label":1}
+{"text1":"Quechua MH500","text2":"Forclaz 50L","label":0}
+{"text1":"Oster batidora de vaso 1.5L","text2":"Osterizer batidora vaso 1500 ml","label":1}
+{"text1":"Oster 1.5L","text2":"Nutribullet 900W","label":0}
+{"text1":"Taurus Mycook Touch","text2":"Robot cocina Taurus Mycook","label":1}
+{"text1":"Mycook Touch","text2":"Moulinex Companion","label":0}
+{"text1":"Braun Series 9 Pro afeitadora","text2":"Afeitadora eléctrica Braun Serie 9","label":1}
+{"text1":"Braun Series 9","text2":"Philips Series 9000","label":0}
+{"text1":"Remington Secador iónico 2200W","text2":"Secador Remington profesional 2200 vatios","label":1}
+{"text1":"Remington 2200","text2":"Parlux 3200","label":0}
+{"text1":"L'Oréal Paris Excellence Creme 7.0 Rubio","text2":"Tinte L'Oréal Excellence rubio medio","label":1}
+{"text1":"Excellence 7.0","text2":"Schwarzkopf 7-0","label":0}
+{"text1":"Schwarzkopf Gliss Ultimate Repair","text2":"Acondicionador Gliss reparador","label":1}
+{"text1":"Gliss Repair","text2":"Pantene Repair","label":0}
+{"text1":"Vichy Dercos Anti-Caspa","text2":"Champú Vichy anticaspa","label":1}
+{"text1":"Vichy Dercos","text2":"Head & Shoulders","label":0}
+{"text1":"La Roche-Posay Toleriane Ultra","text2":"Crema hidratante La Roche Posay sensible","label":1}
+{"text1":"Toleriane Ultra","text2":"Effaclar Duo","label":0}
+{"text1":"CeraVe Crema hidratante facial 52ml","text2":"CeraVe hidratante cara PM","label":1}
+{"text1":"CeraVe facial","text2":"CeraVe corporal","label":0}
+{"text1":"Bepanthol Derma Crema reparadora","text2":"Crema Bepanthol piel seca","label":1}
+{"text1":"Bepanthol","text2":"Eucerin Aquaphor","label":0}
+{"text1":"Isdin Fotoprotector Fusion Water SPF50","text2":"Protector solar Isdin Fusion Water 50+","label":1}
+{"text1":"Isdin Fusion Water","text2":"Bioderma Photoderm","label":0}
+{"text1":"Bioderma Sensibio H2O 500ml","text2":"Agua micelar Bioderma 500 ml","label":1}
+{"text1":"Sensibio H2O","text2":"Garnier Micellar","label":0}
+{"text1":"Samsung Galaxy S25 Ultra 512GB Titanio Negro","text2":"Galaxy S25 Ultra 512gb black titanium","label":1}
+{"text1":"Galaxy S25 Ultra","text2":"Galaxy S24 Ultra","label":0}
+{"text1":"iPhone 16 Plus 256GB Rosa","text2":"Apple iPhone 16 Plus 256 GB Pink","label":1}
+{"text1":"iPhone 16 Plus","text2":"iPhone 16 Pro Max","label":0}
+{"text1":"Google Pixel 9a 128GB Obsidiana","text2":"Pixel 9a 128 GB Obsidian","label":1}
+{"text1":"Pixel 9a","text2":"Pixel 8a","label":0}
+{"text1":"Nothing Phone (3) 12/256GB Blanco","text2":"Nothing Phone 3 256gb white","label":1}
+{"text1":"Nothing Phone 3","text2":"Nothing Phone 2","label":0}
+{"text1":"AirPods Max Plata","text2":"Auriculares Apple AirPods Max silver","label":1}
+{"text1":"AirPods Max","text2":"AirPods Max 2024 USB-C","label":0}
+{"text1":"Sony WF-1000XM5 Negro","text2":"Auriculares Sony WF1000XM5 true wireless","label":1}
+{"text1":"WF-1000XM5","text2":"WF-1000XM4","label":0}
+{"text1":"Nutella Biscuits 304g","text2":"Galletas Nutella Biscuits pack","label":1}
+{"text1":"Nutella Biscuits","text2":"Nutella B-ready","label":0}
+{"text1":"Coca-Cola Zero Zero 1.5L x6","text2":"Coca Cola Zero sin cafeína pack 6","label":1}
+{"text1":"Coca-Cola Zero Zero","text2":"Coca-Cola Light","label":0}
+{"text1":"Fanta Naranja Zero 24 latas","text2":"Fanta zero naranja 24x33cl","label":1}
+{"text1":"Fanta Zero Naranja","text2":"Fanta Zero Limón","label":0}
+{"text1":"Kas Naranja 24 latas 33cl","text2":"Refresco Kas naranja 24 unidades","label":1}
+{"text1":"Kas Naranja","text2":"Mirinda Naranja","label":0}
+{"text1":"Patatas Ruffles Queso 12x45g","text2":"Ruffles sabor queso pack 12","label":1}
+{"text1":"Ruffles Queso","text2":"Ruffles Jamón","label":0}
+{"text1":"Cheetos Pelotazos 12 bolsas","text2":"Cheetos Pelotazos queso pack 12","label":1}
+{"text1":"Cheetos Pelotazos","text2":"Cheetos Puffs","label":0}
+{"text1":"Mahou Cinco Estrellas lata 50cl pack 24","text2":"Mahou 5* 50 cl 24 uds","label":1}
+{"text1":"Mahou 50cl","text2":"Estrella Galicia 50cl","label":0}
+{"text1":"Cruzcampo Radler 24 latas","text2":"Cruzcampo con limón 24x33","label":1}
+{"text1":"Cruzcampo Radler","text2":"Shandy Cruzcampo","label":0}
+{"text1":"Estrella Damm Inedit 33cl x6","text2":"Damm Inedit Dam 6 botellas","label":1}
+{"text1":"Inedit","text2":"Damm Lemon","label":0}
+{"text1":"Balay 3TS863BE Lavadora 8kg 1200rpm","text2":"Lavadora Balay 8 kilos 1200","label":1}
+{"text1":"Balay 8kg 1200","text2":"Balay 9kg 1400","label":0}
+{"text1":"Bosch WAN28267ES Lavadora 8kg","text2":"Bosch Serie 4 8kg 1400 rpm","label":1}
+{"text1":"Bosch WAN28267ES","text2":"Bosch WAN28260ES","label":0}
+{"text1":"LG F4WV709P1 Lavadora 9kg AI DD","text2":"Lavadora LG 9kg inteligencia artificial","label":1}
+{"text1":"LG F4WV709","text2":"LG F4V709","label":0}
+{"text1":"Samsung WW80T554DAN Lavadora 8kg","text2":"Samsung AddWash 8kg eco bubble","label":1}
+{"text1":"Samsung WW80T554","text2":"Samsung WW90T554","label":0}
+{"text1":"Aspiradora Dyson V15 Detect Absolute","text2":"Dyson V15 con láser polvo","label":1}
+{"text1":"Dyson V15","text2":"Dyson V12","label":0}
+{"text1":"Rowenta X-Force Flex 11.60","text2":"Aspiradora Rowenta X-Force 11.60","label":1}
+{"text1":"X-Force 11.60","text2":"X-Force 8.60","label":0}
+{"text1":"Cecotec Conga 10090 Spin Revolution","text2":"Robot Cecotec 10090 mop giratorio","label":1}
+{"text1":"Conga 10090","text2":"Conga 8090","label":0}
+{"text1":"iRobot Roomba Combo j7+","text2":"Roomba j7+ con fregado","label":1}
+{"text1":"Roomba j7+","text2":"Roomba i7+","label":0}
+{"text1":"Philips Airfryer Connected HD9252/90","text2":"Freidora Philips Airfryer app 4.1L","label":1}
+{"text1":"Philips HD9252","text2":"Philips HD9270","label":0}
+{"text1":"Cosori Pro LE 5.5L","text2":"Freidora sin aceite Cosori 5.5 litros","label":1}
+{"text1":"Cosori 5.5L","text2":"Cosori TurboBlaze","label":0}
+{"text1":"Turrón Vicens blando 300g","text2":"Turrón Jijona Vicens 300 gramos","label":1}
+{"text1":"Vicens blando","text2":"1880 blando","label":0}
+{"text1":"Polvorones La Estepeña 500g","text2":"Polvorones Estepona 500 gr","label":1}
+{"text1":"La Estepeña","text2":"La Estepeña sin gluten","label":0}
+{"text1":"Mantecados La Purísima surtido 800g","text2":"Surtido mantecados La Purísima","label":1}
+{"text1":"La Purísima surtido","text2":"Dulcesol surtido","label":0}
+{"text1":"Jamón serrano reserva Hacendado loncheado","text2":"Jamón Hacendado reserva en lonchas","label":1}
+{"text1":"Hacendado loncheado","text2":"Cinco Jotas loncheado","label":0}
+{"text1":"Queso manchego curado García Baquero 250g","text2":"Manchego García Baquero 6 meses 250 gr","label":1}
+{"text1":"García Baquero 250","text2":"Queso oveja 12 meses","label":0}
+{"text1":"Leche A2 entera Kaiku 1L","text2":"Kaiku A2 leche entera","label":1}
+{"text1":"Kaiku A2","text2":"Puleva A2","label":0}
+{"text1":"Yogur griego Danone natural 4x135g","text2":"Danone griego sin azúcar pack 4","label":1}
+{"text1":"Danone griego natural","text2":"Danone griego 0%","label":0}
+{"text1":"Adidas Ultraboost Light Blanco","text2":"Zapatillas Adidas Ultraboost Light white","label":1}
+{"text1":"Ultraboost Light","text2":"Ultraboost 22","label":0}
+{"text1":"Nike Zoom Vomero 17","text2":"Nike Vomero 17 running","label":1}
+{"text1":"Vomero 17","text2":"Vomero 5","label":0}
+{"text1":"Puma Velocity Nitro 3","text2":"Puma Velocity Nitro tercera gen","label":1}
+{"text1":"Velocity Nitro 3","text2":"Velocity Nitro 2","label":0}
+{"text1":"Levi's 511 Slim Fit Vaqueros","text2":"Levi's 511 slim jeans","label":1}
+{"text1":"Levi's 511","text2":"Levi's 502","label":0}
+{"text1":"Zara Sudadera oversize gris","text2":"Sudadera Zara gris oversize","label":1}
+{"text1":"Zara sudadera gris","text2":"Pull&Bear sudadera gris","label":0}
+{"text1":"Mango Falda midi plisada","text2":"Falda plisada Mango mujer","label":1}
+{"text1":"Mango falda plisada","text2":"Zara falda plisada","label":0}
+{"text1":"Decathlon Forclaz Trek 900 70L","text2":"Mochila trekking Forclaz 70 litros","label":1}
+{"text1":"Forclaz 900 70L","text2":"Quechua MH500 50L","label":0}
+{"text1":"Braun Series 8 8567cc Afeitadora","text2":"Afeitadora Braun Serie 8 limpia-cabezas","label":1}
+{"text1":"Braun Series 8","text2":"Braun Series 7","label":0}
+{"text1":"Philips OneBlade QP6541/15","text2":"OneBlade Philips cara y cuerpo","label":1}
+{"text1":"OneBlade QP6541","text2":"OneBlade QP2724","label":0}
+{"text1":"Ghd Platinum+ Styler Plancha","text2":"Plancha pelo Ghd Platinum plus","label":1}
+{"text1":"Ghd Platinum+","text2":"Ghd Gold","label":0}
+{"text1":"Isdin Eryfotona Actinica SPF50+","text2":"Protector Isdin Actinica 100 ml","label":1}
+{"text1":"Eryfotona Actinica","text2":"Fusion Water SPF50","label":0}
+{"text1":"Avène Solar Spray SPF50+ 200ml","text2":"Avene protector solar spray 200 ml 50+","label":1}
+{"text1":"Avène SPF50 spray","text2":"La Roche-Posay Anthelios spray","label":0}
+{"text1":"Samsung Galaxy S25+ 256GB Azul Titanio","text2":"Galaxy S25 Plus 256 gb titanium blue","label":1}
+{"text1":"Galaxy S25+","text2":"Galaxy S25 Ultra","label":0}
+{"text1":"iPhone 17 128GB Midnight","text2":"Apple iPhone 17 128 GB negro medianoche","label":1}
+{"text1":"iPhone 17","text2":"iPhone 16","label":0}
+{"text1":"Google Pixel 10 Pro 256GB Porcelain","text2":"Pixel 10 Pro 256 GB porcelana","label":1}
+{"text1":"Pixel 10 Pro","text2":"Pixel 9 Pro","label":0}
+{"text1":"Xiaomi 15 Ultra 512GB Blanco","text2":"Xiaomi 15 Ultra 512 gb white","label":1}
+{"text1":"Xiaomi 15 Ultra","text2":"Xiaomi 14 Ultra","label":0}
+{"text1":"JBL Charge 6 Negro","text2":"Altavoz JBL Charge 6 portátil negro","label":1}
+{"text1":"JBL Charge 6","text2":"JBL Charge 5","label":0}
+{"text1":"Anker 737 Power Bank 24000mAh","text2":"Powercore Anker 737 24.000 mAh","label":1}
+{"text1":"Anker 737","text2":"Anker 525","label":0}
+{"text1":"Café Juan Valdez Colombia Supremo 1kg","text2":"Juan Valdez Supremo grano 1000g","label":1}
+{"text1":"Juan Valdez Supremo","text2":"Juan Valdez Intenso","label":0}
+{"text1":"Arroz SOS bomba 1kg","text2":"Arroz SOS bomba especial paella 1 kilo","label":1}
+{"text1":"SOS bomba","text2":"SOS redondo","label":0}
+{"text1":"Atún Ortiz en escabeche 112g pack 6","text2":"Atún Ortiz escabeche 6 latas","label":1}
+{"text1":"Ortiz escabeche","text2":"Ortiz al natural","label":0}
+{"text1":"Jabón Dove Original 90g x8","text2":"Dove jabón pastilla clásico pack 8","label":1}
+{"text1":"Dove pastilla","text2":"Lush pastilla","label":0}
+{"text1":"Garnier Ultra Doux Avena 370ml","text2":"Champú Garnier avena suave 370 ml","label":1}
+{"text1":"Garnier Avena","text2":"Garnier Aloe","label":0}
+{"text1":"Nivea Men Sensitive Gel afeitado 200ml","text2":"Gel afeitar Nivea Men sensible 200 ml","label":1}
+{"text1":"Nivea Men gel","text2":"Gillette gel","label":0}
+{"text1":"Bic 4 Colours Cristal pack 12","text2":"Bolígrafos Bic 4 colores pack 12","label":1}
+{"text1":"Bic 4 Colours","text2":"Stabilo Point 88","label":0}
+{"text1":"Fairy Non Stop 130 lavados cápsulas","text2":"Fairy todo en uno 130 dosis","label":1}
+{"text1":"Fairy 130","text2":"Ariel 100","label":0}
+{"text1":"M&M's Chocolate 1kg bolsa","text2":"M&M chocolate clásico 1000 gramos","label":1}
+{"text1":"M&M Chocolate","text2":"M&M Peanut Butter","label":0}
+{"text1":"KitKat Chunky pack 20","text2":"Kit Kat chunky 20 unidades","label":1}
+{"text1":"KitKat Chunky","text2":"KitKat White","label":0}
+{"text1":"Estrella Galicia 1906 24 botellas 33cl","text2":"Estrella Galicia 1906 reserva pack 24","label":1}
+{"text1":"1906","text2":"1906 Red Vintage","label":0}
+{"text1":"Voll-Damm 24 latas 33cl","text2":"Voll Damm doble malta 24x33","label":1}
+{"text1":"Voll-Damm","text2":"Buckler 0.0","label":0}
+{"text1":"Schweppes Tónica Zero 1L x6","text2":"Schweppes zero azúcar pack 6 botellas","label":1}
+{"text1":"Schweppes Tónica Zero","text2":"Fever-Tree Tónica","label":0}
+{"text1":"Monster Energy Ultra Paradise 24 latas","text2":"Monster Ultra Paradise 24x50 cl","label":1}
+{"text1":"Ultra Paradise","text2":"Ultra Fiesta","label":0}
+{"text1":"Balay 3KFE563XE Nevera combi No Frost","text2":"Frigorífico Balay combi 3KFE563","label":1}
+{"text1":"Balay 3KFE563","text2":"Balay 3KFE560","label":0}
+{"text1":"Bosch KGN39VWEA Nevera combi","text2":"Bosch Serie 4 combi No Frost","label":1}
+{"text1":"Bosch KGN39VWEA","text2":"Bosch KGN36VWEA","label":0}
+{"text1":"LG GBB72PZEFN Nevera combi InstaView","text2":"Nevera LG InstaView Door-in-Door","label":1}
+{"text1":"LG InstaView","text2":"LG Door Cooling","label":0}
+{"text1":"Samsung RB38T600CWW Nevera combi","text2":"Samsung SpaceMax combi 203 cm","label":1}
+{"text1":"Samsung RB38T600","text2":"Samsung RB34T600","label":0}
+{"text1":"Dyson V12 Detect Slim","text2":"Aspiradora Dyson V12 con láser","label":1}
+{"text1":"Dyson V12","text2":"Dyson Gen5detect","label":0}
+{"text1":"Cecotec Conga 12090 Spin Revolution Pro","text2":"Robot Cecotec 12090 mop 360º","label":1}
+{"text1":"Conga 12090","text2":"Conga 11090","label":0}
+{"text1":"iRobot Roomba Combo j9+","text2":"Roomba j9+ fregado y aspirado","label":1}
+{"text1":"Roomba j9+","text2":"Roomba Combo j7+","label":0}
+{"text1":"Philips Airfryer XXL HD9860/90","text2":"Freidora Philips XXL conectada 7.3L","label":1}
+{"text1":"Philips XXL HD9860","text2":"Philips XXL HD9650","label":0}
+{"text1":"Turrón 1880 Supremo 250g","text2":"Turrón blando 1880 supremo 250 gr","label":1}
+{"text1":"1880 Supremo","text2":"1880 duro","label":0}
+{"text1":"Jamón ibérico Cebo loncheado Hacendado 100g","text2":"Hacendado jamón cebo lonchas 100 gr","label":1}
+{"text1":"Hacendado cebo","text2":"Hacendado bellota","label":0}
+{"text1":"Queso tetilla D.O. Arzúa-Ulloa 1kg","text2":"Tetilla gallega 1 kilo","label":1}
+{"text1":"Tetilla Arzúa","text2":"Queso Idiazábal","label":0}
+{"text1":"Yogur soja soja Hacendado natural 4x125g","text2":"Yogur de soja Hacendado pack 4","label":1}
+{"text1":"Soja Hacendado","text2":"Alpro natural","label":0}
+{"text1":"Adidas Samba ADV Blanco/Negro","text2":"Samba Adidas ADV classic","label":1}
+{"text1":"Samba ADV","text2":"Samba OG","label":0}
+{"text1":"Nike Air Max Dn","text2":"Air Max Dn nuevo diseño","label":1}
+{"text1":"Air Max Dn","text2":"Air Max 90","label":0}
+{"text1":"Puma RS-X Efekt","text2":"Puma RS-X efecto premium","label":1}
+{"text1":"RS-X Efekt","text2":"RS-X Toys","label":0}
+{"text1":"Levi's 501 '93 Jeans","text2":"Levi's 501 noventa y tres fit","label":1}
+{"text1":"Levi's 501 '93","text2":"Levi's 505","label":0}
+{"text1":"Zara Camisa Oxford blanca slim","text2":"Camisa blanca Zara Oxford","label":1}
+{"text1":"Zara Oxford blanca","text2":"Mango Oxford blanca","label":0}
+{"text1":"Mango Abrigo lana mezcla camel","text2":"Abrigo camel Mango lana","label":1}
+{"text1":"Mango abrigo camel","text2":"Zara abrigo camel","label":0}
+{"text1":"Decathlon Kiprun KD900X LD","text2":"Zapatillas running Kiprun KD900","label":1}
+{"text1":"Kiprun KD900","text2":"Kiprun KS900","label":0}
+{"text1":"Braun Series 9 Pro+ 9567cc","text2":"Afeitadora Braun Serie 9 Pro plus","label":1}
+{"text1":"Braun 9 Pro+","text2":"Braun 9 Pro","label":0}
+{"text1":"Ghd Chronos Styler","text2":"Plancha Ghd Chronos nueva generación","label":1}
+{"text1":"Ghd Chronos","text2":"Ghd Max","label":0}
+{"text1":"La Roche-Posay Anthelios UVMune 400 SPF50+","text2":"Anthelios invisible fluid 50+ La Roche","label":1}
+{"text1":"Anthelios UVMune","text2":"Anthelios Pocket","label":0}
+{"text1":"Samsung Galaxy Z Fold 7 512GB Silver Shadow","text2":"Galaxy Z Fold7 512 gb plata sombra","label":1}
+{"text1":"Z Fold 7","text2":"Z Fold 6","label":0}
+{"text1":"iPhone 17 Pro 256GB Desert Titanium","text2":"Apple iPhone 17 Pro 256 GB titanio desierto","label":1}
+{"text1":"iPhone 17 Pro","text2":"iPhone 16 Pro","label":0}
+{"text1":"Google Pixel 10 128GB Hazel","text2":"Pixel 10 128 GB avellana","label":1}
+{"text1":"Pixel 10","text2":"Pixel 9","label":0}
+{"text1":"OnePlus 13 512GB Midnight Black","text2":"OnePlus 13 512 gb negro medianoche","label":1}
+{"text1":"OnePlus 13","text2":"OnePlus 12","label":0}
+{"text1":"JBL Go 4 Azul","text2":"Altavoz portátil JBL Go4 azul","label":1}
+{"text1":"JBL Go 4","text2":"JBL Go 3","label":0}
+{"text1":"Baseus 65W GaN Charger 3 puertos","text2":"Cargador Baseus GaN 65W triple puerto","label":1}
+{"text1":"Baseus 65W","text2":"Anker 65W","label":0}
+{"text1":"Café Saimaza intenso 1kg","text2":"Saimaza café molido intenso 1000g","label":1}
+{"text1":"Saimaza intenso","text2":"Saimaza descafeinado","label":0}
+{"text1":"Pasta Gallo spaghetti nº3 500g","text2":"Spaghetti Gallo 3 500 gramos","label":1}
+{"text1":"Gallo spaghetti 3","text2":"Gallo macarrones","label":0}
+{"text1":"Atún Hacendado al natural 80g pack 6","text2":"Atún natural Hacendado 6 latas 80g","label":1}
+{"text1":"Hacendado atún natural","text2":"Hacendado atún aceite","label":0}
+{"text1":"Jabón Lagarto neutro 3kg","text2":"Lagarto jabón neutro 3000 gramos","label":1}
+{"text1":"Lagarto neutro 3kg","text2":"Lagarto aloe","label":0}
+{"text1":"Pantene Pro-V Repair & Protect 400ml","text2":"Champú Pantene reparación 400 ml","label":1}
+{"text1":"Pantene Repair","text2":"Pantene Hidratación","label":0}
+{"text1":"Nivea Creme bote rojo 200ml","text2":"Crema Nivea clásica 200 gramos","label":1}
+{"text1":"Nivea 200ml","text2":"Nivea Q10","label":0}
+{"text1":"Stabilo Boss Original fluorescente pack 8","text2":"Marcadores Stabilo Boss colores surtidos 8 ud","label":1}
+{"text1":"Stabilo Boss","text2":"Stabilo Point 88","label":0}
+{"text1":"Persil Power Caps 100 lavados","text2":"Persil cápsulas todo en uno 100 dosis","label":1}
+{"text1":"Persil Power Caps","text2":"Ariel Pods","label":0}
+{"text1":"Twix pack 32 unidades mini","text2":"Twix minis chocolate 32 barritas","label":1}
+{"text1":"Twix minis","text2":"Snickers minis","label":0}
+{"text1":"Milka Oreo tableta 300g","text2":"Chocolate Milka con galletas Oreo 300 gr","label":1}
+{"text1":"Milka Oreo","text2":"Milka Caramel","label":0}
+{"text1":"Estrella Damm 0.0 6 botellas 33cl","text2":"Damm sin alcohol pack 6","label":1}
+{"text1":"Damm 0.0","text2":"Estrella Galicia 0.0","label":0}
+{"text1":"Alhambra Reserva 1925 24 botellas","text2":"Cerveza Alhambra Reserva 1925 24x33","label":1}
+{"text1":"Alhambra 1925","text2":"Alhambra Especial","label":0}
+{"text1":"Sprite Zero 1.5L pack 6","text2":"Sprite sin azúcar 6 botellas 1.5 litros","label":1}
+{"text1":"Sprite Zero 1.5L","text2":"Fanta Zero 1.5L","label":0}
+{"text1":"Balay 3TS973XE Lavadora 9kg 1400rpm","text2":"Lavadora Balay 9 kilos Serie 6","label":1}
+{"text1":"Balay 3TS973XE","text2":"Balay 3TS863XE","label":0}
+{"text1":"Bosch WGG254Z0ES Lavadora 10kg","text2":"Bosch Serie 8 10kg i-DOS","label":1}
+{"text1":"Bosch WGG254Z0","text2":"Bosch WGG244ZE","label":0}
+{"text1":"Samsung WW90CGC04DAE Lavadora 9kg AI","text2":"Samsung 9kg EcoBubble IA","label":1}
+{"text1":"Samsung WW90CGC","text2":"Samsung WW80CGC","label":0}
+{"text1":"Dyson Supersonic Nural","text2":"Secador Dyson Supersonic con inteligencia","label":1}
+{"text1":"Dyson Nural","text2":"Dyson Supersonic original","label":0}
+{"text1":"Cecotec Mambo Total Gourmet","text2":"Robot cocina Cecotec Mambo Gourmet","label":1}
+{"text1":"Mambo Total","text2":"Mambo 8090","label":0}
+{"text1":"Philips Airfryer Essential HD9252/70","text2":"Freidora Philips Essential 4.1L","label":1}
+{"text1":"Philips HD9252/70","text2":"Philips HD9200","label":0}
+{"text1":"Jamón serrano reserva Hacendado loncheado 200g","text2":"Hacendado jamón reserva lonchas 200 gr","label":1}
+{"text1":"Hacendado reserva 200g","text2":"Hacendado ibérico 100g","label":0}
+{"text1":"Queso brie Président 200g","text2":"Brie Presidente 200 gramos","label":1}
+{"text1":"Président brie","text2":"Camembert Presidente","label":0}
+{"text1":"Yogur natural Oikos 4x110g","text2":"Danone Oikos natural pack 4","label":1}
+{"text1":"Oikos natural","text2":"Oikos 0%","label":0}
+{"text1":"Adidas Gazelle Bold Rosa","text2":"Gazelle Adidas Bold pink","label":1}
+{"text1":"Gazelle Bold","text2":"Gazelle Indoor","label":0}
+{"text1":"Nike Pegasus 41","text2":"Nike Pegasus 41 running","label":1}
+{"text1":"Pegasus 41","text2":"Pegasus 40","label":0}
+{"text1":"Zara Jersey punto algodón beige","text2":"Jersey beige Zara algodón","label":1}
+{"text1":"Zara jersey beige","text2":"Mango jersey beige","label":0}
+{"text1":"Mango Vestido midi estampado floral","text2":"Vestido floral Mango midi","label":1}
+{"text1":"Mango vestido floral","text2":"Zara vestido floral","label":0}
+{"text1":"La Roche-Posay Cicaplast Baume B5","text2":"Cicaplast bálsamo reparador La Roche","label":1}
+{"text1":"Cicaplast B5","text2":"Cicaplast labios","label":0}
+{"text1":"Bioderma Atoderm Intensive Baume","text2":"Crema Bioderma Atoderm intensiva","label":1}
+{"text1":"Atoderm Intensive","text2":"Atoderm Ultra","label":0}
+{"text1":"Isdin Ureadin Fusion Fluid 10% Urea","text2":"Crema Isdin Ureadin 10% urea","label":1}
+{"text1":"Ureadin 10%","text2":"Ureadin 5%","label":0}
+{"text1":"Samsung Galaxy S26 256GB Negro Mate","text2":"Galaxy S26 256 gb matte black","label":1}
+{"text1":"Galaxy S26","text2":"Galaxy S25","label":0}
+{"text1":"iPhone 17 Pro Max 512GB Blanco Titanio","text2":"Apple iPhone 17 Pro Max 512 GB titanio blanco","label":1}
+{"text1":"iPhone 17 Pro Max","text2":"iPhone 17 Pro","label":0}
+{"text1":"Google Pixel 10 Pro XL 512GB Obsidiana","text2":"Pixel 10 Pro XL 512 GB obsidiana","label":1}
+{"text1":"Pixel 10 Pro XL","text2":"Pixel 10 Pro","label":0}
+{"text1":"Xiaomi 15 Pro 512GB Verde","text2":"Xiaomi 15 Pro 512 gb green","label":1}
+{"text1":"Xiaomi 15 Pro","text2":"Xiaomi 14 Pro","label":0}
+{"text1":"JBL Clip 5 Azul","text2":"Altavoz JBL Clip5 portátil azul","label":1}
+{"text1":"JBL Clip 5","text2":"JBL Clip 4","label":0}
+{"text1":"Anker Nano Power Bank 10000mAh 30W","text2":"Powerbank Anker Nano 10000 30W","label":1}
+{"text1":"Anker Nano 10000","text2":"Anker PowerCore 10000","label":0}
+{"text1":"Café Bonka intenso 1kg","text2":"Bonka molido intenso 1000 gramos","label":1}
+{"text1":"Bonka intenso","text2":"Bonka suave","label":0}
+{"text1":"Lentejas Pardinas Hacendado 1kg","text2":"Lentejas pardinas Hacendado 1000g","label":1}
+{"text1":"Pardinas Hacendado","text2":"Lentejas verdes","label":0}
+{"text1":"Atún Claro Hacendado aceite oliva 112g pack 3","text2":"Atún Hacendado aceite pack 3 latas","label":1}
+{"text1":"Hacendado atún oliva","text2":"Hacendado atún vegetal","label":0}
+{"text1":"Jabón manos Mercadona Deliplus aloe 500ml","text2":"Deliplus jabón manos aloe vera 500 ml","label":1}
+{"text1":"Deliplus aloe 500","text2":"Deliplus neutro","label":0}
+{"text1":"Garnier Fructis Sleek & Shine 400ml","text2":"Champú Garnier anti-frizz 400 ml","label":1}
+{"text1":"Garnier Sleek","text2":"Garnier Fructis Repair","label":0}
+{"text1":"Nivea Men Deep Impact Gel afeitado 200ml","text2":"Nivea Men gel afeitar deep 200 ml","label":1}
+{"text1":"Nivea Deep Impact","text2":"Nivea Sensitive","label":0}
+{"text1":"Bic Gel-ocity Quick Dry negro pack 8","text2":"Bolígrafos Bic Gelocity negro 8 uds","label":1}
+{"text1":"Bic Gel-ocity","text2":"Pilot G2 negro","label":0}
+{"text1":"Ariel All-in-1 Pods 120 lavados","text2":"Ariel cápsulas 120 dosis","label":1}
+{"text1":"Ariel 120","text2":"Persil 100","label":0}
+{"text1":"Snickers 48 unidades minis","text2":"Snickers minis chocolate pack 48","label":1}
+{"text1":"Snickers minis","text2":"Mars minis","label":0}
+{"text1":"Milka Alpine Milk 300g","text2":"Chocolate Milka leche alpina 300 gr","label":1}
+{"text1":"Milka Alpine","text2":"Milka Noisette","label":0}
+{"text1":"Estrella Levante 24 latas 33cl","text2":"Cerveza Levante 24x33 cl","label":1}
+{"text1":"Levante","text2":"Estrella Galicia","label":0}
+{"text1":"Radler 0.0 Cruzcampo 24 latas","text2":"Cruzcampo sin alcohol limón 24 uds","label":1}
+{"text1":"Cruzcampo Radler 0.0","text2":"Heineken 0.0 limón","label":0}
+{"text1":"Aquarius Naranja 1.5L pack 6","text2":"Aquarius sabor naranja 6x1.5 litros","label":1}
+{"text1":"Aquarius Naranja","text2":"Aquarius Limón","label":0}
+{"text1":"Balay 3KFE764XE Nevera combi No Frost","text2":"Frigorífico Balay combi 3KFE764","label":1}
+{"text1":"Balay 3KFE764","text2":"Balay 3KFE563","label":0}
+{"text1":"Bosch KGN49OXEA Nevera combi inox","text2":"Bosch Serie 6 combi No Frost inox","label":1}
+{"text1":"Bosch KGN49OXEA","text2":"Bosch KGN39OXEA","label":0}
+{"text1":"Samsung RB53DG704AWW Nevera combi","text2":"Samsung Bespoke combi 203 cm","label":1}
+{"text1":"Samsung RB53DG704","text2":"Samsung RB38T600","label":0}
+{"text1":"Dyson V15s Detect Submarine","text2":"Dyson V15 con fregado húmedo","label":1}
+{"text1":"V15s Submarine","text2":"V15 Detect","label":0}
+{"text1":"Cecotec Conga 15090 Spin Revolution","text2":"Robot Cecotec 15090 mop giro","label":1}
+{"text1":"Conga 15090","text2":"Conga 12090","label":0}
+{"text1":"Philips Airfryer 3000 Series XL HD9270/90","text2":"Freidora Philips 3000 XL conectada","label":1}
+{"text1":"Philips HD9270","text2":"Philips HD9252","label":0}
+{"text1":"Queso curado oveja Hacendado 250g","text2":"Manchego Hacendado curado 250 gr","label":1}
+{"text1":"Hacendado oveja curado","text2":"Hacendado cabra","label":0}
+{"text1":"Yogur natural Hacendado sin azúcar 8x125g","text2":"Yogur Hacendado natural pack 8","label":1}
+{"text1":"Hacendado natural 8","text2":"Danone natural 8","label":0}
+{"text1":"Adidas Forum Low Blanco","text2":"Forum Adidas low white","label":1}
+{"text1":"Forum Low","text2":"Forum Mid","label":0}
+{"text1":"Nike Dunk Low Panda","text2":"Dunk Low blanco negro Nike","label":1}
+{"text1":"Dunk Low Panda","text2":"Dunk Low Gris","label":0}
+{"text1":"Zara Camiseta básica algodón blanca","text2":"Camiseta blanca Zara algodón","label":1}
+{"text1":"Zara camiseta blanca","text2":"Mango camiseta blanca","label":0}
+{"text1":"Mango Bolso shopper piel sintética","text2":"Bolso shopper Mango grande","label":1}
+{"text1":"Mango shopper","text2":"Zara shopper","label":0}
+{"text1":"CeraVe Foaming Cleanser 473ml","text2":"Gel limpiador CeraVe espumoso 473 ml","label":1}
+{"text1":"CeraVe Foaming","text2":"CeraVe Hydrating","label":0}
+{"text1":"La Roche-Posay Effaclar Gel 400ml","text2":"Gel limpiador Effaclar La Roche 400 ml","label":1}
+{"text1":"Effaclar Gel","text2":"Effaclar Duo","label":0}
+{"text1":"Isdin Germisdin Gel 500ml","text2":"Gel higiene íntima Isdin Germisdin 500 ml","label":1}
+{"text1":"Germisdin 500","text2":"Lactacyd","label":0}
+{"text1":"Samsung Galaxy A56 5G 256GB Awesome Graphite","text2":"Galaxy A56 256gb graphite","label":1}
+{"text1":"Galaxy A56","text2":"Galaxy A55","label":0}
+{"text1":"iPhone SE 4 128GB Negro","text2":"Apple iPhone SE cuarta gen 128 GB black","label":1}
+{"text1":"iPhone SE 4","text2":"iPhone SE 2022","label":0}
+{"text1":"Google Pixel 9a 256GB Porcelain","text2":"Pixel 9a 256 GB porcelana","label":1}
+{"text1":"Pixel 9a 256","text2":"Pixel 8a 256","label":0}
+{"text1":"Nothing Phone (3a) 12/256GB Dark Grey","text2":"Nothing Phone 3a 256gb gris oscuro","label":1}
+{"text1":"Nothing Phone 3a","text2":"Nothing Phone 2a","label":0}
+{"text1":"JBL Tune 520BT Negro","text2":"Auriculares JBL Tune 520BT black","label":1}
+{"text1":"JBL Tune 520BT","text2":"JBL Tune 510BT","label":0}
+{"text1":"Anker 313 Charger 45W","text2":"Cargador Anker 45W GaN","label":1}
+{"text1":"Anker 313 45W","text2":"Anker 511 30W","label":0}
+{"text1":"Café L'OR Intenso cápsulas Nespresso 100 ud","text2":"L'OR Intenso compatible Nespresso pack 100","label":1}
+{"text1":"L'OR Intenso 100","text2":"L'OR Descafeinado 100","label":0}
+{"text1":"Garbanzos cocidos Hacendado bote 400g pack 6","text2":"Garbanzos Hacendado cocidos 6x400g","label":1}
+{"text1":"Hacendado garbanzos","text2":"Hacendado lentejas cocidas","label":0}
+{"text1":"Tomate frito Hacendado 3x212g","text2":"Tomate frito Hacendado pack 3","label":1}
+{"text1":"Tomate frito Hacendado","text2":"Tomate frito Orlando","label":0}
+{"text1":"Gel ducha Dove Men+Care Clean Comfort 500ml","text2":"Dove Men gel ducha clean comfort 500 ml","label":1}
+{"text1":"Dove Men Clean","text2":"Dove Men Hydrate","label":0}
+{"text1":"Head & Shoulders Classic Clean 400ml","text2":"Champú Head & Shoulders clásico 400 ml","label":1}
+{"text1":"H&S Classic","text2":"H&S Anti-Caspa 2 en 1","label":0}
+{"text1":"Colgate Total 12 75ml","text2":"Pasta dental Colgate Total 12 horas 75 ml","label":1}
+{"text1":"Colgate Total 12","text2":"Colgate Max White","label":0}
+{"text1":"Pilot FriXion Clicker 0.7 negro pack 5","text2":"Bolígrafos borrables Pilot FriXion 0.7 pack 5","label":1}
+{"text1":"FriXion Clicker","text2":"Pilot G2 0.7","label":0}
+{"text1":"Finish Quantum Ultimate 100 pastillas","text2":"Finish Quantum todo en uno 100 uds","label":1}
+{"text1":"Finish Quantum","text2":"Finish Classic","label":0}
+{"text1":"Oreo Double 246g pack 8","text2":"Oreo doble crema pack 8","label":1}
+{"text1":"Oreo Double","text2":"Oreo Golden","label":0}
+{"text1":"Mahou Maestra 24 botellas 33cl","text2":"Mahou Maestra pack 24","label":1}
+{"text1":"Mahou Maestra","text2":"Mahou Radler","label":0}
+{"text1":"Clara Limón 0.0% 24 latas","text2":"Cerveza con limón sin alcohol 24 uds","label":1}
+{"text1":"Clara 0.0","text2":"Radler normal","label":0}
+{"text1":"Nestea Melocotón 1.5L pack 6","text2":"Té frío Nestea melocotón 6x1.5","label":1}
+{"text1":"Nestea Melocotón","text2":"Nestea Limón","label":0}
+{"text1":"Balay 3TS986XE Lavadora 9kg 1400rpm","text2":"Lavadora Balay 9kg Serie 8","label":1}
+{"text1":"Balay 3TS986XE","text2":"Balay 3TS973XE","label":0}
+{"text1":"Bosch WGG354Z0ES Lavadora 9kg i-DOS","text2":"Bosch Serie 8 9kg dosificación automática","label":1}
+{"text1":"Bosch WGG354Z0","text2":"Bosch WGG254Z0","label":0}
+{"text1":"Samsung WW11CGC04DAE Lavadora 11kg","text2":"Samsung 11kg EcoBubble IA","label":1}
+{"text1":"Samsung WW11CGC","text2":"Samsung WW10CGC","label":0}
+{"text1":"Dyson Gen5detect Absolute","text2":"Aspiradora Dyson Gen5 con láser","label":1}
+{"text1":"Gen5detect","text2":"V15 Detect","label":0}
+{"text1":"Cecotec Conga 20090 Spin Revolution","text2":"Robot Cecotec 20090 mop 360º","label":1}
+{"text1":"Conga 20090","text2":"Conga 15090","label":0}
+{"text1":"Philips Airfryer 5000 Series XXL HD9280/90","text2":"Freidora Philips 5000 conectada 6.2L","label":1}
+{"text1":"Philips HD9280","text2":"Philips HD9270","label":0}
+{"text1":"Queso rallado Hacendado 200g","text2":"Queso rallado mozzarella Hacendado 200 gr","label":1}
+{"text1":"Hacendado rallado","text2":"Hacendado en lonchas","label":0}
+{"text1":"Leche semidesnatada Hacendado 6x1L","text2":"Hacendado semidesnatada pack 6 briks","label":1}
+{"text1":"Hacendado semidesnatada","text2":"Hacendado sin lactosa","label":0}
+{"text1":"Adidas Spezial Blanco/Negro","text2":"Spezial Adidas classic","label":1}
+{"text1":"Adidas Spezial","text2":"Adidas Samba","label":0}
+{"text1":"Nike Air Max 95 Essential","text2":"Air Max 95 Essential Nike","label":1}
+{"text1":"Air Max 95","text2":"Air Max 97","label":0}
+{"text1":"Zara Sudadera con capucha gris oversize","text2":"Sudadera gris capucha Zara oversize","label":1}
+{"text1":"Zara sudadera gris","text2":"Pull&Bear sudadera gris","label":0}
+{"text1":"Mango Chaqueta vaquera oversize","text2":"Chaqueta denim Mango oversize","label":1}
+{"text1":"Mango chaqueta vaquera","text2":"Zara chaqueta vaquera","label":0}
+{"text1":"Avène Cleanance Gel limpiador 400ml","text2":"Gel limpiador Avène Cleanance 400 ml","label":1}
+{"text1":"Avène Cleanance","text2":"Avène Tolerance","label":0}

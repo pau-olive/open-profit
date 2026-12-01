@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Lista de espera — Open Profit</title>
+    <link rel="icon" type="image/png" href="assets/logo-op.png">
+    <link rel="stylesheet" href="styles.css?v=1778202360" />
+    <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body.reg-body {
+        min-height: 100vh;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch;
+        background: #f0f4f1 !important;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 16px;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100vw;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* ── Left panel ─────────────────────────────────── */
+    .reg-left {
+        width: 360px; min-width: 360px;
+        background: linear-gradient(160deg, #0d3d25 0%, #115030 45%, #1a7043 100%);
+        display: flex; flex-direction: column;
+        padding: 48px 40px;
+        position: relative; overflow: hidden;
+    }
+    .reg-left::before {
+        content: '';
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.07) 0%, transparent 55%),
+                    radial-gradient(ellipse at 85% 90%, rgba(0,0,0,.15) 0%, transparent 50%);
+        pointer-events: none;
+    }
+    .reg-left-deco {
+        position: absolute; bottom: -60px; right: -60px;
+        width: 260px; height: 260px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,.06);
+        pointer-events: none;
+    }
+    .reg-left-deco::after {
+        content: ''; position: absolute;
+        inset: 30px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,.05);
+    }
+    .reg-logo {
+        display: flex; align-items: center; gap: 11px;
+        margin-bottom: 48px; position: relative; z-index: 1;
+    }
+    .reg-logo-mark {
+        width: 38px; height: 38px; background: #fff; border-radius: 9px;
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 1.05em;
+        color: #115030; letter-spacing: -0.5px; flex-shrink: 0;
+    }
+    .reg-logo-name {
+        font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1.1em;
+        color: #fff;
+    }
+    .reg-left-hl {
+        font-family: 'Raleway', sans-serif; font-size: 1.6em; font-weight: 800;
+        color: #fff; line-height: 1.25; margin-bottom: 10px;
+        position: relative; z-index: 1;
+    }
+    .reg-left-sub {
+        font-size: 0.85em; color: rgba(255,255,255,.6);
+        line-height: 1.65; margin-bottom: 36px;
+        position: relative; z-index: 1;
+    }
+    .reg-benefits { list-style: none; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+    .reg-benefit  { display: flex; align-items: flex-start; gap: 12px; }
+    .reg-benefit-icon {
+        width: 30px; height: 30px; border-radius: 7px;
+        background: rgba(255,255,255,.11);
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .reg-benefit-text strong { display: block; color: #fff; font-size: 0.83em; font-weight: 600; margin-bottom: 1px; }
+    .reg-benefit-text span   { color: rgba(255,255,255,.5); font-size: 0.77em; line-height: 1.5; }
+    .reg-testimonial {
+        margin-top: auto; padding-top: 32px;
+        position: relative; z-index: 1;
+    }
+    .reg-testimonial blockquote {
+        font-size: 0.78em; color: rgba(255,255,255,.65); line-height: 1.7;
+        font-style: italic; border-left: 2px solid rgba(255,255,255,.18); padding-left: 12px;
+    }
+    .reg-testimonial cite {
+        display: block; margin-top: 9px; font-size: 0.74em;
+        color: rgba(255,255,255,.35); font-style: normal; padding-left: 12px;
+    }
+
+    /* ── Right panel ────────────────────────────────── */
+    .reg-right {
+        flex: 1; display: flex; flex-direction: column; align-items: center;
+        justify-content: center;
+        padding: 48px 40px; overflow-y: auto; overflow-x: hidden; min-height: 100vh;
+        min-width: 0;
+    }
+    .reg-waitlist-wrap {
+        width: 100%; max-width: 480px;
+    }
+
+    /* ── Badge ──────────────────────────────────────── */
+    .reg-wl-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: #f0fdf4; border: 1px solid #86efac; border-radius: 99px;
+        padding: 5px 14px; font-size: 0.78em; font-weight: 700; color: #15803d;
+        letter-spacing: .04em; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .reg-wl-badge-dot {
+        width: 7px; height: 7px; background: #1a7043; border-radius: 50%;
+        animation: wl-pulse 2s infinite;
+    }
+    @keyframes wl-pulse {
+        0%,100% { opacity:1; } 50% { opacity:.4; }
+    }
+
+    /* ── Headings ───────────────────────────────────── */
+    .reg-wl-h {
+        font-family: 'Raleway', sans-serif; font-weight: 800; font-size: 1.75em;
+        color: #111; line-height: 1.2; margin-bottom: 8px;
+    }
+    .reg-wl-sub {
+        font-size: 0.9em; color: #6b7280; line-height: 1.6; margin-bottom: 28px;
+    }
+
+    /* ── Form ───────────────────────────────────────── */
+    .reg-wl-form { display: flex; flex-direction: column; gap: 14px; }
+    .reg-wl-field { display: flex; flex-direction: column; gap: 5px; }
+    .reg-wl-field label { font-size: 0.8em; font-weight: 600; color: #374151; }
+    .reg-wl-input {
+        height: 44px; padding: 0 14px;
+        border: 1.5px solid #e5e7eb; border-radius: 10px;
+        font-size: 0.9em; font-family: 'DM Sans', sans-serif; color: #111;
+        background: #fff; transition: border-color .2s, box-shadow .2s; outline: none; width: 100%;
+    }
+    .reg-wl-input:focus { border-color: #1a7043; box-shadow: 0 0 0 3px rgba(26,112,67,.12); }
+    .reg-wl-input::placeholder { color: #c4c9d2; }
+    .reg-wl-input.err { border-color: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,.12); }
+
+    /* ── Checkbox ───────────────────────────────────── */
+    .reg-wl-check-row {
+        display: flex; align-items: flex-start; gap: 10px;
+        margin-top: 4px;
+    }
+    .reg-wl-check-row input[type="checkbox"] {
+        width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0;
+        accent-color: #1a7043; cursor: pointer;
+    }
+    .reg-wl-check-row label {
+        font-size: 0.82em; color: #6b7280; line-height: 1.5; cursor: pointer;
+    }
+    .reg-wl-check-row label a { color: #1a7043; font-weight: 600; text-decoration: none; }
+    .reg-wl-check-row label a:hover { text-decoration: underline; }
+
+    /* ── Submit button ──────────────────────────────── */
+    .reg-wl-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; height: 50px; border-radius: 12px;
+        background: #1a7043; color: #fff;
+        font-family: 'DM Sans', sans-serif; font-size: 1em; font-weight: 600;
+        border: none; cursor: pointer; transition: all .2s;
+        box-shadow: 0 2px 10px rgba(26,112,67,.28);
+        margin-top: 4px;
+    }
+    .reg-wl-btn:hover:not(:disabled) { background: #115030; box-shadow: 0 4px 18px rgba(26,112,67,.38); transform: translateY(-1px); }
+    .reg-wl-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* ── Success state ──────────────────────────────── */
+    .reg-wl-success {
+        display: none; text-align: center; padding: 12px 0;
+        animation: wl-fadeup .4s ease both;
+    }
+    @keyframes wl-fadeup {
+        from { opacity:0; transform:translateY(14px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+    .reg-wl-success-icon {
+        width: 64px; height: 64px; background: #dcfce7; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
+    }
+    .reg-wl-success h2 {
+        font-family: 'Raleway', sans-serif; font-weight: 800; font-size: 1.4em;
+        color: #111; margin-bottom: 10px;
+    }
+    .reg-wl-success p { font-size: 0.87em; color: #6b7280; line-height: 1.65; }
+
+    /* ── Animations ─────────────────────────────────── */
+    @keyframes reg-up { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .reg-left, .reg-waitlist-wrap { animation: reg-up .4s ease both; }
+
+    /* ── Login link ─────────────────────────────────── */
+    .reg-login-link { text-align: center; margin-top: 18px; font-size: 0.81em; color: #9ca3af; }
+    .reg-login-link a { color: #1a7043; font-weight: 600; text-decoration: none; }
+
+    /* ── Responsive ─────────────────────────────────── */
+    @media (max-width: 860px) {
+        body.reg-body { display: block !important; flex-direction: unset !important; }
+        .reg-left { display: none !important; }
+        .reg-right { display: flex; width: 100%; min-height: 100vh; padding: 36px 24px; }
+    }
+    @media (max-width: 520px) {
+        .reg-right { padding: 28px 18px; }
+    }
+    </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+</head>
+<body class="reg-body">
+
+<!-- ── Left panel ──────────────────────────────────── -->
+<aside class="reg-left">
+    <div class="reg-left-deco"></div>
+    <div class="reg-logo">
+        <div class="reg-logo-mark">OP</div>
+        <span class="reg-logo-name">Open Profit</span>
+    </div>
+    <h2 class="reg-left-hl">Tu ventaja competitiva en Amazon empieza aquí</h2>
+    <p class="reg-left-sub">Miles de vendedores usan Open Profit para encontrar productos rentables antes que la competencia.</p>
+    <ul class="reg-benefits">
+        <li class="reg-benefit">
+            <div class="reg-benefit-icon"><svg width="15" height="15" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div class="reg-benefit-text"><strong>Análisis en tiempo real</strong><span>ROI y margen calculados al instante para cada producto encontrado.</span></div>
+        </li>
+        <li class="reg-benefit">
+            <div class="reg-benefit-icon"><svg width="15" height="15" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+            <div class="reg-benefit-text"><strong>Búsqueda inversa y Storefront scanner</strong><span>Desde un ASIN al proveedor, o escanea el catálogo de cualquier vendedor.</span></div>
+        </li>
+        <li class="reg-benefit">
+            <div class="reg-benefit-icon"><svg width="15" height="15" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="reg-benefit-text"><strong>20 días gratis, sin tarjeta</strong><span>Prueba el plan completo sin compromiso. Cancela cuando quieras.</span></div>
+        </li>
+        <li class="reg-benefit">
+            <div class="reg-benefit-icon"><svg width="15" height="15" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div>
+            <div class="reg-benefit-text"><strong>Catálogos mayoristas de Europa</strong><span>Proveedores verificados en ES, UK, DE, FR e IT en un solo lugar.</span></div>
+        </li>
+    </ul>
+    <div class="reg-testimonial">
+        <blockquote>"Pasé de 6 horas buscando productos a encontrar oportunidades en 20 minutos. Open Profit cambió completamente mi operación."</blockquote>
+        <cite>— Marcos T., vendedor FBA con €180k/año</cite>
+    </div>
+</aside>
+
+<!-- ── Right panel ─────────────────────────────────── -->
+<main class="reg-right">
+    <div class="reg-waitlist-wrap">
+
+        <!-- Form state -->
+        <div id="wl-form-state">
+            <div class="reg-wl-badge"><span class="reg-wl-badge-dot"></span>Próximamente</div>
+            <h1 class="reg-wl-h">Open Profit<br>Web en desarrollo</h1>
+            <p class="reg-wl-sub">Únete a la lista de espera y sé de los primeros en acceder.</p>
+
+            <form class="reg-wl-form" id="wl-form" novalidate>
+                <div class="reg-wl-field">
+                    <label for="wl-nombre">Nombre completo</label>
+                    <input id="wl-nombre" class="reg-wl-input" type="text" placeholder="Tu nombre y apellidos" autocomplete="name" required />
+                </div>
+                <div class="reg-wl-field">
+                    <label for="wl-email">Correo electrónico</label>
+                    <input id="wl-email" class="reg-wl-input" type="email" placeholder="tu@email.com" autocomplete="email" required />
+                </div>
+                <div class="reg-wl-field">
+                    <label for="wl-seller">Nombre de vendedor Amazon</label>
+                    <input id="wl-seller" class="reg-wl-input" type="text" placeholder="Nombre de tu tienda en Amazon" autocomplete="off" />
+                </div>
+
+                <div class="reg-wl-check-row">
+                    <input type="checkbox" id="wl-privacidad" required />
+                    <label for="wl-privacidad">He leído y acepto la <a href="privacidad.html" target="_blank">Política de Privacidad</a></label>
+                </div>
+
+                <button type="submit" class="reg-wl-btn" id="wl-submit-btn">
+                    Apuntarme a la lista
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Success state (hidden) -->
+        <div class="reg-wl-success" id="wl-success-state">
+            <div class="reg-wl-success-icon">
+                <svg width="28" height="28" fill="none" stroke="#1a7043" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h2>¡Ya estás en la lista!</h2>
+            <p>Te avisaremos en cuanto Open Profit esté listo.<br>Mientras tanto, revisa tu bandeja de entrada.</p>
+        </div>
+
+        <p class="reg-login-link">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+    </div>
+</main>
+
+<script>
+(() => {
+    const form = document.getElementById('wl-form');
+    const btn  = document.getElementById('wl-submit-btn');
+    const formState    = document.getElementById('wl-form-state');
+    const successState = document.getElementById('wl-success-state');
+
+    function showSuccess() {
+        formState.style.display = 'none';
+        successState.style.display = 'block';
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const nombre   = (document.getElementById('wl-nombre').value || '').trim();
+        const email    = (document.getElementById('wl-email').value || '').trim();
+        const seller   = (document.getElementById('wl-seller').value || '').trim();
+        const privacy  = document.getElementById('wl-privacidad').checked;
+
+        // Basic validation
+        document.querySelectorAll('.reg-wl-input').forEach(i => i.classList.remove('err'));
+        if (!nombre) {
+            document.getElementById('wl-nombre').classList.add('err');
+            document.getElementById('wl-nombre').focus();
+            return;
+        }
+        if (!email || !email.includes('@')) {
+            document.getElementById('wl-email').classList.add('err');
+            document.getElementById('wl-email').focus();
+            return;
+        }
+        if (!privacy) {
+            document.getElementById('wl-privacidad').focus();
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Enviando…';
+
+        // Save locally in case API fails
+        try {
+            const existing = JSON.parse(localStorage.getItem('wl_entries') || '[]');
+            existing.push({ nombre, email, seller, ts: Date.now() });
+            localStorage.setItem('wl_entries', JSON.stringify(existing));
+        } catch(_) {}
+
+        try {
+            await fetch('/api/waitlist', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nombre, email, seller }),
+            });
+        } catch(_) {
+            // Silently ignore network errors — already saved locally
+        }
+
+        showSuccess();
+    });
+})();
+</script>
+</body>
+</html>
