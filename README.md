@@ -25,19 +25,19 @@ Todas salen del modo demo (`docker compose up`) con datos inventados.
 
 | Buscador | Vista de una comparación |
 |---|---|
-| ![Buscador](docs/screenshots/buscador.png) | ![Comparación](docs/screenshots/comparacion.png) |
+| ![Buscador](docs/screenshots/01-buscador.png) | ![Comparación](docs/screenshots/02-comparacion.png) |
 
 | Inventario FBA | Contabilidad |
 |---|---|
-| ![FBA](docs/screenshots/fba.png) | ![Contabilidad](docs/screenshots/contabilidad.png) |
+| ![FBA](docs/screenshots/03-fba.png) | ![Contabilidad](docs/screenshots/04-contabilidad.png) |
 
 | Web pública: calculadora FBA | Web pública: portada |
 |---|---|
-| ![Calculadora](docs/screenshots/calculadora-fba.png) | ![Portada](docs/screenshots/landing.png) |
+| ![Calculadora](docs/screenshots/05-calculadora-fba.png) | ![Portada](docs/screenshots/06-landing.png) |
 
 | Panel admin: productos por tienda | Panel admin: métricas de negocio |
 |---|---|
-| ![Webs](docs/screenshots/panel-webs.png) | ![CEO](docs/screenshots/panel-ceo.png) |
+| ![Webs](docs/screenshots/07-panel-webs.png) | ![CEO](docs/screenshots/08-panel-ceo.png) |
 
 ## Arquitectura
 
